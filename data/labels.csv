@@ -1,0 +1,501 @@
+pseudonym;operation;dindo_clavien;grade;dindo_clavien_raw;_sex;_age_at_op
+SYN-0001;1;1;I;I - pooperační nauzea a zvracení, antiemetika, opakované zavedení NGS;žena;58
+SYN-0002;1;5;IVa;IVa - akutní renální selhání, překlad na ORIM, CVVHDF;žena;60
+SYN-0003;1;0;0;bez komplikací;muž;67
+SYN-0004;1;3;IIIa;IIIa - intraabdominální absces, CT navigovaná perkutánní drenáž v LA;muž;56
+SYN-0005;1;0;0;bez komplikací;muž;75
+SYN-0006;1;0;0;bez komplikací;žena;69
+SYN-0007;1;0;0;bez komplikací;muž;52
+SYN-0008;1;7;V;V - pankreatická píštěl grade C, septický šok, MODS, úmrtí;žena;66
+SYN-0009;1;1;I;I - prolongovaný paralytický ileus, prokinetika, mobilizace;žena;75
+SYN-0010;1;4;IIIb;IIIb - insuficience pankreatogastroanastomózy, relaparotomie v CA, drenáž;muž;61
+SYN-0011;1;0;0;bez komplikací;muž;75
+SYN-0012;1;0;0;bez komplikací;žena;75
+SYN-0013;1;0;0;bez komplikací;žena;65
+SYN-0014;1;1;I;I - biochemický únik z drénu (BL) bez klinického dopadu, prodloužená drenáž;muž;63
+SYN-0015;1;0;0;bez komplikací;žena;68
+SYN-0016;1;0;0;bez komplikací;žena;58
+SYN-0017;1;0;0;bez komplikací;muž;67
+SYN-0018;1;1;I;I - biochemický únik z drénu (BL) bez klinického dopadu, prodloužená drenáž;žena;63
+SYN-0019;1;3;IIIa;IIIa - fluidothorax vpravo, hrudní drenáž v LA;žena;49
+SYN-0020;1;0;0;bez komplikací;muž;74
+SYN-0021;1;2;II;II - nově vzniklá fibrilace síní, farmakologická kardioverze amiodaronem;muž;59
+SYN-0022;1;0;0;bez komplikací;muž;83
+SYN-0023;1;0;0;bez komplikací;muž;49
+SYN-0024;1;0;0;bez komplikací;žena;64
+SYN-0025;1;5;IVa;IVa - respirační selhání při pneumonii, překlad na ORIM, UPV;žena;66
+SYN-0026;1;0;0;bez komplikací;muž;69
+SYN-0027;1;0;0;bez komplikací;žena;58
+SYN-0028;1;1;I;I - pooperační nauzea a zvracení, antiemetika, opakované zavedení NGS;žena;65
+SYN-0029;1;1;I;I - biochemický únik z drénu (BL) bez klinického dopadu, prodloužená drenáž;muž;68
+SYN-0030;1;3;IIIa;IIIa - intraabdominální absces, CT navigovaná perkutánní drenáž v LA;žena;54
+SYN-0031;1;0;0;bez komplikací;muž;76
+SYN-0032;1;0;0;bez komplikací;žena;65
+SYN-0033;1;2;II;II - pooperační anemizace, transfuze 2 TU erymasy;žena;70
+SYN-0034;1;0;0;bez komplikací;žena;57
+SYN-0035;1;0;0;bez komplikací;žena;68
+SYN-0036;1;4;IIIb;IIIb - pooperační krvácení do dutiny břišní, relaparotomie v CA, hemostáza;muž;70
+SYN-0037;1;0;0;bez komplikací;muž;82
+SYN-0038;1;0;0;bez komplikací;žena;65
+SYN-0039;1;0;0;bez komplikací;žena;66
+SYN-0040;1;2;II;II - kolitida C. difficile, vankomycin p.o.;muž;81
+SYN-0041;1;3;IIIa;IIIa - intraabdominální absces, CT navigovaná perkutánní drenáž v LA;žena;72
+SYN-0042;1;2;II;II - povrchová infekce operační rány, rozpuštění rány a ATB;žena;79
+SYN-0043;1;0;0;bez komplikací;muž;68
+SYN-0044;1;0;0;bez komplikací;žena;68
+SYN-0045;1;0;0;bez komplikací;žena;56
+SYN-0046;1;0;0;bez komplikací;muž;53
+SYN-0047;1;5;IVa;IVa - respirační selhání při pneumonii, překlad na ORIM, UPV;muž;65
+SYN-0048;1;0;0;bez komplikací;muž;62
+SYN-0049;1;0;0;bez komplikací;muž;72
+SYN-0050;1;6;IVb;IVb - pankreatická píštěl grade C, septický šok s multiorgánovým selháním (oběh, plíce, ledviny), relaparotomie, UPV, CVVHDF;muž;66
+SYN-0051;1;0;0;bez komplikací;muž;74
+SYN-0052;1;0;0;bez komplikací;žena;68
+SYN-0053;1;0;0;bez komplikací;muž;67
+SYN-0054;1;2;II;II - pooperační pneumonie, ATB terapie;žena;81
+SYN-0055;1;2;II;II - pooperační anemizace, transfuze 2 TU erymasy;žena;57
+SYN-0056;1;0;0;bez komplikací;muž;70
+SYN-0057;1;0;0;bez komplikací;muž;62
+SYN-0058;1;0;0;bez komplikací;žena;69
+SYN-0059;1;5;IVa;IVa - akutní renální selhání, překlad na ORIM, CVVHDF;muž;55
+SYN-0060;1;0;0;bez komplikací;muž;57
+SYN-0061;1;4;IIIb;IIIb - dehiscence laparotomie (eventrace), resutura v CA;muž;62
+SYN-0062;1;2;II;II - pankreatická píštěl grade B, terapeutický somatostatin, ATB, prodloužená drenáž;muž;79
+SYN-0063;1;2;II;II - pooperační anemizace, transfuze 2 TU erymasy;muž;84
+SYN-0064;1;0;0;bez komplikací;muž;60
+SYN-0065;1;2;II;II - povrchová infekce operační rány, rozpuštění rány a ATB;muž;88
+SYN-0066;1;1;I;I - biochemický únik z drénu (BL) bez klinického dopadu, prodloužená drenáž;muž;63
+SYN-0067;1;0;0;bez komplikací;žena;60
+SYN-0068;1;1;I;I - biochemický únik z drénu (BL) bez klinického dopadu, prodloužená drenáž;muž;75
+SYN-0069;1;6;IVb;IVb - masivní pooperační krvácení, hemoragický šok, MODS, embolizace a relaparotomie;žena;58
+SYN-0070;1;0;0;bez komplikací;muž;65
+SYN-0071;1;0;0;bez komplikací;žena;81
+SYN-0072;1;0;0;bez komplikací;žena;66
+SYN-0073;1;0;0;bez komplikací;žena;58
+SYN-0074;1;0;0;bez komplikací;muž;68
+SYN-0075;1;0;0;bez komplikací;muž;62
+SYN-0076;1;0;0;bez komplikací;žena;60
+SYN-0077;1;0;0;bez komplikací;muž;73
+SYN-0078;1;4;IIIb;IIIb - dehiscence laparotomie (eventrace), resutura v CA;muž;61
+SYN-0079;1;0;0;bez komplikací;muž;55
+SYN-0080;1;0;0;bez komplikací;žena;72
+SYN-0081;1;0;0;bez komplikací;žena;78
+SYN-0082;1;2;II;II - kolitida C. difficile, vankomycin p.o.;muž;75
+SYN-0083;1;2;II;II - pankreatická píštěl grade B, terapeutický somatostatin, ATB, prodloužená drenáž;žena;64
+SYN-0084;1;0;0;bez komplikací;muž;62
+SYN-0085;1;0;0;bez komplikací;muž;50
+SYN-0086;1;0;0;bez komplikací;muž;73
+SYN-0087;1;0;0;bez komplikací;muž;82
+SYN-0088;1;4;IIIb;IIIb - pooperační krvácení do dutiny břišní, relaparotomie v CA, hemostáza;žena;65
+SYN-0089;1;3;IIIa;IIIa - fluidothorax vpravo, hrudní drenáž v LA;muž;66
+SYN-0090;1;1;I;I - subfebrilie bez průkazu infekce, antipyretika;muž;73
+SYN-0091;1;2;II;II - pooperační anemizace, transfuze 2 TU erymasy;žena;80
+SYN-0092;1;2;II;II - pankreatická píštěl grade B, terapeutický somatostatin, ATB, prodloužená drenáž;muž;77
+SYN-0093;1;1;I;I - biochemický únik z drénu (BL) bez klinického dopadu, prodloužená drenáž;muž;61
+SYN-0094;1;3;IIIa;IIIa - fluidothorax vpravo, hrudní drenáž v LA;žena;50
+SYN-0095;1;1;I;I - biochemický únik z drénu (BL) bez klinického dopadu, prodloužená drenáž;žena;70
+SYN-0096;1;0;0;bez komplikací;žena;63
+SYN-0097;1;0;0;bez komplikací;muž;68
+SYN-0098;1;3;IIIa;IIIa - krvácení z gastrojejunoanastomózy, endoskopická hemostáza;žena;69
+SYN-0099;1;1;I;I - subfebrilie bez průkazu infekce, antipyretika;muž;48
+SYN-0100;1;1;I;I - biochemický únik z drénu (BL) bez klinického dopadu, prodloužená drenáž;muž;65
+SYN-0101;1;5;IVa;IVa - respirační selhání při pneumonii, překlad na ORIM, UPV;muž;85
+SYN-0102;1;0;0;bez komplikací;muž;65
+SYN-0103;1;0;0;bez komplikací;žena;51
+SYN-0104;1;3;IIIa;IIIa - intraabdominální absces, CT navigovaná perkutánní drenáž v LA;muž;71
+SYN-0105;1;1;I;I - biochemický únik z drénu (BL) bez klinického dopadu, prodloužená drenáž;muž;62
+SYN-0106;1;2;II;II - kolitida C. difficile, vankomycin p.o.;muž;69
+SYN-0107;1;0;0;bez komplikací;žena;65
+SYN-0108;1;5;IVa;IVa - respirační selhání při pneumonii, překlad na ORIM, UPV;muž;54
+SYN-0109;1;0;0;bez komplikací;muž;69
+SYN-0110;1;3;IIIa;IIIa - pseudoaneurysma a. gastroduodenalis, angiografická embolizace;muž;71
+SYN-0111;1;0;0;bez komplikací;muž;70
+SYN-0112;1;1;I;I - biochemický únik z drénu (BL) bez klinického dopadu, prodloužená drenáž;žena;68
+SYN-0113;1;1;I;I - pooperační nauzea a zvracení, antiemetika, opakované zavedení NGS;žena;83
+SYN-0114;1;2;II;II - pooperační pneumonie, ATB terapie;žena;74
+SYN-0115;1;0;0;bez komplikací;žena;67
+SYN-0116;1;0;0;bez komplikací;muž;76
+SYN-0117;1;1;I;I - hypokalémie a hypomagnezémie, substituce iontů;muž;67
+SYN-0118;1;0;0;bez komplikací;žena;56
+SYN-0119;1;0;0;bez komplikací;muž;59
+SYN-0120;1;0;0;bez komplikací;muž;82
+SYN-0121;1;0;0;bez komplikací;žena;59
+SYN-0122;1;0;0;bez komplikací;muž;76
+SYN-0123;1;0;0;bez komplikací;muž;78
+SYN-0124;1;2;II;II - kolitida C. difficile, vankomycin p.o.;muž;64
+SYN-0125;1;0;0;bez komplikací;muž;64
+SYN-0126;1;0;0;bez komplikací;žena;66
+SYN-0127;1;0;0;bez komplikací;muž;72
+SYN-0128;1;2;II;II - povrchová infekce operační rány, rozpuštění rány a ATB;muž;66
+SYN-0129;1;0;0;bez komplikací;žena;64
+SYN-0130;1;1;I;I - pooperační nauzea a zvracení, antiemetika, opakované zavedení NGS;muž;63
+SYN-0131;1;2;II;II - nově vzniklá fibrilace síní, farmakologická kardioverze amiodaronem;muž;67
+SYN-0132;1;0;0;bez komplikací;muž;73
+SYN-0133;1;6;IVb;IVb - masivní pooperační krvácení, hemoragický šok, MODS, embolizace a relaparotomie;muž;58
+SYN-0134;1;0;0;bez komplikací;muž;66
+SYN-0135;1;1;I;I - hypokalémie a hypomagnezémie, substituce iontů;žena;87
+SYN-0136;1;0;0;bez komplikací;muž;68
+SYN-0137;1;7;V;V - pankreatická píštěl grade C, septický šok, MODS, úmrtí;muž;71
+SYN-0138;1;1;I;I - subfebrilie bez průkazu infekce, antipyretika;muž;75
+SYN-0139;1;0;0;bez komplikací;žena;69
+SYN-0140;1;0;0;bez komplikací;muž;74
+SYN-0141;1;0;0;bez komplikací;muž;72
+SYN-0142;1;0;0;bez komplikací;žena;79
+SYN-0143;1;0;0;bez komplikací;muž;61
+SYN-0144;1;0;0;bez komplikací;muž;58
+SYN-0145;1;0;0;bez komplikací;žena;81
+SYN-0146;1;0;0;bez komplikací;žena;66
+SYN-0147;1;2;II;II - porucha evakuace žaludku (DGE) grade B, parenterální výživa;muž;67
+SYN-0148;1;1;I;I - hypokalémie a hypomagnezémie, substituce iontů;muž;66
+SYN-0149;1;0;0;bez komplikací;muž;71
+SYN-0150;1;3;IIIa;IIIa - biliární leak z hepatikojejunoanastomózy, perkutánní transhepatální drenáž;muž;65
+SYN-0151;1;3;IIIa;IIIa - intraabdominální absces, CT navigovaná perkutánní drenáž v LA;žena;68
+SYN-0152;1;3;IIIa;IIIa - biliární leak z hepatikojejunoanastomózy, perkutánní transhepatální drenáž;žena;73
+SYN-0153;1;0;0;bez komplikací;muž;73
+SYN-0154;1;0;0;bez komplikací;muž;72
+SYN-0155;1;0;0;bez komplikací;žena;59
+SYN-0156;1;0;0;bez komplikací;žena;72
+SYN-0157;1;1;I;I - pooperační nauzea a zvracení, antiemetika, opakované zavedení NGS;žena;64
+SYN-0158;1;0;0;bez komplikací;žena;62
+SYN-0159;1;0;0;bez komplikací;žena;56
+SYN-0160;1;0;0;bez komplikací;muž;74
+SYN-0161;1;1;I;I - pooperační nauzea a zvracení, antiemetika, opakované zavedení NGS;muž;80
+SYN-0162;1;0;0;bez komplikací;žena;69
+SYN-0163;1;0;0;bez komplikací;muž;69
+SYN-0164;1;2;II;II - porucha evakuace žaludku (DGE) grade B, parenterální výživa;žena;60
+SYN-0165;1;2;II;II - porucha evakuace žaludku (DGE) grade B, parenterální výživa;žena;72
+SYN-0166;1;1;I;I - hypokalémie a hypomagnezémie, substituce iontů;muž;49
+SYN-0167;1;0;0;bez komplikací;muž;67
+SYN-0168;1;0;0;bez komplikací;muž;67
+SYN-0169;1;0;0;bez komplikací;muž;73
+SYN-0170;1;0;0;bez komplikací;žena;67
+SYN-0171;1;2;II;II - infekce močových cest, ATB dle citlivosti;žena;60
+SYN-0172;1;0;0;bez komplikací;muž;70
+SYN-0173;1;0;0;bez komplikací;muž;66
+SYN-0174;1;0;0;bez komplikací;muž;59
+SYN-0175;1;0;0;bez komplikací;muž;59
+SYN-0176;1;5;IVa;IVa - respirační selhání při pneumonii, překlad na ORIM, UPV;muž;69
+SYN-0177;1;0;0;bez komplikací;žena;67
+SYN-0178;1;0;0;bez komplikací;muž;71
+SYN-0179;1;1;I;I - prolongovaný paralytický ileus, prokinetika, mobilizace;muž;56
+SYN-0180;1;0;0;bez komplikací;žena;59
+SYN-0181;1;0;0;bez komplikací;muž;64
+SYN-0182;1;0;0;bez komplikací;muž;80
+SYN-0183;1;1;I;I - hypokalémie a hypomagnezémie, substituce iontů;žena;77
+SYN-0184;1;0;0;bez komplikací;muž;56
+SYN-0185;1;0;0;bez komplikací;muž;71
+SYN-0186;1;0;0;bez komplikací;muž;76
+SYN-0187;1;3;IIIa;IIIa - intraabdominální absces, CT navigovaná perkutánní drenáž v LA;žena;61
+SYN-0188;1;0;0;bez komplikací;muž;83
+SYN-0189;1;0;0;bez komplikací;muž;74
+SYN-0190;1;0;0;bez komplikací;žena;53
+SYN-0191;1;0;0;bez komplikací;žena;69
+SYN-0192;1;0;0;bez komplikací;muž;88
+SYN-0193;1;0;0;bez komplikací;žena;64
+SYN-0194;1;0;0;bez komplikací;muž;65
+SYN-0195;1;4;IIIb;IIIb - insuficience pankreatogastroanastomózy, relaparotomie v CA, drenáž;žena;57
+SYN-0196;1;3;IIIa;IIIa - intraabdominální absces, CT navigovaná perkutánní drenáž v LA;muž;52
+SYN-0197;1;3;IIIa;IIIa - intraabdominální absces, CT navigovaná perkutánní drenáž v LA;žena;64
+SYN-0198;1;0;0;bez komplikací;muž;67
+SYN-0199;1;0;0;bez komplikací;muž;63
+SYN-0200;1;0;0;bez komplikací;muž;75
+SYN-0201;1;0;0;bez komplikací;muž;72
+SYN-0202;1;0;0;bez komplikací;muž;81
+SYN-0203;1;0;0;bez komplikací;muž;60
+SYN-0204;1;0;0;bez komplikací;žena;63
+SYN-0205;1;0;0;bez komplikací;muž;64
+SYN-0206;1;0;0;bez komplikací;muž;76
+SYN-0207;1;3;IIIa;IIIa - intraabdominální absces, CT navigovaná perkutánní drenáž v LA;muž;73
+SYN-0208;1;0;0;bez komplikací;žena;74
+SYN-0209;1;0;0;bez komplikací;muž;80
+SYN-0210;1;2;II;II - pooperační pneumonie, ATB terapie;žena;79
+SYN-0211;1;0;0;bez komplikací;žena;56
+SYN-0212;1;0;0;bez komplikací;muž;66
+SYN-0213;1;0;0;bez komplikací;žena;60
+SYN-0214;1;0;0;bez komplikací;muž;86
+SYN-0215;1;3;IIIa;IIIa - intraabdominální absces, CT navigovaná perkutánní drenáž v LA;muž;66
+SYN-0216;1;0;0;bez komplikací;žena;60
+SYN-0217;1;2;II;II - pooperační anemizace, transfuze 2 TU erymasy;žena;66
+SYN-0218;1;0;0;bez komplikací;žena;72
+SYN-0219;1;2;II;II - porucha evakuace žaludku (DGE) grade B, parenterální výživa;muž;79
+SYN-0220;1;0;0;bez komplikací;muž;67
+SYN-0221;1;0;0;bez komplikací;žena;79
+SYN-0222;1;0;0;bez komplikací;žena;76
+SYN-0223;1;1;I;I - subfebrilie bez průkazu infekce, antipyretika;muž;63
+SYN-0224;1;0;0;bez komplikací;muž;62
+SYN-0225;1;5;IVa;IVa - akutní renální selhání, překlad na ORIM, CVVHDF;muž;50
+SYN-0226;1;1;I;I - subfebrilie bez průkazu infekce, antipyretika;muž;78
+SYN-0227;1;1;I;I - subfebrilie bez průkazu infekce, antipyretika;muž;81
+SYN-0228;1;3;IIIa;IIIa - intraabdominální absces, CT navigovaná perkutánní drenáž v LA;žena;69
+SYN-0229;1;0;0;bez komplikací;žena;72
+SYN-0230;1;4;IIIb;IIIb - insuficience pankreatogastroanastomózy, relaparotomie v CA, drenáž;muž;61
+SYN-0231;1;1;I;I - biochemický únik z drénu (BL) bez klinického dopadu, prodloužená drenáž;žena;74
+SYN-0232;1;0;0;bez komplikací;muž;73
+SYN-0233;1;4;IIIb;IIIb - mechanický ileus z adhezí, relaparotomie v CA, adheziolýza;muž;63
+SYN-0234;1;4;IIIb;IIIb - insuficience pankreatogastroanastomózy, relaparotomie v CA, drenáž;muž;61
+SYN-0235;1;0;0;bez komplikací;muž;78
+SYN-0236;1;0;0;bez komplikací;muž;83
+SYN-0237;1;0;0;bez komplikací;muž;69
+SYN-0238;1;0;0;bez komplikací;žena;63
+SYN-0239;1;0;0;bez komplikací;žena;69
+SYN-0240;1;4;IIIb;IIIb - insuficience pankreatogastroanastomózy, relaparotomie v CA, drenáž;muž;67
+SYN-0241;1;1;I;I - pooperační nauzea a zvracení, antiemetika, opakované zavedení NGS;muž;65
+SYN-0242;1;0;0;bez komplikací;žena;64
+SYN-0243;1;1;I;I - biochemický únik z drénu (BL) bez klinického dopadu, prodloužená drenáž;muž;75
+SYN-0244;1;0;0;bez komplikací;žena;64
+SYN-0245;1;0;0;bez komplikací;muž;63
+SYN-0246;1;0;0;bez komplikací;žena;76
+SYN-0247;1;0;0;bez komplikací;muž;69
+SYN-0248;1;1;I;I - serom laparotomie, rozpuštění kožní sutury u lůžka, převazy;muž;83
+SYN-0249;1;0;0;bez komplikací;muž;83
+SYN-0250;1;2;II;II - pooperační pneumonie, ATB terapie;žena;86
+SYN-0251;1;0;0;bez komplikací;žena;72
+SYN-0252;1;2;II;II - infekce močových cest, ATB dle citlivosti;žena;57
+SYN-0253;1;0;0;bez komplikací;muž;82
+SYN-0254;1;0;0;bez komplikací;muž;60
+SYN-0255;1;0;0;bez komplikací;muž;71
+SYN-0256;1;0;0;bez komplikací;muž;88
+SYN-0257;1;2;II;II - nově vzniklá fibrilace síní, farmakologická kardioverze amiodaronem;žena;68
+SYN-0258;1;1;I;I - serom laparotomie, rozpuštění kožní sutury u lůžka, převazy;muž;64
+SYN-0259;1;3;IIIa;IIIa - pseudoaneurysma a. gastroduodenalis, angiografická embolizace;žena;88
+SYN-0260;1;0;0;bez komplikací;žena;70
+SYN-0261;1;0;0;bez komplikací;žena;65
+SYN-0262;1;2;II;II - povrchová infekce operační rány, rozpuštění rány a ATB;muž;88
+SYN-0263;1;0;0;bez komplikací;muž;53
+SYN-0264;1;1;I;I - pooperační nauzea a zvracení, antiemetika, opakované zavedení NGS;muž;63
+SYN-0265;1;0;0;bez komplikací;žena;61
+SYN-0266;1;0;0;bez komplikací;žena;61
+SYN-0267;1;0;0;bez komplikací;muž;72
+SYN-0268;1;1;I;I - biochemický únik z drénu (BL) bez klinického dopadu, prodloužená drenáž;žena;64
+SYN-0269;1;4;IIIb;IIIb - mechanický ileus z adhezí, relaparotomie v CA, adheziolýza;muž;75
+SYN-0270;1;2;II;II - pooperační pneumonie, ATB terapie;muž;82
+SYN-0271;1;0;0;bez komplikací;muž;72
+SYN-0272;1;1;I;I - prolongovaný paralytický ileus, prokinetika, mobilizace;žena;63
+SYN-0273;1;0;0;bez komplikací;muž;76
+SYN-0274;1;0;0;bez komplikací;muž;73
+SYN-0275;1;0;0;bez komplikací;žena;85
+SYN-0276;1;1;I;I - serom laparotomie, rozpuštění kožní sutury u lůžka, převazy;žena;66
+SYN-0277;1;0;0;bez komplikací;muž;58
+SYN-0278;1;0;0;bez komplikací;muž;68
+SYN-0279;1;0;0;bez komplikací;muž;74
+SYN-0280;1;0;0;bez komplikací;muž;71
+SYN-0281;1;0;0;bez komplikací;muž;64
+SYN-0282;1;0;0;bez komplikací;muž;72
+SYN-0283;1;1;I;I - serom laparotomie, rozpuštění kožní sutury u lůžka, převazy;muž;62
+SYN-0284;1;0;0;bez komplikací;muž;77
+SYN-0285;1;1;I;I - biochemický únik z drénu (BL) bez klinického dopadu, prodloužená drenáž;žena;63
+SYN-0286;1;4;IIIb;IIIb - pooperační krvácení do dutiny břišní, relaparotomie v CA, hemostáza;muž;73
+SYN-0287;1;0;0;bez komplikací;muž;74
+SYN-0288;1;0;0;bez komplikací;muž;66
+SYN-0289;1;1;I;I - biochemický únik z drénu (BL) bez klinického dopadu, prodloužená drenáž;žena;69
+SYN-0290;1;0;0;bez komplikací;muž;64
+SYN-0291;1;1;I;I - biochemický únik z drénu (BL) bez klinického dopadu, prodloužená drenáž;žena;80
+SYN-0292;1;4;IIIb;IIIb - pooperační krvácení do dutiny břišní, relaparotomie v CA, hemostáza;žena;63
+SYN-0293;1;0;0;bez komplikací;muž;51
+SYN-0294;1;1;I;I - pooperační nauzea a zvracení, antiemetika, opakované zavedení NGS;žena;72
+SYN-0295;1;0;0;bez komplikací;žena;63
+SYN-0296;1;0;0;bez komplikací;žena;49
+SYN-0297;1;0;0;bez komplikací;žena;56
+SYN-0298;1;2;II;II - porucha evakuace žaludku (DGE) grade B, parenterální výživa;žena;53
+SYN-0299;1;0;0;bez komplikací;žena;43
+SYN-0300;1;0;0;bez komplikací;muž;70
+SYN-0301;1;0;0;bez komplikací;muž;67
+SYN-0302;1;2;II;II - porucha evakuace žaludku (DGE) grade B, parenterální výživa;muž;61
+SYN-0303;1;1;I;I - pooperační nauzea a zvracení, antiemetika, opakované zavedení NGS;žena;61
+SYN-0304;1;0;0;bez komplikací;žena;73
+SYN-0305;1;2;II;II - povrchová infekce operační rány, rozpuštění rány a ATB;žena;57
+SYN-0306;1;2;II;II - pankreatická píštěl grade B, terapeutický somatostatin, ATB, prodloužená drenáž;žena;84
+SYN-0307;1;1;I;I - subfebrilie bez průkazu infekce, antipyretika;muž;77
+SYN-0308;1;4;IIIb;IIIb - pooperační krvácení do dutiny břišní, relaparotomie v CA, hemostáza;žena;68
+SYN-0309;1;0;0;bez komplikací;žena;72
+SYN-0310;1;0;0;bez komplikací;žena;60
+SYN-0311;1;4;IIIb;IIIb - insuficience pankreatogastroanastomózy, relaparotomie v CA, drenáž;žena;74
+SYN-0312;1;4;IIIb;IIIb - pooperační krvácení do dutiny břišní, relaparotomie v CA, hemostáza;muž;63
+SYN-0313;1;1;I;I - hypokalémie a hypomagnezémie, substituce iontů;žena;66
+SYN-0314;1;0;0;bez komplikací;muž;60
+SYN-0315;1;0;0;bez komplikací;žena;84
+SYN-0316;1;0;0;bez komplikací;muž;61
+SYN-0317;1;0;0;bez komplikací;muž;62
+SYN-0318;1;1;I;I - prolongovaný paralytický ileus, prokinetika, mobilizace;muž;72
+SYN-0319;1;0;0;bez komplikací;žena;57
+SYN-0320;1;2;II;II - pooperační anemizace, transfuze 2 TU erymasy;žena;69
+SYN-0321;1;1;I;I - serom laparotomie, rozpuštění kožní sutury u lůžka, převazy;žena;62
+SYN-0322;1;1;I;I - pooperační nauzea a zvracení, antiemetika, opakované zavedení NGS;žena;62
+SYN-0323;1;0;0;bez komplikací;žena;81
+SYN-0324;1;0;0;bez komplikací;muž;63
+SYN-0325;1;0;0;bez komplikací;muž;61
+SYN-0326;1;4;IIIb;IIIb - insuficience pankreatogastroanastomózy, relaparotomie v CA, drenáž;žena;70
+SYN-0327;1;0;0;bez komplikací;muž;81
+SYN-0328;1;0;0;bez komplikací;muž;72
+SYN-0329;1;0;0;bez komplikací;muž;74
+SYN-0330;1;0;0;bez komplikací;muž;72
+SYN-0331;1;0;0;bez komplikací;muž;74
+SYN-0332;1;3;IIIa;IIIa - krvácení z gastrojejunoanastomózy, endoskopická hemostáza;muž;57
+SYN-0333;1;0;0;bez komplikací;muž;59
+SYN-0334;1;1;I;I - subfebrilie bez průkazu infekce, antipyretika;žena;61
+SYN-0335;1;0;0;bez komplikací;žena;61
+SYN-0336;1;3;IIIa;IIIa - intraabdominální absces, CT navigovaná perkutánní drenáž v LA;žena;83
+SYN-0337;1;4;IIIb;IIIb - pooperační krvácení do dutiny břišní, relaparotomie v CA, hemostáza;muž;68
+SYN-0338;1;0;0;bez komplikací;muž;67
+SYN-0339;1;0;0;bez komplikací;žena;50
+SYN-0340;1;2;II;II - nově vzniklá fibrilace síní, farmakologická kardioverze amiodaronem;muž;60
+SYN-0341;1;0;0;bez komplikací;muž;72
+SYN-0342;1;0;0;bez komplikací;žena;74
+SYN-0343;1;4;IIIb;IIIb - insuficience pankreatogastroanastomózy, relaparotomie v CA, drenáž;muž;60
+SYN-0344;1;1;I;I - prolongovaný paralytický ileus, prokinetika, mobilizace;žena;69
+SYN-0345;1;0;0;bez komplikací;muž;67
+SYN-0346;1;0;0;bez komplikací;žena;70
+SYN-0347;1;0;0;bez komplikací;žena;71
+SYN-0348;1;1;I;I - prolongovaný paralytický ileus, prokinetika, mobilizace;žena;76
+SYN-0349;1;3;IIIa;IIIa - intraabdominální absces, CT navigovaná perkutánní drenáž v LA;muž;54
+SYN-0350;1;0;0;bez komplikací;žena;84
+SYN-0351;1;0;0;bez komplikací;žena;76
+SYN-0352;1;0;0;bez komplikací;žena;61
+SYN-0353;1;0;0;bez komplikací;muž;68
+SYN-0354;1;0;0;bez komplikací;muž;70
+SYN-0355;1;0;0;bez komplikací;žena;56
+SYN-0356;1;0;0;bez komplikací;žena;76
+SYN-0357;1;0;0;bez komplikací;muž;69
+SYN-0358;1;0;0;bez komplikací;muž;66
+SYN-0359;1;5;IVa;IVa - respirační selhání při pneumonii, překlad na ORIM, UPV;žena;70
+SYN-0360;1;3;IIIa;IIIa - biliární leak z hepatikojejunoanastomózy, perkutánní transhepatální drenáž;muž;64
+SYN-0361;1;1;I;I - biochemický únik z drénu (BL) bez klinického dopadu, prodloužená drenáž;muž;71
+SYN-0362;1;1;I;I - hypokalémie a hypomagnezémie, substituce iontů;žena;61
+SYN-0363;1;0;0;bez komplikací;muž;55
+SYN-0364;1;0;0;bez komplikací;muž;68
+SYN-0365;1;0;0;bez komplikací;muž;80
+SYN-0366;1;0;0;bez komplikací;muž;68
+SYN-0367;1;0;0;bez komplikací;muž;63
+SYN-0368;1;0;0;bez komplikací;žena;63
+SYN-0369;1;0;0;bez komplikací;žena;87
+SYN-0370;1;2;II;II - pooperační pneumonie, ATB terapie;žena;85
+SYN-0371;1;2;II;II - porucha evakuace žaludku (DGE) grade B, parenterální výživa;muž;66
+SYN-0372;1;1;I;I - subfebrilie bez průkazu infekce, antipyretika;muž;65
+SYN-0373;1;0;0;bez komplikací;muž;73
+SYN-0374;1;6;IVb;IVb - masivní pooperační krvácení, hemoragický šok, MODS, embolizace a relaparotomie;žena;80
+SYN-0375;1;5;IVa;IVa - akutní renální selhání, překlad na ORIM, CVVHDF;muž;55
+SYN-0376;1;0;0;bez komplikací;žena;75
+SYN-0377;1;1;I;I - hypokalémie a hypomagnezémie, substituce iontů;muž;64
+SYN-0378;1;0;0;bez komplikací;žena;70
+SYN-0379;1;0;0;bez komplikací;žena;72
+SYN-0380;1;4;IIIb;IIIb - insuficience pankreatogastroanastomózy, relaparotomie v CA, drenáž;muž;70
+SYN-0381;1;0;0;bez komplikací;muž;77
+SYN-0382;1;2;II;II - porucha evakuace žaludku (DGE) grade B, parenterální výživa;žena;83
+SYN-0383;1;2;II;II - pankreatická píštěl grade B, terapeutický somatostatin, ATB, prodloužená drenáž;muž;62
+SYN-0384;1;1;I;I - hypokalémie a hypomagnezémie, substituce iontů;žena;62
+SYN-0385;1;0;0;bez komplikací;muž;67
+SYN-0386;1;1;I;I - prolongovaný paralytický ileus, prokinetika, mobilizace;muž;68
+SYN-0387;1;1;I;I - serom laparotomie, rozpuštění kožní sutury u lůžka, převazy;žena;59
+SYN-0388;1;0;0;bez komplikací;žena;72
+SYN-0389;1;0;0;bez komplikací;žena;71
+SYN-0390;1;0;0;bez komplikací;muž;66
+SYN-0391;1;3;IIIa;IIIa - intraabdominální absces, CT navigovaná perkutánní drenáž v LA;muž;78
+SYN-0392;1;0;0;bez komplikací;žena;63
+SYN-0393;1;0;0;bez komplikací;muž;68
+SYN-0394;1;5;IVa;IVa - respirační selhání při pneumonii, překlad na ORIM, UPV;žena;52
+SYN-0395;1;2;II;II - pankreatická píštěl grade B, terapeutický somatostatin, ATB, prodloužená drenáž;žena;70
+SYN-0396;1;6;IVb;IVb - masivní pooperační krvácení, hemoragický šok, MODS, embolizace a relaparotomie;muž;68
+SYN-0397;1;1;I;I - pooperační nauzea a zvracení, antiemetika, opakované zavedení NGS;muž;69
+SYN-0398;1;0;0;bez komplikací;žena;65
+SYN-0399;1;3;IIIa;IIIa - fluidothorax vpravo, hrudní drenáž v LA;muž;66
+SYN-0400;1;0;0;bez komplikací;muž;42
+SYN-0401;1;0;0;bez komplikací;muž;86
+SYN-0402;1;2;II;II - porucha evakuace žaludku (DGE) grade B, parenterální výživa;žena;76
+SYN-0403;1;6;IVb;IVb - masivní pooperační krvácení, hemoragický šok, MODS, embolizace a relaparotomie;muž;65
+SYN-0404;1;1;I;I - biochemický únik z drénu (BL) bez klinického dopadu, prodloužená drenáž;muž;63
+SYN-0405;1;3;IIIa;IIIa - krvácení z gastrojejunoanastomózy, endoskopická hemostáza;muž;61
+SYN-0406;1;0;0;bez komplikací;muž;60
+SYN-0407;1;3;IIIa;IIIa - intraabdominální absces, CT navigovaná perkutánní drenáž v LA;muž;57
+SYN-0408;1;0;0;bez komplikací;žena;60
+SYN-0409;1;1;I;I - prolongovaný paralytický ileus, prokinetika, mobilizace;muž;71
+SYN-0410;1;5;IVa;IVa - respirační selhání při pneumonii, překlad na ORIM, UPV;muž;69
+SYN-0411;1;0;0;bez komplikací;muž;66
+SYN-0412;1;0;0;bez komplikací;muž;79
+SYN-0413;1;4;IIIb;IIIb - dehiscence laparotomie (eventrace), resutura v CA;žena;73
+SYN-0414;1;6;IVb;IVb - masivní pooperační krvácení, hemoragický šok, MODS, embolizace a relaparotomie;žena;73
+SYN-0415;1;6;IVb;IVb - masivní pooperační krvácení, hemoragický šok, MODS, embolizace a relaparotomie;žena;78
+SYN-0416;1;5;IVa;IVa - respirační selhání při pneumonii, překlad na ORIM, UPV;muž;78
+SYN-0417;1;2;II;II - nově vzniklá fibrilace síní, farmakologická kardioverze amiodaronem;muž;62
+SYN-0418;1;0;0;bez komplikací;žena;66
+SYN-0419;1;0;0;bez komplikací;muž;63
+SYN-0420;1;0;0;bez komplikací;muž;61
+SYN-0421;1;0;0;bez komplikací;žena;67
+SYN-0422;1;0;0;bez komplikací;muž;80
+SYN-0423;1;1;I;I - pooperační nauzea a zvracení, antiemetika, opakované zavedení NGS;muž;64
+SYN-0424;1;0;0;bez komplikací;muž;59
+SYN-0425;1;0;0;bez komplikací;žena;54
+SYN-0426;1;0;0;bez komplikací;muž;69
+SYN-0427;1;0;0;bez komplikací;žena;79
+SYN-0428;1;0;0;bez komplikací;žena;67
+SYN-0429;1;0;0;bez komplikací;žena;60
+SYN-0430;1;2;II;II - infekce močových cest, ATB dle citlivosti;žena;61
+SYN-0431;1;0;0;bez komplikací;muž;62
+SYN-0432;1;0;0;bez komplikací;muž;70
+SYN-0433;1;1;I;I - biochemický únik z drénu (BL) bez klinického dopadu, prodloužená drenáž;muž;49
+SYN-0434;1;2;II;II - pooperační anemizace, transfuze 2 TU erymasy;žena;59
+SYN-0435;1;1;I;I - biochemický únik z drénu (BL) bez klinického dopadu, prodloužená drenáž;muž;74
+SYN-0436;1;1;I;I - subfebrilie bez průkazu infekce, antipyretika;žena;70
+SYN-0437;1;0;0;bez komplikací;žena;61
+SYN-0438;1;0;0;bez komplikací;muž;69
+SYN-0439;1;4;IIIb;IIIb - insuficience pankreatogastroanastomózy, relaparotomie v CA, drenáž;žena;65
+SYN-0440;1;0;0;bez komplikací;žena;54
+SYN-0441;1;0;0;bez komplikací;žena;70
+SYN-0442;1;0;0;bez komplikací;žena;53
+SYN-0443;1;0;0;bez komplikací;muž;55
+SYN-0444;1;0;0;bez komplikací;žena;88
+SYN-0445;1;2;II;II - pankreatická píštěl grade B, terapeutický somatostatin, ATB, prodloužená drenáž;žena;54
+SYN-0446;1;0;0;bez komplikací;žena;53
+SYN-0447;1;1;I;I - pooperační nauzea a zvracení, antiemetika, opakované zavedení NGS;muž;67
+SYN-0448;1;6;IVb;IVb - pankreatická píštěl grade C, septický šok s multiorgánovým selháním (oběh, plíce, ledviny), relaparotomie, UPV, CVVHDF;žena;65
+SYN-0449;1;2;II;II - pooperační pneumonie, ATB terapie;žena;80
+SYN-0450;1;0;0;bez komplikací;muž;76
+SYN-0451;1;2;II;II - pooperační anemizace, transfuze 2 TU erymasy;muž;66
+SYN-0452;1;0;0;bez komplikací;žena;64
+SYN-0453;1;0;0;bez komplikací;muž;68
+SYN-0454;1;0;0;bez komplikací;žena;76
+SYN-0455;1;0;0;bez komplikací;žena;70
+SYN-0456;1;0;0;bez komplikací;žena;88
+SYN-0457;1;0;0;bez komplikací;žena;74
+SYN-0458;1;1;I;I - hypokalémie a hypomagnezémie, substituce iontů;žena;69
+SYN-0459;1;5;IVa;IVa - respirační selhání při pneumonii, překlad na ORIM, UPV;muž;69
+SYN-0460;1;1;I;I - biochemický únik z drénu (BL) bez klinického dopadu, prodloužená drenáž;žena;39
+SYN-0461;1;4;IIIb;IIIb - mechanický ileus z adhezí, relaparotomie v CA, adheziolýza;žena;80
+SYN-0462;1;2;II;II - pankreatická píštěl grade B, terapeutický somatostatin, ATB, prodloužená drenáž;žena;60
+SYN-0463;1;0;0;bez komplikací;žena;70
+SYN-0464;1;0;0;bez komplikací;muž;59
+SYN-0465;1;0;0;bez komplikací;žena;71
+SYN-0466;1;3;IIIa;IIIa - fluidothorax vpravo, hrudní drenáž v LA;žena;71
+SYN-0467;1;0;0;bez komplikací;muž;88
+SYN-0468;1;0;0;bez komplikací;muž;54
+SYN-0469;1;0;0;bez komplikací;muž;52
+SYN-0470;1;1;I;I - subfebrilie bez průkazu infekce, antipyretika;žena;65
+SYN-0471;1;0;0;bez komplikací;muž;68
+SYN-0472;1;0;0;bez komplikací;muž;59
+SYN-0473;1;0;0;bez komplikací;muž;60
+SYN-0474;1;1;I;I - subfebrilie bez průkazu infekce, antipyretika;muž;60
+SYN-0475;1;2;II;II - pooperační pneumonie, ATB terapie;žena;62
+SYN-0476;1;2;II;II - porucha evakuace žaludku (DGE) grade B, parenterální výživa;žena;73
+SYN-0477;1;0;0;bez komplikací;muž;65
+SYN-0478;1;2;II;II - kolitida C. difficile, vankomycin p.o.;muž;84
+SYN-0479;1;2;II;II - pankreatická píštěl grade B, terapeutický somatostatin, ATB, prodloužená drenáž;žena;69
+SYN-0480;1;2;II;II - pankreatická píštěl grade B, terapeutický somatostatin, ATB, prodloužená drenáž;žena;68
+SYN-0481;1;3;IIIa;IIIa - intraabdominální absces, CT navigovaná perkutánní drenáž v LA;žena;67
+SYN-0482;1;0;0;bez komplikací;žena;68
+SYN-0483;1;1;I;I - subfebrilie bez průkazu infekce, antipyretika;žena;60
+SYN-0484;1;2;II;II - pooperační pneumonie, ATB terapie;muž;74
+SYN-0485;1;0;0;bez komplikací;muž;77
+SYN-0486;1;0;0;bez komplikací;muž;67
+SYN-0487;1;1;I;I - prolongovaný paralytický ileus, prokinetika, mobilizace;muž;66
+SYN-0488;1;1;I;I - pooperační nauzea a zvracení, antiemetika, opakované zavedení NGS;muž;59
+SYN-0489;1;4;IIIb;IIIb - pooperační krvácení do dutiny břišní, relaparotomie v CA, hemostáza;žena;62
+SYN-0490;1;0;0;bez komplikací;muž;76
+SYN-0491;1;4;IIIb;IIIb - mechanický ileus z adhezí, relaparotomie v CA, adheziolýza;žena;60
+SYN-0492;1;0;0;bez komplikací;muž;47
+SYN-0493;1;6;IVb;IVb - masivní pooperační krvácení, hemoragický šok, MODS, embolizace a relaparotomie;muž;74
+SYN-0494;1;3;IIIa;IIIa - intraabdominální absces, CT navigovaná perkutánní drenáž v LA;muž;82
+SYN-0495;1;1;I;I - hypokalémie a hypomagnezémie, substituce iontů;žena;49
+SYN-0496;1;0;0;bez komplikací;žena;66
+SYN-0497;1;5;IVa;IVa - akutní renální selhání, překlad na ORIM, CVVHDF;muž;73
+SYN-0498;1;0;0;bez komplikací;muž;73
+SYN-0499;1;0;0;bez komplikací;žena;69
+SYN-0500;1;0;0;bez komplikací;muž;69

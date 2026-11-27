@@ -1,0 +1,14 @@
+[project]
+name = "komplikace-mezi-radky"
+version = "0.1.0"
+description = "Hack jak Brno 2026 - komplikace mezi radky"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [
+    { name = "Branislav Hesko", email = "branislav@hesko.ai" },
+]
+dependencies = [
+    "pyarrow",
+    "streamlit>=1.40.0",
+]
