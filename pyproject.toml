@@ -9,6 +9,7 @@ authors = [
     { name = "Branislav Hesko", email = "branislav@hesko.ai" },
 ]
 dependencies = [
+    "google-genai>=1.0.0",
     "pyarrow",
     "streamlit>=1.40.0",
 ]
