@@ -6,6 +6,7 @@ import json
 import re
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
+from html import escape
 from io import BytesIO
 from pathlib import Path
 
@@ -13,6 +14,7 @@ import pyarrow.parquet as pq
 import streamlit as st
 
 REL_TIME_RE = re.compile(r"^D([+-]\d+)(?:[T ](\d{2}):(\d{2})(?::(\d{2}))?)?$")
+ANNOTATION_RE = re.compile(r"<span>(.*?)</span>", re.DOTALL)
 
 DOC_ICONS: dict[str, str] = {
     "OPE.Protokol": "🔪",
@@ -47,10 +49,11 @@ class DocumentRecord:
     content: str
     metadata: dict[str, str] = field(default_factory=dict)
     raw_xml: str = ""
+    content_annotated: str = ""
 
     @property
     def has_content(self) -> bool:
-        return bool(self.content.strip())
+        return bool(self.content_annotated.strip() or self.content.strip())
 
     @property
     def sort_key(self) -> tuple[int, int, int, int, int]:
@@ -167,6 +170,7 @@ def parse_patient_parquet(parquet_bytes: bytes, source_name: str) -> PatientBund
                 content=content,
                 metadata=parse_metadata_json(row.get("metadata_json")),
                 raw_xml="",
+                content_annotated=_as_text(row.get("content_annotated")),
             )
         )
 
@@ -227,13 +231,16 @@ def filter_documents(
         if only_with_content and not doc.has_content:
             continue
         if query:
+            content = doc.content
+            if doc.content_annotated.strip():
+                content = ANNOTATION_RE.sub(r"\1", doc.content_annotated)
             haystack = "\n".join(
                 [
                     doc.doc_type,
                     doc.date_start,
                     doc.reason,
                     doc.note,
-                    doc.content,
+                    content,
                     *(f"{k}: {v}" for k, v in doc.metadata.items()),
                 ]
             ).lower()
@@ -296,7 +303,13 @@ def render_document(doc: DocumentRecord, expanded: bool, search_query: str) -> N
 
         if doc.has_content:
             st.markdown("#### Obsah dokumentu")
-            if search_query.strip():
+            if doc.content_annotated.strip():
+                annotated_html = "".join(
+                    f"<mark>{escape(part)}</mark>" if index % 2 else escape(part)
+                    for index, part in enumerate(ANNOTATION_RE.split(doc.content_annotated))
+                )
+                st.html(f'<div style="white-space: pre-wrap; overflow-wrap: anywhere">{annotated_html}</div>')
+            elif search_query.strip():
                 st.text(doc.content)
             else:
                 st.code(doc.content, language=None)
