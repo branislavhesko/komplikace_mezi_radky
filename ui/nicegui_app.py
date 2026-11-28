@@ -73,6 +73,17 @@ html {
     scrollbar-gutter: stable;
 }
 
+/* UI fonts one step larger; the report text (inside .document-scroll) keeps its original size. */
+.text-\\[10px\\]:not(.document-scroll *) { font-size: 12px !important; }
+.text-\\[11px\\]:not(.document-scroll *) { font-size: 13px !important; }
+.text-xs:not(.document-scroll *) { font-size: 0.875rem !important; line-height: 1.25rem !important; }
+.text-sm:not(.document-scroll *) { font-size: 1rem !important; line-height: 1.5rem !important; }
+.text-base:not(.document-scroll, .document-scroll *) { font-size: 1.125rem !important; line-height: 1.75rem !important; }
+.text-lg:not(.document-scroll *) { font-size: 1.25rem !important; line-height: 1.75rem !important; }
+.text-xl:not(.document-scroll *) { font-size: 1.4375rem !important; line-height: 2rem !important; }
+.text-2xl:not(.document-scroll *) { font-size: 1.6875rem !important; line-height: 2.25rem !important; }
+.text-3xl:not(.document-scroll *) { font-size: 2.0625rem !important; line-height: 2.5rem !important; }
+
 .document-panel, .prediction-panel {
     height: clamp(18rem, 55dvh, 30rem);
 }
@@ -151,7 +162,7 @@ html {
     color: #ebf1f9 !important;
     border: 1px solid #68b5f0 !important;
     border-radius: 0.5rem !important;
-    font-size: 0.75rem !important;
+    font-size: 0.875rem !important;
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55) !important;
     opacity: 1 !important;
 }
@@ -250,7 +261,7 @@ html {
 .document-highlight-menu button {
     padding: 0.25rem 0.6rem;
     border-radius: 0.25rem;
-    font-size: 0.875rem;
+    font-size: 1rem;
     cursor: pointer;
     color: #ebf1f9;
 }
@@ -302,10 +313,10 @@ IMPROVEMENT_LABELS = {
     "better": "Zlepšení",
     "worse": "Zhoršení",
 }
+# Text color of the timeline marker; "no improvement" has no marker.
 IMPROVEMENT_MARKERS = {
-    "worse": "width: 16px; height: 11px; background: #f87171; clip-path: polygon(50% 0, 100% 100%, 0 100%)",
-    "better": "width: 16px; height: 11px; background: #4ade80; clip-path: polygon(0 0, 100% 0, 50% 100%)",
-    "no improvement": "width: 16px; height: 5px; background: #facc15; border-radius: 2px",
+    "better": "#4ade80",
+    "worse": "#f87171",
 }
 
 
@@ -326,7 +337,6 @@ class TimelineDocument:
     predicted_spans: tuple[tuple[int, int, float], ...] = ()
     manual_spans: list[tuple[int, int]] = field(default_factory=list)
     removed_spans: list[tuple[int, int]] = field(default_factory=list)
-    manual_score: int | None = None
     predicted_improvement: str | None = None
 
     @property
@@ -368,6 +378,13 @@ class TimelinePatient:
     inference_state: Literal["waiting_for_operation", "paused", "running"] = "running"
     pending_from: int | None = None
     case_class_probs: dict[str, float] = field(default_factory=dict)
+    manual_case_score: int | None = None
+
+    @property
+    def case_ai_score(self) -> int | None:
+        if not self.case_class_probs:
+            return None
+        return max(range(len(DINDO_MODEL_CLASSES)), key=lambda i: self.case_class_probs[DINDO_MODEL_CLASSES[i]])
 
     @property
     def inference_paused(self) -> bool:
@@ -410,6 +427,15 @@ def predict_patient(documents: list[DocumentRecord], model: "Inferencer") -> tup
         for start, end in offsets
     ]
     return result, spans_by_document
+
+
+def is_empty_report(document: DocumentRecord) -> bool:
+    return not document.content.strip()
+
+
+def is_preoperative(document: DocumentRecord) -> bool:
+    """Reports dated before the operation day (D-1 and earlier) get no AI prediction."""
+    return _parse_day_and_time(document.date_start)[1] < 0
 
 
 def merge_highlight_ranges(ranges: list[tuple[int, int]]) -> list[tuple[int, int]]:
@@ -536,13 +562,16 @@ def save_patient_review(patient: TimelinePatient) -> Path:
         "patient_id": patient.case_id,
         "source_kind": patient.source_kind,
         "saved_at": datetime.now().isoformat(timespec="seconds"),
+        "predicted_case_grade": DINDO_GRADES[patient.case_ai_score] if patient.case_ai_score is not None else None,
+        "manual_case_grade": (
+            DINDO_GRADES[patient.manual_case_score] if patient.manual_case_score is not None else None
+        ),
         "documents": [
             {
                 "index": entry.record.index,
                 "doc_type": entry.record.doc_type,
                 "date_start": entry.record.date_start,
                 "predicted_grade": DINDO_GRADES[entry.score] if entry.score is not None else None,
-                "manual_grade": DINDO_GRADES[entry.manual_score] if entry.manual_score is not None else None,
                 "manual_spans": entry.manual_spans,
                 "removed_spans": entry.removed_spans,
             }
@@ -576,85 +605,105 @@ def render_probability_histogram(
 
 def render_prediction_card(
     entry: TimelineDocument,
-    on_manual_grade: Callable[[int | None], None],
-    case_class_probs: dict[str, float],
+    patient: TimelinePatient,
+    on_manual_case_grade: Callable[[int | None], None],
 ) -> None:
-    active_score = entry.manual_score if entry.manual_score is not None else entry.score
-    is_manual = entry.manual_score is not None
+    """Per-report AI prediction (read-only) plus the whole-case grade, which is the only one editable by hand."""
+    case_ai_score = patient.case_ai_score
+    manual_case_score = patient.manual_case_score
 
     with ui.element("aside").classes(
         "prediction-panel fnb-box rounded-xl border border-[#4d617e] bg-[#314056] p-5 flex flex-col no-wrap gap-4 min-w-0 min-h-0"
     ):
         with ui.column().classes("w-full shrink-0 gap-3"):
-            with ui.row().classes("w-full items-center justify-between"):
-                ui.label("Predikce komplikace").classes(
-                    "text-xs font-semibold uppercase tracking-wider text-[#b3c3d9]"
-                )
-                ui.label("Ručně" if is_manual else "AI").classes(
-                    "text-xs px-2 py-0.5 rounded bg-[#243042] border border-[#4d617e] text-[#b3c3d9] font-semibold"
-                )
+            ui.label("Predikce komplikace").classes(
+                "text-xs font-semibold uppercase tracking-wider text-[#b3c3d9]"
+            )
 
-            with ui.row().classes("w-full items-baseline justify-between gap-2"):
-                if active_score is not None:
-                    ui.label(f"Clavien–Dindo {DINDO_GRADES[active_score]}").classes("text-xl font-bold").style(
-                        f"color: {DINDO_COLORS[active_score]}"
+            # Final case classification: manual grade if set, otherwise the AI prediction.
+            final_score = manual_case_score if manual_case_score is not None else case_ai_score
+            with ui.row(wrap=False).classes(
+                "w-full shrink-0 items-center justify-between gap-2 rounded-xl border-2 px-3.5 py-2.5"
+            ).style(
+                f"border-color: {DINDO_COLORS[final_score]}; background-color: {DINDO_COLORS[final_score]}1f"
+                if final_score is not None else "border-color: #4d617e; background-color: #243042"
+            ).props('role="status"'):
+                with ui.row().classes("min-w-0 items-baseline gap-x-2 gap-y-0"):
+                    ui.label("Predikce: třída" if final_score is not None else "Predikce:").classes(
+                        "text-2xl font-normal leading-tight text-[#8796ab]"
                     )
-                else:
-                    ui.label("Bez predikce").classes("text-xl font-bold text-[#b3c3d9]")
+                    if final_score is not None:
+                        ui.label(DINDO_GRADES[final_score]).classes(
+                            "text-2xl font-black leading-tight"
+                        ).style(f"color: {DINDO_COLORS[final_score]}")
+                    else:
+                        ui.label("není dostupná").classes("text-2xl font-black leading-tight text-[#b3c3d9]")
+                if final_score is not None:
+                    ui.label("Ručně" if manual_case_score is not None else "AI").classes(
+                        "text-xs px-2 py-0.5 rounded bg-[#243042] border border-[#4d617e] text-[#b3c3d9] font-semibold"
+                    )
 
-                if is_manual:
-                    ui.label("Ručně").classes("text-sm font-mono text-[#b3c3d9]")
-                elif entry.class_probs and entry.score is not None:
-                    pct = entry.class_probs[DINDO_MODEL_CLASSES[entry.score]] * 100
-                    ui.label(f"{pct:.1f} %").classes("text-base font-mono tabular-nums text-[#b3c3d9]")
-
+            day = _parse_day_and_time(entry.record.date_start)[0]
             render_probability_histogram(
-                "Vybraná zpráva", "description", "#68b5f0", entry.class_probs,
-                "Predikce pro zprávu není dostupná." if entry.record.content.strip() else "Zpráva nemá textový obsah.",
+                "Vybraná zpráva" if day == "unknown" else f"Vybraná zpráva · {day}",
+                "description", "#68b5f0", entry.class_probs,
+                "Zpráva nemá textový obsah." if not entry.record.content.strip()
+                else "Předoperační zpráva (D−X) se nepredikuje." if is_preoperative(entry.record)
+                else "Predikce pro zprávu není dostupná.",
             )
             render_probability_histogram(
-                "Celý případ · finální predikce", "folder_open", "#6ee7b7", case_class_probs,
+                "Celý případ · finální predikce", "folder_open", "#6ee7b7", patient.case_class_probs,
                 "Predikce pro celý případ není dostupná.",
             )
 
-        # Standout pencil-icon manual grade editor
+        # Manual grade editor — whole case only
         with ui.element("div").classes(
             "fnb-box w-full mt-auto shrink-0 p-3.5 rounded-xl border-2 border-[#68b5f0]/55 bg-[#243042]/75 flex flex-col gap-2.5"
         ):
             with ui.row(wrap=False).classes("w-full items-center justify-between gap-2"):
                 with ui.row(wrap=False).classes("items-center gap-2"):
                     with ui.element("span").classes(
-                        "w-6 h-6 rounded-md bg-[#0b2265] border border-[#68b5f0]/50 text-[#68b5f0] flex items-center justify-center shrink-0"
+                        "w-8 h-8 rounded-md bg-[#0b2265] border border-[#68b5f0]/50 text-[#68b5f0] flex items-center justify-center shrink-0"
                     ):
-                        ui.icon("edit", size="14px")
-                    with ui.column().classes("gap-0 leading-tight"):
-                        ui.label("Upravit stupeň ručně").classes("text-xs font-semibold text-[#ebf1f9]")
-                        ui.label("Kliknutím přepíšete AI").classes("text-[11px] text-[#b3c3d9]")
+                        ui.icon("edit", size="18px")
+                    with ui.column().classes("gap-0.5 leading-tight"):
+                        ui.label("Ruční změna klasifikace").classes("text-base font-semibold text-[#ebf1f9]")
+                        if manual_case_score is not None:
+                            status = f"Ručně {DINDO_GRADES[manual_case_score]}"
+                            if case_ai_score is not None:
+                                status += f" · AI {DINDO_GRADES[case_ai_score]}"
+                        elif case_ai_score is not None:
+                            status = f"AI {DINDO_GRADES[case_ai_score]} · kliknutím označte"
+                        else:
+                            status = "Bez AI predikce · zvolte stupeň"
+                        ui.label(status).classes("text-sm text-[#b3c3d9]")
 
                 reset_btn = ui.button(
-                    "Reset", icon="restart_alt", color=None, on_click=lambda: on_manual_grade(None)
+                    "Reset", icon="restart_alt", color=None, on_click=lambda: on_manual_case_grade(None)
                 ).props("flat dense no-caps").classes(
                     "fnb-box px-2.5 py-1 rounded-md border border-[#4d617e] bg-[#314056] text-xs font-medium text-[#ebf1f9]"
                 )
+                if manual_case_score is None:
+                    reset_btn.disable()
                 with reset_btn:
-                    ui.tooltip("Zruší ruční stupeň pro tuto zprávu").props("delay=350")
+                    ui.tooltip("Zruší ruční celkový stupeň a vrátí predikci AI").props("delay=350")
 
             with ui.grid(columns=4).classes("w-full gap-1.5"):
                 for idx, (grade, color) in enumerate(zip(DINDO_GRADES, DINDO_COLORS, strict=True)):
-                    selected = entry.manual_score == idx
+                    selected = manual_case_score == idx
                     bg = f"{color}38" if selected else f"{color}16"
                     border = color if selected else f"{color}66"
                     text_color = "#f8fafc" if selected else color
                     glow = f"box-shadow: 0 0 14px {color}55;" if selected else ""
                     btn = ui.button(
-                        grade, color=None, on_click=lambda s=idx: on_manual_grade(s)
+                        grade, color=None, on_click=lambda s=idx: on_manual_case_grade(s)
                     ).props("flat dense no-caps").classes(
                         "grade-btn py-1.5 rounded-md border text-center text-xs font-semibold"
                     ).style(
                         f"--grade-color:{color}; border-color:{border}; background-color:{bg}; color:{text_color}; {glow}"
                     )
                     with btn:
-                        ui.tooltip(f"Ruční stupeň {grade} · přepíše predikci AI").props("delay=350")
+                        ui.tooltip(f"Celkový stupeň případu {grade} · přepíše predikci AI").props("delay=350")
 
 
 def render_document_card(entry: TimelineDocument, on_highlights_changed: Callable[[], None]) -> None:
@@ -738,7 +787,6 @@ def render_patient(
 
     selected_point: TimelinePoint | None = None
     selected_document: TimelineDocument = patient.documents[-1]
-    score_target: TimelineDocument | None = None
     points: list[TimelinePoint] = []
 
     def show_document(entry: TimelineDocument, point: TimelinePoint) -> None:
@@ -748,7 +796,7 @@ def render_patient(
                 "w-full flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_21rem] gap-4 items-stretch"
             ):
                 render_document_card(entry, lambda: update_timeline_point(entry, point))
-                render_prediction_card(entry, lambda score: apply_manual_score(entry, score), patient.case_class_probs)
+                render_prediction_card(entry, patient, apply_manual_case_score)
 
     def open_document(entry: TimelineDocument, point: TimelinePoint) -> None:
         nonlocal selected_point, selected_document
@@ -758,7 +806,10 @@ def render_patient(
         selected_point = point
         selected_document = entry
         point.button.props["aria-pressed"] = "true"
-        point.button.style("background-color: #0b2265; border-color: #68b5f0;")
+        if is_empty_report(entry.record):
+            point.button.style("background-color: #2a3546; border-color: #5b6b82;")
+        else:
+            point.button.style("background-color: #0b2265; border-color: #68b5f0;")
         show_document(entry, point)
 
     def update_timeline_point(entry: TimelineDocument, point: TimelinePoint) -> None:
@@ -767,27 +818,28 @@ def render_patient(
         caption = document.date_start.partition(" ")[0].partition("T")[0] or "—"
         description = f"{document.doc_type} · {document.date_start or 'Datum neuvedeno'}"
 
-        span_count = len(entry.spans)
+        is_empty = is_empty_report(document)
+        span_count = 0 if is_empty else len(entry.spans)
         point.span_badge.set_visibility(bool(span_count))
-        point.span_count.set_text(str(span_count))
+        point.span_count.set_text(f"{span_count} důležité")
         if span_count:
-            description += f" · Zvýrazněné pasáže: {span_count}"
+            description += f" · Důležité pasáže: {span_count}"
 
-        if is_operation:
-            icon_colors = "border-2 border-cyan-300 bg-cyan-500/30 text-cyan-100 ring-2 ring-cyan-300/40"
-        elif span_count:
-            icon_colors = "border-2 border-amber-300 bg-amber-400/20 text-amber-200 ring-2 ring-amber-300/40"
-        elif not document.content.strip():
+        if is_empty:
             caption += " · Bez textu"
             description += " · Bez textového obsahu"
-            icon_colors = "border border-[#4d617e] bg-[#243042] text-[#b3c3d9]"
+            icon_colors = "border border-[#4d617e] bg-[#243042] text-[#6b7a90]"
+        elif is_operation:
+            icon_colors = "border-2 border-cyan-300 bg-cyan-500/30 text-cyan-100 ring-2 ring-cyan-300/40"
+        elif span_count:
+            icon_colors = "border-2 border-[#c9a55a] bg-[#c9a55a]/15 text-[#e3c98f] ring-1 ring-[#c9a55a]/30"
         else:
             icon_colors = "border border-[#4d617e] bg-[#314056] text-[#68b5f0]"
 
-        icon_size = "size-11" if is_operation else "size-8"
+        icon_size = "size-11" if is_operation and not is_empty else "size-8"
         point.icon.classes(replace=f"{icon_size} justify-center rounded-full {icon_colors}")
         point.caption.set_text(caption)
-        if entry.predicted_improvement is not None:
+        if entry.predicted_improvement is not None and not is_empty:
             description += f" · Vývoj stavu podle modelu: {IMPROVEMENT_LABELS[entry.predicted_improvement]}"
         point.button.props["aria-label"] = description
         point.tooltip.set_text(f"{description} · Kliknutím otevřete zprávu")
@@ -795,28 +847,35 @@ def render_patient(
     def add_timeline_point(entry: TimelineDocument) -> ui.button:
         document = entry.record
         icon, title = DOCUMENT_TYPES.get(document.doc_type, ("description", document.doc_type))
-        is_operation = document.doc_type == OPERATION_DOCUMENT_TYPE
+        is_empty = is_empty_report(document)
+        is_operation = document.doc_type == OPERATION_DOCUMENT_TYPE and not is_empty
         with ui.button(color=None).props('flat no-caps padding="0"').classes(
-            "fnb-box rounded-lg border border-transparent text-[#ebf1f9]"
+            "fnb-box rounded-lg border border-transparent "
+            + ("text-[#8796ab] opacity-60 hover:opacity-90" if is_empty else "text-[#ebf1f9]")
         ).style(
             f"position: absolute; top: 0.625rem; width: {TIMELINE_POINT_WIDTH_REM}rem; transform: translateX(-50%)"
         ) as point:
-            title_classes = "text-sm font-bold text-cyan-200" if is_operation else "text-xs font-semibold text-[#ebf1f9]"
+            if is_operation:
+                title_classes = "text-sm font-bold text-cyan-200"
+            elif is_empty:
+                title_classes = "text-xs font-medium text-[#8796ab]"
+            else:
+                title_classes = "text-xs font-semibold text-[#ebf1f9]"
             with ui.column().classes("w-full items-center gap-0.5 py-1"):
                 with ui.row().classes("relative h-11 items-center justify-center"):
-                    if entry.predicted_improvement is not None:
-                        ui.element("span").classes(
-                            "pointer-events-none absolute bottom-full left-1/2 mb-0.5 -translate-x-1/2"
-                        ).style(IMPROVEMENT_MARKERS[entry.predicted_improvement]).props('aria-hidden="true"')
+                    if not is_empty and entry.predicted_improvement in IMPROVEMENT_MARKERS:
+                        ui.label(IMPROVEMENT_LABELS[entry.predicted_improvement].lower()).classes(
+                            "pointer-events-none absolute bottom-full left-1/2 mb-0.5 -translate-x-1/2 "
+                            "whitespace-nowrap text-[11px] font-semibold leading-none"
+                        ).style(f"color: {IMPROVEMENT_MARKERS[entry.predicted_improvement]}").props('aria-hidden="true"')
                     symbol = ui.icon(icon, size="24px" if is_operation else "18px")
-                    with ui.element("span").classes(
-                        "pointer-events-none absolute -right-3 top-0 inline-flex h-4 min-w-4 items-center gap-0.5 "
-                        "rounded-full bg-amber-400 px-1 text-[10px] font-bold leading-none text-[#243042] shadow"
-                    ).props('aria-hidden="true"') as span_badge:
-                        ui.icon("border_color", size="10px")
-                        span_count = ui.label()
                 ui.label(title).classes(f"w-full truncate px-1 text-center {title_classes}")
                 caption = ui.label().classes("whitespace-nowrap text-[11px] leading-4 text-[#b3c3d9]")
+                with ui.row(wrap=False).classes(
+                    "pointer-events-none mt-0.5 items-center rounded-sm border border-[#c9a55a]/50 "
+                    "bg-[#c9a55a]/20 px-1.5 py-px text-[11px] font-semibold leading-4 text-[#e3c98f]"
+                ).props('aria-hidden="true"') as span_badge:
+                    span_count = ui.label()
             tooltip = ui.tooltip().props("delay=350")
         point.props["aria-pressed"] = "false"
         timeline_point = TimelinePoint(point, symbol, caption, tooltip, span_badge, span_count)
@@ -832,7 +891,6 @@ def render_patient(
         inset = 50 / added
         connector.style(f"left: {inset}%; right: {inset}%")
         chart.options["xAxis"]["max"] = added
-        manual_floor = None
         chart_data = []
         for index, (entry, timeline_point) in enumerate(zip(patient.documents, points, strict=True)):
             point = timeline_point.button
@@ -843,12 +901,6 @@ def render_patient(
             record = entry.record
             score = entry.score
             source = f"AI {entry.class_probs[DINDO_MODEL_CLASSES[score]]:.1%}" if score is not None else "bez predikce"
-            if entry.manual_score is not None:
-                manual_floor = score = entry.manual_score
-                source = "ručně"
-            elif manual_floor is not None and (score is None or score < manual_floor):
-                score = manual_floor
-                source = "ruční minimum"
 
             sample: dict[str, object] = {
                 "name": f"{record.date_start or 'Datum neuvedeno'} · {record.doc_type} · {source}",
@@ -858,57 +910,50 @@ def render_patient(
             if is_operation:
                 sample["symbolSize"] = 18
                 sample["itemStyle"] = {"color": DAY0_COLOR, "borderColor": "#cffafe", "borderWidth": 2}
-            elif entry.manual_score is not None:
-                sample.update(symbol="diamond", symbolSize=16)
             chart_data.append(sample)
 
         chart.options["series"][0]["data"] = chart_data
+        case_series = chart.options["series"][1]
+        case_series["data"], case_series["lineStyle"]["color"] = case_prediction_line(added)
         chart.update()
         ui.run_javascript(
             "requestAnimationFrame(() => globalThis.timelinePan.refreshVisibility("
             f'document.getElementById("{scroller.html_id}")))'
         )
 
-    def apply_manual_score(entry: TimelineDocument, score: int | None) -> None:
-        entry.manual_score = score
+    def apply_manual_case_score(score: int | None) -> None:
+        patient.manual_case_score = score
         update_patient_view()
-        if entry is selected_document and selected_point is not None:
-            show_document(entry, selected_point)
+        if selected_point is not None:
+            show_document(selected_document, selected_point)
 
-    def open_score_dialog(entry: TimelineDocument) -> None:
-        nonlocal score_target
-        score_target = entry
-        record = entry.record
-        title = DOCUMENT_TYPES.get(record.doc_type, ("description", record.doc_type))[1]
-        score_document.set_text(f"Zpráva č. {record.index} · {title} · {record.date_start or 'Datum neuvedeno'}")
-        score_dialog.open()
-
-    def open_chart_score(event: events.EChartPointClickEventArguments) -> None:
-        if 0 <= event.data_index < len(patient.documents):
-            open_score_dialog(patient.documents[event.data_index])
-
-    def confirm_score(score: int) -> None:
-        if score_target is not None:
-            apply_manual_score(score_target, score)
-            score_dialog.close()
+    def case_prediction_line(added: int) -> tuple[list[dict[str, object]], str]:
+        """Whole-case (global) prediction as a solid line spanning the whole timeline, with its grade color."""
+        if patient.manual_case_score is not None:
+            score = patient.manual_case_score
+            label = f"Celý případ · {DINDO_GRADES[score]} · ručně"
+        elif patient.case_ai_score is not None:
+            score = patient.case_ai_score
+            pct = 100 * patient.case_class_probs[DINDO_MODEL_CLASSES[score]]
+            label = f"Celý případ · {DINDO_GRADES[score]} · AI {pct:.0f} %"
+        else:
+            return [], "#6ee7b7"
+        color = DINDO_COLORS[score]
+        return [
+            {"value": [0, score]},
+            {
+                "value": [added, score],
+                "label": {
+                    "show": True, "position": "top", "align": "right", "offset": [-8, 0],
+                    "formatter": label,
+                    "color": color, "fontSize": 13, "fontWeight": "bold",
+                },
+            },
+        ], color
 
     detail = ui.column().classes("w-full flex-1 min-h-0 gap-0")
 
     with timeline_panel:
-        with ui.dialog() as score_dialog, ui.card().classes("w-80 gap-3 bg-[#314056] text-[#ebf1f9] border border-[#68b5f0]/50"):
-            ui.label("Ruční stupeň Clavien–Dindo").classes("font-semibold")
-            score_document = ui.label().classes("text-xs text-[#b3c3d9]")
-            with ui.grid(columns=4).classes("w-full gap-1.5"):
-                for score, (grade, color) in enumerate(zip(DINDO_GRADES, DINDO_COLORS, strict=True)):
-                    ui.button(grade, color=None, on_click=lambda s=score: confirm_score(s)).props(
-                        "flat dense no-caps"
-                    ).classes("grade-btn py-1.5 rounded-md border text-xs font-semibold").style(
-                        f"--grade-color:{color}; border-color:{color}66; background-color:{color}16; color:{color};"
-                    )
-            ui.button("Zavřít", color=None, on_click=score_dialog.close).props("flat no-caps").classes(
-                "self-end text-xs text-[#b3c3d9]"
-            )
-
         with ui.element("div").classes(
             "fnb-box w-full rounded-xl border border-[#4d617e] bg-[#314056] px-4 py-2.5 flex flex-col gap-2"
         ):
@@ -953,7 +998,7 @@ def render_patient(
                                 "confine": True,
                                 "backgroundColor": "#131c2e",
                                 "borderColor": "#68b5f0",
-                                "textStyle": {"color": "#ebf1f9", "fontSize": 12},
+                                "textStyle": {"color": "#ebf1f9", "fontSize": 14},
                                 ":valueFormatter": DINDO_GRADE_FORMATTER,
                             },
                             "xAxis": {"type": "value", "min": 0, "max": 1, "show": False},
@@ -963,6 +1008,7 @@ def render_patient(
                                 "splitLine": {"lineStyle": {"color": "#3a4b64", "width": 1}},
                             },
                             "visualMap": {
+                                "seriesIndex": 0,
                                 "type": "continuous", "show": False, "dimension": 1, "min": 0, "max": DINDO_MAX_SCORE,
                                 "inRange": {"color": DINDO_COLORS},
                             },
@@ -971,12 +1017,19 @@ def render_patient(
                                 "encode": {"x": 0, "y": 1, "tooltip": [1]},
                                 "connectNulls": True,
                                 "symbol": "circle", "symbolSize": 11, "clip": False,
-                                "lineStyle": {"width": 3},
+                                "lineStyle": {"width": 2.5, "type": "dashed"},
                                 "itemStyle": {"borderColor": "#243042", "borderWidth": 1.5},
+                                "z": 3,
+                            }, {
+                                "type": "line", "name": "Celý případ", "data": [],
+                                "encode": {"x": 0, "y": 1},
+                                "symbol": "none", "clip": False, "silent": True, "z": 2,
+                                "lineStyle": {"width": 3, "type": "solid"},
+                                "tooltip": {"show": False},
                             }],
-                        }, on_point_click=open_chart_score, renderer="svg").classes(f"w-full {CHART_HEIGHT_CLASSES}")
+                        }, renderer="svg").classes(f"w-full {CHART_HEIGHT_CLASSES}")
                     with ui.element("nav").classes("w-full").props('aria-label="Časová osa dokumentů"') as timeline_nav:
-                        with ui.element("div").classes("relative h-[6.5rem] w-full") as timeline:
+                        with ui.element("div").classes("relative h-[8.25rem] w-full") as timeline:
                             connector = ui.element("div").classes(
                                 "pointer-events-none absolute h-0.5 bg-[#4d617e]"
                             ).style(f"top: {TIMELINE_ICON_CENTER_REM}rem")
@@ -1082,7 +1135,7 @@ def home() -> None:
         update_chrome()
 
     async def run_batch_inference(patient: TimelinePatient) -> None:
-        """Predict the whole case and each report with text."""
+        """Predict the whole case and each post-operative report with text (D-X reports are skipped)."""
         non_empty = [entry for entry in patient.documents if entry.record.content.strip()]
         if not non_empty:
             return
@@ -1103,22 +1156,28 @@ def home() -> None:
             return
 
         patient.case_class_probs = result.class_probs
-        latest_report = non_empty[-1]
         for entry, spans in zip(patient.documents, spans_by_doc, strict=True):
-            entry.predicted_spans = spans
+            if not is_preoperative(entry.record):
+                entry.predicted_spans = spans
+
+        # Pre-operative reports (D-X) are not predicted.
+        predicted = [entry for entry in non_empty if not is_preoperative(entry.record)]
+        if not predicted:
+            return
+        latest_report = predicted[-1]
         latest_report.predicted_improvement = result.predicted_improvement
 
         if len(non_empty) == 1:
             report_results = [result]
         else:
             batch_stage.set_text("Výpočet AI predikcí pro jednotlivé zprávy…")
-            report_texts = [merge_document_text([(entry.record.date_start, entry.record.content)])[0] for entry in non_empty]
+            report_texts = [merge_document_text([(entry.record.date_start, entry.record.content)])[0] for entry in predicted]
             try:
                 report_results = await run.io_bound(model.predict_batch, report_texts)
             except Exception:
                 LOGGER.exception("Report inference failed for case %s", patient.case_id)
                 return
-        for entry, report_result in zip(non_empty, report_results, strict=True):
+        for entry, report_result in zip(predicted, report_results, strict=True):
             entry.class_probs = report_result.class_probs
             entry.score = (
                 DINDO_MODEL_CLASSES.index(report_result.predicted_class)
@@ -1130,7 +1189,7 @@ def home() -> None:
         # Reports from the last hospital day show the whole-case (final) prediction.
         last_day = _parse_day_and_time(latest_report.record.date_start)[0]
         case_score = DINDO_MODEL_CLASSES.index(result.predicted_class) if result.predicted_class is not None else None
-        for entry in non_empty:
+        for entry in predicted:
             same_day = last_day != "unknown" and _parse_day_and_time(entry.record.date_start)[0] == last_day
             if entry is latest_report or same_day:
                 entry.class_probs = dict(result.class_probs)
@@ -1235,10 +1294,10 @@ def home() -> None:
             ui.notify("Nepodařilo se uložit změny na disk.", type="negative")
             return
         render_case_rows()
-        manual_count = sum(1 for d in current_patient.documents if d.manual_score is not None)
+        manual = current_patient.manual_case_score
         save_modal_desc.set_text(
             f"Případ {current_patient.case_id} uložen do {saved_path.name} "
-            f"({f'{manual_count} ruční úpravy' if manual_count else 'ponechány AI predikce'})."
+            f"({f'ruční celkový stupeň {DINDO_GRADES[manual]}' if manual is not None else 'ponechána AI predikce'})."
         )
         save_dialog.open()
 
