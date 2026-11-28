@@ -5,7 +5,7 @@ Run directly or as a module:
     uv run python -m src.training.trainer --epochs 10 --batch-size 2 --grad-accum-steps 4
     uv run python -m src.training.trainer --data-paths data/parquet --val-paths data/parquet_synth_vaclav1
 
-By default, trains on every `data/parquet*` folder except `data/parquet_validation`, which is used for validation.
+By default, trains on `data/parquet*` folders, excluding validation and UI examples.
 """
 
 from __future__ import annotations
@@ -65,11 +65,12 @@ VALIDATION_DIR = DATA_ROOT / "parquet_validation"
 
 
 def default_train_dirs(data_root: Path = DATA_ROOT, validation_dir: Path = VALIDATION_DIR) -> list[str]:
-    """All `data/parquet*` directories containing Parquet files, except the validation folder."""
+    """Find training Parquets while keeping validation and UI examples out of the training set."""
+    excluded_dirs = {validation_dir.resolve(), (data_root / "parquet_good_examples").resolve()}
     return [
         str(d)
         for d in sorted(data_root.glob("parquet*"))
-        if d.is_dir() and d.resolve() != validation_dir.resolve() and any(d.glob("*.parquet"))
+        if d.is_dir() and d.resolve() not in excluded_dirs and any(d.glob("*.parquet"))
     ]
 
 
