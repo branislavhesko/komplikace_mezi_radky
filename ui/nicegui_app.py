@@ -1,5 +1,6 @@
 import json
 import logging
+import os
 import sys
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
@@ -29,11 +30,15 @@ from data.patient_records import (
 from src.inference.xml_input import _parse_day_and_time, merge_document_text
 
 if TYPE_CHECKING:
-    from src.inference.inferencer import InferenceResult, Inferencer
+    from src.inference.inferencer import Inferencer
+    from src.inference.remote import RemoteInferencer
+    from src.inference.schema import InferenceResult
 
 DATA_DIR = REPO_ROOT / "data"
 SAVED_REVIEWS_DIR = REPO_ROOT / "outputs" / "saved_reviews"
 CHECKPOINT = REPO_ROOT / "models" / "gemma2_spanner.pth"
+# When set (e.g. http://gpu-box:8000), inference runs on `src.inference.server` instead of in this process.
+INFERENCE_URL = os.environ.get("INFERENCE_URL", "").strip() or None
 LOGGER = logging.getLogger(__name__)
 MODEL_LOAD_LOCK = Lock()
 DOCUMENT_TEXT_STYLE = "white-space: pre-wrap; overflow-wrap: anywhere"
@@ -401,19 +406,31 @@ class TimelinePoint:
     span_count: ui.label
 
 
+def inference_available() -> bool:
+    """A remote server is configured, or the local checkpoint exists."""
+    return INFERENCE_URL is not None or CHECKPOINT.is_file()
+
+
 @cache
-def load_model() -> "Inferencer":
+def load_model() -> "Inferencer | RemoteInferencer":
+    if INFERENCE_URL is not None:
+        from src.inference.remote import RemoteInferencer
+
+        model = RemoteInferencer(INFERENCE_URL)
+        model.health()  # fail fast (and retry on the next case) if the server is unreachable
+        return model
+
     from src.inference.inferencer import Inferencer
 
     return Inferencer.from_checkpoint(CHECKPOINT, device="auto")
 
 
-def get_model() -> "Inferencer":
+def get_model() -> "Inferencer | RemoteInferencer":
     with MODEL_LOAD_LOCK:
         return load_model()
 
 
-def predict_patient(documents: list[DocumentRecord], model: "Inferencer") -> tuple[
+def predict_patient(documents: list[DocumentRecord], model: "Inferencer | RemoteInferencer") -> tuple[
     "InferenceResult", list[tuple[tuple[int, int, float], ...]]
 ]:
     text, offsets = merge_document_text((document.date_start, document.content) for document in documents)
@@ -1145,7 +1162,7 @@ def home() -> None:
         predicted: list[TimelineDocument],
         latest_report: TimelineDocument,
         case_result: "InferenceResult",
-        model: "Inferencer",
+        model: "Inferencer | RemoteInferencer",
     ) -> None:
         """Set each post-op report's improvement from the patient history up to the end of its day.
 
@@ -1193,9 +1210,9 @@ def home() -> None:
         non_empty = [entry for entry in patient.documents if entry.record.content.strip()]
         if not non_empty:
             return
-        if not CHECKPOINT.is_file():
+        if not inference_available():
             # shortcut: model checkpoint missing locally, allow UI inspection without inference; upgrade when checkpoint is deployed
-            LOGGER.warning("Checkpoint %s not found; skipping batch inference", CHECKPOINT)
+            LOGGER.warning("Checkpoint %s not found and INFERENCE_URL unset; skipping batch inference", CHECKPOINT)
             return
         try:
             batch_stage.set_text("Načítání AI modelu…")
@@ -1551,12 +1568,12 @@ def home() -> None:
 
 async def preload_model() -> None:
     """Load the checkpoint when the server starts so the first case opens without the model-load delay."""
-    if not CHECKPOINT.is_file():
-        LOGGER.warning("Checkpoint %s not found; skipping model preload", CHECKPOINT)
+    if not inference_available():
+        LOGGER.warning("Checkpoint %s not found and INFERENCE_URL unset; skipping model preload", CHECKPOINT)
         return
     try:
         await run.io_bound(get_model)
-        LOGGER.info("Model loaded from %s", CHECKPOINT)
+        LOGGER.info("Model ready (%s)", INFERENCE_URL or CHECKPOINT)
     except Exception:
         LOGGER.exception("Model preload failed; it will be retried when a case is opened")
 
