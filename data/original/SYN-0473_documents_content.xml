@@ -1,0 +1,624 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 10:45:00" op_end="D+0 14:15:00" window_start="D-2 08:00:00" window_end="D+30 14:15:00" DTPrijeti="D-2 08:00:00" DTPropusteni="D+8 12:00:00">
+    <REDCap dg="D377" op_date_start="D+0" op_time_start="10:45" op_date_end="D+0" op_time_end="14:15"/>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-178 12:37:00" DateEnd="D-178 12:37:00">
+      <Metadata>
+        <Item Key="DTPosledni">D+23 23:00:00</Item>
+        <Item Key="DTPrvni">D-178 12:00:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-83 14:22:00" DateEnd="D-83 14:22:00">
+      <Metadata>
+        <Item Key="DTPosledni">D+16 23:00:00</Item>
+        <Item Key="DTPrvni">D-83 07:18:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-24 08:18:00" DateEnd="D-24 08:18:00">
+      <Metadata>
+        <Item Key="DTPosledni">D+1 23:00:00</Item>
+        <Item Key="DTPrvni">D-24 09:54:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Zaznam" Reason="date in window" DateStart="D-21 14:46:00" DateEnd="D-21 14:30:00">
+      <Metadata>
+        <Item Key="DGH">D377</Item>
+        <Item Key="DGHText">Novotvar nejistého chování - jiné trávicí orgány</Item>
+        <Item Key="DateTimeofDocument">D-21 14:30:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Zápis z multioborové komise D-21
+Pacient 60 let, NET pankreatu. 
+CT: ložisko 28 mm, bez vzdálených metastáz, lymfatické uzliny nezvětšeny.
+CA 19-9: 16 kU/l
+Závěr komise: indikována pylorus šetřící pankreatoduodenektomie, operabilita dle anesteziologa.
+Přítomni: chirurgie MUDr., onkologie MUDr., radiologie MUDr., gastroenterologie MUDr.</Content>
+    </Document>
+    <Document TypDokumentu="INP.HospZprava" Reason="hospitalisation" DateStart="D-2 08:10:00" DateEnd="D-2 08:10:00">
+      <Metadata>
+        <Item Key="DGH">D377</Item>
+        <Item Key="DGOperace">D377</Item>
+        <Item Key="DGPrijeti">D377</Item>
+        <Item Key="DGZakladni">D377</Item>
+        <Item Key="DTOperace">D+0 08:45:00</Item>
+        <Item Key="DTPrijeti">D-2 08:55:00</Item>
+        <Item Key="DTPropusteni">D+8 10:00:00</Item>
+        <Item Key="DateTimeofDocument">D-2 08:10:00</Item>
+        <Item Key="DoporuceniHospitalizace">2</Item>
+        <Item Key="DruhOperace">2</Item>
+        <Item Key="DuvodPrijeti">4</Item>
+        <Item Key="MimeType">text/plain</Item>
+        <Item Key="OpakovanaHospitalizace">0</Item>
+        <Item Key="PrvniHospitalizaceProDG">1</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Zaznam" Reason="date in window" DateStart="D-2 09:26:00" DateEnd="D-2 09:50:00">
+      <Metadata>
+        <Item Key="DGH">D377</Item>
+        <Item Key="DGHText">Novotvar nejistého chování - jiné trávicí orgány</Item>
+        <Item Key="DateTimeofDocument">D-2 09:50:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Počátek vyšetření: D-2 09:20
+Pacient s NET pankreatu přichází plánovaně k pylorus šetřící pankreatoduodenektomie.
+Dle CT resekabilní nález.
+OA: Arteriální hypertenze, Dna, St.p. COVID-19 bez nutnosti hospitalizace
+Bez známek akutní infekce. Poukaz na bandáže vydán. Přijat na lůžkové oddělení.</Content>
+    </Document>
+    <Document TypDokumentu="PAC.Anamneza" Reason="child of hospitalisation" DateStart="D-2 09:56:00" DateEnd="D-2 09:56:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-2 09:56:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Základní anamnéza:
+RA: otec měl ca plic, matka zemřela v 86 letech na CMP
+OA: NET pankreatu
+    Arteriální hypertenze
+    Dna
+    St.p. COVID-19 bez nutnosti hospitalizace
+    Gastroezofageální reflux
+Operace: st.p. hysterektomii, st.p. APPE v mládí
+Úrazy: fr. předloktí v dětství
+FA: Prestarium Neo 5 mg 1-0-0, Milurit 100 mg 1-0-0, Controloc 20 mg 1-0-0
+Abusus: nekouří, alkohol neguje
+PSA: SD, dříve prodavačka, žije sám
+FF: nechutenství, úbytek hmotnosti 9 kg
+PL: MUDr.</Content>
+    </Document>
+    <Document TypDokumentu="PAC.Anamneza" Reason="date in window" DateStart="D-2 09:56:00" DateEnd="D-2 09:56:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-2 09:56:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>RA: otec měl ca plic, matka zemřela v 86 letech na CMP
+OA: NET pankreatu
+    Arteriální hypertenze
+    Dna
+    St.p. COVID-19 bez nutnosti hospitalizace
+    Gastroezofageální reflux
+Operace: st.p. hysterektomii, st.p. APPE v mládí
+Úrazy: fr. předloktí v dětství
+FA: Prestarium Neo 5 mg 1-0-0, Milurit 100 mg 1-0-0, Controloc 20 mg 1-0-0
+Abusus: nekouří, alkohol neguje
+PSA: SD, dříve prodavačka, žije sám
+FF: nechutenství, úbytek hmotnosti 9 kg
+PL: MUDr.</Content>
+    </Document>
+    <Document TypDokumentu="INP.PrijmaciZprava" Reason="child of hospitalisation" DateStart="D-2 09:58:00" DateEnd="D-2 09:58:00">
+      <Metadata>
+        <Item Key="DG">D377</Item>
+        <Item Key="DateTimeofDocument">D-2 09:58:00</Item>
+        <Item Key="Dechu">17</Item>
+        <Item Key="Diastolicky">88</Item>
+        <Item Key="MimeType">text/plain</Item>
+        <Item Key="Systolicky">118</Item>
+        <Item Key="Tep">66</Item>
+        <Item Key="Teplota">36.8</Item>
+        <Item Key="Vaha">80.000</Item>
+        <Item Key="Vyska">182.0</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Váha: 80 kg   TK: 118/88 mmHg   Tep: 66/min   Teplota: 36,8 °C
+Výška: 182 cm   BMI: 24,2   Poč. dechů: 17 za min.
+
+Při vědomí, orientován, spolupracuje, kůže bez ikteru, bez cyanózy, eupnoický.
+Hlava a krk: zornice izokorické, jazyk vlhký, štítná žláza nezvětšena, uzliny nehmatné.
+Hrudník: dýchání sklípkové bilat. čisté, AS pravidelná, ozvy ohraničené.
+Břicho: měkké, mírně citlivé v epigastriu, játra nezvětšena, peristaltika přítomna.
+DKK: bez otoků, bez známek TEN, pulzace hmatné.
+
+MUDr.</Content>
+    </Document>
+    <Document TypDokumentu="AMB.Zaznam" Reason="date in window" DateStart="D-2 12:03:00" DateEnd="D-2 12:50:00">
+      <Metadata>
+        <Item Key="DGH">D377</Item>
+        <Item Key="DGHText">Novotvar nejistého chování - jiné trávicí orgány</Item>
+        <Item Key="DateTimeofDocument">D-2 12:50:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Počátek vyšetření: D-2 11:24
+Předoperační anesteziologické vyšetření před plánovanou pylorus šetřící pankreatoduodenektomie.
+OA: Arteriální hypertenze, Dna, St.p. COVID-19 bez nutnosti hospitalizace, Gastroezofageální reflux
+FA: Prestarium Neo 5 mg 1-0-0, Milurit 100 mg 1-0-0, Controloc 20 mg 1-0-0
+Alergie: jód - kopřivka
+Váha: 80 kg  Výška: 182 cm  BMI: 24,2
+Lab.: KO v normě, koagulace v normě, bilirubin 12 µmol/l, kreatinin 74 µmol/l
+EKG: SR, bez akutních změn
+ASA: 3   Mallampati: 1
+Plán: CA + epidurální katetr Th9-10, CVK, invazivní monitorace TK.
+Pacient poučen, informovaný souhlas podepsán.
+Premedikace: chron. medikace, večer před výkonem LMWH, ráno bandáže DKK.</Content>
+    </Document>
+    <Document TypDokumentu="RIS.Zadanka" Reason="date in window" DateStart="D-1 20:11:00" DateEnd="D-1 20:11:00">
+      <Metadata>
+        <Item Key="CisloZadanky">[ID]</Item>
+        <Item Key="DateTimeofDocument">D-1 20:11:00</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="RIS.Vysetreni" Reason="date in window" DateStart="D-1 20:11:00" DateEnd="D-1 20:11:00">
+      <Metadata>
+        <Item Key="CisloZadanky">[ID]</Item>
+        <Item Key="DateTimeofDocument">D-1 20:11:00</Item>
+        <Item Key="KodVysetreni">Vygenerováno</Item>
+        <Item Key="NazevVysetreni">Vygenerováno</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="RIS.Nalez" Reason="date in window" DateStart="D-1 20:11:00" DateEnd="D-1 20:11:00">
+      <Metadata>
+        <Item Key="CisloNalezu">[ID]</Item>
+        <Item Key="CisloZadanky">[ID]</Item>
+        <Item Key="DateTimeofDocument">D-1 20:11:00</Item>
+        <Item Key="DatumNalezu">D-1 20:11:00</Item>
+        <Item Key="DatumVysetreni">D-1 20:11:00</Item>
+        <Item Key="LekarJmeno">MUDr.</Item>
+        <Item Key="MessageType">ORU^R01</Item>
+        <Item Key="MimeType">text/plain</Item>
+        <Item Key="ProvadejiciPracoviste">RDG-RTG</Item>
+        <Item Key="StavVysledku">F</Item>
+        <Item Key="Text">RTG plic vleže AP~~RTG hrudníku vleže. CVK zprava cestou VJI, konec v oblasti VCS. Bez PNO. Plicní parenchym bez infiltrace. Srdeční stín nerozšířen.~~Závěr: CVK v adekvátní poloze, bez PNO.</Item>
+        <Item Key="ZadajiciPracoviste">KARIM</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>RTG plic vleže AP
+
+RTG hrudníku vleže. CVK zprava cestou VJI, konec v oblasti VCS. Bez PNO. Plicní parenchym bez infiltrace. Srdeční stín nerozšířen.
+
+Závěr: CVK v adekvátní poloze, bez PNO.
+
+MUDr.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+0 05:07:00" DateEnd="D+0 05:07:00">
+      <Metadata>
+        <Item Key="DG">D377</Item>
+        <Item Key="DateTimeofDocument">D+0 05:07:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+0
+Zákl. dg:D377  Novotvar nejistého chování - jiné trávicí orgány
+
+Dg. souhrn:
+Arteriální hypertenze
+Dna
+St.p. COVID-19 bez nutnosti hospitalizace
+Gastroezofageální reflux
+St.p. hysterektomii
+St.p. APPE v mládí
+
+Epikríza:
+Přivezen z COS po pylorus šetřící pankreatoduodenektomie pro NET pankreatu, peroperačně bez komplikací, krevní ztráta 700 ml. Vzbuzen, spontánně ventiluje, oběhově stabilní, z drénů minimální odpady, NGS in situ, diuréza přiměřená.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro NET pankreatu. Pobyt: JIP. Plán: Analgezie epidurálním katetrem, LMWH, preventivní dávka somatostatinu.</Content>
+    </Document>
+    <Document TypDokumentu="OPE.Protokol" Reason="child of hospitalisation" DateStart="D+0 08:45:00" DateEnd="D+0 12:15:00">
+      <Metadata>
+        <Item Key="DGOperacni">D377</Item>
+        <Item Key="DTOperace">D+0 08:45:00</Item>
+        <Item Key="DTOperaceKonec">D+0 12:15:00</Item>
+        <Item Key="DateTimeofDocument">D+0 12:15:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="NeutrEl">pravé stehno</Item>
+        <Item Key="OperaceDruh">aseptická</Item>
+        <Item Key="OperaceNazev">Pancreatoduodenectomia - pylorus preserving</Item>
+        <Item Key="OperaceTyp">plánovaná</Item>
+        <Item Key="OperacniNalez">V celkové anestezii horní střední laparotomie. Dutina břišní se srůsty v epigastriu, bez známek generalizace. Ve shodě s předoperačním CT nalezena rezistence v hlavě pankreatu.
+
+Velikost tumoru (mm): 28x23x20
+Infiltrace duodena (A/N): N
+Infiltrace VMS/VP (A/N): N
+Infiltrace AMS (A/N): N
+Vzdálené meta (A/N): N
+Charakter pankreatu: tuhý
+Průměr Wirsungu (mm): 7
+
+Resekční fáze:
+Kocherův manévr, preparace hepatoduodenálního ligamenta, cholecystektomie. Transekce duodena za pylorem staplerem, transekce pankreatu v oblasti krčku skalpelem. Resekční linie pankreatu a choledochu ad kryo - bez malignity. Resekce proc. uncinatus od AMS, lymfadenektomie.
+
+Rekonstrukční fáze:
+Rekonstrukce: pankreatogastroanastomóza (PGA) průvleková, hepatikojejunoanastomóza jednotlivými stehy PDS 5/0, duodenojejunoanastomóza antekolicky. Zavedena NJS k časné enterální výživě. Drény: 2x k anastomózám.
+ATB profylaxe: cefazolin 2 g i.v. při úvodu.
+Operační materiál souhlasí. Sutura laparotomie po vrstvách, kůže agrafy.
+
+Histologie: 1 - resekát, 2 - resekční linie pankreatu, 3 - uzliny</Item>
+        <Item Key="PolohaPacienta">na zádech</Item>
+        <Item Key="ZaludecniSonda">Ano</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                       O P E R A Č N Í   P R O T O K O L
+
+Příjmení a jméno pacienta      : SYN-0473 [ID]
+              Rodné číslo      : [muž, 60 let]
+              Číslo chorobopisu: [ID]
+
+   Operatér    : MUDr.
+1. asistent    : MUDr.
+2. asistent    : MUDr.
+
+Sestra 1       :
+Sestra 2       :
+
+Anesteziolog   : MUDr.
+Anest. sestra  :
+
+Operační diagnóza : D377  NET pankreatu
+
+Název operace :
+Pancreatoduodenectomia - pylorus preserving
+
+Druh operace: aseptická
+Typ operace : plánovaná
+Poloha pac. : na zádech
+Krev. ztráta: 700 ml
+_________________________________________________________________________
+Operační nález:
+V celkové anestezii horní střední laparotomie. Dutina břišní se srůsty v epigastriu, bez známek generalizace. Ve shodě s předoperačním CT nalezena rezistence v hlavě pankreatu.
+
+Velikost tumoru (mm): 28x23x20
+Infiltrace duodena (A/N): N
+Infiltrace VMS/VP (A/N): N
+Infiltrace AMS (A/N): N
+Vzdálené meta (A/N): N
+Charakter pankreatu: tuhý
+Průměr Wirsungu (mm): 7
+
+Resekční fáze:
+Kocherův manévr, preparace hepatoduodenálního ligamenta, cholecystektomie. Transekce duodena za pylorem staplerem, transekce pankreatu v oblasti krčku skalpelem. Resekční linie pankreatu a choledochu ad kryo - bez malignity. Resekce proc. uncinatus od AMS, lymfadenektomie.
+
+Rekonstrukční fáze:
+Rekonstrukce: pankreatogastroanastomóza (PGA) průvleková, hepatikojejunoanastomóza jednotlivými stehy PDS 5/0, duodenojejunoanastomóza antekolicky. Zavedena NJS k časné enterální výživě. Drény: 2x k anastomózám.
+ATB profylaxe: cefazolin 2 g i.v. při úvodu.
+Operační materiál souhlasí. Sutura laparotomie po vrstvách, kůže agrafy.
+
+Histologie: 1 - resekát, 2 - resekční linie pankreatu, 3 - uzliny
+
+Celková délka operace   :  211 min.
+_________________________________________________________________________
+Výkony a léčiva:
+0  51289     HEMIPANKREATODUODENEKTOMIE (WHIPPLE)                1.00
+</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+1 07:47:00" DateEnd="D+1 07:47:00">
+      <Metadata>
+        <Item Key="DG">D377</Item>
+        <Item Key="DateTimeofDocument">D+1 07:47:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+1
+Zákl. dg:D377  Novotvar nejistého chování - jiné trávicí orgány
+
+Dg. souhrn:
+Arteriální hypertenze
+Dna
+St.p. COVID-19 bez nutnosti hospitalizace
+Gastroezofageální reflux
+St.p. hysterektomii
+St.p. APPE v mládí
+
+Epikríza:
+Subj. cítí se dobře, bolesti mírné. Obj.: afebrilní, oběhově stabilní, dýchání sklípkové čisté, břicho měkké, klidné, rána hojí se.
+BT 2048/1427, diuréza 1091 ml, z drénů 90 a 106 ml serózní sekrece, z NGS 118 ml.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro NET pankreatu. Pobyt: standardní oddělení. Plán: zahájení EV cestou NJS 10 ml/h, vertikalizace, dechová RHB; překlad na standardní oddělení.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+2 06:05:00" DateEnd="D+2 06:05:00">
+      <Metadata>
+        <Item Key="DG">D377</Item>
+        <Item Key="DateTimeofDocument">D+2 06:05:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+2
+Zákl. dg:D377  Novotvar nejistého chování - jiné trávicí orgány
+
+Dg. souhrn:
+Arteriální hypertenze
+Dna
+St.p. COVID-19 bez nutnosti hospitalizace
+Gastroezofageální reflux
+St.p. hysterektomii
+St.p. APPE v mládí
+
+Epikríza:
+Subj. bolesti v ráně tlumené analgetiky. Obj.: afebrilní, oběhově stabilní, dýchání čisté bilat., břicho měkké, citlivé v okolí rány, peristaltika přítomna, rána hojí se.
+BT 2175/2401, diuréza 1079 ml, z drénů 79 a 14 ml serózní sekrece, z NGS 281 ml.
+Lab.: CRP 43, leu 8,1, Hb 101, vnitřní prostředí kompenzované.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro NET pankreatu. Pobyt: standardní oddělení. Plán: pokračovat v nastavené terapii.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+3 06:47:00" DateEnd="D+3 06:47:00">
+      <Metadata>
+        <Item Key="DG">D377</Item>
+        <Item Key="DateTimeofDocument">D+3 06:47:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+3
+Zákl. dg:D377  Novotvar nejistého chování - jiné trávicí orgány
+
+Dg. souhrn:
+Arteriální hypertenze
+Dna
+St.p. COVID-19 bez nutnosti hospitalizace
+Gastroezofageální reflux
+St.p. hysterektomii
+St.p. APPE v mládí
+
+Epikríza:
+Subj. bolesti v ráně tlumené analgetiky. Obj.: afebrilní, oběhově stabilní, dýchání bazálně oslabené, břicho mírně meteoristické, peristaltika přítomna, rána bez sekrece.
+BT 3555/1422, diuréza 2393 ml, z drénů 149 a 79 ml serózní sekrece, amyláza z drénu negativní, z NGS 258 ml.
+Lab.: CRP 130, leu 12,2, Hb 118, vnitřní prostředí kompenzované.
+Diuréza nižší, po doplnění tekutin upravena.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro NET pankreatu. Pobyt: standardní oddělení. Plán: terapie beze změn.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+4 05:38:00" DateEnd="D+4 05:38:00">
+      <Metadata>
+        <Item Key="DG">D377</Item>
+        <Item Key="DateTimeofDocument">D+4 05:38:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+4
+Zákl. dg:D377  Novotvar nejistého chování - jiné trávicí orgány
+
+Dg. souhrn:
+Arteriální hypertenze
+Dna
+St.p. COVID-19 bez nutnosti hospitalizace
+Gastroezofageální reflux
+St.p. hysterektomii
+St.p. APPE v mládí
+
+Epikríza:
+Subj. bez obtíží. Obj.: afebrilní, oběhově stabilní, dýchání sklípkové čisté, břicho měkké, citlivé v okolí rány, peristaltika přítomna, rána bez sekrece.
+BT 3515/1543, diuréza 2336 ml, z drénů 41 a 51 ml serózní sekrece.
+Lab.: CRP 80, leu 7,3, Hb 128, vnitřní prostředí kompenzované.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro NET pankreatu. Pobyt: standardní oddělení. Plán: extrakce NGS, čaj po lžičkách; pasáž GIT obnovena, tekutá dieta, extrakce epidurálního katetru.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+5 06:15:00" DateEnd="D+5 06:15:00">
+      <Metadata>
+        <Item Key="DG">D377</Item>
+        <Item Key="DateTimeofDocument">D+5 06:15:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+5
+Zákl. dg:D377  Novotvar nejistého chování - jiné trávicí orgány
+
+Dg. souhrn:
+Arteriální hypertenze
+Dna
+St.p. COVID-19 bez nutnosti hospitalizace
+Gastroezofageální reflux
+St.p. hysterektomii
+St.p. APPE v mládí
+
+Epikríza:
+Subj. bolesti v ráně tlumené analgetiky. Obj.: afebrilní, oběhově stabilní, dýchání sklípkové čisté, břicho měkké, klidné, peristaltika přítomna, rána hojí se.
+BT 2338/2388, diuréza 1543 ml, z drénů 20 a 81 ml serózní sekrece.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro NET pankreatu. Pobyt: standardní oddělení. Plán: nadále sledování, RHB.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+6 05:12:00" DateEnd="D+6 05:12:00">
+      <Metadata>
+        <Item Key="DG">D377</Item>
+        <Item Key="DateTimeofDocument">D+6 05:12:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+6
+Zákl. dg:D377  Novotvar nejistého chování - jiné trávicí orgány
+
+Dg. souhrn:
+Arteriální hypertenze
+Dna
+St.p. COVID-19 bez nutnosti hospitalizace
+Gastroezofageální reflux
+St.p. hysterektomii
+St.p. APPE v mládí
+
+Epikríza:
+Subj. bolesti v ráně tlumené analgetiky. Obj.: afebrilní, oběhově stabilní, dýchání sklípkové čisté, břicho mírně meteoristické, peristaltika přítomna, rána klidná.
+BT 2550/1605, diuréza 2300 ml.
+Pacient udává nauzeu, bez zvracení, bez nutnosti terapie.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro NET pankreatu. Pobyt: standardní oddělení. Plán: extrakce drénů; kašovitá dieta, kontrola glykemií.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+7 05:55:00" DateEnd="D+7 05:55:00">
+      <Metadata>
+        <Item Key="DG">D377</Item>
+        <Item Key="DateTimeofDocument">D+7 05:55:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+7
+Zákl. dg:D377  Novotvar nejistého chování - jiné trávicí orgány
+
+Dg. souhrn:
+Arteriální hypertenze
+Dna
+St.p. COVID-19 bez nutnosti hospitalizace
+Gastroezofageální reflux
+St.p. hysterektomii
+St.p. APPE v mládí
+
+Epikríza:
+Subj. cítí se dobře, bolesti mírné. Obj.: afebrilní, oběhově stabilní, dýchání čisté bilat., břicho mírně meteoristické, peristaltika přítomna, rána hojí se.
+BT 2750/1761, diuréza 2205 ml.
+Pacient udává nauzeu, bez zvracení, bez nutnosti terapie.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro NET pankreatu. Pobyt: standardní oddělení. Plán: pokračovat v nastavené terapii.</Content>
+    </Document>
+    <Document TypDokumentu="RCP.Hlavicka" Reason="date in window" DateStart="D+8 07:50:00" DateEnd="D+8 07:50:00">
+      <Metadata>
+        <Item Key="DG">D377</Item>
+        <Item Key="DateTimeofDocument">D+8 07:50:00</Item>
+        <Item Key="Typ">1</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="RCP.Lek" Reason="date in window" DateStart="D+8 07:50:00" DateEnd="D+8 07:50:00">
+      <Metadata>
+        <Item Key="ATC">B01AB06</Item>
+        <Item Key="DG">D377</Item>
+        <Item Key="DateTimeofDocument">D+8 07:50:00</Item>
+        <Item Key="Davkovani">0-0-1 s.c.</Item>
+        <Item Key="LekKod">[ID]</Item>
+        <Item Key="LekNazev">FRAXIPARINE</Item>
+        <Item Key="PocetBaleni">1.000</Item>
+        <Item Key="Uhrada">I</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="RCP.Lek" Reason="date in window" DateStart="D+8 07:50:00" DateEnd="D+8 07:50:00">
+      <Metadata>
+        <Item Key="ATC">B01AB05</Item>
+        <Item Key="DG">D377</Item>
+        <Item Key="DateTimeofDocument">D+8 07:50:00</Item>
+        <Item Key="Davkovani">0-0-1 s.c.</Item>
+        <Item Key="LekKod">[ID]</Item>
+        <Item Key="LekNazev">CLEXANE</Item>
+        <Item Key="PocetBaleni">1.000</Item>
+        <Item Key="Uhrada">C</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="RCP.Lek" Reason="date in window" DateStart="D+8 07:50:00" DateEnd="D+8 07:50:00">
+      <Metadata>
+        <Item Key="ATC">A09AA02</Item>
+        <Item Key="DG">D377</Item>
+        <Item Key="DateTimeofDocument">D+8 07:50:00</Item>
+        <Item Key="Davkovani">1-1-1 k jídlu</Item>
+        <Item Key="LekKod">[ID]</Item>
+        <Item Key="LekNazev">KREON 25000</Item>
+        <Item Key="PocetBaleni">1.000</Item>
+        <Item Key="Uhrada">I</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+8 10:01:00" DateEnd="D+8 12:00:00">
+      <Metadata>
+        <Item Key="DG">D377</Item>
+        <Item Key="DateTimeofDocument">D+8 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0473 ([muž, 60 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-2  do: D+8
+
+Operační výkon: ANO
+
+DG: D377 NET pankreatu
+                  Arteriální hypertenze
+                  Dna
+                  St.p. COVID-19 bez nutnosti hospitalizace
+                  Gastroezofageální reflux
+
+PRŮBĚH HOSPITALIZACE:
+ Pacient přijat plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Pooperační průběh bez komplikací, zpočátku bolesti zvládnuté standardní analgezií. Pasáž GIT obnovena 3. pooperační den, drény extrahovány, rána klidná, zatížen dietou s uspokojivou tolerancí, plně mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+24.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící, častěji menší porce
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: otec měl ca plic, matka zemřela v 86 letech na CMP
+OA: NET pankreatu
+    Arteriální hypertenze
+    Dna
+    St.p. COVID-19 bez nutnosti hospitalizace
+    Gastroezofageální reflux
+Operace: st.p. hysterektomii, st.p. APPE v mládí
+Úrazy: bez závažnějších
+FA: Prestarium Neo 5 mg 1-0-0, Milurit 100 mg 1-0-0, Controloc 20 mg 1-0-0
+Abusus: nekouří, alkohol neguje
+PSA: SD, dříve prodavačka, žije s manželkou
+FF: hmotnost stabilní, chuť k jídlu dobrá
+PL: MUDr.
+Alergie: jód - kopřivka
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(6) Výst.(54) Min.(4) Max.(153); Leu : Vst.(6,3) Výst.(9,3) Min.(5,2) Max.(13,0); HGB : Vst.(130) Výst.(98) Min.(98) Max.(142); Kreat : Vst.(85) Výst.(86) Min.(65) Max.(108); Bi-cel : Vst.(8) Výst.(14) Min.(7) Max.(23); AMS : Vst.(0,8) Výst.(0,3) Min.(0,4) Max.(2,3); Na : Vst.(142) Výst.(137) Min.(132) Max.(148); K : Vst.(4,7) Výst.(3,7) Min.(3,5) Max.(5,4); Urea : Vst.(7,2) Výst.(7,7) Min.(3,4) Max.(9,5); ALT : Vst.(1,5) Výst.(1,0) Min.(0,2) Max.(1,7); GGT : Vst.(10,6) Výst.(1,2) Min.(0,9) Max.(12,4); Albumin : Vst.(39,7) Výst.(27,7) Min.(28,2) Max.(42,0); PLT : Vst.(275) Výst.(411) Min.(168) Max.(457); INR : Vst.(1,0) Výst.(1,1) Min.(1,0) Max.(1,3); Glukóza : Vst.(7,7) Výst.(8,1) Min.(4,2) Max.(10,0)
+
+Dne: D+8 12:00
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+    <Document TypDokumentu="AMB.Zaznam" Reason="date in window" DateStart="D+21 08:36:00" DateEnd="D+21 08:59:00">
+      <Metadata>
+        <Item Key="DGH">D377</Item>
+        <Item Key="DGHText">Novotvar nejistého chování - jiné trávicí orgány</Item>
+        <Item Key="DateTimeofDocument">D+21 08:59:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Počátek vyšetření: D+21 08:53
+Kontrola po pylorus šetřící pankreatoduodenektomie D+0.
+subj.: bez obtíží
+obj.: břicho klidné, rána zhojená, stehy extrahovány.
+Histologie benigní.
+Dop.: kontrola za 3 měsíce.</Content>
+    </Document>
+  </Operation>
+</PatientDocuments>

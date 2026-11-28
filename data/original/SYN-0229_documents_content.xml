@@ -1,0 +1,722 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:00:00" op_end="D+0 12:35:00" window_start="D-6 08:00:00" window_end="D+30 12:35:00" DTPrijeti="D-6 08:00:00" DTPropusteni="D+11 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="08:00" op_date_end="D+0" op_time_end="12:35"/>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-186 11:44:00" DateEnd="D-186 11:44:00">
+      <Metadata>
+        <Item Key="DTPosledni">D+28 23:00:00</Item>
+        <Item Key="DTPrvni">D-186 11:54:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-151 06:55:00" DateEnd="D-151 06:55:00">
+      <Metadata>
+        <Item Key="DTPosledni">D+6 23:00:00</Item>
+        <Item Key="DTPrvni">D-151 11:28:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>retrieve failed: no DocumentAttachment in response</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-144 07:41:00" DateEnd="D-144 07:41:00">
+      <Metadata>
+        <Item Key="DTPosledni">D+5 23:00:00</Item>
+        <Item Key="DTPrvni">D-144 09:31:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-103 12:58:00" DateEnd="D-103 12:58:00">
+      <Metadata>
+        <Item Key="DTPosledni">D+29 23:00:00</Item>
+        <Item Key="DTPrvni">D-103 11:09:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-77 12:35:00" DateEnd="D-77 12:35:00">
+      <Metadata>
+        <Item Key="DTPosledni">D+11 23:00:00</Item>
+        <Item Key="DTPrvni">D-77 10:15:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-72 10:19:00" DateEnd="D-72 10:19:00">
+      <Metadata>
+        <Item Key="DTPosledni">D+28 23:00:00</Item>
+        <Item Key="DTPrvni">D-72 12:24:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-60 06:19:00" DateEnd="D-60 06:19:00">
+      <Metadata>
+        <Item Key="DTPosledni">D+19 23:00:00</Item>
+        <Item Key="DTPrvni">D-60 06:22:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>retrieve failed: no DocumentAttachment in response</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Zaznam" Reason="date in window" DateStart="D-21 14:38:00" DateEnd="D-21 14:30:00">
+      <Metadata>
+        <Item Key="DGH">C250</Item>
+        <Item Key="DGHText">ZN - hlava slinivky břišní [caput pancreatis]</Item>
+        <Item Key="DateTimeofDocument">D-21 14:30:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Zápis z multioborové komise D-21
+Pacientka 72 let, adenoCa hlavy pankreatu. 
+CT: ložisko 20 mm, kontakt s VMS do 90°, resekabilní, lymfatické uzliny nezvětšeny.
+CA 19-9: 189 kU/l
+Závěr komise: indikována pylorus šetřící pankreatoduodenektomie, operabilita dle anesteziologa.
+Přítomni: chirurgie MUDr., onkologie MUDr., radiologie MUDr., gastroenterologie MUDr.</Content>
+    </Document>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-20 07:06:00" DateEnd="D-20 07:06:00">
+      <Metadata>
+        <Item Key="DTPosledni">D-3 23:00:00</Item>
+        <Item Key="DTPrvni">D-20 09:55:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-13 06:43:00" DateEnd="D-13 06:43:00">
+      <Metadata>
+        <Item Key="DTPosledni">D+5 23:00:00</Item>
+        <Item Key="DTPrvni">D-13 13:00:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="INP.HospZprava" Reason="hospitalisation" DateStart="D-6 08:10:00" DateEnd="D-6 08:10:00">
+      <Metadata>
+        <Item Key="DGH">C250</Item>
+        <Item Key="DGOperace">C250</Item>
+        <Item Key="DGPrijeti">C250</Item>
+        <Item Key="DGZakladni">C250</Item>
+        <Item Key="DTOperace">D+0 07:00:00</Item>
+        <Item Key="DTPrijeti">D-6 08:24:00</Item>
+        <Item Key="DTPropusteni">D+11 12:00:00</Item>
+        <Item Key="DateTimeofDocument">D-6 08:10:00</Item>
+        <Item Key="DoporuceniHospitalizace">2</Item>
+        <Item Key="DruhOperace">2</Item>
+        <Item Key="DuvodPrijeti">4</Item>
+        <Item Key="MimeType">text/plain</Item>
+        <Item Key="OpakovanaHospitalizace">0</Item>
+        <Item Key="PrvniHospitalizaceProDG">1</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Zaznam" Reason="date in window" DateStart="D-6 09:41:00" DateEnd="D-6 09:50:00">
+      <Metadata>
+        <Item Key="DGH">C250</Item>
+        <Item Key="DGHText">ZN - hlava slinivky břišní [caput pancreatis]</Item>
+        <Item Key="DateTimeofDocument">D-6 09:50:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Počátek vyšetření: D-6 09:51
+Pacientka s adenoCa hlavy pankreatu přichází plánovaně k pylorus šetřící pankreatoduodenektomie.
+Dle CT resekabilní nález.
+OA: Hyperlipoproteinémie, CHOPN, Gastroezofageální reflux
+Bez známek akutní infekce. Poukaz na bandáže vydán. Přijata na lůžkové oddělení.</Content>
+    </Document>
+    <Document TypDokumentu="PAC.Anamneza" Reason="child of hospitalisation" DateStart="D-6 09:56:00" DateEnd="D-6 09:56:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-6 09:56:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Základní anamnéza:
+RA: rodiče bez závažných onemocnění
+OA: adenoCa hlavy pankreatu
+    Hyperlipoproteinémie
+    CHOPN
+    Gastroezofageální reflux
+    Obezita
+Operace: st.p. APPE v mládí, st.p. LCHCE
+Úrazy: bez závažnějších
+FA: Rosuvastatin 10 mg 0-0-1, Spiolto Respimat 2 vdechy ráno, Controloc 20 mg 1-0-0
+Abusus: bývalý kuřák, alkohol neguje
+PSA: SD, dříve zemědělec, žije s rodinou
+FF: hmotnost stabilní, chuť k jídlu dobrá
+PL: MUDr.</Content>
+    </Document>
+    <Document TypDokumentu="PAC.Anamneza" Reason="date in window" DateStart="D-6 09:56:00" DateEnd="D-6 09:56:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-6 09:56:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>RA: rodiče bez závažných onemocnění
+OA: adenoCa hlavy pankreatu
+    Hyperlipoproteinémie
+    CHOPN
+    Gastroezofageální reflux
+    Obezita
+Operace: st.p. APPE v mládí, st.p. LCHCE
+Úrazy: bez závažnějších
+FA: Rosuvastatin 10 mg 0-0-1, Spiolto Respimat 2 vdechy ráno, Controloc 20 mg 1-0-0
+Abusus: bývalý kuřák, alkohol neguje
+PSA: SD, dříve zemědělec, žije s rodinou
+FF: hmotnost stabilní, chuť k jídlu dobrá
+PL: MUDr.</Content>
+    </Document>
+    <Document TypDokumentu="INP.PrijmaciZprava" Reason="child of hospitalisation" DateStart="D-6 09:58:00" DateEnd="D-6 09:58:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D-6 09:58:00</Item>
+        <Item Key="Diastolicky">82</Item>
+        <Item Key="MimeType">text/plain</Item>
+        <Item Key="Systolicky">115</Item>
+        <Item Key="Tep">58</Item>
+        <Item Key="Teplota">36.8</Item>
+        <Item Key="Vaha">88.000</Item>
+        <Item Key="Vyska">168.0</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Váha: 88 kg   TK: 115/82 mmHg   Tep: 58/min   Teplota: 36,8 °C
+Výška: 168 cm   BMI: 31,2   Poč. dechů:  za min.
+
+Při vědomí, orientována, spolupracuje, kůže bez ikteru, bez cyanózy, eupnoický.
+Hlava a krk: zornice izokorické, jazyk vlhký, štítná žláza nezvětšena, uzliny nehmatné.
+Hrudník: dýchání sklípkové bilat. čisté, AS pravidelná, ozvy ohraničené.
+Břicho: měkké, prohmatné, nebolestivé, játra v oblouku, peristaltika přítomna, jizva po LCHCE klidná.
+DKK: bez otoků, bez známek TEN, pulzace hmatné.
+
+MUDr.</Content>
+    </Document>
+    <Document TypDokumentu="AMB.Zaznam" Reason="date in window" DateStart="D-6 12:37:00" DateEnd="D-6 12:50:00">
+      <Metadata>
+        <Item Key="DGH">C250</Item>
+        <Item Key="DGHText">ZN - hlava slinivky břišní [caput pancreatis]</Item>
+        <Item Key="DateTimeofDocument">D-6 12:50:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Počátek vyšetření: D-6 11:40
+Předoperační anesteziologické vyšetření před plánovanou pylorus šetřící pankreatoduodenektomie.
+OA: Hyperlipoproteinémie, CHOPN, Gastroezofageální reflux, Obezita
+FA: Rosuvastatin 10 mg 0-0-1, Spiolto Respimat 2 vdechy ráno, Controloc 20 mg 1-0-0
+Alergie: neguje
+Váha: 88 kg  Výška: 168 cm  BMI: 31,2
+Lab.: KO lehká anemie, koagulace v normě, bilirubin 10 µmol/l, kreatinin 93 µmol/l
+EKG: SR, bez ischemie
+ASA: 3   Mallampati: 3
+Plán: CA + epidurální katetr Th9-10, CVK, invazivní monitorace TK.
+Pacientka poučena, informovaný souhlas podepsán.
+Premedikace: chron. medikace, večer před výkonem LMWH, ráno bandáže DKK.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+0 06:33:00" DateEnd="D+0 06:33:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+0 06:33:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+0
+Zákl. dg:C250  ZN - hlava slinivky břišní [caput pancreatis]
+
+Dg. souhrn:
+Hyperlipoproteinémie
+CHOPN
+Gastroezofageální reflux
+Obezita
+St.p. APPE v mládí
+St.p. LCHCE
+
+Epikríza:
+Přivezena z COS po pylorus šetřící pankreatoduodenektomie pro adenoCa hlavy pankreatu, peroperačně bez komplikací, krevní ztráta 100 ml. Vzbuzena, spontánně ventiluje, oběhově stabilní, z drénů minimální odpady, NGS in situ, diuréza přiměřená.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro adenoCa hlavy pankreatu. Pobyt: JIP. Plán: Analgezie epidurálním katetrem, LMWH, preventivní dávka somatostatinu.</Content>
+    </Document>
+    <Document TypDokumentu="OPE.Protokol" Reason="child of hospitalisation" DateStart="D+0 07:00:00" DateEnd="D+0 11:35:00">
+      <Metadata>
+        <Item Key="DGOperacni">C250</Item>
+        <Item Key="DTOperace">D+0 07:00:00</Item>
+        <Item Key="DTOperaceKonec">D+0 11:35:00</Item>
+        <Item Key="DateTimeofDocument">D+0 11:35:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="NeutrEl">pravé stehno</Item>
+        <Item Key="OperaceDruh">aseptická</Item>
+        <Item Key="OperaceNazev">Pancreatoduodenectomia - pylorus preserving</Item>
+        <Item Key="OperaceTyp">plánovaná</Item>
+        <Item Key="OperacniNalez">V celkové anestezii bisubkostální laparotomie. Dutina břišní se srůsty v epigastriu, bez známek generalizace. Ve shodě s předoperačním CT nalezena rezistence v hlavě pankreatu.
+
+Velikost tumoru (mm): 20x17x12
+Infiltrace duodena (A/N): N
+Infiltrace VMS/VP (A/N): N
+Infiltrace AMS (A/N): N
+Vzdálené meta (A/N): N
+Charakter pankreatu: středně tuhý
+Průměr Wirsungu (mm): 4
+
+Resekční fáze:
+Kocherův manévr, preparace hepatoduodenálního ligamenta, cholecystektomie. Transekce duodena za pylorem staplerem, transekce pankreatu v oblasti krčku skalpelem. Resekční linie pankreatu a choledochu ad kryo - bez malignity. Resekce proc. uncinatus od AMS, lymfadenektomie.
+
+Rekonstrukční fáze:
+Rekonstrukce: pankreatojejunoanastomóza (PJA) duct-to-mucosa, hepatikojejunoanastomóza jednotlivými stehy PDS 5/0, duodenojejunoanastomóza antekolicky. Zavedena NJS k časné enterální výživě. Drény: 2x k anastomózám.
+ATB profylaxe: cefazolin 2 g i.v. při úvodu, opakováno po 4 h.
+Operační materiál souhlasí. Sutura laparotomie po vrstvách, kůže agrafy.
+
+Histologie: 1 - resekát, 2 - resekční linie pankreatu, 3 - uzliny</Item>
+        <Item Key="PolohaPacienta">na zádech</Item>
+        <Item Key="ZaludecniSonda">Ano</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                       O P E R A Č N Í   P R O T O K O L
+
+Příjmení a jméno pacienta      : SYN-0229 [ID]
+              Rodné číslo      : [žena, 72 let]
+              Číslo chorobopisu: [ID]
+
+   Operatér    : MUDr.
+1. asistent    : MUDr.
+2. asistent    : MUDr.
+
+Sestra 1       :
+Sestra 2       :
+
+Anesteziolog   : MUDr.
+Anest. sestra  :
+
+Operační diagnóza : C250  adenoCa hlavy pankreatu
+
+Název operace :
+Pancreatoduodenectomia - pylorus preserving
+
+Druh operace: aseptická
+Typ operace : plánovaná
+Poloha pac. : na zádech
+Krev. ztráta: 100 ml
+_________________________________________________________________________
+Operační nález:
+V celkové anestezii bisubkostální laparotomie. Dutina břišní se srůsty v epigastriu, bez známek generalizace. Ve shodě s předoperačním CT nalezena rezistence v hlavě pankreatu.
+
+Velikost tumoru (mm): 20x17x12
+Infiltrace duodena (A/N): N
+Infiltrace VMS/VP (A/N): N
+Infiltrace AMS (A/N): N
+Vzdálené meta (A/N): N
+Charakter pankreatu: středně tuhý
+Průměr Wirsungu (mm): 4
+
+Resekční fáze:
+Kocherův manévr, preparace hepatoduodenálního ligamenta, cholecystektomie. Transekce duodena za pylorem staplerem, transekce pankreatu v oblasti krčku skalpelem. Resekční linie pankreatu a choledochu ad kryo - bez malignity. Resekce proc. uncinatus od AMS, lymfadenektomie.
+
+Rekonstrukční fáze:
+Rekonstrukce: pankreatojejunoanastomóza (PJA) duct-to-mucosa, hepatikojejunoanastomóza jednotlivými stehy PDS 5/0, duodenojejunoanastomóza antekolicky. Zavedena NJS k časné enterální výživě. Drény: 2x k anastomózám.
+ATB profylaxe: cefazolin 2 g i.v. při úvodu, opakováno po 4 h.
+Operační materiál souhlasí. Sutura laparotomie po vrstvách, kůže agrafy.
+
+Histologie: 1 - resekát, 2 - resekční linie pankreatu, 3 - uzliny
+
+Celková délka operace   :  278 min.
+_________________________________________________________________________
+Výkony a léčiva:
+0  51525     HEMIPANKREATODUODENEKTOMIE (WHIPPLE)                1.00
+</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+1 07:22:00" DateEnd="D+1 07:22:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+1 07:22:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+1
+Zákl. dg:C250  ZN - hlava slinivky břišní [caput pancreatis]
+
+Dg. souhrn:
+Hyperlipoproteinémie
+CHOPN
+Gastroezofageální reflux
+Obezita
+St.p. APPE v mládí
+St.p. LCHCE
+
+Epikríza:
+Subj. cítí se dobře, bolesti mírné. Obj.: afebrilní, oběhově stabilní, dýchání čisté bilat., břicho mírně meteoristické, rána hojí se.
+BT 2183/1980, diuréza 2261 ml, z drénů 40 a 66 ml serózní sekrece, z NGS 159 ml.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro adenoCa hlavy pankreatu. Pobyt: JIP. Plán: zahájení EV cestou NJS 10 ml/h, vertikalizace, dechová RHB.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+2 06:45:00" DateEnd="D+2 06:45:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+2 06:45:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+2
+Zákl. dg:C250  ZN - hlava slinivky břišní [caput pancreatis]
+
+Dg. souhrn:
+Hyperlipoproteinémie
+CHOPN
+Gastroezofageální reflux
+Obezita
+St.p. APPE v mládí
+St.p. LCHCE
+
+Epikríza:
+Subj. zcela bez potíží. Obj.: afebrilní, oběhově stabilní, dýchání bazálně oslabené, břicho měkké, klidné, peristaltika přítomna, rána hojí se.
+BT 2962/1245, diuréza 1062 ml, z drénů 23 a 65 ml serózní sekrece, z NGS 154 ml.
+Amyláza v drénu 2,5 µkat/l, méně než trojnásobek sérové hodnoty - bez známek píštěle.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro adenoCa hlavy pankreatu. Pobyt: JIP. Plán: pokračovat v nastavené terapii.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+3 06:50:00" DateEnd="D+3 06:50:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+3 06:50:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+3
+Zákl. dg:C250  ZN - hlava slinivky břišní [caput pancreatis]
+
+Dg. souhrn:
+Hyperlipoproteinémie
+CHOPN
+Gastroezofageální reflux
+Obezita
+St.p. APPE v mládí
+St.p. LCHCE
+
+Epikríza:
+Subj. cítí se dobře, bolesti mírné. Obj.: afebrilní, oběhově stabilní, dýchání bazálně oslabené, břicho mírně meteoristické, peristaltika přítomna, rána bez sekrece.
+BT 2217/2283, diuréza 1011 ml, z drénů 55 a 99 ml serózní sekrece, amyláza z drénu negativní.
+Lab.: CRP 122, leu 10,4, Hb 115, vnitřní prostředí kompenzované.
+Amyláza v drénu 1,8 µkat/l, méně než trojnásobek sérové hodnoty - bez známek píštěle.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro adenoCa hlavy pankreatu. Pobyt: standardní oddělení. Plán: extrakce NGS, čaj po lžičkách; překlad na standardní oddělení.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+4 05:40:00" DateEnd="D+4 05:40:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+4 05:40:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+4
+Zákl. dg:C250  ZN - hlava slinivky břišní [caput pancreatis]
+
+Dg. souhrn:
+Hyperlipoproteinémie
+CHOPN
+Gastroezofageální reflux
+Obezita
+St.p. APPE v mládí
+St.p. LCHCE
+
+Epikríza:
+Subj. bez obtíží. Obj.: afebrilní, oběhově stabilní, dýchání čisté bilat., břicho měkké, klidné, peristaltika přítomna, rána bez sekrece.
+BT 2561/2962, diuréza 1011 ml, z drénů 29 a 24 ml serózní sekrece.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro adenoCa hlavy pankreatu. Pobyt: standardní oddělení. Plán: pasáž GIT obnovena, tekutá dieta, extrakce epidurálního katetru.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+5 06:16:00" DateEnd="D+5 06:16:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+5 06:16:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+5
+Zákl. dg:C250  ZN - hlava slinivky břišní [caput pancreatis]
+
+Dg. souhrn:
+Hyperlipoproteinémie
+CHOPN
+Gastroezofageální reflux
+Obezita
+St.p. APPE v mládí
+St.p. LCHCE
+
+Epikríza:
+Subj. zcela bez potíží. Obj.: afebrilní, oběhově stabilní, dýchání sklípkové čisté, břicho měkké, klidné, peristaltika přítomna, rána bez sekrece.
+BT 2437/2035, diuréza 1371 ml.
+ATB profylaxe ukončena, bez známek infekce.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro adenoCa hlavy pankreatu. Pobyt: standardní oddělení. Plán: extrakce drénů.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+6 05:50:00" DateEnd="D+6 05:50:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+6 05:50:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+6
+Zákl. dg:C250  ZN - hlava slinivky břišní [caput pancreatis]
+
+Dg. souhrn:
+Hyperlipoproteinémie
+CHOPN
+Gastroezofageální reflux
+Obezita
+St.p. APPE v mládí
+St.p. LCHCE
+
+Epikríza:
+Subj. bez obtíží. Obj.: afebrilní, oběhově stabilní, dýchání sklípkové čisté, břicho mírně meteoristické, peristaltika přítomna, rána klidná.
+BT 2192/2444, diuréza 2200 ml.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro adenoCa hlavy pankreatu. Pobyt: standardní oddělení. Plán: kašovitá dieta, kontrola glykemií.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+7 05:26:00" DateEnd="D+7 05:26:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+7 05:26:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+7
+Zákl. dg:C250  ZN - hlava slinivky břišní [caput pancreatis]
+
+Dg. souhrn:
+Hyperlipoproteinémie
+CHOPN
+Gastroezofageální reflux
+Obezita
+St.p. APPE v mládí
+St.p. LCHCE
+
+Epikríza:
+Subj. bez obtíží. Obj.: afebrilní, oběhově stabilní, dýchání bazálně oslabené, břicho měkké, klidné, peristaltika přítomna, rána klidná.
+BT 3555/1943, diuréza 1983 ml.
+Doplňková PN (SmofKabiven) do plného zatížení enterální výživou.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro adenoCa hlavy pankreatu. Pobyt: standardní oddělení. Plán: terapie beze změn.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+8 05:21:00" DateEnd="D+8 05:21:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+8 05:21:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+8
+Zákl. dg:C250  ZN - hlava slinivky břišní [caput pancreatis]
+
+Dg. souhrn:
+Hyperlipoproteinémie
+CHOPN
+Gastroezofageální reflux
+Obezita
+St.p. APPE v mládí
+St.p. LCHCE
+
+Epikríza:
+Subj. cítí se dobře, bolesti mírné. Obj.: afebrilní, oběhově stabilní, dýchání sklípkové čisté, břicho mírně meteoristické, peristaltika přítomna, rána bez sekrece.
+BT 2683/2851, diuréza 2086 ml.
+Lab.: CRP 70, leu 12,8, Hb 105, vnitřní prostředí kompenzované.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro adenoCa hlavy pankreatu. Pobyt: standardní oddělení. Plán: mobilizace, RHB, postupná perorální zátěž.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+9 05:05:00" DateEnd="D+9 05:05:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+9 05:05:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+9
+Zákl. dg:C250  ZN - hlava slinivky břišní [caput pancreatis]
+
+Dg. souhrn:
+Hyperlipoproteinémie
+CHOPN
+Gastroezofageální reflux
+Obezita
+St.p. APPE v mládí
+St.p. LCHCE
+
+Epikríza:
+Subj. zcela bez potíží. Obj.: afebrilní, oběhově stabilní, dýchání sklípkové čisté, břicho měkké, citlivé v okolí rány, peristaltika přítomna, rána klidná.
+BT 2896/931, diuréza 2131 ml.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro adenoCa hlavy pankreatu. Pobyt: standardní oddělení. Plán: terapie beze změn.</Content>
+    </Document>
+    <Document TypDokumentu="RIS.Zadanka" Reason="date in window" DateStart="D+9 16:57:00" DateEnd="D+9 16:57:00">
+      <Metadata>
+        <Item Key="CisloZadanky">[ID]</Item>
+        <Item Key="DateTimeofDocument">D+9 16:57:00</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="RIS.Vysetreni" Reason="date in window" DateStart="D+9 16:57:00" DateEnd="D+9 16:57:00">
+      <Metadata>
+        <Item Key="CisloZadanky">[ID]</Item>
+        <Item Key="DateTimeofDocument">D+9 16:57:00</Item>
+        <Item Key="KodVysetreni">Vygenerováno</Item>
+        <Item Key="NazevVysetreni">Vygenerováno</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="RIS.Nalez" Reason="date in window" DateStart="D+9 16:57:00" DateEnd="D+9 16:57:00">
+      <Metadata>
+        <Item Key="CisloNalezu">[ID]</Item>
+        <Item Key="CisloZadanky">[ID]</Item>
+        <Item Key="DateTimeofDocument">D+9 16:57:00</Item>
+        <Item Key="DatumNalezu">D+9 16:57:00</Item>
+        <Item Key="DatumVysetreni">D+9 16:57:00</Item>
+        <Item Key="LekarJmeno">MUDr.</Item>
+        <Item Key="MessageType">ORU^R01</Item>
+        <Item Key="MimeType">text/plain</Item>
+        <Item Key="ProvadejiciPracoviste">RDG-RTG</Item>
+        <Item Key="StavVysledku">F</Item>
+        <Item Key="Text">RTG plic vleže AP~~Plíce rozvinuté, bez ložiskových změn, bránice hladká, kostofrenické úhly volné.~~Závěr: přiměřený nález.</Item>
+        <Item Key="ZadajiciPracoviste">CHK-odd.</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>RTG plic vleže AP
+
+Plíce rozvinuté, bez ložiskových změn, bránice hladká, kostofrenické úhly volné.
+
+Závěr: přiměřený nález.
+
+MUDr.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+10 05:57:00" DateEnd="D+10 05:57:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+10 05:57:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+10
+Zákl. dg:C250  ZN - hlava slinivky břišní [caput pancreatis]
+
+Dg. souhrn:
+Hyperlipoproteinémie
+CHOPN
+Gastroezofageální reflux
+Obezita
+St.p. APPE v mládí
+St.p. LCHCE
+
+Epikríza:
+Subj. bez obtíží. Obj.: afebrilní, oběhově stabilní, dýchání bazálně oslabené, břicho měkké, klidné, peristaltika přítomna, rána klidná.
+BT 2484/2026, diuréza 2223 ml.
+Lab.: CRP 45, leu 10,5, Hb 115, vnitřní prostředí kompenzované.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro adenoCa hlavy pankreatu. Pobyt: standardní oddělení. Plán: mobilizace, RHB, postupná perorální zátěž.</Content>
+    </Document>
+    <Document TypDokumentu="RCP.Hlavicka" Reason="date in window" DateStart="D+11 07:54:00" DateEnd="D+11 07:54:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+11 07:54:00</Item>
+        <Item Key="Typ">1</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="RCP.Lek" Reason="date in window" DateStart="D+11 07:54:00" DateEnd="D+11 07:54:00">
+      <Metadata>
+        <Item Key="ATC">B01AB05</Item>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+11 07:54:00</Item>
+        <Item Key="Davkovani">0-0-1 s.c.</Item>
+        <Item Key="LekKod">[ID]</Item>
+        <Item Key="LekNazev">CLEXANE</Item>
+        <Item Key="PocetBaleni">1.000</Item>
+        <Item Key="Uhrada">C</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+11 11:36:00" DateEnd="D+11 12:00:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+11 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0229 ([žena, 72 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-6  do: D+11
+
+Operační výkon: ANO
+
+DG: C250 adenoCa hlavy pankreatu
+                  Hyperlipoproteinémie
+                  CHOPN
+                  Gastroezofageální reflux
+                  Obezita
+
+PRŮBĚH HOSPITALIZACE:
+ Pacientka přijata plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Pooperační průběh bez komplikací, zpočátku bolesti zvládnuté standardní analgezií. Pasáž GIT obnovena 5. pooperační den, drény extrahovány, rána klidná, zatížena dietou s uspokojivou tolerancí, plně mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+25, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: rodiče bez závažných onemocnění
+OA: adenoCa hlavy pankreatu
+    Hyperlipoproteinémie
+    CHOPN
+    Gastroezofageální reflux
+    Obezita
+Operace: st.p. APPE v mládí, st.p. LCHCE
+Úrazy: bez závažnějších
+FA: Rosuvastatin 10 mg 0-0-1, Spiolto Respimat 2 vdechy ráno, Controloc 20 mg 1-0-0
+Abusus: bývalý kuřák, alkohol neguje
+PSA: SD, dříve zemědělec, žije sama
+FF: hmotnost stabilní, chuť k jídlu dobrá
+PL: MUDr.
+Alergie: neguje
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(1) Výst.(50) Min.(11) Max.(136); Leu : Vst.(5,9) Výst.(8,1) Min.(5,6) Max.(13,2); HGB : Vst.(140) Výst.(130) Min.(115) Max.(125); Kreat : Vst.(89) Výst.(92) Min.(59) Max.(108); Bi-cel : Vst.(19) Výst.(24) Min.(8) Max.(26); AMS : Vst.(1,1) Výst.(0,8) Min.(0,4) Max.(3,6); Na : Vst.(139) Výst.(138) Min.(136) Max.(147); K : Vst.(4,7) Výst.(4,3) Min.(3,5) Max.(4,9); Urea : Vst.(7,2) Výst.(5,0) Min.(3,1) Max.(7,1); ALT : Vst.(1,8) Výst.(0,3) Min.(0,2) Max.(3,8); GGT : Vst.(7,2) Výst.(1,0) Min.(0,9) Max.(9,1); Albumin : Vst.(43,7) Výst.(35,2) Min.(27,6) Max.(41,4); PLT : Vst.(310) Výst.(247) Min.(166) Max.(345); INR : Vst.(1,1) Výst.(1,0) Min.(0,9) Max.(1,4); Glukóza : Vst.(8,2) Výst.(8,9) Min.(5,1) Max.(15,2)
+
+Dne: D+11 8:45
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+    <Document TypDokumentu="AMB.Zaznam" Reason="date in window" DateStart="D+28 08:15:00" DateEnd="D+28 08:59:00">
+      <Metadata>
+        <Item Key="DGH">C250</Item>
+        <Item Key="DGHText">ZN - hlava slinivky břišní [caput pancreatis]</Item>
+        <Item Key="DateTimeofDocument">D+28 08:59:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Počátek vyšetření: D+28 08:59
+Kontrola po pylorus šetřící pankreatoduodenektomie D+0.
+subj.: cítí se dobře
+obj.: břicho klidné, rána hojí se, spodina čistá.
+Histologie: duktální adenokarcinom pT2 pN2, R0.
+Dop.: onkologické konzilium, další kontrola za měsíc.</Content>
+    </Document>
+  </Operation>
+</PatientDocuments>

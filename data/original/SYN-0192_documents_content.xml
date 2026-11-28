@@ -1,0 +1,906 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:15:00" op_end="D+0 14:20:00" window_start="D-2 08:00:00" window_end="D+30 14:20:00" DTPrijeti="D-2 08:00:00" DTPropusteni="D+0 12:00:00">
+    <REDCap dg="K831" op_date_start="D+0" op_time_start="08:15" op_date_end="D+0" op_time_end="14:20"/>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-221 08:57:00" DateEnd="D-221 08:57:00">
+      <Metadata>
+        <Item Key="DTPosledni">D+19 23:00:00</Item>
+        <Item Key="DTPrvni">D-221 12:17:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-221 13:13:00" DateEnd="D-221 13:13:00">
+      <Metadata>
+        <Item Key="DTPosledni">D+25 23:00:00</Item>
+        <Item Key="DTPrvni">D-221 09:43:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-179 06:05:00" DateEnd="D-179 06:05:00">
+      <Metadata>
+        <Item Key="DTPosledni">D+9 23:00:00</Item>
+        <Item Key="DTPrvni">D-179 08:20:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-134 08:43:00" DateEnd="D-134 08:43:00">
+      <Metadata>
+        <Item Key="DTPosledni">D+2 23:00:00</Item>
+        <Item Key="DTPrvni">D-134 10:19:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-122 12:40:00" DateEnd="D-122 12:40:00">
+      <Metadata>
+        <Item Key="DTPosledni">D+18 23:00:00</Item>
+        <Item Key="DTPrvni">D-122 11:30:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-76 11:30:00" DateEnd="D-76 11:30:00">
+      <Metadata>
+        <Item Key="DTPosledni">D+26 23:00:00</Item>
+        <Item Key="DTPrvni">D-76 07:16:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-54 10:58:00" DateEnd="D-54 10:58:00">
+      <Metadata>
+        <Item Key="DTPosledni">D+18 23:00:00</Item>
+        <Item Key="DTPrvni">D-54 11:11:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Zaznam" Reason="date in window" DateStart="D-20 14:36:00" DateEnd="D-20 14:30:00">
+      <Metadata>
+        <Item Key="DGH">K831</Item>
+        <Item Key="DGHText">Neprůchodnost žlučovodu</Item>
+        <Item Key="DateTimeofDocument">D-20 14:30:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Zápis z multioborové komise D-20
+Pacient 88 let, stenóza distálního choledochu nejasné etiologie. Pro obstrukční ikterus zaveden biliární stent (ERCP), ikterus regreduje. 
+CT: ložisko 20 mm, bez kontaktu s VMS/VP, bez ascitu.
+CA 19-9: 14 kU/l
+Závěr komise: indikována pankreatoduodenektomie dle Whipplea, operabilita dle anesteziologa.
+Přítomni: chirurgie MUDr., onkologie MUDr., radiologie MUDr., gastroenterologie MUDr.</Content>
+    </Document>
+    <Document TypDokumentu="INP.HospZprava" Reason="hospitalisation" DateStart="D-2 08:10:00" DateEnd="D-2 08:10:00">
+      <Metadata>
+        <Item Key="DGH">K831</Item>
+        <Item Key="DGOperace">K831</Item>
+        <Item Key="DGPrijeti">K831</Item>
+        <Item Key="DGZakladni">K831</Item>
+        <Item Key="DTOperace">D+0 06:15:00</Item>
+        <Item Key="DTPrijeti">D-2 08:52:00</Item>
+        <Item Key="DTPropusteni">D+0 13:00:00</Item>
+        <Item Key="DateTimeofDocument">D-2 08:10:00</Item>
+        <Item Key="DoporuceniHospitalizace">2</Item>
+        <Item Key="DruhOperace">2</Item>
+        <Item Key="DuvodPrijeti">4</Item>
+        <Item Key="MimeType">text/plain</Item>
+        <Item Key="OpakovanaHospitalizace">0</Item>
+        <Item Key="PrvniHospitalizaceProDG">1</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Zaznam" Reason="date in window" DateStart="D-2 09:42:00" DateEnd="D-2 09:50:00">
+      <Metadata>
+        <Item Key="DGH">K831</Item>
+        <Item Key="DGHText">Neprůchodnost žlučovodu</Item>
+        <Item Key="DateTimeofDocument">D-2 09:50:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Počátek vyšetření: D-2 09:28
+Pacient s stenóza distálního choledochu nejasné etiologie přichází plánovaně k pankreatoduodenektomie dle Whipplea.
+Biliární stent in situ, ikterus regredoval. Dle CT resekabilní nález.
+OA: Arteriální hypertenze, Diabetes mellitus 2. typu na PAD
+Bez známek akutní infekce. Poukaz na bandáže vydán. Přijat na lůžkové oddělení.</Content>
+    </Document>
+    <Document TypDokumentu="PAC.Alergie" Reason="date in window" DateStart="D-2 09:55:00" DateEnd="D-2 09:55:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-2 09:55:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>neguje</Content>
+    </Document>
+    <Document TypDokumentu="PAC.Anamneza" Reason="child of hospitalisation" DateStart="D-2 09:56:00" DateEnd="D-2 09:56:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-2 09:56:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Základní anamnéza:
+RA: sestra hypertenze, matka DM 2. typu
+OA: stenóza distálního choledochu nejasné etiologie
+    Arteriální hypertenze
+    Diabetes mellitus 2. typu na PAD
+Operace: st.p. hysterektomii, st.p. hernioplastice tříselné kýly vpravo
+Úrazy: bez závažnějších
+FA: Lozap 50 mg 1-0-0, Gliclazid 60 mg 1-0-0
+Abusus: bývalý kuřák, alkohol příležitostně
+PSA: SD, dříve prodavačka, žije sám
+FF: stolice světlejší, moč tmavá, úbytek 8 kg
+PL: MUDr.</Content>
+    </Document>
+    <Document TypDokumentu="PAC.Anamneza" Reason="date in window" DateStart="D-2 09:56:00" DateEnd="D-2 09:56:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-2 09:56:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>RA: sestra hypertenze, matka DM 2. typu
+OA: stenóza distálního choledochu nejasné etiologie
+    Arteriální hypertenze
+    Diabetes mellitus 2. typu na PAD
+Operace: st.p. hysterektomii, st.p. hernioplastice tříselné kýly vpravo
+Úrazy: bez závažnějších
+FA: Lozap 50 mg 1-0-0, Gliclazid 60 mg 1-0-0
+Abusus: bývalý kuřák, alkohol příležitostně
+PSA: SD, dříve prodavačka, žije sám
+FF: stolice světlejší, moč tmavá, úbytek 8 kg
+PL: MUDr.</Content>
+    </Document>
+    <Document TypDokumentu="INP.PrijmaciZprava" Reason="child of hospitalisation" DateStart="D-2 09:58:00" DateEnd="D-2 09:58:00">
+      <Metadata>
+        <Item Key="DG">K831</Item>
+        <Item Key="DateTimeofDocument">D-2 09:58:00</Item>
+        <Item Key="Dechu">13</Item>
+        <Item Key="Diastolicky">82</Item>
+        <Item Key="MimeType">text/plain</Item>
+        <Item Key="Systolicky">122</Item>
+        <Item Key="Tep">69</Item>
+        <Item Key="Teplota">36.3</Item>
+        <Item Key="Vaha">84.000</Item>
+        <Item Key="Vyska">171.0</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Váha: 84 kg   TK: 122/82 mmHg   Tep: 69/min   Teplota: 36,3 °C
+Výška: 171 cm   BMI: 28,7   Poč. dechů: 13 za min.
+
+Při vědomí, orientován, spolupracuje, kůže subikterus sklér, bez cyanózy, eupnoický.
+Hlava a krk: zornice izokorické, jazyk vlhký, štítná žláza nezvětšena, uzliny nehmatné.
+Hrudník: dýchání sklípkové bilat. čisté, AS pravidelná, ozvy ohraničené.
+Břicho: v úrovni, prohmatné, bez rezistence, játra nezvětšena, peristaltika přítomna.
+DKK: bez otoků, bez známek TEN, pulzace hmatné.
+
+MUDr.</Content>
+    </Document>
+    <Document TypDokumentu="AMB.Zaznam" Reason="date in window" DateStart="D-2 12:14:00" DateEnd="D-2 12:50:00">
+      <Metadata>
+        <Item Key="DGH">K831</Item>
+        <Item Key="DGHText">Neprůchodnost žlučovodu</Item>
+        <Item Key="DateTimeofDocument">D-2 12:50:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Počátek vyšetření: D-2 10:51
+Předoperační anesteziologické vyšetření před plánovanou pankreatoduodenektomie dle Whipplea.
+OA: Arteriální hypertenze, Diabetes mellitus 2. typu na PAD
+FA: Lozap 50 mg 1-0-0, Gliclazid 60 mg 1-0-0
+Alergie: neguje
+Váha: 84 kg  Výška: 171 cm  BMI: 28,7
+Lab.: KO lehká anemie, koagulace v normě, bilirubin 8 µmol/l, kreatinin 88 µmol/l
+EKG: SR, bez akutních změn
+ASA: 3   Mallampati: 3
+Plán: CA + epidurální katetr Th9-9, CVK, invazivní monitorace TK.
+Pacient poučen, informovaný souhlas podepsán.
+Premedikace: chron. medikace, večer před výkonem LMWH, ráno bandáže DKK.</Content>
+    </Document>
+    <Document TypDokumentu="RIS.Zadanka" Reason="date in window" DateStart="D-1 08:18:00" DateEnd="D-1 08:18:00">
+      <Metadata>
+        <Item Key="CisloZadanky">[ID]</Item>
+        <Item Key="DateTimeofDocument">D-1 08:18:00</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="RIS.Vysetreni" Reason="date in window" DateStart="D-1 08:18:00" DateEnd="D-1 08:18:00">
+      <Metadata>
+        <Item Key="CisloZadanky">[ID]</Item>
+        <Item Key="DateTimeofDocument">D-1 08:18:00</Item>
+        <Item Key="KodVysetreni">Vygenerováno</Item>
+        <Item Key="NazevVysetreni">Vygenerováno</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="RIS.Nalez" Reason="date in window" DateStart="D-1 08:18:00" DateEnd="D-1 08:18:00">
+      <Metadata>
+        <Item Key="CisloNalezu">[ID]</Item>
+        <Item Key="CisloZadanky">[ID]</Item>
+        <Item Key="DateTimeofDocument">D-1 08:18:00</Item>
+        <Item Key="DatumNalezu">D-1 08:18:00</Item>
+        <Item Key="DatumVysetreni">D-1 08:18:00</Item>
+        <Item Key="LekarJmeno">MUDr.</Item>
+        <Item Key="MessageType">ORU^R01</Item>
+        <Item Key="MimeType">text/plain</Item>
+        <Item Key="ProvadejiciPracoviste">RDG-RTG</Item>
+        <Item Key="StavVysledku">F</Item>
+        <Item Key="Text">RTG plic vleže AP~~RTG hrudníku vleže. CVK zprava cestou VJI, konec v oblasti VCS. Bez PNO. Plicní parenchym bez infiltrace. Srdeční stín nerozšířen.~~Závěr: CVK v adekvátní poloze, bez PNO.</Item>
+        <Item Key="ZadajiciPracoviste">KARIM</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>RTG plic vleže AP
+
+RTG hrudníku vleže. CVK zprava cestou VJI, konec v oblasti VCS. Bez PNO. Plicní parenchym bez infiltrace. Srdeční stín nerozšířen.
+
+Závěr: CVK v adekvátní poloze, bez PNO.
+
+MUDr.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+0 05:53:00" DateEnd="D+0 05:53:00">
+      <Metadata>
+        <Item Key="DG">K831</Item>
+        <Item Key="DateTimeofDocument">D+0 05:53:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+0
+Zákl. dg:K831  Neprůchodnost žlučovodu
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+St.p. hysterektomii
+St.p. hernioplastice tříselné kýly vpravo
+
+Epikríza:
+Přivezen z COS po pankreatoduodenektomie dle Whipplea pro stenóza distálního choledochu nejasné etiologie, peroperačně bez komplikací, krevní ztráta 100 ml. Plánovaně předán na ORIM k monitoraci v časném pooperačním období vzhledem k věku a komorbiditám. Vzbuzen, spontánně ventiluje, oběhově stabilní, z drénů minimální odpady, NGS in situ, diuréza přiměřená.
+
+EPIKRÍZA: D+0 pankreatoduodenektomie dle Whipplea pro stenóza distálního choledochu nejasné etiologie. Pobyt: ORIM. Plán: Analgezie epidurálním katetrem, LMWH, preventivní dávka somatostatinu.</Content>
+    </Document>
+    <Document TypDokumentu="OPE.Protokol" Reason="child of hospitalisation" DateStart="D+0 06:15:00" DateEnd="D+0 12:20:00">
+      <Metadata>
+        <Item Key="DGOperacni">K831</Item>
+        <Item Key="DTOperace">D+0 06:15:00</Item>
+        <Item Key="DTOperaceKonec">D+0 12:20:00</Item>
+        <Item Key="DateTimeofDocument">D+0 12:20:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="NeutrEl">pravé stehno</Item>
+        <Item Key="OperaceDruh">aseptická</Item>
+        <Item Key="OperaceNazev">Pancreatoduodenectomia (Whipple)</Item>
+        <Item Key="OperaceTyp">plánovaná</Item>
+        <Item Key="OperacniNalez">V celkové anestezii horní střední laparotomie. Dutina břišní bez ascitu, bez známek generalizace. Ve shodě s předoperačním CT nalezena rezistence v hlavě pankreatu.
+
+Velikost tumoru (mm): 20x12x15
+Infiltrace duodena (A/N): A
+Infiltrace VMS/VP (A/N): N
+Infiltrace AMS (A/N): N
+Vzdálené meta (A/N): N
+Charakter pankreatu: měkký
+Průměr Wirsungu (mm): 3
+
+Resekční fáze:
+Kocherův manévr, preparace hepatoduodenálního ligamenta, cholecystektomie. Transekce žaludku staplerem, transekce pankreatu v oblasti krčku harmonickým skalpelem. Resekční linie pankreatu a choledochu ad kryo - bez malignity. Resekce proc. uncinatus od AMS, lymfadenektomie.
+
+Rekonstrukční fáze:
+Rekonstrukce: pankreatogastroanastomóza (PGA) průvleková, hepatikojejunoanastomóza jednotlivými stehy PDS 5/0, gastrojejunoanastomóza antekolicky. Zavedena NJS k časné enterální výživě. Drény: 1x k anastomózám.
+ATB profylaxe: cefazolin 2 g i.v. při úvodu, opakováno po 4 h.
+Operační materiál souhlasí. Sutura laparotomie po vrstvách, kůže agrafy.
+
+Histologie: 1 - resekát, 2 - resekční linie pankreatu, 3 - uzliny</Item>
+        <Item Key="PolohaPacienta">na zádech</Item>
+        <Item Key="ZaludecniSonda">Ano</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                       O P E R A Č N Í   P R O T O K O L
+
+Příjmení a jméno pacienta      : SYN-0192 [ID]
+              Rodné číslo      : [muž, 88 let]
+              Číslo chorobopisu: [ID]
+
+   Operatér    : MUDr.
+1. asistent    : MUDr.
+2. asistent    : MUDr.
+
+Sestra 1       :
+Sestra 2       :
+
+Anesteziolog   : MUDr.
+Anest. sestra  :
+
+Operační diagnóza : K831  stenóza distálního choledochu nejasné etiologie
+
+Název operace :
+Pancreatoduodenectomia (Whipple)
+
+Druh operace: aseptická
+Typ operace : plánovaná
+Poloha pac. : na zádech
+Krev. ztráta: 100 ml
+_________________________________________________________________________
+Operační nález:
+V celkové anestezii horní střední laparotomie. Dutina břišní bez ascitu, bez známek generalizace. Ve shodě s předoperačním CT nalezena rezistence v hlavě pankreatu.
+
+Velikost tumoru (mm): 20x12x15
+Infiltrace duodena (A/N): A
+Infiltrace VMS/VP (A/N): N
+Infiltrace AMS (A/N): N
+Vzdálené meta (A/N): N
+Charakter pankreatu: měkký
+Průměr Wirsungu (mm): 3
+
+Resekční fáze:
+Kocherův manévr, preparace hepatoduodenálního ligamenta, cholecystektomie. Transekce žaludku staplerem, transekce pankreatu v oblasti krčku harmonickým skalpelem. Resekční linie pankreatu a choledochu ad kryo - bez malignity. Resekce proc. uncinatus od AMS, lymfadenektomie.
+
+Rekonstrukční fáze:
+Rekonstrukce: pankreatogastroanastomóza (PGA) průvleková, hepatikojejunoanastomóza jednotlivými stehy PDS 5/0, gastrojejunoanastomóza antekolicky. Zavedena NJS k časné enterální výživě. Drény: 1x k anastomózám.
+ATB profylaxe: cefazolin 2 g i.v. při úvodu, opakováno po 4 h.
+Operační materiál souhlasí. Sutura laparotomie po vrstvách, kůže agrafy.
+
+Histologie: 1 - resekát, 2 - resekční linie pankreatu, 3 - uzliny
+
+Celková délka operace   :  369 min.
+_________________________________________________________________________
+Výkony a léčiva:
+0  51920     HEMIPANKREATODUODENEKTOMIE (WHIPPLE)                1.00
+</Content>
+    </Document>
+    <Document TypDokumentu="INP.HospZprava" Reason="same CisloPripadu" DateStart="D+0 14:00:00" DateEnd="D+0 14:00:00">
+      <Metadata>
+        <Item Key="DGH">K831</Item>
+        <Item Key="DGOperace">K831</Item>
+        <Item Key="DGPrijeti">K831</Item>
+        <Item Key="DGZakladni">K831</Item>
+        <Item Key="DTOperace">D+0 06:15:00</Item>
+        <Item Key="DTPrijeti">D+0 14:00:00</Item>
+        <Item Key="DTPropusteni">D+2 11:00:00</Item>
+        <Item Key="DateTimeofDocument">D+0 14:00:00</Item>
+        <Item Key="DoporuceniHospitalizace">2</Item>
+        <Item Key="DruhOperace">2</Item>
+        <Item Key="DuvodPrijeti">4</Item>
+        <Item Key="MimeType">text/plain</Item>
+        <Item Key="OpakovanaHospitalizace">0</Item>
+        <Item Key="PrvniHospitalizaceProDG">1</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="INP.PrijmaciZprava" Reason="same CisloPripadu" DateStart="D+0 14:20:00" DateEnd="D+0 14:20:00">
+      <Metadata>
+        <Item Key="DG">K831</Item>
+        <Item Key="DateTimeofDocument">D+0 14:20:00</Item>
+        <Item Key="Diastolicky">62</Item>
+        <Item Key="MimeType">text/plain</Item>
+        <Item Key="Systolicky">91</Item>
+        <Item Key="Tep">90</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Příjem na ORIM D+0: plánovaná monitorace po pankreatoduodenektomie dle Whipplea, spontánní ventilace, oběhově stabilní, bez podpory.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+1 07:36:00" DateEnd="D+1 07:36:00">
+      <Metadata>
+        <Item Key="DG">K831</Item>
+        <Item Key="DateTimeofDocument">D+1 07:36:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+1
+Zákl. dg:K831  Neprůchodnost žlučovodu
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+St.p. hysterektomii
+St.p. hernioplastice tříselné kýly vpravo
+
+Epikríza:
+Subj. bez obtíží. Obj.: afebrilní, na monitoraci, dýchání sklípkové čisté, břicho mírně meteoristické, rána klidná.
+BT 3474/2503, diuréza 1291 ml, z drénů 54 a 109 ml serózní sekrece, z NGS 225 ml.
+
+EPIKRÍZA: D+0 pankreatoduodenektomie dle Whipplea pro stenóza distálního choledochu nejasné etiologie. Pobyt: ORIM. Plán: zahájení EV cestou NJS 10 ml/h, vertikalizace, dechová RHB.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+2 06:59:00" DateEnd="D+2 06:59:00">
+      <Metadata>
+        <Item Key="DG">K831</Item>
+        <Item Key="DateTimeofDocument">D+2 06:59:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+2
+Zákl. dg:K831  Neprůchodnost žlučovodu
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+St.p. hysterektomii
+St.p. hernioplastice tříselné kýly vpravo
+
+Epikríza:
+Subj. bolesti v ráně tlumené analgetiky. Obj.: afebrilní, oběhově stabilní, dýchání bazálně oslabené, břicho měkké, klidné, peristaltika přítomna, rána hojí se.
+BT 3407/2454, diuréza 1256 ml, z drénů 29 a 26 ml serózní sekrece.
+
+EPIKRÍZA: D+0 pankreatoduodenektomie dle Whipplea pro stenóza distálního choledochu nejasné etiologie. Pobyt: JIP. Plán: extrakce NGS, čaj po lžičkách.</Content>
+    </Document>
+    <Document TypDokumentu="INP.HospZprava" Reason="same CisloPripadu" DateStart="D+2 11:30:00" DateEnd="D+2 11:30:00">
+      <Metadata>
+        <Item Key="DGH">K831</Item>
+        <Item Key="DGOperace">K831</Item>
+        <Item Key="DGPrijeti">K831</Item>
+        <Item Key="DGZakladni">K831</Item>
+        <Item Key="DTOperace">D+0 06:15:00</Item>
+        <Item Key="DTPrijeti">D+2 11:30:00</Item>
+        <Item Key="DTPropusteni">D+16 11:00:00</Item>
+        <Item Key="DateTimeofDocument">D+2 11:30:00</Item>
+        <Item Key="DoporuceniHospitalizace">2</Item>
+        <Item Key="DruhOperace">2</Item>
+        <Item Key="DuvodPrijeti">4</Item>
+        <Item Key="MimeType">text/plain</Item>
+        <Item Key="OpakovanaHospitalizace">0</Item>
+        <Item Key="PrvniHospitalizaceProDG">1</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="RIS.Zadanka" Reason="date in window" DateStart="D+2 16:25:00" DateEnd="D+2 16:25:00">
+      <Metadata>
+        <Item Key="CisloZadanky">[ID]</Item>
+        <Item Key="DateTimeofDocument">D+2 16:25:00</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="RIS.Vysetreni" Reason="date in window" DateStart="D+2 16:25:00" DateEnd="D+2 16:25:00">
+      <Metadata>
+        <Item Key="CisloZadanky">[ID]</Item>
+        <Item Key="DateTimeofDocument">D+2 16:25:00</Item>
+        <Item Key="KodVysetreni">Vygenerováno</Item>
+        <Item Key="NazevVysetreni">Vygenerováno</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="RIS.Nalez" Reason="date in window" DateStart="D+2 16:25:00" DateEnd="D+2 16:25:00">
+      <Metadata>
+        <Item Key="CisloNalezu">[ID]</Item>
+        <Item Key="CisloZadanky">[ID]</Item>
+        <Item Key="DateTimeofDocument">D+2 16:25:00</Item>
+        <Item Key="DatumNalezu">D+2 16:25:00</Item>
+        <Item Key="DatumVysetreni">D+2 16:25:00</Item>
+        <Item Key="LekarJmeno">MUDr.</Item>
+        <Item Key="MessageType">ORU^R01</Item>
+        <Item Key="MimeType">text/plain</Item>
+        <Item Key="ProvadejiciPracoviste">RDG-CT</Item>
+        <Item Key="StavVysledku">F</Item>
+        <Item Key="Text">CT břicha s k.l.~~Stav po resekci pankreatu, anastomózy bez známek úniku kontrastní látky, bez organizovaných kolekcí, drobné množství volné tekutiny pooperačně.~~Závěr: bez známek komplikace.</Item>
+        <Item Key="ZadajiciPracoviste">JIP</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>CT břicha s k.l.
+
+Stav po resekci pankreatu, anastomózy bez známek úniku kontrastní látky, bez organizovaných kolekcí, drobné množství volné tekutiny pooperačně.
+
+Závěr: bez známek komplikace.
+
+MUDr.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+3 05:08:00" DateEnd="D+3 05:08:00">
+      <Metadata>
+        <Item Key="DG">K831</Item>
+        <Item Key="DateTimeofDocument">D+3 05:08:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+3
+Zákl. dg:K831  Neprůchodnost žlučovodu
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+St.p. hysterektomii
+St.p. hernioplastice tříselné kýly vpravo
+
+Epikríza:
+Subj. zcela bez potíží. Obj.: afebrilní, oběhově stabilní, dýchání bazálně oslabené, břicho mírně meteoristické, peristaltika přítomna, rána hojí se.
+BT 2386/2927, diuréza 1293 ml, z drénů 40 a 13 ml serózní sekrece, amyláza z drénu negativní.
+Lab.: CRP 107, leu 9,1, Hb 104, vnitřní prostředí kompenzované.
+
+EPIKRÍZA: D+0 pankreatoduodenektomie dle Whipplea pro stenóza distálního choledochu nejasné etiologie. Pobyt: standardní oddělení. Plán: překlad na standardní oddělení.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+4 06:22:00" DateEnd="D+4 06:22:00">
+      <Metadata>
+        <Item Key="DG">K831</Item>
+        <Item Key="DateTimeofDocument">D+4 06:22:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+4
+Zákl. dg:K831  Neprůchodnost žlučovodu
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+St.p. hysterektomii
+St.p. hernioplastice tříselné kýly vpravo
+
+Epikríza:
+Subj. bolesti v ráně tlumené analgetiky. Obj.: afebrilní, oběhově stabilní, dýchání sklípkové čisté, břicho mírně meteoristické, peristaltika přítomna, rána bez sekrece.
+BT 3119/2834, diuréza 2257 ml.
+Lab.: CRP 49, leu 11,7, Hb 103, vnitřní prostředí kompenzované.
+
+EPIKRÍZA: D+0 pankreatoduodenektomie dle Whipplea pro stenóza distálního choledochu nejasné etiologie. Pobyt: standardní oddělení. Plán: extrakce drénů; pasáž GIT obnovena, tekutá dieta, extrakce epidurálního katetru.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+5 07:05:00" DateEnd="D+5 07:05:00">
+      <Metadata>
+        <Item Key="DG">K831</Item>
+        <Item Key="DateTimeofDocument">D+5 07:05:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+5
+Zákl. dg:K831  Neprůchodnost žlučovodu
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+St.p. hysterektomii
+St.p. hernioplastice tříselné kýly vpravo
+
+Epikríza:
+Subj. zcela bez potíží. Obj.: afebrilní, oběhově stabilní, dýchání bazálně oslabené, břicho mírně meteoristické, peristaltika přítomna, rána bez sekrece.
+BT 2852/2397, diuréza 2291 ml.
+Lab.: CRP 26, leu 10,7, Hb 109, vnitřní prostředí kompenzované.
+Přechodně subfebrilie 37,6 °C, bez terapie, odeznívá.
+
+EPIKRÍZA: D+0 pankreatoduodenektomie dle Whipplea pro stenóza distálního choledochu nejasné etiologie. Pobyt: standardní oddělení. Plán: pokračovat v nastavené terapii.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+6 05:25:00" DateEnd="D+6 05:25:00">
+      <Metadata>
+        <Item Key="DG">K831</Item>
+        <Item Key="DateTimeofDocument">D+6 05:25:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+6
+Zákl. dg:K831  Neprůchodnost žlučovodu
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+St.p. hysterektomii
+St.p. hernioplastice tříselné kýly vpravo
+
+Epikríza:
+Subj. zcela bez potíží. Obj.: afebrilní, oběhově stabilní, dýchání sklípkové čisté, břicho měkké, klidné, peristaltika přítomna, rána hojí se.
+BT 2471/1314, diuréza 2062 ml.
+
+EPIKRÍZA: D+0 pankreatoduodenektomie dle Whipplea pro stenóza distálního choledochu nejasné etiologie. Pobyt: standardní oddělení. Plán: kašovitá dieta, kontrola glykemií.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+7 06:09:00" DateEnd="D+7 06:09:00">
+      <Metadata>
+        <Item Key="DG">K831</Item>
+        <Item Key="DateTimeofDocument">D+7 06:09:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+7
+Zákl. dg:K831  Neprůchodnost žlučovodu
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+St.p. hysterektomii
+St.p. hernioplastice tříselné kýly vpravo
+
+Epikríza:
+Subj. bez obtíží. Obj.: afebrilní, oběhově stabilní, dýchání sklípkové čisté, břicho mírně meteoristické, peristaltika přítomna, rána hojí se.
+BT 2950/2852, diuréza 1456 ml.
+Lab.: CRP 59, leu 12,0, Hb 107, vnitřní prostředí kompenzované.
+
+EPIKRÍZA: D+0 pankreatoduodenektomie dle Whipplea pro stenóza distálního choledochu nejasné etiologie. Pobyt: standardní oddělení. Plán: terapie beze změn.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+8 07:17:00" DateEnd="D+8 07:17:00">
+      <Metadata>
+        <Item Key="DG">K831</Item>
+        <Item Key="DateTimeofDocument">D+8 07:17:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+8
+Zákl. dg:K831  Neprůchodnost žlučovodu
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+St.p. hysterektomii
+St.p. hernioplastice tříselné kýly vpravo
+
+Epikríza:
+Subj. zcela bez potíží. Obj.: afebrilní, oběhově stabilní, dýchání bazálně oslabené, břicho měkké, klidné, peristaltika přítomna, rána bez sekrece.
+BT 2739/1850, diuréza 1160 ml.
+Lab.: CRP 24, leu 8,7, Hb 112, vnitřní prostředí kompenzované.
+
+EPIKRÍZA: D+0 pankreatoduodenektomie dle Whipplea pro stenóza distálního choledochu nejasné etiologie. Pobyt: standardní oddělení. Plán: mobilizace, RHB, postupná perorální zátěž.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+9 06:25:00" DateEnd="D+9 06:25:00">
+      <Metadata>
+        <Item Key="DG">K831</Item>
+        <Item Key="DateTimeofDocument">D+9 06:25:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+9
+Zákl. dg:K831  Neprůchodnost žlučovodu
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+St.p. hysterektomii
+St.p. hernioplastice tříselné kýly vpravo
+
+Epikríza:
+Subj. bez obtíží. Obj.: afebrilní, oběhově stabilní, dýchání sklípkové čisté, břicho měkké, klidné, peristaltika přítomna, rána bez sekrece.
+BT 3208/2955, diuréza 2390 ml.
+Pacient udává nauzeu, bez zvracení, bez nutnosti terapie.
+
+EPIKRÍZA: D+0 pankreatoduodenektomie dle Whipplea pro stenóza distálního choledochu nejasné etiologie. Pobyt: standardní oddělení. Plán: terapie beze změn.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+10 05:18:00" DateEnd="D+10 05:18:00">
+      <Metadata>
+        <Item Key="DG">K831</Item>
+        <Item Key="DateTimeofDocument">D+10 05:18:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+10
+Zákl. dg:K831  Neprůchodnost žlučovodu
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+St.p. hysterektomii
+St.p. hernioplastice tříselné kýly vpravo
+
+Epikríza:
+Subj. bolesti v ráně tlumené analgetiky. Obj.: afebrilní, oběhově stabilní, dýchání bazálně oslabené, břicho měkké, klidné, peristaltika přítomna, rána klidná.
+BT 2445/2910, diuréza 1531 ml.
+Lab.: CRP 79, leu 9,7, Hb 108, vnitřní prostředí kompenzované.
+
+EPIKRÍZA: D+0 pankreatoduodenektomie dle Whipplea pro stenóza distálního choledochu nejasné etiologie. Pobyt: standardní oddělení. Plán: nadále sledování, RHB.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+11 06:36:00" DateEnd="D+11 06:36:00">
+      <Metadata>
+        <Item Key="DG">K831</Item>
+        <Item Key="DateTimeofDocument">D+11 06:36:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+11
+Zákl. dg:K831  Neprůchodnost žlučovodu
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+St.p. hysterektomii
+St.p. hernioplastice tříselné kýly vpravo
+
+Epikríza:
+Subj. cítí se dobře, bolesti mírné. Obj.: afebrilní, oběhově stabilní, dýchání bazálně oslabené, břicho měkké, klidné, peristaltika přítomna, rána bez sekrece.
+BT 2144/1050, diuréza 1084 ml.
+Lab.: CRP 25, leu 11,2, Hb 120, vnitřní prostředí kompenzované.
+ATB profylaxe ukončena, bez známek infekce.
+
+EPIKRÍZA: D+0 pankreatoduodenektomie dle Whipplea pro stenóza distálního choledochu nejasné etiologie. Pobyt: standardní oddělení. Plán: terapie beze změn.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+12 06:55:00" DateEnd="D+12 06:55:00">
+      <Metadata>
+        <Item Key="DG">K831</Item>
+        <Item Key="DateTimeofDocument">D+12 06:55:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+12
+Zákl. dg:K831  Neprůchodnost žlučovodu
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+St.p. hysterektomii
+St.p. hernioplastice tříselné kýly vpravo
+
+Epikríza:
+Subj. cítí se dobře, bolesti mírné. Obj.: afebrilní, oběhově stabilní, dýchání bazálně oslabené, břicho měkké, klidné, peristaltika přítomna, rána bez sekrece.
+BT 2761/2351, diuréza 1277 ml.
+Lab.: CRP 24, leu 8,5, Hb 121, vnitřní prostředí kompenzované.
+
+EPIKRÍZA: D+0 pankreatoduodenektomie dle Whipplea pro stenóza distálního choledochu nejasné etiologie. Pobyt: standardní oddělení. Plán: pokračovat v nastavené terapii.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+13 06:34:00" DateEnd="D+13 06:34:00">
+      <Metadata>
+        <Item Key="DG">K831</Item>
+        <Item Key="DateTimeofDocument">D+13 06:34:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+13
+Zákl. dg:K831  Neprůchodnost žlučovodu
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+St.p. hysterektomii
+St.p. hernioplastice tříselné kýly vpravo
+
+Epikríza:
+Subj. cítí se dobře, bolesti mírné. Obj.: afebrilní, oběhově stabilní, dýchání sklípkové čisté, břicho měkké, citlivé v okolí rány, peristaltika přítomna, rána bez sekrece.
+BT 3599/1527, diuréza 1523 ml.
+Lab.: CRP 41, leu 10,9, Hb 115, vnitřní prostředí kompenzované.
+
+EPIKRÍZA: D+0 pankreatoduodenektomie dle Whipplea pro stenóza distálního choledochu nejasné etiologie. Pobyt: standardní oddělení. Plán: terapie beze změn.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+14 06:03:00" DateEnd="D+14 06:03:00">
+      <Metadata>
+        <Item Key="DG">K831</Item>
+        <Item Key="DateTimeofDocument">D+14 06:03:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+14
+Zákl. dg:K831  Neprůchodnost žlučovodu
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+St.p. hysterektomii
+St.p. hernioplastice tříselné kýly vpravo
+
+Epikríza:
+Subj. cítí se dobře, bolesti mírné. Obj.: afebrilní, oběhově stabilní, dýchání bazálně oslabené, břicho měkké, klidné, peristaltika přítomna, rána bez sekrece.
+BT 2389/2388, diuréza 2020 ml.
+Lab.: CRP 13, leu 12,4, Hb 113, vnitřní prostředí kompenzované.
+
+EPIKRÍZA: D+0 pankreatoduodenektomie dle Whipplea pro stenóza distálního choledochu nejasné etiologie. Pobyt: standardní oddělení. Plán: nadále sledování, RHB.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+15 07:45:00" DateEnd="D+15 07:45:00">
+      <Metadata>
+        <Item Key="DG">K831</Item>
+        <Item Key="DateTimeofDocument">D+15 07:45:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+15
+Zákl. dg:K831  Neprůchodnost žlučovodu
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+St.p. hysterektomii
+St.p. hernioplastice tříselné kýly vpravo
+
+Epikríza:
+Subj. bez obtíží. Obj.: afebrilní, oběhově stabilní, dýchání čisté bilat., břicho měkké, klidné, peristaltika přítomna, rána hojí se.
+BT 3546/2879, diuréza 1686 ml.
+
+EPIKRÍZA: D+0 pankreatoduodenektomie dle Whipplea pro stenóza distálního choledochu nejasné etiologie. Pobyt: standardní oddělení. Plán: terapie beze změn.</Content>
+    </Document>
+    <Document TypDokumentu="RCP.Hlavicka" Reason="date in window" DateStart="D+16 07:47:00" DateEnd="D+16 07:47:00">
+      <Metadata>
+        <Item Key="DG">K831</Item>
+        <Item Key="DateTimeofDocument">D+16 07:47:00</Item>
+        <Item Key="Typ">1</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="RCP.Lek" Reason="date in window" DateStart="D+16 07:47:00" DateEnd="D+16 07:47:00">
+      <Metadata>
+        <Item Key="ATC">A09AA02</Item>
+        <Item Key="DG">K831</Item>
+        <Item Key="DateTimeofDocument">D+16 07:47:00</Item>
+        <Item Key="Davkovani">1-1-1 k jídlu</Item>
+        <Item Key="LekKod">[ID]</Item>
+        <Item Key="LekNazev">KREON 25000</Item>
+        <Item Key="PocetBaleni">1.000</Item>
+        <Item Key="Uhrada">C</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="RCP.Lek" Reason="date in window" DateStart="D+16 07:47:00" DateEnd="D+16 07:47:00">
+      <Metadata>
+        <Item Key="ATC">B01AB06</Item>
+        <Item Key="DG">K831</Item>
+        <Item Key="DateTimeofDocument">D+16 07:47:00</Item>
+        <Item Key="Davkovani">0-0-1 s.c.</Item>
+        <Item Key="LekKod">[ID]</Item>
+        <Item Key="LekNazev">FRAXIPARINE</Item>
+        <Item Key="PocetBaleni">1.000</Item>
+        <Item Key="Uhrada">I</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="RCP.Lek" Reason="date in window" DateStart="D+16 07:47:00" DateEnd="D+16 07:47:00">
+      <Metadata>
+        <Item Key="ATC">N02BB02</Item>
+        <Item Key="DG">K831</Item>
+        <Item Key="DateTimeofDocument">D+16 07:47:00</Item>
+        <Item Key="Davkovani">dle potřeby max. 4x denně</Item>
+        <Item Key="LekKod">[ID]</Item>
+        <Item Key="LekNazev">NOVALGIN</Item>
+        <Item Key="PocetBaleni">1.000</Item>
+        <Item Key="Uhrada">I</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="same CisloPripadu" DateStart="D+16 12:52:00" DateEnd="D+16 12:00:00">
+      <Metadata>
+        <Item Key="DG">K831</Item>
+        <Item Key="DateTimeofDocument">D+16 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0192 ([muž, 88 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-2  do: D+16
+
+Operační výkon: ANO
+
+DG: K831 stenóza distálního choledochu nejasné etiologie
+                  Arteriální hypertenze
+                  Diabetes mellitus 2. typu na PAD
+
+PRŮBĚH HOSPITALIZACE:
+ Pacient přijat plánovaně k operačnímu řešení. Dne D+0 provedena pankreatoduodenektomie dle Whipplea, peroperačně bez komplikací. Časné pooperační období na ORIM k monitoraci, bez komplikací, D+2 zpět na JIP. Pooperační průběh bez komplikací, zpočátku bolesti zvládnuté standardní analgezií. Pasáž GIT obnovena 4. pooperační den, drény extrahovány, rána klidná, zatížen dietou s uspokojivou tolerancí, plně mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia (Whipple)
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+26.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: diabetická
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: sestra hypertenze, matka DM 2. typu
+OA: stenóza distálního choledochu nejasné etiologie
+    Arteriální hypertenze
+    Diabetes mellitus 2. typu na PAD
+Operace: st.p. hysterektomii, st.p. hernioplastice tříselné kýly vpravo
+Úrazy: fr. předloktí v dětství
+FA: Lozap 50 mg 1-0-0, Gliclazid 60 mg 1-0-0
+Abusus: bývalý kuřák, alkohol příležitostně
+PSA: SD, dříve prodavačka, žije s rodinou
+FF: váhový úbytek 12 kg za 4 měsíce
+PL: MUDr.
+Alergie: neguje
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(6) Výst.(43) Min.(8) Max.(94); Leu : Vst.(8,9) Výst.(8,4) Min.(5,4) Max.(14,3); HGB : Vst.(135) Výst.(107) Min.(103) Max.(128); Kreat : Vst.(95) Výst.(84) Min.(61) Max.(71); Bi-cel : Vst.(18) Výst.(9) Min.(7) Max.(60); AMS : Vst.(0,6) Výst.(0,8) Min.(0,3) Max.(1,8); Na : Vst.(140) Výst.(137) Min.(131) Max.(143); K : Vst.(4,5) Výst.(4,8) Min.(3,9) Max.(5,3); Urea : Vst.(5,3) Výst.(3,7) Min.(3,0) Max.(7,4); ALT : Vst.(1,2) Výst.(1,1) Min.(0,4) Max.(1,1); GGT : Vst.(6,3) Výst.(0,6) Min.(0,5) Max.(12,5); Albumin : Vst.(40,2) Výst.(31,5) Min.(27,9) Max.(38,6); PLT : Vst.(321) Výst.(314) Min.(119) Max.(333); INR : Vst.(1,0) Výst.(1,0) Min.(0,9) Max.(1,3); Glukóza : Vst.(6,5) Výst.(7,1) Min.(4,5) Max.(15,6)
+
+Dne: D+16 13:08
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+  </Operation>
+</PatientDocuments>

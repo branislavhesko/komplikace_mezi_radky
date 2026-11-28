@@ -1,0 +1,1097 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:00:00" op_end="D+0 11:45:00" window_start="D-4 08:00:00" window_end="D+30 11:45:00" DTPrijeti="D-4 08:00:00" DTPropusteni="D+0 12:00:00">
+    <REDCap dg="C241" op_date_start="D+0" op_time_start="08:00" op_date_end="D+0" op_time_end="11:45"/>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-229 09:37:00" DateEnd="D-229 09:37:00">
+      <Metadata>
+        <Item Key="DTPosledni">D+24 23:00:00</Item>
+        <Item Key="DTPrvni">D-229 14:18:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>retrieve failed: no DocumentAttachment in response</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-164 12:08:00" DateEnd="D-164 12:08:00">
+      <Metadata>
+        <Item Key="DTPosledni">D+13 23:00:00</Item>
+        <Item Key="DTPrvni">D-164 07:32:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-160 09:53:00" DateEnd="D-160 09:53:00">
+      <Metadata>
+        <Item Key="DTPosledni">D+12 23:00:00</Item>
+        <Item Key="DTPrvni">D-160 13:00:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-141 10:06:00" DateEnd="D-141 10:06:00">
+      <Metadata>
+        <Item Key="DTPosledni">D+2 23:00:00</Item>
+        <Item Key="DTPrvni">D-141 14:57:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-138 06:19:00" DateEnd="D-138 06:19:00">
+      <Metadata>
+        <Item Key="DTPosledni">D-1 23:00:00</Item>
+        <Item Key="DTPrvni">D-138 08:24:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-136 13:49:00" DateEnd="D-136 13:49:00">
+      <Metadata>
+        <Item Key="DTPosledni">D+22 23:00:00</Item>
+        <Item Key="DTPrvni">D-136 11:55:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Zaznam" Reason="date in window" DateStart="D-21 14:54:00" DateEnd="D-21 14:30:00">
+      <Metadata>
+        <Item Key="DGH">C241</Item>
+        <Item Key="DGHText">ZN - Vaterská ampula</Item>
+        <Item Key="DateTimeofDocument">D-21 14:30:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Zápis z multioborové komise D-21
+Pacientka 74 let, karcinom Vaterské papily. Pro obstrukční ikterus zaveden biliární stent (ERCP), ikterus regreduje. Po 6 cyklech neoadjuvantní CHT, restaging CT bez progrese. 
+CT: ložisko 32 mm, bez vzdálených metastáz, drobné uzliny v okolí, nespecifické.
+CA 19-9: 565 kU/l
+Závěr komise: indikována pylorus šetřící pankreatoduodenektomie, operabilita dle anesteziologa.
+Přítomni: chirurgie MUDr., onkologie MUDr., radiologie MUDr., gastroenterologie MUDr.</Content>
+    </Document>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-20 14:30:00" DateEnd="D-20 14:30:00">
+      <Metadata>
+        <Item Key="DTPosledni">D+20 23:00:00</Item>
+        <Item Key="DTPrvni">D-20 10:20:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>retrieve failed: no DocumentAttachment in response</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="INP.HospZprava" Reason="hospitalisation" DateStart="D-4 08:10:00" DateEnd="D-4 08:10:00">
+      <Metadata>
+        <Item Key="DGH">C241</Item>
+        <Item Key="DGOperace">C241</Item>
+        <Item Key="DGPrijeti">C241</Item>
+        <Item Key="DGZakladni">C241</Item>
+        <Item Key="DTOperace">D+0 06:00:00</Item>
+        <Item Key="DTPrijeti">D-4 08:08:00</Item>
+        <Item Key="DTPropusteni">D+0 10:00:00</Item>
+        <Item Key="DateTimeofDocument">D-4 08:10:00</Item>
+        <Item Key="DoporuceniHospitalizace">2</Item>
+        <Item Key="DruhOperace">2</Item>
+        <Item Key="DuvodPrijeti">4</Item>
+        <Item Key="MimeType">text/plain</Item>
+        <Item Key="OpakovanaHospitalizace">0</Item>
+        <Item Key="PrvniHospitalizaceProDG">1</Item>
+      </Metadata>
+      <Note>retrieve failed: no DocumentAttachment in response</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Zaznam" Reason="date in window" DateStart="D-4 09:33:00" DateEnd="D-4 09:50:00">
+      <Metadata>
+        <Item Key="DGH">C241</Item>
+        <Item Key="DGHText">ZN - Vaterská ampula</Item>
+        <Item Key="DateTimeofDocument">D-4 09:50:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Počátek vyšetření: D-4 09:41
+Pacientka s karcinom Vaterské papily přichází plánovaně k pylorus šetřící pankreatoduodenektomie.
+Biliární stent in situ, ikterus regredoval. Dle CT resekabilní nález.
+OA: Arteriální hypertenze, Diabetes mellitus 2. typu na PAD, Obezita
+Bez známek akutní infekce. Poukaz na bandáže vydán. Přijata na lůžkové oddělení.</Content>
+    </Document>
+    <Document TypDokumentu="PAC.Alergie" Reason="date in window" DateStart="D-4 09:55:00" DateEnd="D-4 09:55:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-4 09:55:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>jód - kopřivka</Content>
+    </Document>
+    <Document TypDokumentu="PAC.Anamneza" Reason="child of hospitalisation" DateStart="D-4 09:56:00" DateEnd="D-4 09:56:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-4 09:56:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Základní anamnéza:
+RA: otec měl ca plic, matka zemřela na ca prsu v 85 letech
+OA: karcinom Vaterské papily po neoadjuvantní CHT (FOLFIRINOX)
+    Arteriální hypertenze
+    Diabetes mellitus 2. typu na PAD
+    Obezita
+Operace: st.p. strumektomii
+Úrazy: fr. předloktí v dětství
+FA: Lozap 50 mg 1-0-0, Gliclazid 60 mg 1-0-0
+Abusus: nekouří, alkohol příležitostně
+PSA: SD, dříve úřednice, žije s manželem
+FF: nechutenství, úbytek hmotnosti 8 kg
+PL: MUDr.</Content>
+    </Document>
+    <Document TypDokumentu="PAC.Anamneza" Reason="date in window" DateStart="D-4 09:56:00" DateEnd="D-4 09:56:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-4 09:56:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>RA: otec měl ca plic, matka zemřela na ca prsu v 85 letech
+OA: karcinom Vaterské papily po neoadjuvantní CHT (FOLFIRINOX)
+    Arteriální hypertenze
+    Diabetes mellitus 2. typu na PAD
+    Obezita
+Operace: st.p. strumektomii
+Úrazy: fr. předloktí v dětství
+FA: Lozap 50 mg 1-0-0, Gliclazid 60 mg 1-0-0
+Abusus: nekouří, alkohol příležitostně
+PSA: SD, dříve úřednice, žije s manželem
+FF: nechutenství, úbytek hmotnosti 8 kg
+PL: MUDr.</Content>
+    </Document>
+    <Document TypDokumentu="INP.PrijmaciZprava" Reason="child of hospitalisation" DateStart="D-4 09:58:00" DateEnd="D-4 09:58:00">
+      <Metadata>
+        <Item Key="DG">C241</Item>
+        <Item Key="DateTimeofDocument">D-4 09:58:00</Item>
+        <Item Key="Diastolicky">94</Item>
+        <Item Key="MimeType">text/plain</Item>
+        <Item Key="Systolicky">155</Item>
+        <Item Key="Tep">65</Item>
+        <Item Key="Teplota">36.9</Item>
+        <Item Key="Vaha">63.000</Item>
+        <Item Key="Vyska">159.0</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Váha: 63 kg   TK: 155/94 mmHg   Tep: 65/min   Teplota: 36,9 °C
+Výška: 159 cm   BMI: 24,9   Poč. dechů:  za min.
+
+Při vědomí, orientována, spolupracuje, kůže subikterus sklér, bez cyanózy, eupnoický.
+Hlava a krk: zornice izokorické, jazyk vlhký, štítná žláza nezvětšena, uzliny nehmatné.
+Hrudník: dýchání sklípkové bilat. čisté, AS pravidelná, ozvy ohraničené.
+Břicho: měkké, mírně citlivé v epigastriu, játra nezvětšena, peristaltika přítomna.
+DKK: bez otoků, bez známek TEN, pulzace hmatné.
+
+MUDr.</Content>
+    </Document>
+    <Document TypDokumentu="AMB.Zaznam" Reason="date in window" DateStart="D-4 12:32:00" DateEnd="D-4 12:50:00">
+      <Metadata>
+        <Item Key="DGH">C241</Item>
+        <Item Key="DGHText">ZN - Vaterská ampula</Item>
+        <Item Key="DateTimeofDocument">D-4 12:50:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Počátek vyšetření: D-4 10:59
+Předoperační anesteziologické vyšetření před plánovanou pylorus šetřící pankreatoduodenektomie.
+OA: Arteriální hypertenze, Diabetes mellitus 2. typu na PAD, Obezita
+FA: Lozap 50 mg 1-0-0, Gliclazid 60 mg 1-0-0
+Alergie: jód - kopřivka
+Váha: 63 kg  Výška: 159 cm  BMI: 24,9
+Lab.: KO lehká anemie, koagulace v normě, bilirubin 18 µmol/l, kreatinin 111 µmol/l
+EKG: SR, bez akutních změn
+ASA: 3   Mallampati: 3
+Plán: CA + epidurální katetr Th8-10, CVK, invazivní monitorace TK.
+Pacientka poučena, informovaný souhlas podepsán.
+Premedikace: chron. medikace, večer před výkonem LMWH, ráno bandáže DKK.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+0 05:26:00" DateEnd="D+0 05:26:00">
+      <Metadata>
+        <Item Key="DG">C241</Item>
+        <Item Key="DateTimeofDocument">D+0 05:26:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+0
+Zákl. dg:C241  ZN - Vaterská ampula
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+Obezita
+St.p. strumektomii
+
+Epikríza:
+Přivezena z COS po pylorus šetřící pankreatoduodenektomie pro karcinom Vaterské papily, peroperačně bez komplikací, krevní ztráta 300 ml. Plánovaně předána na ORIM k monitoraci v časném pooperačním období vzhledem k věku a komorbiditám. Vzbuzena, spontánně ventiluje, oběhově stabilní, z drénů minimální odpady, NGS in situ, diuréza přiměřená.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro karcinom Vaterské papily. Pobyt: ORIM. Plán: Analgezie epidurálním katetrem, LMWH, preventivní dávka somatostatinu.</Content>
+    </Document>
+    <Document TypDokumentu="OPE.Protokol" Reason="child of hospitalisation" DateStart="D+0 06:00:00" DateEnd="D+0 09:45:00">
+      <Metadata>
+        <Item Key="DGOperacni">C241</Item>
+        <Item Key="DTOperace">D+0 06:00:00</Item>
+        <Item Key="DTOperaceKonec">D+0 09:45:00</Item>
+        <Item Key="DateTimeofDocument">D+0 09:45:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="NeutrEl">pravá noha</Item>
+        <Item Key="OperaceDruh">aseptická</Item>
+        <Item Key="OperaceNazev">Pancreatoduodenectomia - pylorus preserving</Item>
+        <Item Key="OperaceTyp">plánovaná</Item>
+        <Item Key="OperacniNalez">V celkové anestezii bisubkostální laparotomie. Dutina břišní bez výpotku, bez známek generalizace. Ve shodě s předoperačním CT nalezena rezistence v hlavě pankreatu.
+
+Velikost tumoru (mm): 32x26x27
+Infiltrace duodena (A/N): N
+Infiltrace VMS/VP (A/N): N
+Infiltrace AMS (A/N): N
+Vzdálené meta (A/N): N
+Charakter pankreatu: měkký
+Průměr Wirsungu (mm): 3
+
+Resekční fáze:
+Kocherův manévr, preparace hepatoduodenálního ligamenta, cholecystektomie. Transekce duodena za pylorem staplerem, transekce pankreatu v oblasti krčku skalpelem. Resekční linie pankreatu a choledochu ad kryo - bez nádorové infiltrace. Resekce proc. uncinatus od AMS, lymfadenektomie.
+
+Rekonstrukční fáze:
+Rekonstrukce: pankreatojejunoanastomóza (PJA) duct-to-mucosa, hepatikojejunoanastomóza jednotlivými stehy PDS 5/0, duodenojejunoanastomóza antekolicky. Zavedena NJS k časné enterální výživě. Drény: 1x k anastomózám.
+ATB profylaxe: cefazolin 2 g i.v. při úvodu.
+Operační materiál souhlasí. Sutura laparotomie po vrstvách, kůže stehy.
+
+Histologie: 1 - resekát, 2 - resekční linie pankreatu, 3 - uzliny</Item>
+        <Item Key="PolohaPacienta">na zádech</Item>
+        <Item Key="ZaludecniSonda">Ano</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                       O P E R A Č N Í   P R O T O K O L
+
+Příjmení a jméno pacienta      : SYN-0311 [ID]
+              Rodné číslo      : [žena, 74 let]
+              Číslo chorobopisu: [ID]
+
+   Operatér    : MUDr.
+1. asistent    : MUDr.
+2. asistent    : MUDr.
+
+Sestra 1       :
+Sestra 2       :
+
+Anesteziolog   : MUDr.
+Anest. sestra  :
+
+Operační diagnóza : C241  karcinom Vaterské papily
+
+Název operace :
+Pancreatoduodenectomia - pylorus preserving
+
+Druh operace: aseptická
+Typ operace : plánovaná
+Poloha pac. : na zádech
+Krev. ztráta: 300 ml
+_________________________________________________________________________
+Operační nález:
+V celkové anestezii bisubkostální laparotomie. Dutina břišní bez výpotku, bez známek generalizace. Ve shodě s předoperačním CT nalezena rezistence v hlavě pankreatu.
+
+Velikost tumoru (mm): 32x26x27
+Infiltrace duodena (A/N): N
+Infiltrace VMS/VP (A/N): N
+Infiltrace AMS (A/N): N
+Vzdálené meta (A/N): N
+Charakter pankreatu: měkký
+Průměr Wirsungu (mm): 3
+
+Resekční fáze:
+Kocherův manévr, preparace hepatoduodenálního ligamenta, cholecystektomie. Transekce duodena za pylorem staplerem, transekce pankreatu v oblasti krčku skalpelem. Resekční linie pankreatu a choledochu ad kryo - bez nádorové infiltrace. Resekce proc. uncinatus od AMS, lymfadenektomie.
+
+Rekonstrukční fáze:
+Rekonstrukce: pankreatojejunoanastomóza (PJA) duct-to-mucosa, hepatikojejunoanastomóza jednotlivými stehy PDS 5/0, duodenojejunoanastomóza antekolicky. Zavedena NJS k časné enterální výživě. Drény: 1x k anastomózám.
+ATB profylaxe: cefazolin 2 g i.v. při úvodu.
+Operační materiál souhlasí. Sutura laparotomie po vrstvách, kůže stehy.
+
+Histologie: 1 - resekát, 2 - resekční linie pankreatu, 3 - uzliny
+
+Celková délka operace   :  227 min.
+_________________________________________________________________________
+Výkony a léčiva:
+0  51369     HEMIPANKREATODUODENEKTOMIE (WHIPPLE)                1.00
+</Content>
+    </Document>
+    <Document TypDokumentu="INP.HospZprava" Reason="same CisloPripadu" DateStart="D+0 14:00:00" DateEnd="D+0 14:00:00">
+      <Metadata>
+        <Item Key="DGH">C241</Item>
+        <Item Key="DGOperace">C241</Item>
+        <Item Key="DGPrijeti">C241</Item>
+        <Item Key="DGZakladni">C241</Item>
+        <Item Key="DTOperace">D+0 06:00:00</Item>
+        <Item Key="DTPrijeti">D+0 14:00:00</Item>
+        <Item Key="DTPropusteni">D+2 11:00:00</Item>
+        <Item Key="DateTimeofDocument">D+0 14:00:00</Item>
+        <Item Key="DoporuceniHospitalizace">2</Item>
+        <Item Key="DruhOperace">2</Item>
+        <Item Key="DuvodPrijeti">4</Item>
+        <Item Key="MimeType">text/plain</Item>
+        <Item Key="OpakovanaHospitalizace">0</Item>
+        <Item Key="PrvniHospitalizaceProDG">1</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="INP.PrijmaciZprava" Reason="same CisloPripadu" DateStart="D+0 14:20:00" DateEnd="D+0 14:20:00">
+      <Metadata>
+        <Item Key="DG">C241</Item>
+        <Item Key="DateTimeofDocument">D+0 14:20:00</Item>
+        <Item Key="Diastolicky">59</Item>
+        <Item Key="MimeType">text/plain</Item>
+        <Item Key="Systolicky">89</Item>
+        <Item Key="Tep">86</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Příjem na ORIM D+0: plánovaná monitorace po pylorus šetřící pankreatoduodenektomie, spontánní ventilace, oběhově stabilní, bez podpory.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+1 06:27:00" DateEnd="D+1 06:27:00">
+      <Metadata>
+        <Item Key="DG">C241</Item>
+        <Item Key="DateTimeofDocument">D+1 06:27:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+1
+Zákl. dg:C241  ZN - Vaterská ampula
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+Obezita
+St.p. strumektomii
+
+Epikríza:
+Subj. zcela bez potíží. Obj.: afebrilní, na monitoraci, dýchání bazálně oslabené, břicho měkké, klidné, rána klidná.
+BT 1825/1044, diuréza 1924 ml, z drénů 95 a 50 ml serózní sekrece, z NGS 199 ml.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro karcinom Vaterské papily. Pobyt: ORIM. Plán: zahájení EV cestou NJS 10 ml/h, vertikalizace, dechová RHB.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+2 06:41:00" DateEnd="D+2 06:41:00">
+      <Metadata>
+        <Item Key="DG">C241</Item>
+        <Item Key="DateTimeofDocument">D+2 06:41:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+2
+Zákl. dg:C241  ZN - Vaterská ampula
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+Obezita
+St.p. strumektomii
+
+Epikríza:
+Subj. bez obtíží. Obj.: afebrilní, oběhově stabilní, dýchání čisté bilat., břicho měkké, klidné, peristaltika přítomna, rána bez sekrece.
+BT 3584/2487, diuréza 946 ml, z drénů 29 a 62 ml serózní sekrece, z NGS 116 ml.
+Lab.: CRP 111, leu 8,3, Hb 106, vnitřní prostředí kompenzované.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro karcinom Vaterské papily. Pobyt: standardní oddělení. Plán: nadále sledování, RHB.</Content>
+    </Document>
+    <Document TypDokumentu="INP.HospZprava" Reason="same CisloPripadu" DateStart="D+2 11:30:00" DateEnd="D+2 11:30:00">
+      <Metadata>
+        <Item Key="DGH">C241</Item>
+        <Item Key="DGOperace">C241</Item>
+        <Item Key="DGPrijeti">C241</Item>
+        <Item Key="DGZakladni">C241</Item>
+        <Item Key="DTOperace">D+0 06:00:00</Item>
+        <Item Key="DTPrijeti">D+2 11:30:00</Item>
+        <Item Key="DTPropusteni">D+22 11:00:00</Item>
+        <Item Key="DateTimeofDocument">D+2 11:30:00</Item>
+        <Item Key="DoporuceniHospitalizace">2</Item>
+        <Item Key="DruhOperace">2</Item>
+        <Item Key="DuvodPrijeti">4</Item>
+        <Item Key="MimeType">text/plain</Item>
+        <Item Key="OpakovanaHospitalizace">0</Item>
+        <Item Key="PrvniHospitalizaceProDG">1</Item>
+      </Metadata>
+      <Note>retrieve failed: no DocumentAttachment in response</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+3 05:24:00" DateEnd="D+3 05:24:00">
+      <Metadata>
+        <Item Key="DG">C241</Item>
+        <Item Key="DateTimeofDocument">D+3 05:24:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+3
+Zákl. dg:C241  ZN - Vaterská ampula
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+Obezita
+St.p. strumektomii
+
+Epikríza:
+Subj. udává bolesti břicha. Obj.: subfebrilní, oběhově stabilní, dýchání sklípkové čisté, břicho mírně meteoristické, peristaltika přítomna, rána hojí se.
+BT 3277/1667, diuréza 1634 ml, z drénů 92 a 92 ml serózní sekrece, z NGS 252 ml.
+Břicho meteoristické, peristaltika neslyšná, plyny neodchází. Ponechána NGS, prokinetika, mobilizace.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro karcinom Vaterské papily. Pobyt: standardní oddělení. Plán: terapie beze změn.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+4 05:41:00" DateEnd="D+4 05:41:00">
+      <Metadata>
+        <Item Key="DG">C241</Item>
+        <Item Key="DateTimeofDocument">D+4 05:41:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+4
+Zákl. dg:C241  ZN - Vaterská ampula
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+Obezita
+St.p. strumektomii
+
+Epikríza:
+Subj. cítí se slabší. Obj.: febrilní, oběhově stabilní, dýchání sklípkové čisté, břicho mírně meteoristické, peristaltika přítomna, rána hojí se.
+BT 2861/2918, diuréza 1258 ml.
+Febrilie 39,0 °C, peritoneální dráždění v epigastriu, z drénu kalná sekrece s amylázou 52 µkat/l, CRP 157. CT: kolekce v okolí anastomózy s únikem kontrastu. Indikována relaparotomie.
+Peristaltika obleněná, z NGS 150 ml, pokračují prokinetika a vertikalizace.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro karcinom Vaterské papily. Pobyt: JIP. Plán: terapie beze změn.</Content>
+    </Document>
+    <Document TypDokumentu="RIS.Zadanka" Reason="date in window" DateStart="D+4 12:10:00" DateEnd="D+4 12:10:00">
+      <Metadata>
+        <Item Key="CisloZadanky">[ID]</Item>
+        <Item Key="DateTimeofDocument">D+4 12:10:00</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="RIS.Vysetreni" Reason="date in window" DateStart="D+4 12:10:00" DateEnd="D+4 12:10:00">
+      <Metadata>
+        <Item Key="CisloZadanky">[ID]</Item>
+        <Item Key="DateTimeofDocument">D+4 12:10:00</Item>
+        <Item Key="KodVysetreni">Vygenerováno</Item>
+        <Item Key="NazevVysetreni">Vygenerováno</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="RIS.Nalez" Reason="date in window" DateStart="D+4 12:10:00" DateEnd="D+4 12:10:00">
+      <Metadata>
+        <Item Key="CisloNalezu">[ID]</Item>
+        <Item Key="CisloZadanky">[ID]</Item>
+        <Item Key="DateTimeofDocument">D+4 12:10:00</Item>
+        <Item Key="DatumNalezu">D+4 12:10:00</Item>
+        <Item Key="DatumVysetreni">D+4 12:10:00</Item>
+        <Item Key="LekarJmeno">MUDr.</Item>
+        <Item Key="MessageType">ORU^R01</Item>
+        <Item Key="MimeType">text/plain</Item>
+        <Item Key="ProvadejiciPracoviste">RDG-CT</Item>
+        <Item Key="StavVysledku">F</Item>
+        <Item Key="Text">CT břicha s k.l.~~Kolekce tekutiny v okolí pankreatické anastomózy s bublinami plynu, volná tekutina v DB, zesílené peritoneum.~~Závěr: susp. insuficience anastomózy.</Item>
+        <Item Key="ZadajiciPracoviste">JIP</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>CT břicha s k.l.
+
+Kolekce tekutiny v okolí pankreatické anastomózy s bublinami plynu, volná tekutina v DB, zesílené peritoneum.
+
+Závěr: susp. insuficience anastomózy.
+
+MUDr.</Content>
+    </Document>
+    <Document TypDokumentu="OPE.Protokol" Reason="child of hospitalisation" DateStart="D+4 17:53:00" DateEnd="D+4 19:30:00">
+      <Metadata>
+        <Item Key="DGOperacni">C241</Item>
+        <Item Key="DTOperace">D+4 17:00:00</Item>
+        <Item Key="DTOperaceKonec">D+4 19:30:00</Item>
+        <Item Key="DateTimeofDocument">D+4 19:30:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="NeutrEl">pravá noha</Item>
+        <Item Key="OperaceDruh">septická</Item>
+        <Item Key="OperaceNazev">Relaparotomia, revisio anastomosis, lavage, drainage</Item>
+        <Item Key="OperaceTyp">akutní</Item>
+        <Item Key="OperacniNalez">Relaparotomie v CA. V subhepatiu zkalená sekrece s příměsí pankreatické šťávy, defekt pankreatojejunoanastomózy cca 6 mm. Resutura defektu, laváž dutiny břišní, cílená drenáž do okolí anastomózy.</Item>
+        <Item Key="PolohaPacienta">na zádech</Item>
+        <Item Key="ZaludecniSonda">Ano</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                       O P E R A Č N Í   P R O T O K O L
+
+Příjmení a jméno pacienta      : SYN-0311 [ID]
+   Operatér    : MUDr.
+1. asistent    : MUDr.
+
+Anesteziolog   : MUDr.
+
+Operační diagnóza : C241  st.p. PPPD D+0
+
+Název operace :
+Relaparotomia, revisio anastomosis, lavage, drainage
+
+Druh operace: septická
+Typ operace : akutní
+_________________________________________________________________________
+Operační nález:
+Relaparotomie v CA. V subhepatiu zkalená sekrece s příměsí pankreatické šťávy, defekt pankreatojejunoanastomózy cca 6 mm. Resutura defektu, laváž dutiny břišní, cílená drenáž do okolí anastomózy.
+</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+5 07:22:00" DateEnd="D+5 07:22:00">
+      <Metadata>
+        <Item Key="DG">C241</Item>
+        <Item Key="DateTimeofDocument">D+5 07:22:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+5
+Zákl. dg:C241  ZN - Vaterská ampula
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+Obezita
+St.p. strumektomii
+
+Epikríza:
+Subj. udává bolesti břicha. Obj.: febrilní, oběhově stabilní, dýchání sklípkové čisté, břicho mírně meteoristické, peristaltika přítomna, rána hojí se.
+BT 3414/2028, diuréza 1625 ml.
+Po relaparotomii a resutuře anastomózy ATB (Meronem 1 g á 8 h), PN, somatostatin. Z drénů 600 ml, CRP 303.
+Peristaltika obleněná, z NGS 250 ml, pokračují prokinetika a vertikalizace.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro karcinom Vaterské papily. Pobyt: JIP. Plán: nadále sledování, RHB.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+6 07:55:00" DateEnd="D+6 07:55:00">
+      <Metadata>
+        <Item Key="DG">C241</Item>
+        <Item Key="DateTimeofDocument">D+6 07:55:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+6
+Zákl. dg:C241  ZN - Vaterská ampula
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+Obezita
+St.p. strumektomii
+
+Epikríza:
+Subj. bez větších změn. Obj.: afebrilní, oběhově stabilní, dýchání bazálně oslabené, břicho měkké, citlivé v okolí rány, peristaltika přítomna, rána klidná.
+BT 2657/1116, diuréza 1590 ml.
+Po relaparotomii a resutuře anastomózy ATB (Meronem 1 g á 8 h), PN, somatostatin. Z drénů 80 ml, CRP 216.
+Peristaltika obleněná, z NGS 80 ml, pokračují prokinetika a vertikalizace.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro karcinom Vaterské papily. Pobyt: JIP. Plán: nadále sledování, RHB.</Content>
+    </Document>
+    <Document TypDokumentu="AMB.Zaznam" Reason="date in window" DateStart="D+6 13:10:00" DateEnd="D+6 13:59:00">
+      <Metadata>
+        <Item Key="DGH">C241</Item>
+        <Item Key="DGHText">ZN - Vaterská ampula</Item>
+        <Item Key="DateTimeofDocument">D+6 13:59:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Klinicko-farmaceutická péče
+Provedena kontrola farmakoterapie.
+Doporučuji zvážit vysazení PPI po propuštění.
+S pozdravem
+PharmDr.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+7 05:18:00" DateEnd="D+7 05:18:00">
+      <Metadata>
+        <Item Key="DG">C241</Item>
+        <Item Key="DateTimeofDocument">D+7 05:18:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+7
+Zákl. dg:C241  ZN - Vaterská ampula
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+Obezita
+St.p. strumektomii
+
+Epikríza:
+Subj. cítí se slabší. Obj.: subfebrilní, oběhově stabilní, dýchání čisté bilat., břicho měkké, klidné, peristaltika přítomna, rána klidná.
+BT 1908/1464, diuréza 2210 ml.
+Po relaparotomii a resutuře anastomózy ATB (Meronem 1 g á 8 h), PN, somatostatin. Z drénů 300 ml, CRP 230.
+Peristaltika obleněná, z NGS 450 ml, pokračují prokinetika a vertikalizace.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro karcinom Vaterské papily. Pobyt: JIP. Plán: nadále sledování, RHB.</Content>
+    </Document>
+    <Document TypDokumentu="LAB.Zadanka" Reason="date in window" DateStart="D+7T10:49:00" DateEnd="D+7T10:49:00">
+      <Metadata>
+        <Item Key="CisloZadanky">[ID]</Item>
+        <Item Key="DGH">C241</Item>
+        <Item Key="DTOdberu">D+4T09:08:00</Item>
+        <Item Key="DateTimeofDocument">D+7T10:49:00</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="LAB.Metoda" Reason="date in window" DateStart="D+7T10:49:00" DateEnd="D+7T10:49:00">
+      <Metadata>
+        <Item Key="CisloZadanky">[ID]</Item>
+        <Item Key="DateTimeofDocument">D+7T10:49:00</Item>
+        <Item Key="MetodaKod">[ID]</Item>
+        <Item Key="MimeType">text/plain; charset=UTF-8</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Odebráno: D+4-09:24
+Materiál: hemokultura
+Kultivace: po 5 dnech negativní
+--------------------------------------------------------------------------</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+8 07:16:00" DateEnd="D+8 07:16:00">
+      <Metadata>
+        <Item Key="DG">C241</Item>
+        <Item Key="DateTimeofDocument">D+8 07:16:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+8
+Zákl. dg:C241  ZN - Vaterská ampula
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+Obezita
+St.p. strumektomii
+
+Epikríza:
+Subj. bez větších změn. Obj.: febrilní, oběhově stabilní, dýchání sklípkové čisté, břicho měkké, citlivé v okolí rány, peristaltika přítomna, rána bez sekrece.
+BT 2160/904, diuréza 1887 ml.
+Po relaparotomii a resutuře anastomózy ATB (Meronem 1 g á 8 h), PN, somatostatin. Z drénů 300 ml, CRP 183.
+Peristaltika obnovena, odchod plynů i stolice, postupná perorální zátěž.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro karcinom Vaterské papily. Pobyt: JIP. Plán: terapie beze změn.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+9 05:23:00" DateEnd="D+9 05:23:00">
+      <Metadata>
+        <Item Key="DG">C241</Item>
+        <Item Key="DateTimeofDocument">D+9 05:23:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+9
+Zákl. dg:C241  ZN - Vaterská ampula
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+Obezita
+St.p. strumektomii
+
+Epikríza:
+Subj. cítí se slabší. Obj.: afebrilní, oběhově stabilní, dýchání sklípkové čisté, břicho měkké, citlivé v okolí rány, peristaltika přítomna, rána bez sekrece.
+BT 3004/1000, diuréza 2027 ml.
+Po relaparotomii a resutuře anastomózy ATB (Meronem 1 g á 8 h), PN, somatostatin. Z drénů 600 ml, CRP 136.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro karcinom Vaterské papily. Pobyt: JIP. Plán: mobilizace, RHB, postupná perorální zátěž.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+10 06:54:00" DateEnd="D+10 06:54:00">
+      <Metadata>
+        <Item Key="DG">C241</Item>
+        <Item Key="DateTimeofDocument">D+10 06:54:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+10
+Zákl. dg:C241  ZN - Vaterská ampula
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+Obezita
+St.p. strumektomii
+
+Epikríza:
+Subj. bez větších změn. Obj.: febrilní, oběhově stabilní, dýchání čisté bilat., břicho měkké, citlivé v okolí rány, peristaltika přítomna, rána hojí se.
+BT 2873/1246, diuréza 1797 ml.
+Po relaparotomii a resutuře anastomózy ATB (Meronem 1 g á 8 h), PN, somatostatin. Z drénů 250 ml, CRP 251.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro karcinom Vaterské papily. Pobyt: JIP. Plán: pokračovat v nastavené terapii.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+11 07:38:00" DateEnd="D+11 07:38:00">
+      <Metadata>
+        <Item Key="DG">C241</Item>
+        <Item Key="DateTimeofDocument">D+11 07:38:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+11
+Zákl. dg:C241  ZN - Vaterská ampula
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+Obezita
+St.p. strumektomii
+
+Epikríza:
+Subj. udává bolesti břicha. Obj.: subfebrilní, oběhově stabilní, dýchání sklípkové čisté, břicho měkké, citlivé v okolí rány, peristaltika přítomna, rána hojí se.
+BT 3591/2888, diuréza 2052 ml.
+Po relaparotomii a resutuře anastomózy ATB (Meronem 1 g á 8 h), PN, somatostatin. Z drénů 150 ml, CRP 321.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro karcinom Vaterské papily. Pobyt: JIP. Plán: nadále sledování, RHB.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+12 07:20:00" DateEnd="D+12 07:20:00">
+      <Metadata>
+        <Item Key="DG">C241</Item>
+        <Item Key="DateTimeofDocument">D+12 07:20:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+12
+Zákl. dg:C241  ZN - Vaterská ampula
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+Obezita
+St.p. strumektomii
+
+Epikríza:
+Subj. bez větších změn. Obj.: subfebrilní, oběhově stabilní, dýchání čisté bilat., břicho měkké, klidné, peristaltika přítomna, rána hojí se.
+BT 3472/1642, diuréza 1710 ml.
+Po relaparotomii a resutuře anastomózy ATB (Meronem 1 g á 8 h), PN, somatostatin. Z drénů 150 ml, CRP 307.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro karcinom Vaterské papily. Pobyt: JIP. Plán: mobilizace, RHB, postupná perorální zátěž.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+13 05:20:00" DateEnd="D+13 05:20:00">
+      <Metadata>
+        <Item Key="DG">C241</Item>
+        <Item Key="DateTimeofDocument">D+13 05:20:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+13
+Zákl. dg:C241  ZN - Vaterská ampula
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+Obezita
+St.p. strumektomii
+
+Epikríza:
+Subj. bez větších změn. Obj.: afebrilní, oběhově stabilní, dýchání čisté bilat., břicho měkké, citlivé v okolí rány, peristaltika přítomna, rána bez sekrece.
+BT 1801/1950, diuréza 1224 ml.
+Po relaparotomii a resutuře anastomózy ATB (Meronem 1 g á 8 h), PN, somatostatin. Z drénů 450 ml, CRP 168.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro karcinom Vaterské papily. Pobyt: JIP. Plán: terapie beze změn.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+14 05:16:00" DateEnd="D+14 05:16:00">
+      <Metadata>
+        <Item Key="DG">C241</Item>
+        <Item Key="DateTimeofDocument">D+14 05:16:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+14
+Zákl. dg:C241  ZN - Vaterská ampula
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+Obezita
+St.p. strumektomii
+
+Epikríza:
+Subj. cítí se slabší. Obj.: subfebrilní, oběhově stabilní, dýchání čisté bilat., břicho měkké, citlivé v okolí rány, peristaltika přítomna, rána bez sekrece.
+BT 2653/2429, diuréza 1691 ml.
+Po relaparotomii a resutuře anastomózy ATB (Meronem 1 g á 8 h), PN, somatostatin. Z drénů 80 ml, CRP 248.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro karcinom Vaterské papily. Pobyt: JIP. Plán: terapie beze změn.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+15 05:45:00" DateEnd="D+15 05:45:00">
+      <Metadata>
+        <Item Key="DG">C241</Item>
+        <Item Key="DateTimeofDocument">D+15 05:45:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+15
+Zákl. dg:C241  ZN - Vaterská ampula
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+Obezita
+St.p. strumektomii
+
+Epikríza:
+Subj. bez obtíží. Obj.: afebrilní, oběhově stabilní, dýchání čisté bilat., břicho mírně meteoristické, peristaltika přítomna, rána klidná.
+BT 2980/2650, diuréza 2277 ml.
+Lab.: CRP 11, leu 9,2, Hb 111, vnitřní prostředí kompenzované.
+Odpady z drénů klesají, CRP v poklesu, obnovena EV.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro karcinom Vaterské papily. Pobyt: standardní oddělení. Plán: pokračovat v nastavené terapii.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+16 07:53:00" DateEnd="D+16 07:53:00">
+      <Metadata>
+        <Item Key="DG">C241</Item>
+        <Item Key="DateTimeofDocument">D+16 07:53:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+16
+Zákl. dg:C241  ZN - Vaterská ampula
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+Obezita
+St.p. strumektomii
+
+Epikríza:
+Subj. bez obtíží. Obj.: afebrilní, oběhově stabilní, dýchání sklípkové čisté, břicho měkké, klidné, peristaltika přítomna, rána bez sekrece.
+BT 2567/2681, diuréza 913 ml.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro karcinom Vaterské papily. Pobyt: standardní oddělení. Plán: terapie beze změn.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+17 07:54:00" DateEnd="D+17 07:54:00">
+      <Metadata>
+        <Item Key="DG">C241</Item>
+        <Item Key="DateTimeofDocument">D+17 07:54:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+17
+Zákl. dg:C241  ZN - Vaterská ampula
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+Obezita
+St.p. strumektomii
+
+Epikríza:
+Subj. bez obtíží. Obj.: afebrilní, oběhově stabilní, dýchání sklípkové čisté, břicho měkké, klidné, peristaltika přítomna, rána hojí se.
+BT 3209/2576, diuréza 2289 ml.
+Lab.: CRP 40, leu 8,5, Hb 126, vnitřní prostředí kompenzované.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro karcinom Vaterské papily. Pobyt: standardní oddělení. Plán: terapie beze změn.</Content>
+    </Document>
+    <Document TypDokumentu="RIS.Zadanka" Reason="date in window" DateStart="D+17 12:19:00" DateEnd="D+17 12:19:00">
+      <Metadata>
+        <Item Key="CisloZadanky">[ID]</Item>
+        <Item Key="DateTimeofDocument">D+17 12:19:00</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="RIS.Vysetreni" Reason="date in window" DateStart="D+17 12:19:00" DateEnd="D+17 12:19:00">
+      <Metadata>
+        <Item Key="CisloZadanky">[ID]</Item>
+        <Item Key="DateTimeofDocument">D+17 12:19:00</Item>
+        <Item Key="KodVysetreni">Vygenerováno</Item>
+        <Item Key="NazevVysetreni">Vygenerováno</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="RIS.Nalez" Reason="date in window" DateStart="D+17 12:19:00" DateEnd="D+17 12:19:00">
+      <Metadata>
+        <Item Key="CisloNalezu">[ID]</Item>
+        <Item Key="CisloZadanky">[ID]</Item>
+        <Item Key="DateTimeofDocument">D+17 12:19:00</Item>
+        <Item Key="DatumNalezu">D+17 12:19:00</Item>
+        <Item Key="DatumVysetreni">D+17 12:19:00</Item>
+        <Item Key="LekarJmeno">MUDr.</Item>
+        <Item Key="MessageType">ORU^R01</Item>
+        <Item Key="MimeType">text/plain</Item>
+        <Item Key="ProvadejiciPracoviste">RDG-CT</Item>
+        <Item Key="StavVysledku">F</Item>
+        <Item Key="Text">CT břicha s k.l.~~Stav po resekci pankreatu, anastomózy bez známek úniku kontrastní látky, bez organizovaných kolekcí, drobné množství volné tekutiny pooperačně.~~Závěr: bez známek komplikace.</Item>
+        <Item Key="ZadajiciPracoviste">CHK-odd.</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>CT břicha s k.l.
+
+Stav po resekci pankreatu, anastomózy bez známek úniku kontrastní látky, bez organizovaných kolekcí, drobné množství volné tekutiny pooperačně.
+
+Závěr: bez známek komplikace.
+
+MUDr.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+18 05:52:00" DateEnd="D+18 05:52:00">
+      <Metadata>
+        <Item Key="DG">C241</Item>
+        <Item Key="DateTimeofDocument">D+18 05:52:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+18
+Zákl. dg:C241  ZN - Vaterská ampula
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+Obezita
+St.p. strumektomii
+
+Epikríza:
+Subj. cítí se dobře, bolesti mírné. Obj.: afebrilní, oběhově stabilní, dýchání bazálně oslabené, břicho mírně meteoristické, peristaltika přítomna, rána klidná.
+BT 2667/2807, diuréza 1839 ml.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro karcinom Vaterské papily. Pobyt: standardní oddělení. Plán: mobilizace, RHB, postupná perorální zátěž.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+19 07:04:00" DateEnd="D+19 07:04:00">
+      <Metadata>
+        <Item Key="DG">C241</Item>
+        <Item Key="DateTimeofDocument">D+19 07:04:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+19
+Zákl. dg:C241  ZN - Vaterská ampula
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+Obezita
+St.p. strumektomii
+
+Epikríza:
+Subj. cítí se dobře, bolesti mírné. Obj.: afebrilní, oběhově stabilní, dýchání bazálně oslabené, břicho měkké, citlivé v okolí rány, peristaltika přítomna, rána klidná.
+BT 3188/1099, diuréza 1611 ml.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro karcinom Vaterské papily. Pobyt: standardní oddělení. Plán: terapie beze změn.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+20 06:42:00" DateEnd="D+20 06:42:00">
+      <Metadata>
+        <Item Key="DG">C241</Item>
+        <Item Key="DateTimeofDocument">D+20 06:42:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+20
+Zákl. dg:C241  ZN - Vaterská ampula
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+Obezita
+St.p. strumektomii
+
+Epikríza:
+Subj. cítí se dobře, bolesti mírné. Obj.: afebrilní, oběhově stabilní, dýchání bazálně oslabené, břicho měkké, klidné, peristaltika přítomna, rána hojí se.
+BT 3337/1983, diuréza 2304 ml.
+Lab.: CRP 22, leu 7,2, Hb 125, vnitřní prostředí kompenzované.
+Amyláza v drénu 2,4 µkat/l, méně než trojnásobek sérové hodnoty - bez známek píštěle.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro karcinom Vaterské papily. Pobyt: standardní oddělení. Plán: pokračovat v nastavené terapii.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+21 06:29:00" DateEnd="D+21 06:29:00">
+      <Metadata>
+        <Item Key="DG">C241</Item>
+        <Item Key="DateTimeofDocument">D+21 06:29:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+21
+Zákl. dg:C241  ZN - Vaterská ampula
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+Obezita
+St.p. strumektomii
+
+Epikríza:
+Subj. cítí se dobře, bolesti mírné. Obj.: afebrilní, oběhově stabilní, dýchání sklípkové čisté, břicho měkké, klidné, peristaltika přítomna, rána klidná.
+BT 1840/1781, diuréza 2386 ml.
+Pacienta udává nauzeu, bez zvracení, bez nutnosti terapie.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro karcinom Vaterské papily. Pobyt: standardní oddělení. Plán: nadále sledování, RHB.</Content>
+    </Document>
+    <Document TypDokumentu="RCP.Hlavicka" Reason="date in window" DateStart="D+22 07:11:00" DateEnd="D+22 07:11:00">
+      <Metadata>
+        <Item Key="DG">C241</Item>
+        <Item Key="DateTimeofDocument">D+22 07:11:00</Item>
+        <Item Key="Typ">1</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="RCP.Lek" Reason="date in window" DateStart="D+22 07:11:00" DateEnd="D+22 07:11:00">
+      <Metadata>
+        <Item Key="ATC">N02BB02</Item>
+        <Item Key="DG">C241</Item>
+        <Item Key="DateTimeofDocument">D+22 07:11:00</Item>
+        <Item Key="Davkovani">dle potřeby max. 4x denně</Item>
+        <Item Key="LekKod">[ID]</Item>
+        <Item Key="LekNazev">NOVALGIN</Item>
+        <Item Key="PocetBaleni">1.000</Item>
+        <Item Key="Uhrada">C</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="same CisloPripadu" DateStart="D+22 11:14:00" DateEnd="D+22 12:00:00">
+      <Metadata>
+        <Item Key="DG">C241</Item>
+        <Item Key="DateTimeofDocument">D+22 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0311 ([žena, 74 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-4  do: D+22
+
+Operační výkon: ANO
+
+DG: C241 karcinom Vaterské papily
+                  Arteriální hypertenze
+                  Diabetes mellitus 2. typu na PAD
+                  Obezita
+
+PRŮBĚH HOSPITALIZACE:
+ Pacientka přijata plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Časné pooperační období na ORIM k monitoraci, bez komplikací, D+2 zpět na JIP. Pooperační průběh komplikován: D+3 prolongovaný paralytický ileus, konzervativně, prokinetika. D+4 insuficience pankreatické anastomózy, relaparotomie v CA, resutura a drenáž, ATB, PN. Následně stav stabilizován, rána se hojí, dieta tolerována, mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+37, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: diabetická
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: otec měl ca plic, matka zemřela na ca prsu v 85 letech
+OA: karcinom Vaterské papily po neoadjuvantní CHT (FOLFIRINOX)
+    Arteriální hypertenze
+    Diabetes mellitus 2. typu na PAD
+    Obezita
+Operace: st.p. strumektomii
+Úrazy: 0
+FA: Lozap 50 mg 1-0-0, Gliclazid 60 mg 1-0-0
+Abusus: nekouří, alkohol příležitostně
+PSA: SD, dříve úřednice, žije s manželem
+FF: nechutenství, úbytek hmotnosti 10 kg
+PL: MUDr.
+Alergie: jód - kopřivka
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(11) Výst.(59) Min.(8) Max.(305); Leu : Vst.(8,0) Výst.(6,5) Min.(6,2) Max.(26,1); HGB : Vst.(118) Výst.(103) Min.(101) Max.(147); Kreat : Vst.(71) Výst.(64) Min.(77) Max.(114); Bi-cel : Vst.(29) Výst.(10) Min.(10) Max.(53); AMS : Vst.(0,5) Výst.(0,4) Min.(0,4) Max.(3,4); Na : Vst.(140) Výst.(144) Min.(135) Max.(143); K : Vst.(4,1) Výst.(4,2) Min.(3,4) Max.(4,8); Urea : Vst.(4,0) Výst.(3,5) Min.(3,3) Max.(9,8); ALT : Vst.(1,2) Výst.(1,5) Min.(0,2) Max.(2,0); GGT : Vst.(10,6) Výst.(3,6) Min.(0,8) Max.(13,0); Albumin : Vst.(35,9) Výst.(34,6) Min.(27,5) Max.(40,0); PLT : Vst.(251) Výst.(323) Min.(145) Max.(512); INR : Vst.(1,0) Výst.(1,2) Min.(0,9) Max.(1,4); Glukóza : Vst.(6,1) Výst.(6,3) Min.(5,1) Max.(14,7)
+
+Dne: D+22 10:09
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+  </Operation>
+</PatientDocuments>
