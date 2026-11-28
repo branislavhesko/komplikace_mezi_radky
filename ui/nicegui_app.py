@@ -11,7 +11,7 @@ from threading import Lock
 from typing import TYPE_CHECKING, Literal
 from xml.etree.ElementTree import ParseError
 
-from nicegui import events, run, ui
+from nicegui import app, events, run, ui
 from pyarrow import ArrowException
 from pyarrow import parquet as pq
 
@@ -26,7 +26,7 @@ from data.patient_records import (
     parse_patient_xml,
     parse_relative_time,
 )
-from src.inference.xml_input import merge_document_text
+from src.inference.xml_input import _parse_day_and_time, merge_document_text
 
 if TYPE_CHECKING:
     from src.inference.inferencer import InferenceResult, Inferencer
@@ -380,6 +380,8 @@ class TimelinePoint:
     icon: ui.icon
     caption: ui.label
     tooltip: ui.tooltip
+    span_badge: ui.element
+    span_count: ui.label
 
 
 @cache
@@ -765,12 +767,16 @@ def render_patient(
         caption = document.date_start.partition(" ")[0].partition("T")[0] or "—"
         description = f"{document.doc_type} · {document.date_start or 'Datum neuvedeno'}"
 
+        span_count = len(entry.spans)
+        point.span_badge.set_visibility(bool(span_count))
+        point.span_count.set_text(str(span_count))
+        if span_count:
+            description += f" · Zvýrazněné pasáže: {span_count}"
+
         if is_operation:
             icon_colors = "border-2 border-cyan-300 bg-cyan-500/30 text-cyan-100 ring-2 ring-cyan-300/40"
-        elif entry.spans:
-            caption += " · Zvýr."
-            description += " · Obsahuje zvýrazněné pasáže"
-            icon_colors = "border border-amber-300/45 bg-[#314056] text-[#ebf1f9]"
+        elif span_count:
+            icon_colors = "border-2 border-amber-300 bg-amber-400/20 text-amber-200 ring-2 ring-amber-300/40"
         elif not document.content.strip():
             caption += " · Bez textu"
             description += " · Bez textového obsahu"
@@ -803,11 +809,17 @@ def render_patient(
                             "pointer-events-none absolute bottom-full left-1/2 mb-0.5 -translate-x-1/2"
                         ).style(IMPROVEMENT_MARKERS[entry.predicted_improvement]).props('aria-hidden="true"')
                     symbol = ui.icon(icon, size="24px" if is_operation else "18px")
+                    with ui.element("span").classes(
+                        "pointer-events-none absolute -right-3 top-0 inline-flex h-4 min-w-4 items-center gap-0.5 "
+                        "rounded-full bg-amber-400 px-1 text-[10px] font-bold leading-none text-[#243042] shadow"
+                    ).props('aria-hidden="true"') as span_badge:
+                        ui.icon("border_color", size="10px")
+                        span_count = ui.label()
                 ui.label(title).classes(f"w-full truncate px-1 text-center {title_classes}")
                 caption = ui.label().classes("whitespace-nowrap text-[11px] leading-4 text-[#b3c3d9]")
             tooltip = ui.tooltip().props("delay=350")
         point.props["aria-pressed"] = "false"
-        timeline_point = TimelinePoint(point, symbol, caption, tooltip)
+        timeline_point = TimelinePoint(point, symbol, caption, tooltip, span_badge, span_count)
         point.on_click(lambda: open_document(entry, timeline_point))
         update_timeline_point(entry, timeline_point)
         points.append(timeline_point)
@@ -1115,6 +1127,15 @@ def home() -> None:
             if entry is not latest_report:
                 entry.predicted_improvement = report_result.predicted_improvement
 
+        # Reports from the last hospital day show the whole-case (final) prediction.
+        last_day = _parse_day_and_time(latest_report.record.date_start)[0]
+        case_score = DINDO_MODEL_CLASSES.index(result.predicted_class) if result.predicted_class is not None else None
+        for entry in non_empty:
+            same_day = last_day != "unknown" and _parse_day_and_time(entry.record.date_start)[0] == last_day
+            if entry is latest_report or same_day:
+                entry.class_probs = dict(result.class_probs)
+                entry.score = case_score
+
     async def open_patient_batch(
         case_id: str,
         records: list[DocumentRecord],
@@ -1412,6 +1433,21 @@ def home() -> None:
 
     render_case_rows()
     update_chrome()
+
+
+async def preload_model() -> None:
+    """Load the checkpoint when the server starts so the first case opens without the model-load delay."""
+    if not CHECKPOINT.is_file():
+        LOGGER.warning("Checkpoint %s not found; skipping model preload", CHECKPOINT)
+        return
+    try:
+        await run.io_bound(get_model)
+        LOGGER.info("Model loaded from %s", CHECKPOINT)
+    except Exception:
+        LOGGER.exception("Model preload failed; it will be retried when a case is opened")
+
+
+app.on_startup(preload_model)
 
 
 if __name__ in {"__main__", "__mp_main__"}:
