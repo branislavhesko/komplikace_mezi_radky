@@ -1,0 +1,6883 @@
+{
+ "rubric": "Change of clinical state vs the previous documented post-op day. better: explicit progress (complication resolving, drain/NGS removed, ATB stopped without infection, off ICU support, discharge, follow-up healed). worse: new or worsening problem (new complication, new fever, rising inflammatory markers or drain/NGS output during a complication, intervention, death). no improvement: stable/plateau or only routine notes. Lab fluctuations alone are not a change. D+0 is no improvement.",
+ "patients": {
+  "SYN-0001": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "ATB prophylaxis stopped, no infection, drain amylase negative"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "vomiting, NGS reinserted 300 ml stagnation"
+   },
+   "D+6": {
+    "old": "worse",
+    "new": "better",
+    "reason": "nausea receding, NGS output falling"
+   },
+   "D+7": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "febrile, feels weaker"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "afebrile, NGS removed, tolerates liquid diet"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+21": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: wound healed, no complaints"
+   }
+  },
+  "SYN-0002": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "oliguria, creatinine 281, ICU, CVVHDF started"
+   },
+   "D+7": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "creatinine 472, subfebrile, weaker"
+   },
+   "D+8": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "febrile, still on CVVHDF"
+   },
+   "D+9": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "creatinine rising to 506"
+   },
+   "D+13": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+15": {
+    "old": "worse",
+    "new": "better",
+    "reason": "creatinine falling to 310, stable"
+   },
+   "D+16": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "diuresis restored, CVVHDF stopped, back to surgical ward"
+   },
+   "D+17": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+18": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+19": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+20": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+21": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+22": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   }
+  },
+  "SYN-0010": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "AF with RVR 140/min, hypotension 78/40"
+   },
+   "D+3": {
+    "old": "worse",
+    "new": "better",
+    "reason": "sinus rhythm restored"
+   },
+   "D+4": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "febrile, abdominal pain"
+   },
+   "D+6": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "anastomotic leak on CT, relaparotomy"
+   },
+   "D+7": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "CRP 305, drain output 450 ml, subfebrile"
+   },
+   "D+9": {
+    "old": "worse",
+    "new": "better",
+    "reason": "CRP 134, afebrile"
+   },
+   "D+10": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "CRP back to 277, subfebrile, weaker"
+   },
+   "D+11": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "febrile, drain output 600 ml"
+   },
+   "D+12": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+14": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "febrile again, abdominal pain"
+   },
+   "D+15": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+16": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+17": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "afebrile, CRP and drain output falling, enteral nutrition restarted"
+   },
+   "D+18": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+19": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+20": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+21": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+22": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   }
+  },
+  "SYN-0012": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "ATB prophylaxis stopped, no infection"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+23": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: feels well, wound healing"
+   }
+  },
+  "SYN-0017": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+24": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: wound healed, no complaints"
+   }
+  },
+  "SYN-0028": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "vomiting, NGS reinserted 600 ml, subfebrile, abdominal pain"
+   },
+   "D+3": {
+    "old": "worse",
+    "new": "better",
+    "reason": "nausea receding, NGS output falling"
+   },
+   "D+4": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "worse",
+    "new": "better",
+    "reason": "afebrile, NGS output down to 80 ml"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "NGS removed, tolerates liquid diet"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "ATB prophylaxis stopped, no infection"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+14": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+15": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+30": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: wound healed, feels well"
+   }
+  },
+  "SYN-0039": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "ATB prophylaxis stopped, no infection"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+22": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: no complaints, wound healing"
+   }
+  },
+  "SYN-0044": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "ATB prophylaxis stopped, no infection"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+14": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+28": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: wound healed, appetite improving"
+   }
+  },
+  "SYN-0052": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "off ICU monitoring, circulation stable"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+26": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: feels well, wound healing"
+   }
+  },
+  "SYN-0055": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "anaemia Hb 81, 2 units transfused"
+   },
+   "D+3": {
+    "old": "worse",
+    "new": "better",
+    "reason": "Hb stable after transfusion, no bleeding"
+   },
+   "D+4": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "febrile, biochemical leak (drain amylase 15)"
+   },
+   "D+6": {
+    "old": "worse",
+    "new": "better",
+    "reason": "drain amylase falling"
+   },
+   "D+7": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "drain amylase negative, drain removed"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+30": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: no complaints, wound healing"
+   }
+  },
+  "SYN-0057": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "ATB prophylaxis stopped, no infection"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+28": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: no complaints, wound healing"
+   }
+  },
+  "SYN-0069": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "vomiting, NGS reinserted 450 ml"
+   },
+   "D+5": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "febrile, NGS output rising to 600 ml"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "NGS removed, tolerates liquids, CRP 15"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "massive haemorrhage, haemorrhagic shock, embolisation, relaparotomy, ICU"
+   },
+   "D+11": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "ventilated, noradrenaline, CVVHDF for AKI"
+   },
+   "D+12": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+15": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+16": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+17": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+20": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "febrile again, still ventilated on noradrenaline and CVVHDF"
+   },
+   "D+21": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "off vasopressors, extubated, back to surgical ward"
+   },
+   "D+22": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+23": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+24": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+25": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+26": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+27": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+28": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+29": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+30": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+31": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+32": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "ATB stopped, no infection"
+   },
+   "D+33": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   }
+  },
+  "SYN-0074": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "ATB prophylaxis stopped, no infection"
+   },
+   "D+13": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+14": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+28": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: feels well, wound healed"
+   }
+  },
+  "SYN-0077": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+26": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: feels well, wound healing"
+   }
+  },
+  "SYN-0079": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+28": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: wound healed, appetite improving"
+   }
+  },
+  "SYN-0092": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "pancreatic fistula: cloudy drain fluid, amylase 42, subfebrile, therapeutic somatostatin and ATB"
+   },
+   "D+5": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "drain output up to 600 ml"
+   },
+   "D+7": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "wound seroma, sutures opened"
+   },
+   "D+8": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "CRP up to 302"
+   },
+   "D+10": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "febrile, drain output rising to 250 ml"
+   },
+   "D+11": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "drain output under 30 ml, somatostatin stopped, drain being withdrawn"
+   },
+   "D+14": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+15": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+16": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+17": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+18": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+19": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+30": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: wound healing, appetite improving"
+   }
+  },
+  "SYN-0093": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "biochemical leak (drain amylase 28)"
+   },
+   "D+5": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "worse",
+    "new": "better",
+    "reason": "drain output and amylase falling"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "drain amylase negative, drain removed"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+14": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+29": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: feels well, wound healed"
+   }
+  },
+  "SYN-0095": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "biochemical leak (drain amylase 20)"
+   },
+   "D+5": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "febrile, drain output up to 450 ml"
+   },
+   "D+7": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "drain amylase negative, drain removed"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+23": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: wound healed, appetite improving"
+   }
+  },
+  "SYN-0100": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "biochemical leak (drain amylase 23), febrile"
+   },
+   "D+5": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "worse",
+    "new": "better",
+    "reason": "drain output falling, amylase falling"
+   },
+   "D+7": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "drain output up to 450 ml"
+   },
+   "D+9": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "drain output up to 600 ml, subfebrile"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "drain amylase negative, drain removed"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+14": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+15": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+16": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+17": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+27": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: feels well, wound healed"
+   }
+  },
+  "SYN-0103": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+25": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: feels well, wound healed"
+   }
+  },
+  "SYN-0106": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "C. difficile colitis, CRP 239, wound seroma opened"
+   },
+   "D+7": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "stool formed, isolation ended"
+   },
+   "D+14": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+15": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+16": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+26": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: wound healed, appetite improving"
+   }
+  },
+  "SYN-0110": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "sentinel bleeding, Hb 80, GDA pseudoaneurysm, coil embolisation, febrile"
+   },
+   "D+12": {
+    "old": "worse",
+    "new": "better",
+    "reason": "no further bleeding after embolisation, Hb stable"
+   },
+   "D+13": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "febrile again"
+   },
+   "D+14": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+15": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "febrile again"
+   },
+   "D+16": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+17": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "stable, drains without blood, monitoring ended"
+   },
+   "D+18": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+19": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+20": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+21": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+22": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+23": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   }
+  },
+  "SYN-0115": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+28": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: feels well, wound healed"
+   }
+  },
+  "SYN-0134": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+14": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+24": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: no complaints, wound healed"
+   }
+  },
+  "SYN-0135": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "ATB prophylaxis stopped, no infection"
+   },
+   "D+2": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "hypokalaemia 2.8 and hypomagnesaemia, febrile, abdominal pain"
+   },
+   "D+3": {
+    "old": "worse",
+    "new": "better",
+    "reason": "electrolytes improving (K 3.0)"
+   },
+   "D+4": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "electrolytes normal, supplementation stopped"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "ATB prophylaxis stopped, no infection"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+26": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: feels well, wound healing"
+   }
+  },
+  "SYN-0137": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "septic shock, anastomotic leak, ICU, relaparotomy"
+   },
+   "D+5": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "MODS progression: ventilation, high-dose noradrenaline, CVVHDF, DIC"
+   },
+   "D+6": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "MODS progression, febrile"
+   },
+   "D+7": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "MODS progression, critical"
+   },
+   "D+10": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "MODS progression, critical"
+   },
+   "D+11": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "MODS progression, critical"
+   },
+   "D+12": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "MODS progression, critical"
+   },
+   "D+13": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "death (exitus letalis, septic shock with MODS)"
+   }
+  },
+  "SYN-0139": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+28": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: feels well, wound healing"
+   }
+  },
+  "SYN-0141": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "ATB prophylaxis stopped, no infection"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+26": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: wound healed, appetite improving"
+   }
+  },
+  "SYN-0150": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "biliary leak from HJA, PTD inserted; AF with RVR and hypotension"
+   },
+   "D+6": {
+    "old": "worse",
+    "new": "better",
+    "reason": "sinus rhythm restored, bile output falling"
+   },
+   "D+7": {
+    "old": "worse",
+    "new": "better",
+    "reason": "CRP falling to 158, haemodynamically stable"
+   },
+   "D+8": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "febrile, CRP up to 261"
+   },
+   "D+9": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "febrile, CRP up to 260"
+   },
+   "D+12": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "CRP up to 312"
+   },
+   "D+14": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+15": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+16": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+17": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "febrile, CRP up to 231"
+   },
+   "D+18": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "leak healed on cholangiography, PTD closed, CRP 61"
+   },
+   "D+19": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+20": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+21": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+22": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+23": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+24": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   }
+  },
+  "SYN-0153": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+27": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: wound healing, appetite improving"
+   }
+  },
+  "SYN-0164": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "postoperative ileus: no peristalsis, no flatus"
+   },
+   "D+6": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "gastroparesis: NGS 300 ml stagnant, oral intake not tolerated, full PN"
+   },
+   "D+7": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "NGS output up to 600 ml"
+   },
+   "D+8": {
+    "old": "worse",
+    "new": "better",
+    "reason": "peristalsis restored, flatus and stool, oral intake started"
+   },
+   "D+9": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "febrile, NGS output up to 450 ml"
+   },
+   "D+11": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "gastric emptying restored, NGS removed, PN stopped, tolerates soft diet"
+   },
+   "D+13": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+14": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+15": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+16": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+17": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+18": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+19": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+20": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   }
+  },
+  "SYN-0172": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+26": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: feels well, wound healed"
+   }
+  },
+  "SYN-0177": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "ATB prophylaxis stopped, no infection"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+27": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: wound healed, appetite improving"
+   }
+  },
+  "SYN-0190": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+22": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: wound healed, appetite improving"
+   }
+  },
+  "SYN-0192": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "off monitoring"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "ATB prophylaxis stopped, no infection"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+14": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+15": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+16": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   }
+  },
+  "SYN-0198": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   }
+  },
+  "SYN-0199": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "ATB prophylaxis stopped, no infection"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+25": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: no complaints, wound healed"
+   }
+  },
+  "SYN-0207": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "gastroparesis: NGS 450 ml stagnant, full PN"
+   },
+   "D+7": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "fever 38.7, CRP 292, abscess on CT"
+   },
+   "D+8": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "febrile"
+   },
+   "D+10": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+14": {
+    "old": "worse",
+    "new": "better",
+    "reason": "gastric emptying restored, NGS removed, PN stopped"
+   },
+   "D+15": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+16": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "febrile, abdominal pain"
+   },
+   "D+17": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+18": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "febrile again"
+   },
+   "D+19": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "CT without residual collection, drain removed, afebrile"
+   },
+   "D+20": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+21": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+22": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+23": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+24": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+25": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   }
+  },
+  "SYN-0218": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+22": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: feels well, wound healing"
+   }
+  },
+  "SYN-0227": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "fever 38.2, abdominal pain, blood cultures taken"
+   },
+   "D+6": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "afebrile, blood cultures negative, CRP 45"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+24": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: feels well, wound healed"
+   }
+  },
+  "SYN-0228": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "fever 38.9, CRP 218, leu 21.1, subhepatic abscess"
+   },
+   "D+7": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "febrile"
+   },
+   "D+12": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+14": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "febrile"
+   },
+   "D+15": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+16": {
+    "old": "worse",
+    "new": "better",
+    "reason": "CT: no organised collection"
+   },
+   "D+17": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "drain removed, afebrile, CRP 27"
+   },
+   "D+18": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+19": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+20": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+21": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+22": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+23": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+24": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+25": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   }
+  },
+  "SYN-0234": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "anastomotic leak: fever 38.5, peritonism, relaparotomy"
+   },
+   "D+9": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "CRP 321, drain output up to 450 ml"
+   },
+   "D+13": {
+    "old": "worse",
+    "new": "better",
+    "reason": "CRP falling to 148"
+   },
+   "D+14": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+15": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+16": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "CRP up to 249, subfebrile"
+   },
+   "D+17": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+18": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "drain output and CRP falling, enteral nutrition restarted"
+   },
+   "D+19": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+20": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+21": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+22": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+23": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+24": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+25": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+26": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   }
+  },
+  "SYN-0236": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "ATB prophylaxis stopped, no infection"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+22": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: feels well, wound healed"
+   }
+  },
+  "SYN-0239": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+28": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: wound healing, appetite improving"
+   }
+  },
+  "SYN-0242": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+21": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: wound healed, appetite improving"
+   }
+  },
+  "SYN-0246": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "ATB prophylaxis stopped, no infection"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+14": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+25": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: no complaints, wound healing"
+   }
+  },
+  "SYN-0252": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "urinary tract infection: dysuria, fever 38.3, leukocyturia, nitrites"
+   },
+   "D+5": {
+    "old": "worse",
+    "new": "better",
+    "reason": "sensitive E. coli, ATB continued, symptoms receding"
+   },
+   "D+6": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "no dysuria, ATB course completed"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+27": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: no complaints, wound healed"
+   }
+  },
+  "SYN-0256": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+14": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+26": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: no complaints, wound healed"
+   }
+  },
+  "SYN-0260": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+14": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   }
+  },
+  "SYN-0263": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+30": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: wound healing, appetite improving"
+   }
+  },
+  "SYN-0264": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "vomiting, NGS reinserted"
+   },
+   "D+3": {
+    "old": "worse",
+    "new": "better",
+    "reason": "nausea receding, NGS output falling"
+   },
+   "D+4": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "febrile"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "NGS removed, tolerates liquids"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+14": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+30": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: feels well, wound healing"
+   }
+  },
+  "SYN-0265": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   }
+  },
+  "SYN-0268": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "biochemical leak (drain amylase 60)"
+   },
+   "D+6": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "worse",
+    "new": "better",
+    "reason": "drain output falling to 80 ml, amylase falling"
+   },
+   "D+8": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "drain amylase negative, drain removed"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+14": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+15": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+27": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: no complaints, wound healed"
+   }
+  },
+  "SYN-0277": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+29": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: wound healing, appetite improving"
+   }
+  },
+  "SYN-0279": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+27": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: no complaints, wound healed"
+   }
+  },
+  "SYN-0280": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+26": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: feels well, wound healed"
+   }
+  },
+  "SYN-0286": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "haemorrhage from GDA stump: hypotension, tachycardia, 3 units, relaparotomy"
+   },
+   "D+4": {
+    "old": "worse",
+    "new": "better",
+    "reason": "stable after haemostasis, no further blood loss"
+   },
+   "D+5": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "worse",
+    "new": "better",
+    "reason": "ATB prophylaxis stopped, no infection"
+   },
+   "D+8": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "circulation stable, drains serous, Hb 111"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+14": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+15": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+16": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   }
+  },
+  "SYN-0287": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+24": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: wound healed, appetite improving"
+   }
+  },
+  "SYN-0288": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+27": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: feels well, wound healed"
+   }
+  },
+  "SYN-0294": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "vomiting, NGS reinserted 450 ml, febrile"
+   },
+   "D+3": {
+    "old": "worse",
+    "new": "better",
+    "reason": "nausea receding"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "NGS removed, tolerates liquids"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "ATB prophylaxis stopped, no infection"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+26": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: no complaints, wound healed"
+   }
+  },
+  "SYN-0299": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "ATB prophylaxis stopped, no infection"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+29": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: feels well, wound healed"
+   }
+  },
+  "SYN-0301": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+26": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: feels well, wound healed"
+   }
+  },
+  "SYN-0302": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "delayed gastric emptying: vomiting, NGS 600 ml, PN started, febrile"
+   },
+   "D+7": {
+    "old": "worse",
+    "new": "better",
+    "reason": "ATB prophylaxis stopped, no infection"
+   },
+   "D+8": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "febrile"
+   },
+   "D+9": {
+    "old": "worse",
+    "new": "better",
+    "reason": "NGS output falling to 450 ml"
+   },
+   "D+10": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "NGS output back up to 450 ml, subfebrile"
+   },
+   "D+14": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+15": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "gastric emptying restored, NGS removed, PN stopped, tolerates soft diet"
+   },
+   "D+16": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+17": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+18": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+19": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   }
+  },
+  "SYN-0305": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "wound infection: purulent discharge, sutures opened, ATB started"
+   },
+   "D+6": {
+    "old": "worse",
+    "new": "better",
+    "reason": "wound base cleaning, targeted ATB for S. aureus"
+   },
+   "D+7": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "febrile"
+   },
+   "D+8": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "febrile"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "wound granulating, ATB stopped"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+14": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+24": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: wound healing, appetite improving"
+   }
+  },
+  "SYN-0309": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "ATB prophylaxis stopped, no infection"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+26": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: feels well, wound healed"
+   }
+  },
+  "SYN-0314": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+23": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: no complaints, wound healed"
+   }
+  },
+  "SYN-0326": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "anastomotic leak: fever 38.4, peritonism, relaparotomy"
+   },
+   "D+9": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "febrile, CRP 255, drain output 600 ml"
+   },
+   "D+12": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "CRP up to 307"
+   },
+   "D+13": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+14": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+15": {
+    "old": "worse",
+    "new": "better",
+    "reason": "CRP falling to 189"
+   },
+   "D+16": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "drain output and CRP falling, enteral nutrition restarted"
+   },
+   "D+17": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+18": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+19": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+20": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+21": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+22": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+23": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+24": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   }
+  },
+  "SYN-0329": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+14": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+26": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: wound healing, appetite improving"
+   }
+  },
+  "SYN-0334": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "ATB prophylaxis stopped, no infection"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "fever 38.9, blood cultures taken"
+   },
+   "D+5": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "afebrile, blood cultures negative, CRP 57"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+29": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: feels well, wound healed"
+   }
+  },
+  "SYN-0341": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+25": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: feels well, wound healed"
+   }
+  },
+  "SYN-0350": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+24": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: feels well, wound healed"
+   }
+  },
+  "SYN-0363": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+26": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: wound healing, appetite improving"
+   }
+  },
+  "SYN-0369": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+25": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: wound healed, appetite improving"
+   }
+  },
+  "SYN-0375": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "AKI: oliguria, creatinine 469, ICU, CVVHDF started"
+   },
+   "D+4": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "worse",
+    "new": "better",
+    "reason": "creatinine falling to 343"
+   },
+   "D+11": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "creatinine up to 473, febrile"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "diuresis restored, CVVHDF stopped, back to surgical ward"
+   },
+   "D+13": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+14": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+15": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+16": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+17": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+18": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+19": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   }
+  },
+  "SYN-0376": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+21": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: feels well, wound healed"
+   }
+  },
+  "SYN-0390": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+23": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: no complaints, wound healing"
+   }
+  },
+  "SYN-0391": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "off monitoring"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "fever 38.1, CRP 171, subhepatic abscess"
+   },
+   "D+8": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "febrile"
+   },
+   "D+9": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "febrile again"
+   },
+   "D+11": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+14": {
+    "old": "worse",
+    "new": "better",
+    "reason": "CT: no organised collection"
+   },
+   "D+15": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "drain removed, afebrile"
+   },
+   "D+16": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+17": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+18": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+19": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+20": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+21": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   }
+  },
+  "SYN-0401": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "ATB prophylaxis stopped, no infection"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+28": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: feels well, wound healing"
+   }
+  },
+  "SYN-0402": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "gastroparesis (NGS 450 ml, full PN) and biochemical leak (drain amylase 51)"
+   },
+   "D+5": {
+    "old": "worse",
+    "new": "better",
+    "reason": "NGS output falling, drain amylase falling"
+   },
+   "D+6": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "NGS and drain output up to 450 ml"
+   },
+   "D+7": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "worse",
+    "new": "better",
+    "reason": "drain amylase negative, drain removed"
+   },
+   "D+9": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "NGS output up to 600 ml"
+   },
+   "D+11": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "NGS output up to 600 ml"
+   },
+   "D+13": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "gastric emptying restored, NGS removed, tolerates soft diet"
+   },
+   "D+14": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+15": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+16": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   }
+  },
+  "SYN-0406": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+25": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: no complaints, wound healing"
+   }
+  },
+  "SYN-0409": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "postoperative ileus: no peristalsis, no flatus"
+   },
+   "D+6": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "febrile"
+   },
+   "D+7": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "peristalsis restored, flatus and stool, oral intake started"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+14": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+29": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: feels well, wound healing"
+   }
+  },
+  "SYN-0410": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "pneumonia with respiratory failure: intubation, ICU, ATB escalation"
+   },
+   "D+6": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "worse",
+    "new": "better",
+    "reason": "FiO2 lowered to 0.4"
+   },
+   "D+12": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "FiO2 up to 0.6"
+   },
+   "D+14": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+15": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "extubated, spontaneous breathing, back to surgical ICU"
+   },
+   "D+16": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+17": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+18": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+19": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+20": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+21": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+22": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+23": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+24": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   }
+  },
+  "SYN-0411": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+20": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: no complaints, wound healed"
+   }
+  },
+  "SYN-0428": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "ATB prophylaxis stopped, no infection"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+14": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+25": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: feels well, wound healing"
+   }
+  },
+  "SYN-0430": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "urinary tract infection: dysuria, fever 39.3, blood cultures taken"
+   },
+   "D+5": {
+    "old": "worse",
+    "new": "better",
+    "reason": "sensitive E. coli, ATB continued, symptoms receding"
+   },
+   "D+6": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "worse",
+    "new": "better",
+    "reason": "afebrile, blood cultures negative"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "no dysuria, ATB course completed"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+29": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: wound healed, appetite improving"
+   }
+  },
+  "SYN-0432": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+28": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: wound healing, appetite improving"
+   }
+  },
+  "SYN-0433": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "biochemical leak (drain amylase 10)"
+   },
+   "D+5": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "febrile, drain output 300 ml"
+   },
+   "D+6": {
+    "old": "worse",
+    "new": "better",
+    "reason": "drain output falling to 150 ml, amylase falling"
+   },
+   "D+7": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "drain output up to 450 ml"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "drain amylase negative, drain removed"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+23": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: feels well, wound healing"
+   }
+  },
+  "SYN-0435": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "biochemical leak (drain amylase 5), abdominal pain"
+   },
+   "D+6": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "drain output up to 600 ml"
+   },
+   "D+7": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "worse",
+    "new": "better",
+    "reason": "drain output falling to 150 ml"
+   },
+   "D+9": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "drain amylase negative, drain removed"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+14": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+30": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: feels well, wound healed"
+   }
+  },
+  "SYN-0437": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+23": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: no complaints, wound healed"
+   }
+  },
+  "SYN-0440": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "ATB prophylaxis stopped, no infection"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "ATB prophylaxis stopped, no infection"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+27": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: no complaints, wound healed"
+   }
+  },
+  "SYN-0448": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "septic shock from anastomotic leak: noradrenaline, ICU, relaparotomy"
+   },
+   "D+7": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "ventilated, noradrenaline 0.6, CVVHDF for anuria"
+   },
+   "D+9": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "noradrenaline up to 0.4, febrile"
+   },
+   "D+11": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "noradrenaline up to 0.5, CRP 298"
+   },
+   "D+12": {
+    "old": "worse",
+    "new": "better",
+    "reason": "CRP falling to 144"
+   },
+   "D+13": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "CRP back up to 269"
+   },
+   "D+14": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+16": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+24": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+25": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "noradrenaline up to 0.6"
+   },
+   "D+26": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "vasopressors stopped, extubated, CVVHDF stopped, back to surgical ICU"
+   },
+   "D+27": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+28": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+29": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+30": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+31": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+32": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+33": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+34": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+35": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+36": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+37": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   }
+  },
+  "SYN-0456": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+23": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: no complaints, wound healed"
+   }
+  },
+  "SYN-0466": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "right pleural effusion: dyspnoea, SpO2 84 %, chest drain inserted"
+   },
+   "D+9": {
+    "old": "worse",
+    "new": "better",
+    "reason": "chest drain output falling, breathing improving"
+   },
+   "D+10": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+14": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+15": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "chest drain removed, no residual effusion on X-ray"
+   },
+   "D+16": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+17": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+18": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   }
+  },
+  "SYN-0470": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "fever 39.4, blood cultures taken"
+   },
+   "D+4": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "afebrile, blood cultures negative"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+12": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+23": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: feels well, wound healed"
+   }
+  },
+  "SYN-0473": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+21": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: no complaints, wound healed"
+   }
+  },
+  "SYN-0475": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "pneumonia: fever 38.8, infiltrate on X-ray, CRP 325, ATB started"
+   },
+   "D+6": {
+    "old": "worse",
+    "new": "better",
+    "reason": "afebrile on ATB, cough receding, CRP 127"
+   },
+   "D+7": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "CRP up to 203, febrile"
+   },
+   "D+8": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "CRP up to 276"
+   },
+   "D+9": {
+    "old": "worse",
+    "new": "better",
+    "reason": "CRP falling to 141"
+   },
+   "D+10": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "CRP up to 237"
+   },
+   "D+11": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "CRP 312, SpO2 down to 87 %"
+   },
+   "D+12": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "clinically improved, oral ATB, off oxygen"
+   },
+   "D+14": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+15": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+16": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+17": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   }
+  },
+  "SYN-0479": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "pancreatic fistula: cloudy drain fluid 450 ml, CRP 240, therapeutic somatostatin and ATB"
+   },
+   "D+5": {
+    "old": "worse",
+    "new": "better",
+    "reason": "fistula output falling to 300 ml, afebrile, CT without collection"
+   },
+   "D+6": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "fistula output up to 450 ml, febrile"
+   },
+   "D+7": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "drain output up to 600 ml"
+   },
+   "D+9": {
+    "old": "worse",
+    "new": "better",
+    "reason": "drain output falling to 150 ml, CRP falling"
+   },
+   "D+10": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+11": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "CRP up to 291"
+   },
+   "D+12": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "fistula output up to 450 ml"
+   },
+   "D+13": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+14": {
+    "old": "worse",
+    "new": "better",
+    "reason": "fistula output down to 80 ml"
+   },
+   "D+15": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "drain output under 30 ml, somatostatin stopped, drain being withdrawn"
+   },
+   "D+16": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+17": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+18": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+19": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+20": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+21": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+22": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   }
+  },
+  "SYN-0482": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+9": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+26": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: no complaints, wound healed"
+   }
+  },
+  "SYN-0489": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "haemorrhage: hypotension, tachycardia, fresh blood in drains, Hb 72, urgent revision"
+   },
+   "D+8": {
+    "old": "worse",
+    "new": "better",
+    "reason": "stable after haemostasis, no further blood loss"
+   },
+   "D+9": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+10": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "Hb falling to 72"
+   },
+   "D+11": {
+    "old": "worse",
+    "new": "worse",
+    "reason": "febrile"
+   },
+   "D+12": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+13": {
+    "old": "worse",
+    "new": "no improvement"
+   },
+   "D+14": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "circulation stable, drains serous, Hb 113"
+   },
+   "D+15": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+16": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+17": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+18": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   }
+  },
+  "SYN-0499": {
+   "D+0": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+1": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+2": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+3": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+4": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+5": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+6": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+7": {
+    "old": "no improvement",
+    "new": "no improvement"
+   },
+   "D+8": {
+    "old": "no improvement",
+    "new": "better",
+    "reason": "discharge"
+   },
+   "D+25": {
+    "old": "better",
+    "new": "better",
+    "reason": "follow-up: no complaints, wound healed"
+   }
+  }
+ }
+}

@@ -27,7 +27,9 @@ class RemoteInferencer:
         self.base_url = base_url.rstrip("/")
         self.timeout = timeout
 
-    def _request(self, method: str, path: str, payload: dict[str, Any] | None = None) -> Any:
+    def _request(
+        self, method: str, path: str, payload: dict[str, Any] | None = None, *, timeout: float | None = None
+    ) -> Any:
         data = json.dumps(payload, ensure_ascii=False).encode("utf-8") if payload is not None else None
         req = request.Request(
             f"{self.base_url}{path}",
@@ -36,16 +38,24 @@ class RemoteInferencer:
             headers={"Content-Type": "application/json", "Accept": "application/json"},
         )
         try:
-            with request.urlopen(req, timeout=self.timeout) as response:
+            with request.urlopen(req, timeout=self.timeout if timeout is None else timeout) as response:
                 return json.loads(response.read().decode("utf-8"))
         except error.HTTPError as exc:
             detail = exc.read().decode("utf-8", errors="replace")
             raise RemoteInferenceError(f"{method} {path} failed with HTTP {exc.code}: {detail}") from exc
-        except error.URLError as exc:
-            raise RemoteInferenceError(f"Cannot reach inference server at {self.base_url}: {exc.reason}") from exc
+        except (error.URLError, TimeoutError, ConnectionError) as exc:
+            reason = getattr(exc, "reason", exc)
+            raise RemoteInferenceError(f"Cannot reach inference server at {self.base_url}: {reason}") from exc
 
-    def health(self) -> dict[str, Any]:
-        return self._request("GET", "/health")
+    def health(self, *, timeout: float | None = None) -> dict[str, Any]:
+        return self._request("GET", "/health", timeout=timeout)
+
+    def is_available(self, *, timeout: float | None = None) -> bool:
+        """True if the server answers /health and reports a loaded model."""
+        try:
+            return bool(self.health(timeout=timeout).get("model_loaded"))
+        except RemoteInferenceError:
+            return False
 
     def predict(self, text: str, *, threshold: float | None = None) -> InferenceResult:
         data = self._request("POST", "/predict", {"text": text, "threshold": threshold})
