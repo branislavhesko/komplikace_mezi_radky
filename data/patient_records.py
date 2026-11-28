@@ -62,12 +62,16 @@ def parse_relative_time(value: str) -> tuple[int, int, int, int]:
     return (day, hour, minute, second)
 
 
-def highlight_annotated_text(text: str) -> str:
+def highlight_annotated_text(text: str, span_probabilities: tuple[int, ...] | None = None) -> str:
     """Escape document text and render dataset annotation spans as highlights."""
-    return "".join(
-        f"<mark>{escape(part)}</mark>" if index % 2 else escape(part)
-        for index, part in enumerate(ANNOTATION_RE.split(text))
-    )
+    parts = [escape(part) for part in ANNOTATION_RE.split(text)]
+    for index in range(1, len(parts), 2):
+        attributes = ""
+        if span_probabilities is not None:
+            probability = span_probabilities[index // 2]
+            attributes = f' title="Jistota {probability} %"'
+        parts[index] = f"<mark{attributes}>{parts[index]}</mark>"
+    return "".join(parts)
 
 
 def _as_text(value: object) -> str:

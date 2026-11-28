@@ -1,3 +1,7 @@
+# Data preparation
+
+The clavien-dindo score shows the worst state at any point, it can be caused in the middle of the process, not necessarily from the beginning - data augmentation: clipping documents from start to certain point cant simply use the final/worst score. - use LLMs to create score after each document?
+
 # Patient App – My Suggestions (NiceGUI)
 
 Hi, here's what I suggest for the patient dashboard. It's ordered roughly by priority. Every feature fits in **NiceGUI**, so we don't need a separate frontend.
