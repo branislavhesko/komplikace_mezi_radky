@@ -8,8 +8,8 @@ For each patient Parquet file:
    character positions in the merged text and aligns them to word-level `(start_word, end_word, label_id)`
    span positions for `SpanNER` (`src/modeling/detector_gemma2.py`).
 4. When a HuggingFace tokenizer is provided, tokenizes into sliding windows producing
-   `input_ids`, `attention_mask`, `word_pos`, `word_mask`, `word_chars`, and dense span `targets`
-   of shape `[B, N * K, C]`.
+   `input_ids`, `attention_mask`, `word_pos`, `word_mask`, `word_chars`, dense span `targets`
+   of shape `[B, N * K, C]`, and classification `class_labels` of shape `[B]` for cross-entropy.
 
 Test with any Parquet file:
     uv run python -m src.datasets.dataset data/parquet/SYN-0001.parquet
@@ -29,7 +29,10 @@ import pandas as pd
 import torch
 import torch.utils.data as data
 
-from src.modeling.detector_gemma2 import LABELS
+
+LABELS = [
+    "IMPORTANT",
+]
 
 LABEL2ID: dict[str, int] = {label: idx for idx, label in enumerate(LABELS)}
 DEFAULT_LABEL = LABELS[0]
@@ -42,6 +45,46 @@ CLINICAL_WORD_RE = re.compile(
     r"<date>[^<]+</date>|[\w]+(?:[.,:/+\-][\w]+)*|[^\w\s]",
     re.UNICODE,
 )
+
+
+CLASSES = {
+    "NO ISSUE": 0,
+    "I": 1,
+    "II": 2,
+    "IIIa": 3,
+    "IIIb": 4,
+    "IVa": 5,
+    "IVb": 6,
+    "V": 7,
+}
+ID2CLASS: dict[int, str] = {idx: name for name, idx in CLASSES.items()}
+CLASS_IGNORE_INDEX = -100
+
+
+def resolve_class_label(
+    grade: object = None,
+    dindo_clavien: object = None,
+    *,
+    ignore_index: int = CLASS_IGNORE_INDEX,
+) -> int:
+    """Map a patient's Clavien-Dindo `grade` / `dindo_clavien` to a class index for CrossEntropyLoss."""
+    if grade is not None and not (isinstance(grade, float) and pd.isna(grade)):
+        grade_str = str(grade).strip()
+        if grade_str in CLASSES:
+            return CLASSES[grade_str]
+        if grade_str == "0":
+            return CLASSES["NO ISSUE"]
+
+    if dindo_clavien is not None and not (isinstance(dindo_clavien, float) and pd.isna(dindo_clavien)):
+        try:
+            dc = int(dindo_clavien)
+        except (TypeError, ValueError):
+            dc = -1
+        if dc in ID2CLASS:
+            return dc
+
+    return ignore_index
+
 
 
 def parse_day_offset(dx: object) -> int | None:
@@ -216,6 +259,7 @@ def load_patient_parquet(
             )
 
     merged_text = "".join(chunks)
+    class_label = resolve_class_label(grade, dindo_clavien)
     return {
         "doc_id": doc_id,
         "path": str(parquet_path),
@@ -223,6 +267,7 @@ def load_patient_parquet(
         "entities": entities,
         "grade": grade,
         "dindo_clavien": dindo_clavien,
+        "class_label": class_label,
     }
 
 
@@ -300,6 +345,12 @@ def _build_windows_for_patient(
 
     gold_word_spans = align_char_spans_to_words(entities, word_chars)
     per_word_subwords = _tokenize_words(words, tokenizer)
+    raw_class_label = record.get("class_label")
+    class_label = (
+        int(raw_class_label)
+        if raw_class_label is not None and not (isinstance(raw_class_label, float) and pd.isna(raw_class_label))
+        else resolve_class_label(record.get("grade"), record.get("dindo_clavien"))
+    )
 
     bos_id = tokenizer.bos_token_id
     eos_id = tokenizer.eos_token_id
@@ -348,6 +399,7 @@ def _build_windows_for_patient(
                 "word_offset": w0,
                 "grade": record.get("grade", ""),
                 "dindo_clavien": record.get("dindo_clavien"),
+                "class_label": class_label,
             }
         )
 
@@ -402,6 +454,12 @@ class Dataset(data.Dataset):
         if isinstance(source, pd.DataFrame):
             if "text" in source.columns and "entities" in source.columns:
                 records = source.to_dict(orient="records")
+                for rec in records:
+                    raw_cl = rec.get("class_label")
+                    if raw_cl is None or (isinstance(raw_cl, float) and pd.isna(raw_cl)):
+                        rec["class_label"] = resolve_class_label(rec.get("grade"), rec.get("dindo_clavien"))
+                    else:
+                        rec["class_label"] = int(raw_cl)
             else:
                 raise ValueError("DataFrame input must contain 'text' and 'entities' columns.")
         else:
@@ -443,6 +501,7 @@ class Dataset(data.Dataset):
                         "spans": word_spans,
                         "grade": rec.get("grade", ""),
                         "dindo_clavien": rec.get("dindo_clavien"),
+                        "class_label": rec["class_label"],
                     }
                 )
                 self.doc_index.append(doc_idx)
@@ -463,6 +522,7 @@ class SpanCollator:
         - `word_pos`: `[B, N]` long (first subword index for each word)
         - `word_mask`: `[B, N]` bool
         - `targets`: `[B, N * K, C]` float (`1.0` at `s * K + (e - s)` for each gold span `(s, e, label_id)`)
+        - `class_labels`: `[B]` long (class index in `0..len(CLASSES)-1`, or `-100` if unknown, for `CrossEntropyLoss`)
         - `word_chars`: list of `[N_i, 2]` character-offset tensors
         - `spans`: list of per-item `(start_word, end_word, label_id)` position lists
         - `doc_ids`: list of patient IDs
@@ -504,12 +564,23 @@ class SpanCollator:
                 if 0 <= s and e < len(wp) and 0 <= width_idx < K and 0 <= lbl < self.num_labels:
                     targets[b, s * K + width_idx, lbl] = 1.0
 
+        class_labels = torch.tensor(
+            [
+                int(item["class_label"])
+                if "class_label" in item and item["class_label"] is not None
+                else resolve_class_label(item.get("grade"), item.get("dindo_clavien"))
+                for item in batch
+            ],
+            dtype=torch.long,
+        )
+
         return {
             "input_ids": input_ids,
             "attention_mask": attention_mask,
             "word_pos": word_pos,
             "word_mask": word_mask,
             "targets": targets,
+            "class_labels": class_labels,
             "word_chars": [item["word_chars"] for item in batch],
             "spans": [item["spans"] for item in batch],
             "doc_ids": [item["doc_id"] for item in batch],
@@ -623,8 +694,11 @@ if __name__ == "__main__":
         entities = item["entities"]
         dates = re.findall(r"<date>[^<]+</date>", text)
 
+        cls_id = item["class_label"]
+        cls_name = ID2CLASS.get(cls_id, "IGNORE")
         print(
-            f"\n=== {item['doc_id']} | grade={item['grade']} (dc={item['dindo_clavien']}) | "
+            f"\n=== {item['doc_id']} | grade={item['grade']} (dc={item['dindo_clavien']}, "
+            f"class={cls_id}:{cls_name}) | "
             f"chars={len(text):,} | words={len(words):,} | dates={len(dates)} | spans={len(spans)} ==="
         )
         print(f"Date markers: {' '.join(dates)}")
@@ -681,5 +755,6 @@ if __name__ == "__main__":
             f"word_pos={tuple(batch['word_pos'].shape)}, "
             f"word_mask={tuple(batch['word_mask'].shape)}, "
             f"targets={tuple(batch['targets'].shape)}, "
-            f"positive_targets={int(batch['targets'].sum().item())}"
+            f"positive_targets={int(batch['targets'].sum().item())}, "
+            f"class_labels={tuple(batch['class_labels'].shape)} {batch['class_labels'].tolist()}"
         )

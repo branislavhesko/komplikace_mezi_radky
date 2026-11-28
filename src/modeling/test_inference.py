@@ -21,7 +21,7 @@ _REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
-from src.datasets.dataset import Dataset, LABELS, SpanCollator
+from src.datasets.dataset import CLASSES, Dataset, LABELS, SpanCollator
 from src.modeling.detector_gemma2 import get_embedding_gemma2_spanner
 
 
@@ -38,7 +38,7 @@ class InferenceConfig:
     postop_only: bool = False
     max_width: int = 18
     span_hidden: int = 256
-    max_length: int = 8192
+    max_length: int = 12288  # all 500 cases fit in 1 window (max=11,477 tokens; EmbeddingGemma-2 supports 262k)
     stride: int = 128
     batch_size: int = 1
 
@@ -197,8 +197,9 @@ def run_inference(cfg: InferenceConfig) -> None:
     model.to(device)
     model.eval()
 
-    max_pos = getattr(model.enc.config, "max_position_embeddings", None)
-    hidden_sz = getattr(model.enc.config, "hidden_size", None)
+    text_cfg = getattr(model.enc.config, "text_config", model.enc.config)
+    max_pos = getattr(text_cfg, "max_position_embeddings", None)
+    hidden_sz = getattr(text_cfg, "hidden_size", None)
     print(
         f"Loaded {cfg.model_path} in {time.monotonic() - t_load:.2f}s | "
         f"hidden={hidden_sz} | max_position_embeddings={max_pos} | max_width={cfg.max_width}"
@@ -221,6 +222,7 @@ def run_inference(cfg: InferenceConfig) -> None:
 
     preds_per_doc: list[list[tuple[int, int, str, float]]] = [[] for _ in range(len(ds.data))]
     topk_per_doc: list[list[tuple[int, int, str, float]]] = [[] for _ in range(len(ds.data))]
+    class_logits_per_doc: list[list[torch.Tensor]] = [[] for _ in range(len(ds.data))]
 
     t_inf = time.monotonic()
     for b0 in range(0, len(ds), cfg.batch_size):
@@ -233,9 +235,16 @@ def run_inference(cfg: InferenceConfig) -> None:
 
         if device.type in ("cuda", "mps") and amp_dtype != torch.float32:
             with torch.autocast(device_type=device.type, dtype=amp_dtype):
-                logits, valid = model(input_ids, attention_mask, word_pos, word_mask)
+                model_out = model(input_ids, attention_mask, word_pos, word_mask)
         else:
-            logits, valid = model(input_ids, attention_mask, word_pos, word_mask)
+            model_out = model(input_ids, attention_mask, word_pos, word_mask)
+
+        if len(model_out) == 3:
+            logits, valid, class_logits = model_out
+            class_logits = class_logits.float().cpu()
+        else:
+            logits, valid = model_out
+            class_logits = None
 
         logits = logits.float().cpu()
         valid = valid.cpu()
@@ -244,6 +253,7 @@ def run_inference(cfg: InferenceConfig) -> None:
             f"  Window batch {b0 // cfg.batch_size + 1}: "
             f"input_ids={tuple(input_ids.shape)}, word_pos={tuple(word_pos.shape)}, "
             f"logits={tuple(logits.shape)}, valid_spans={int(valid.sum().item()):,}"
+            + (f", class_logits={tuple(class_logits.shape)}" if class_logits is not None else "")
         )
 
         batch_preds = decode_batch(logits, valid, cfg.max_width, cfg.threshold)
@@ -252,6 +262,8 @@ def run_inference(cfg: InferenceConfig) -> None:
         for j, (pred_spans, top_spans) in enumerate(zip(batch_preds, batch_topk)):
             doc_i = ds.doc_index[b0 + j]
             chars = items[j]["word_chars"]
+            if class_logits is not None:
+                class_logits_per_doc[doc_i].append(class_logits[j])
             for s, e, label, score in pred_spans:
                 preds_per_doc[doc_i].append((int(chars[s, 0]), int(chars[e, 1]), label, score))
             for s, e, label, score in top_spans:
@@ -272,8 +284,16 @@ def run_inference(cfg: InferenceConfig) -> None:
         preds = preds_per_doc[doc_i]
         topk = topk_per_doc[doc_i]
 
+        cls_summary = ""
+        if class_logits_per_doc[doc_i]:
+            mean_logits = torch.stack(class_logits_per_doc[doc_i]).mean(dim=0)
+            cls_probs = mean_logits.softmax(dim=-1)
+            pred_cls_id = int(cls_probs.argmax().item())
+            pred_cls_name = CLASSES[pred_cls_id] if pred_cls_id < len(CLASSES) else str(pred_cls_id)
+            cls_summary = f" | pred_class={pred_cls_name} ({cls_probs[pred_cls_id]:.3f})"
+
         print(
-            f"\n=== {row['doc_id']} | grade={row.get('grade', '')} (dc={row.get('dindo_clavien')}) | "
+            f"\n=== {row['doc_id']} | grade={row.get('grade', '')} (dc={row.get('dindo_clavien')}){cls_summary} | "
             f"preds(thr>{cfg.threshold})={len(preds)} | gold={len(gold_ents)} ==="
         )
 
