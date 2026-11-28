@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:15:00" op_end="D+0 11:35:00" window_start="D-1 08:00:00" window_end="D+30 11:35:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+0 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="08:15" op_date_end="D+0" op_time_end="11:35" />
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+5 06:25:00" DateEnd="D+5 06:25:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+5 06:25:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+5
+Zákl. dg:C250  ZN - hlava slinivky břišní [caput pancreatis]
+
+Dg. souhrn:
+Arteriální hypertenze
+Fibrilace síní permanentní
+Depresivní porucha
+St.p. hysterektomii
+
+Epikríza:
+Subj. bez větších změn. Obj.: febrilní, oběhově stabilní, dýchání bazálně oslabené, břicho mírně meteoristické, peristaltika přítomna, rána bez sekrece.
+BT 3425/1181, diuréza 2085 ml, z drénů 39 a 51 ml serózní sekrece.
+Peristaltika obleněná, z NGS 250 ml, pokračují prokinetika a vertikalizace.
+Kontrola rány: klidná, bez prosaku, bez známek infekce.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro adenoCa hlavy pankreatu. Pobyt: standardní oddělení. Plán: terapie beze změn.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

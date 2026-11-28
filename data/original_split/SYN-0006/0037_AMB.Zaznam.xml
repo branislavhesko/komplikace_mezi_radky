@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:00:00" op_end="D+0 12:45:00" window_start="D-3 08:00:00" window_end="D+30 12:45:00" DTPrijeti="D-3 08:00:00" DTPropusteni="D+0 12:00:00">
+    <REDCap dg="D377" op_date_start="D+0" op_time_start="08:00" op_date_end="D+0" op_time_end="12:45" />
+    <Document TypDokumentu="AMB.Zaznam" Reason="date in window" DateStart="D+25 08:47:00" DateEnd="D+25 08:59:00">
+      <Metadata>
+        <Item Key="DGH">D377</Item>
+        <Item Key="DGHText">Novotvar nejistého chování - jiné trávicí orgány</Item>
+        <Item Key="DateTimeofDocument">D+25 08:59:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Počátek vyšetření: D+25 08:24
+Kontrola po pylorus šetřící pankreatoduodenektomie D+0.
+subj.: cítí se dobře
+obj.: břicho klidné, rána hojí se, spodina čistá.
+Histologie benigní.
+Dop.: kontrola za 3 měsíce.</Content>
+    </Document>
+  </Operation>
+</PatientDocuments>

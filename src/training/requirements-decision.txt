@@ -1,0 +1,9 @@
+# Install in a separate environment with CUDA-enabled PyTorch.
+unsloth
+transformers==5.17.0
+trl==1.15.0
+torchao>0.16.0
+bitsandbytes
+pandas
+pyarrow
+rich
