@@ -94,7 +94,7 @@ def main():
         from unsloth import FastVisionModel
         from datasets import Dataset
         from huggingface_hub import snapshot_download
-        from transformers import AutoModelForImageTextToText, AutoTokenizer
+        from transformers import AutoModelForImageTextToText, AutoTokenizer, TrainerCallback
         from trl import SFTConfig, SFTTrainer
 
     from src.datasets.dataset import CLASSES, ID2CLASS
@@ -175,11 +175,33 @@ def main():
     if not len(train_dataset) or not len(validation_dataset):
         parser.error("Training and validation require examples with dated postoperative notes.")
     print(f"Eligible for fitting: {len(train_dataset)} train, {len(validation_dataset)} validation.", flush=True)
-    callbacks = []
+    class ValidationGrades(TrainerCallback):
+        def on_evaluate(self, training_args, state, control, model, **kwargs):
+            FastVisionModel.for_inference(model)
+            try:
+                scores = evaluate(
+                    model, tokenizer, prompt_tools, question, validation, args.max_length,
+                    name="Fine-tuned", cutoff_day=validation_cutoff, split_name="validation",
+                )
+            finally:
+                FastVisionModel.for_training(model)
+            # The trainer logs eval_loss before dispatching on_evaluate.
+            state.log_history[-1].update(
+                eval_accuracy=scores["accuracy"],
+                eval_macro_f1=scores["macro_f1"],
+                eval_withheld=scores["withheld"],
+            )
+            horizon = f"D+{validation_cutoff}" if validation_cutoff is not None else "pre-report"
+            print(
+                f"Epoch {state.epoch:g} validation ({horizon}): accuracy={scores['accuracy']:.1%}, "
+                f"macro F1={scores['macro_f1']:.1%}, withheld={scores['withheld']}",
+                flush=True,
+            )
+
+    callbacks = [ValidationGrades()]
     extra_config = {}
     collate = None
     if cutoff_days:
-        from transformers import TrainerCallback
         from trl.trainer.sft_trainer import DataCollatorForLanguageModeling
 
         class AlternateTimelines(TrainerCallback):
