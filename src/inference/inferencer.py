@@ -9,7 +9,8 @@ Load once at startup and reuse across requests:
     result.to_dict()
     # {"spans": [{"start": 120, "end": 151, "text": "...", "label": "IMPORTANT", "score": 0.91}, ...],
     #  "class_probs": {"NO ISSUE": 0.12, "I": 0.63, ...},
-    #  "predicted_class": "I", "confidence": 0.63, "n_windows": 1}
+    #  "predicted_class": "I", "confidence": 0.63, "n_windows": 1,
+    #  "predicted_improvement": "better"}
 
 Span offsets are character offsets into the input text (`text[start:end]`).
 
@@ -28,7 +29,9 @@ from typing import Any, Sequence
 import torch
 import torch.nn.functional as F
 
-from src.datasets.dataset import CLASSES, ID2CLASS, LABELS, SpanCollator, _build_windows_for_patient
+from src.datasets.dataset import (
+    CLASSES, ID2CLASS, ID2IMPROVEMENT, IMPROVEMENT, LABELS, SpanCollator, _build_windows_for_patient,
+)
 from src.modeling.detector_gemma2 import get_embedding_gemma2_spanner, load_spanner_state_dict
 from src.training.trainer import decode, dedup_char_spans, resolve_device, resolve_dtype
 
@@ -49,6 +52,7 @@ class InferenceResult:
     predicted_class: str | None
     confidence: float
     n_windows: int
+    predicted_improvement: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return dataclasses.asdict(self)
@@ -72,6 +76,7 @@ class Inferencer:
         stride: int = 128,
         threshold: float = 0.3,
         batch_size: int = 1,
+        improvement_enabled: bool = True,
     ) -> None:
         self.model = model.to(device).eval()
         self.tokenizer = tokenizer
@@ -83,6 +88,7 @@ class Inferencer:
         self.stride = stride
         self.threshold = threshold
         self.batch_size = max(1, batch_size)
+        self.improvement_enabled = improvement_enabled
         self.collate = SpanCollator(pad_token_id=tokenizer.pad_token_id, max_width=self.K, num_labels=len(LABELS))
         self._lock = threading.Lock()  # one forward at a time on the shared model / GPU
 
@@ -110,6 +116,8 @@ class Inferencer:
             raise ValueError(f"Checkpoint labels {ckpt.get('labels')} do not match LABELS {LABELS}.")
         if dict(ckpt.get("classes", CLASSES)) != dict(CLASSES):
             raise ValueError(f"Checkpoint classes {ckpt.get('classes')} do not match CLASSES.")
+        if dict(ckpt.get("improvement", IMPROVEMENT)) != IMPROVEMENT:
+            raise ValueError(f"Checkpoint improvement classes {ckpt.get('improvement')} do not match IMPROVEMENT.")
 
         base = model_path or cfg["model_path"]
         model = get_embedding_gemma2_spanner(
@@ -122,7 +130,7 @@ class Inferencer:
             gradient_checkpointing=False,
             pretrained=False,
         )
-        load_spanner_state_dict(model, ckpt["model_state_dict"])
+        missing_optional_keys = load_spanner_state_dict(model, ckpt["model_state_dict"])
         tokenizer = AutoTokenizer.from_pretrained(base)
 
         dev = resolve_device(device)
@@ -137,10 +145,11 @@ class Inferencer:
             stride=cfg["stride"],
             threshold=float(threshold),
             batch_size=batch_size,
+            improvement_enabled=not missing_optional_keys and cfg.get("imp_loss_weight", 1.0) > 0,
         )
 
     def predict(self, text: str, *, threshold: float | None = None) -> InferenceResult:
-        """Predict spans and Clavien-Dindo class probabilities for one text."""
+        """Predict spans, Clavien-Dindo class probabilities, and the latest report's change in condition."""
         return self.predict_batch([text], threshold=threshold)[0]
 
     @torch.inference_mode()
@@ -165,6 +174,7 @@ class Inferencer:
 
         raw_spans: list[list[tuple[int, int, str, float, bool]]] = [[] for _ in texts]
         class_logits: list[list[torch.Tensor]] = [[] for _ in texts]
+        improvement_logits: list[list[torch.Tensor]] = [[] for _ in texts]
 
         for b0 in range(0, len(windows), self.batch_size):
             chunk = windows[b0 : b0 + self.batch_size]
@@ -173,8 +183,10 @@ class Inferencer:
             with self._lock, torch.autocast(
                 device_type=self.device.type, dtype=self.amp_dtype, enabled=self.use_amp
             ):
-                span_logits, valid, cls_logits, _ = self.model(*inputs)
+                span_logits, valid, cls_logits, imp_logits = self.model(*inputs)
             span_logits, valid, cls_logits = span_logits.float().cpu(), valid.cpu(), cls_logits.float().cpu()
+            if self.improvement_enabled:
+                imp_logits = imp_logits.float().cpu()
 
             for j, spans in enumerate(decode(span_logits, valid, self.K, thr)):
                 t_idx, first, last, item = chunk[j]
@@ -184,6 +196,8 @@ class Inferencer:
                     clipped = (not first and s == 0) or (not last and e == n_words - 1)
                     raw_spans[t_idx].append((int(chars[s, 0]), int(chars[e, 1]), label, score, clipped))
                 class_logits[t_idx].append(cls_logits[j])
+                if self.improvement_enabled:
+                    improvement_logits[t_idx].append(imp_logits[j])
 
         results: list[InferenceResult] = []
         for t_idx, text in enumerate(texts):
@@ -194,6 +208,10 @@ class Inferencer:
             if class_logits[t_idx]:
                 probs = F.softmax(torch.stack(class_logits[t_idx]).mean(0), dim=-1).tolist()
                 best = max(range(len(probs)), key=probs.__getitem__)
+                predicted_improvement = None
+                if improvement_logits[t_idx]:
+                    improvement_id = torch.stack(improvement_logits[t_idx]).mean(0).argmax().item()
+                    predicted_improvement = ID2IMPROVEMENT[improvement_id]
                 results.append(
                     InferenceResult(
                         spans=spans,
@@ -201,6 +219,7 @@ class Inferencer:
                         predicted_class=ID2CLASS[best],
                         confidence=round(probs[best], 4),
                         n_windows=len(class_logits[t_idx]),
+                        predicted_improvement=predicted_improvement,
                     )
                 )
             else:  # empty / whitespace-only text: nothing to classify

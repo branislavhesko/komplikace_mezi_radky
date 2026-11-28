@@ -3,24 +3,25 @@ import logging
 import sys
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import datetime, timezone
 from functools import cache
 from html import escape
-from math import isfinite
 from pathlib import Path
 from threading import Lock
 from typing import TYPE_CHECKING, Literal
 from xml.etree.ElementTree import ParseError
 
 from nicegui import events, run, ui
+from pyarrow import ArrowException
+from pyarrow import parquet as pq
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 if not __package__:
     sys.path.insert(0, str(REPO_ROOT))
 
 from data.patient_records import (
-    REL_TIME_RE,
     DocumentRecord,
+    REL_TIME_RE,
     parse_patient_parquet,
     parse_patient_xml,
     parse_relative_time,
@@ -38,6 +39,7 @@ MODEL_LOAD_LOCK = Lock()
 DOCUMENT_TEXT_STYLE = "white-space: pre-wrap; overflow-wrap: anywhere"
 OPERATION_DOCUMENT_TYPE = "OPE.Protokol"
 DAY0_COLOR = "#22d3ee"
+CASE_TABLE_COLUMNS = "grid grid-cols-[minmax(7rem,1fr)_9rem_9rem_8rem] items-center gap-3"
 
 PAGE_CSS = """
 :root {
@@ -78,6 +80,15 @@ html {
 .document-scroll, .prediction-panel {
     overflow-y: auto;
     scrollbar-gutter: stable;
+}
+
+.document-metadata {
+    width: fit-content;
+    max-width: 100%;
+}
+
+.document-metadata.q-expansion-item--expanded {
+    width: 100%;
 }
 
 @media (min-width: 1024px) and (min-height: 680px) {
@@ -273,9 +284,8 @@ DOCUMENT_TYPES = {
     "RCP.Lek": ("medication", "Lék"),
     "RCP.Hlavicka": ("receipt", "Recept"),
 }
-SPAN_GLOW = "box-shadow: 0 0 0 2px #fbbf24, 0 0 12px 2px rgba(251, 191, 36, 0.45)"
 TIMELINE_POINT_WIDTH_REM = 7.5
-TIMELINE_ICON_CENTER_REM = 2.25
+TIMELINE_ICON_CENTER_REM = 2.625
 CHART_BACKGROUND = "#243042"
 CHART_HEIGHT_CLASSES = "h-28 sm:h-32"
 CHART_VERTICAL_PADDING = 14
@@ -287,6 +297,16 @@ DINDO_COLORS = [
     "#4ade80", "#86efac", "#a3e635", "#facc15",
     "#fb923c", "#f97316", "#f87171", "#ef4444",
 ]
+IMPROVEMENT_LABELS = {
+    "no improvement": "Beze změny",
+    "better": "Zlepšení",
+    "worse": "Zhoršení",
+}
+IMPROVEMENT_MARKERS = {
+    "worse": "width: 16px; height: 11px; background: #f87171; clip-path: polygon(50% 0, 100% 100%, 0 100%)",
+    "better": "width: 16px; height: 11px; background: #4ade80; clip-path: polygon(0 0, 100% 0, 50% 100%)",
+    "no improvement": "width: 16px; height: 5px; background: #facc15; border-radius: 2px",
+}
 
 
 @dataclass
@@ -295,7 +315,7 @@ class CaseItem:
     kind: Literal["parquet", "xml_dir", "xml_upload"]
     source_label: str
     path: Path | None = None
-    doc_count_hint: str = "—"
+    last_report_at: str = "—"
 
 
 @dataclass
@@ -307,6 +327,7 @@ class TimelineDocument:
     manual_spans: list[tuple[int, int]] = field(default_factory=list)
     removed_spans: list[tuple[int, int]] = field(default_factory=list)
     manual_score: int | None = None
+    predicted_improvement: str | None = None
 
     @property
     def spans(self) -> tuple[tuple[int, int, float | None], ...]:
@@ -344,9 +365,9 @@ class TimelinePatient:
     source_documents: Sequence[DocumentRecord | Path]
     source_kind: Literal["server", "xml"] = "server"
     documents: list[TimelineDocument] = field(default_factory=list)
-    spacing_by_time: bool = False
     inference_state: Literal["waiting_for_operation", "paused", "running"] = "running"
     pending_from: int | None = None
+    case_class_probs: dict[str, float] = field(default_factory=dict)
 
     @property
     def inference_paused(self) -> bool:
@@ -423,135 +444,57 @@ def highlight_document_text(text: str, spans: tuple[tuple[int, int, float | None
     return "".join(parts)
 
 
-def timeline_positions(documents: list[TimelineDocument], by_time: bool) -> tuple[list[float], float]:
-    centers = [index + 0.5 for index in range(len(documents))]
-    if not by_time or len(documents) < 2:
-        return centers, max(1, len(centers))
+def last_report_timestamp(path: Path) -> str:
+    """Read only the report timestamps needed by the patient picker."""
+    try:
+        with pq.ParquetFile(path) as parquet:
+            timestamps = parquet.read(columns=["date_start"])["date_start"].to_pylist()
+    except (OSError, ArrowException, KeyError):
+        LOGGER.warning("Failed to read report timestamps for %s", path.name, exc_info=True)
+        return "—"
 
-    timestamps: dict[int, int] = {}
-    for index, document in enumerate(documents):
-        date = document.record.date_start
-        if REL_TIME_RE.match(date.strip()):
-            day, hour, minute, second = parse_relative_time(date)
-            timestamps[index] = ((day * 24 + hour) * 60 + minute) * 60 + second
-
-    if len(timestamps) < 2:
-        return centers, len(centers)
-
-    start = min(timestamps.values())
-    duration = max(timestamps.values()) - start
-    first_dated = next(iter(timestamps))
-    last_dated = next(reversed(timestamps))
-    if duration == 0:
-        midpoint = (centers[first_dated] + centers[last_dated]) / 2
-        plot_centers = [midpoint if index in timestamps else center for index, center in enumerate(centers)]
-        return plot_centers, len(centers)
-
-    elapsed = {index: (timestamp - start) / duration for index, timestamp in timestamps.items()}
-    slot_centers = []
-    elapsed_so_far = 0.0
-    for index, center in enumerate(centers):
-        elapsed_so_far = max(elapsed_so_far, elapsed.get(index, elapsed_so_far))
-        slot_centers.append(center + elapsed_so_far * (len(centers) - 1))
-
-    plot_start = slot_centers[first_dated]
-    plot_span = slot_centers[last_dated] - plot_start
-    plot_centers = [
-        plot_start + elapsed[index] * plot_span if index in elapsed else center
-        for index, center in enumerate(slot_centers)
-    ]
-    return plot_centers, slot_centers[-1] + 0.5
-
-
-def place_timeline_icons(preferred: list[float], step: float) -> list[float]:
-    """Keep as many icons as possible directly under their chart points."""
-    count = len(preferred)
-    if not count:
-        return []
-
-    ordered = sorted(range(len(preferred)), key=preferred.__getitem__)
-    centers = [preferred[index] for index in ordered]
-    offsets = [center - position * step for position, center in enumerate(centers)]
-    left_limit = step / 2
-    right_limit = max(left_limit, 1 - (count - 0.5) * step)
-    tolerance = 1e-9
-
-    weights = [0] * count
-    previous_anchor = [-1] * count
-    for position, offset in enumerate(offsets):
-        if not left_limit - tolerance <= offset <= right_limit + tolerance:
+    latest_date = "—"
+    latest_key: tuple[int, ...] = ()
+    for value in timestamps:
+        if value is None:
             continue
-        previous = max(
-            (index for index in range(position) if weights[index] and offsets[index] <= offset + tolerance),
-            key=weights.__getitem__,
-            default=-1,
-        )
-        free_left = position == 0 or centers[position] - centers[position - 1] >= step - tolerance
-        free_right = position == count - 1 or centers[position + 1] - centers[position] >= step - tolerance
-        weights[position] = count + 1 + int(free_left and free_right)
-        if previous >= 0:
-            weights[position] += weights[previous]
-            previous_anchor[position] = previous
-
-    anchors = [count]
-    last = max(range(count), key=weights.__getitem__)
-    if weights[last]:
-        while last >= 0:
-            anchors.append(last)
-            last = previous_anchor[last]
-
-    positions = [0.0] * count
-    occupied = left_limit
-    anchor = anchors.pop()
-    for position, index in enumerate(ordered):
-        if position == anchor:
-            positions[index] = centers[position]
-            occupied = offsets[position]
-            anchor = anchors.pop()
+        date_text = str(value).strip()
+        if REL_TIME_RE.fullmatch(date_text):
+            key = (0, *parse_relative_time(date_text))
+            display = date_text.replace("T", " ")
         else:
-            upper = offsets[anchor] if anchor < count else right_limit
-            occupied = min(upper, max(occupied, offsets[position]))
-            positions[index] = occupied + position * step
-    return positions
+            try:
+                parsed = datetime.fromisoformat(date_text)
+            except ValueError:
+                continue
+            ordered = parsed.astimezone(timezone.utc) if parsed.tzinfo else parsed
+            key = (1, ordered.toordinal(), ordered.hour, ordered.minute, ordered.second, ordered.microsecond)
+            display = parsed.strftime("%d.%m.%Y %H:%M" if len(date_text) > 10 else "%d.%m.%Y")
+        if key > latest_key:
+            latest_key = key
+            latest_date = display
+    return latest_date
 
 
 def discover_cases() -> list[CaseItem]:
-    """Build a unified patient list from DATA_DIR (preferring parquet_martin, then other folders)."""
-    items: list[CaseItem] = []
-    seen_ids: set[str] = set()
-
-    parquet_dirs = sorted(
-        {path.parent for path in DATA_DIR.glob("*/*.parquet") if path.is_file()},
-        key=lambda d: (0 if d.name == "parquet_martin" else 1, d.name),
-    )
-    for folder in parquet_dirs:
-        for path in sorted(folder.glob("*.parquet")):
-            if not path.is_file() or path.stem in seen_ids:
-                continue
-            seen_ids.add(path.stem)
-            items.append(CaseItem(
-                case_id=path.stem,
-                kind="parquet",
-                source_label=folder.name,
-                path=path,
-                doc_count_hint="Parquet",
-            ))
-
-    split_dir = DATA_DIR / "original_split"
-    if split_dir.is_dir():
-        for folder in sorted(split_dir.glob("*")):
-            if not folder.is_dir() or folder.name in seen_ids:
-                continue
-            xml_count = sum(1 for f in folder.glob("*.xml") if f.is_file())
-            seen_ids.add(folder.name)
-            items.append(CaseItem(
-                case_id=folder.name,
-                kind="xml_dir",
-                source_label="original_split",
-                path=folder,
-                doc_count_hint=f"{xml_count} zpráv",
-            ))
-    return items
+    """List validation patients first, followed by up to ten training patients."""
+    validation_dir = DATA_DIR / "parquet_validation"
+    validation_paths = sorted(path for path in validation_dir.glob("*.parquet") if path.is_file())
+    validation_ids = {path.stem for path in validation_paths}
+    training_paths = sorted(
+        path for path in (DATA_DIR / "parquet").glob("*.parquet")
+        if path.is_file() and path.stem not in validation_ids
+    )[:10]
+    return [
+        CaseItem(
+            case_id=path.stem,
+            kind="parquet",
+            source_label=path.parent.name,
+            path=path,
+            last_report_at=last_report_timestamp(path),
+        )
+        for path in [*validation_paths, *training_paths]
+    ]
 
 
 def load_case_documents(item: CaseItem) -> list[DocumentRecord]:
@@ -568,11 +511,24 @@ def load_case_documents(item: CaseItem) -> list[DocumentRecord]:
     return []
 
 
+def patient_review_path(case_id: str) -> Path:
+    safe_id = "".join(ch if ch.isalnum() or ch in ("-", "_") else "_" for ch in case_id)
+    return SAVED_REVIEWS_DIR / f"{safe_id}.json"
+
+
+def last_save_timestamp(case_id: str) -> str:
+    try:
+        payload = json.loads(patient_review_path(case_id).read_text(encoding="utf-8"))
+        saved_at = datetime.fromisoformat(payload["saved_at"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return "—"
+    return saved_at.strftime("%d.%m.%Y %H:%M:%S")
+
+
 def save_patient_review(patient: TimelinePatient) -> Path:
     """Persist clinician overrides and manual highlights to outputs/saved_reviews/<case_id>.json."""
     SAVED_REVIEWS_DIR.mkdir(parents=True, exist_ok=True)
-    safe_id = "".join(ch if ch.isalnum() or ch in ("-", "_") else "_" for ch in patient.case_id)
-    out_path = SAVED_REVIEWS_DIR / f"{safe_id}.json"
+    out_path = patient_review_path(patient.case_id)
     payload = {
         "hospital": "FN Brno - Fakultní nemocnice Brno",
         "patient_id": patient.case_id,
@@ -595,17 +551,39 @@ def save_patient_review(patient: TimelinePatient) -> Path:
     return out_path
 
 
+def render_probability_histogram(
+    title: str, icon: str, header_color: str, probabilities: dict[str, float], unavailable: str,
+) -> None:
+    with ui.element("section").classes("w-full flex flex-col gap-1.5 rounded-lg border border-[#4d617e] bg-[#243042]/50 p-2.5").props(
+        f'aria-label="{title}"'
+    ):
+        with ui.row(wrap=False).classes("items-center gap-1.5").style(f"color: {header_color}"):
+            ui.icon(icon, size="16px").props('aria-hidden="true"')
+            ui.label(title).classes("text-xs font-semibold")
+        if not probabilities:
+            ui.label(unavailable).classes("text-xs text-[#b3c3d9]")
+            return
+        for grade, label, color in zip(DINDO_GRADES, DINDO_MODEL_CLASSES, DINDO_COLORS, strict=True):
+            pct = 100 * probabilities[label]
+            with ui.row(wrap=False).classes("w-full items-center gap-2 text-xs"):
+                ui.label(grade).classes("w-8 font-mono text-[#b3c3d9]")
+                with ui.element("div").classes("flex-1 h-2 rounded-full bg-[#243042] overflow-hidden"):
+                    ui.element("div").classes("h-full rounded-full").style(f"width: {pct:.2f}%; background-color: {color}")
+                ui.label(f"{pct:.0f}%").classes("w-9 text-right font-mono tabular-nums text-[#b3c3d9]")
+
+
 def render_prediction_card(
     entry: TimelineDocument,
     on_manual_grade: Callable[[int | None], None],
+    case_class_probs: dict[str, float],
 ) -> None:
     active_score = entry.manual_score if entry.manual_score is not None else entry.score
     is_manual = entry.manual_score is not None
 
     with ui.element("aside").classes(
-        "prediction-panel fnb-box rounded-xl border border-[#4d617e] bg-[#314056] p-5 flex flex-col no-wrap justify-between gap-4 min-w-0 min-h-0"
+        "prediction-panel fnb-box rounded-xl border border-[#4d617e] bg-[#314056] p-5 flex flex-col no-wrap gap-4 min-w-0 min-h-0"
     ):
-        with ui.column().classes("w-full gap-4"):
+        with ui.column().classes("w-full shrink-0 gap-3"):
             with ui.row().classes("w-full items-center justify-between"):
                 ui.label("Predikce komplikace").classes(
                     "text-xs font-semibold uppercase tracking-wider text-[#b3c3d9]"
@@ -628,26 +606,18 @@ def render_prediction_card(
                     pct = entry.class_probs[DINDO_MODEL_CLASSES[entry.score]] * 100
                     ui.label(f"{pct:.1f} %").classes("text-base font-mono tabular-nums text-[#b3c3d9]")
 
-            # Probability bars (0..V)
-            if entry.class_probs:
-                grades = [round(entry.class_probs[label] * 100, 1) for label in DINDO_MODEL_CLASSES]
-                with ui.column().classes("w-full gap-2"):
-                    for grade, prob, color in zip(DINDO_GRADES, grades, DINDO_COLORS, strict=True):
-                        with ui.row(wrap=False).classes("w-full items-center gap-2 text-xs"):
-                            ui.label(grade).classes("w-8 font-mono text-[#b3c3d9]")
-                            with ui.element("div").classes("flex-1 h-2 rounded-full bg-[#243042] overflow-hidden"):
-                                ui.element("div").classes("h-full rounded-full").style(
-                                    f"width: {prob}%; background-color: {color}"
-                                )
-                            ui.label(f"{prob:.0f}%").classes("w-9 text-right font-mono tabular-nums text-[#b3c3d9]")
-            elif entry.score is not None:
-                ui.label(f"Doplněný stupeň · {DINDO_GRADES[entry.score]}").classes("text-xs text-[#b3c3d9]")
-            else:
-                ui.label("Model zatím nevypočítal pravděpodobnosti pro tuto zprávu.").classes("text-xs text-[#b3c3d9]")
+            render_probability_histogram(
+                "Vybraná zpráva", "description", "#68b5f0", entry.class_probs,
+                "Predikce pro zprávu není dostupná." if entry.record.content.strip() else "Zpráva nemá textový obsah.",
+            )
+            render_probability_histogram(
+                "Celý případ · finální predikce", "folder_open", "#6ee7b7", case_class_probs,
+                "Predikce pro celý případ není dostupná.",
+            )
 
         # Standout pencil-icon manual grade editor
         with ui.element("div").classes(
-            "fnb-box w-full p-3.5 rounded-xl border-2 border-[#68b5f0]/55 bg-[#243042]/75 flex flex-col gap-2.5"
+            "fnb-box w-full mt-auto shrink-0 p-3.5 rounded-xl border-2 border-[#68b5f0]/55 bg-[#243042]/75 flex flex-col gap-2.5"
         ):
             with ui.row(wrap=False).classes("w-full items-center justify-between gap-2"):
                 with ui.row(wrap=False).classes("items-center gap-2"):
@@ -720,6 +690,10 @@ def render_document_card(entry: TimelineDocument, on_highlights_changed: Callabl
                 if document.date_end:
                     meta_parts.append(f"Konec · {document.date_end}")
                 ui.label(" · ".join(meta_parts)).classes("text-xs text-[#b3c3d9]")
+                if entry.predicted_improvement is not None:
+                    ui.label(f"Vývoj stavu podle modelu · {IMPROVEMENT_LABELS[entry.predicted_improvement]}").classes(
+                        "text-xs font-semibold text-[#ebf1f9]"
+                    )
 
             with ui.element("div").classes(
                 "fnb-box inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[#68b5f0]/45 bg-[#243042]/75 text-xs font-medium text-[#ebf1f9] shrink-0 cursor-help"
@@ -745,7 +719,9 @@ def render_document_card(entry: TimelineDocument, on_highlights_changed: Callabl
             if document.note:
                 ui.label(document.note).style(DOCUMENT_TEXT_STYLE).classes("text-sm text-[#b3c3d9]")
             if document.metadata:
-                with ui.expansion("Metadata").classes("w-full rounded-lg border border-[#4d617e] bg-[#243042]/60 text-xs"):
+                with ui.expansion("Metadata").props("dense").classes(
+                    "document-metadata rounded-lg border border-[#4d617e] bg-[#243042]/60 text-xs"
+                ):
                     for key, value in document.metadata.items():
                         ui.label(f"{key} · {value}").style(DOCUMENT_TEXT_STYLE).classes("text-xs text-[#b3c3d9]")
 
@@ -759,11 +735,9 @@ def render_patient(
         return
 
     selected_point: TimelinePoint | None = None
-    selected_document: TimelineDocument = patient.documents[0]
+    selected_document: TimelineDocument = patient.documents[-1]
     score_target: TimelineDocument | None = None
     points: list[TimelinePoint] = []
-    viewport_width_rem = 0.0
-    zoom_width_rem = 0.0
 
     def show_document(entry: TimelineDocument, point: TimelinePoint) -> None:
         detail.clear()
@@ -772,7 +746,7 @@ def render_patient(
                 "w-full flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_21rem] gap-4 items-stretch"
             ):
                 render_document_card(entry, lambda: update_timeline_point(entry, point))
-                render_prediction_card(entry, lambda score: apply_manual_score(entry, score))
+                render_prediction_card(entry, lambda score: apply_manual_score(entry, score), patient.case_class_probs)
 
     def open_document(entry: TimelineDocument, point: TimelinePoint) -> None:
         nonlocal selected_point, selected_document
@@ -792,22 +766,23 @@ def render_patient(
         description = f"{document.doc_type} · {document.date_start or 'Datum neuvedeno'}"
 
         if is_operation:
-            icon_colors = "border-cyan-400 bg-cyan-500/20 text-cyan-200"
+            icon_colors = "border-2 border-cyan-300 bg-cyan-500/30 text-cyan-100 ring-2 ring-cyan-300/40"
         elif entry.spans:
             caption += " · Zvýr."
             description += " · Obsahuje zvýrazněné pasáže"
-            icon_colors = "border-amber-400 bg-amber-500/20 text-amber-200"
+            icon_colors = "border border-amber-300/45 bg-[#314056] text-[#ebf1f9]"
         elif not document.content.strip():
             caption += " · Bez textu"
             description += " · Bez textového obsahu"
-            icon_colors = "border-[#4d617e] bg-[#243042] text-[#b3c3d9]"
+            icon_colors = "border border-[#4d617e] bg-[#243042] text-[#b3c3d9]"
         else:
-            icon_colors = "border-[#4d617e] bg-[#314056] text-[#68b5f0]"
+            icon_colors = "border border-[#4d617e] bg-[#314056] text-[#68b5f0]"
 
         icon_size = "size-11" if is_operation else "size-8"
-        point.icon.classes(replace=f"{icon_size} justify-center rounded-full border {icon_colors}")
-        point.icon.style(SPAN_GLOW if entry.spans else "box-shadow: none")
+        point.icon.classes(replace=f"{icon_size} justify-center rounded-full {icon_colors}")
         point.caption.set_text(caption)
+        if entry.predicted_improvement is not None:
+            description += f" · Vývoj stavu podle modelu: {IMPROVEMENT_LABELS[entry.predicted_improvement]}"
         point.button.props["aria-label"] = description
         point.tooltip.set_text(f"{description} · Kliknutím otevřete zprávu")
 
@@ -818,13 +793,17 @@ def render_patient(
         with ui.button(color=None).props('flat no-caps padding="0"').classes(
             "fnb-box rounded-lg border border-transparent text-[#ebf1f9]"
         ).style(
-            f"position: absolute; top: 0.25rem; width: {TIMELINE_POINT_WIDTH_REM}rem; transform: translateX(-50%)"
+            f"position: absolute; top: 0.625rem; width: {TIMELINE_POINT_WIDTH_REM}rem; transform: translateX(-50%)"
         ) as point:
-            title_classes = "font-bold text-cyan-300" if is_operation else "font-semibold text-[#ebf1f9]"
+            title_classes = "text-sm font-bold text-cyan-200" if is_operation else "text-xs font-semibold text-[#ebf1f9]"
             with ui.column().classes("w-full items-center gap-0.5 py-1"):
-                with ui.row().classes("h-11 items-center justify-center"):
+                with ui.row().classes("relative h-11 items-center justify-center"):
+                    if entry.predicted_improvement is not None:
+                        ui.element("span").classes(
+                            "pointer-events-none absolute bottom-full left-1/2 mb-0.5 -translate-x-1/2"
+                        ).style(IMPROVEMENT_MARKERS[entry.predicted_improvement]).props('aria-hidden="true"')
                     symbol = ui.icon(icon, size="24px" if is_operation else "18px")
-                ui.label(title).classes(f"w-full truncate px-1 text-center text-xs {title_classes}")
+                ui.label(title).classes(f"w-full truncate px-1 text-center {title_classes}")
                 caption = ui.label().classes("whitespace-nowrap text-[11px] leading-4 text-[#b3c3d9]")
             tooltip = ui.tooltip().props("delay=350")
         point.props["aria-pressed"] = "false"
@@ -837,45 +816,27 @@ def render_patient(
     def update_patient_view() -> None:
         added = len(patient.documents)
         timeline_nav.set_visibility(bool(added))
-        plot_centers, extent = timeline_positions(patient.documents, patient.spacing_by_time)
-        scroller.props["data-timeline-zoomable"] = str(patient.spacing_by_time and len(set(plot_centers)) > 1).lower()
-        reset_zoom.style(f"visibility: {'visible' if patient.spacing_by_time and zoom_width_rem > 0 else 'hidden'}")
-        minimum_width_rem = extent * TIMELINE_POINT_WIDTH_REM
-        track.style(f"min-width: max({minimum_width_rem}rem, var(--timeline-zoom-width, 0px))")
-        plot_positions = [center / extent for center in plot_centers]
-        step = TIMELINE_POINT_WIDTH_REM / max(minimum_width_rem, viewport_width_rem, zoom_width_rem)
-        icon_positions = place_timeline_icons(plot_positions, step)
-        left_inset, right_inset = min(icon_positions, default=0.5), 1 - max(icon_positions, default=0.5)
-        connector.style(f"left: {100 * left_inset}%; right: {100 * right_inset}%")
-        chart.options["xAxis"]["max"] = extent
+        track.style(f"min-width: {added * TIMELINE_POINT_WIDTH_REM}rem")
+        inset = 50 / added
+        connector.style(f"left: {inset}%; right: {inset}%")
+        chart.options["xAxis"]["max"] = added
         manual_floor = None
         chart_data = []
-        plot_guides.clear()
-        icon_guides.clear()
-        for entry, timeline_point, icon_position, plot_center in zip(
-            patient.documents, points, icon_positions, plot_centers, strict=True
-        ):
+        for index, (entry, timeline_point) in enumerate(zip(patient.documents, points, strict=True)):
             point = timeline_point.button
-            icon_x = f"{100 * icon_position}%"
-            plot_position = plot_center / extent
-            point.style(f"left: {icon_x}")
+            plot_center = index + 0.5
+            plot_position = plot_center / added
+            point.style(f"left: {100 * plot_position}%")
             point.props["data-timeline-x"] = plot_position
             record = entry.record
             score = entry.score
-            filled = score is not None and not entry.class_probs
-            if filled:
-                source = "doplněný stupeň"
-            elif score is not None and entry.class_probs:
-                source = f"AI {entry.class_probs[DINDO_MODEL_CLASSES[score]]:.1%}"
-            else:
-                source = "bez predikce"
+            source = f"AI {entry.class_probs[DINDO_MODEL_CLASSES[score]]:.1%}" if score is not None else "bez predikce"
             if entry.manual_score is not None:
                 manual_floor = score = entry.manual_score
                 source = "ručně"
             elif manual_floor is not None and (score is None or score < manual_floor):
                 score = manual_floor
                 source = "ruční minimum"
-                filled = False
 
             sample: dict[str, object] = {
                 "name": f"{record.date_start or 'Datum neuvedeno'} · {record.doc_type} · {source}",
@@ -887,18 +848,7 @@ def render_patient(
                 sample["itemStyle"] = {"color": DAY0_COLOR, "borderColor": "#cffafe", "borderWidth": 2}
             elif entry.manual_score is not None:
                 sample.update(symbol="diamond", symbolSize=16)
-            elif filled:
-                sample["symbol"] = "emptyCircle"
             chart_data.append(sample)
-
-            if score is not None and abs(plot_position - icon_position) > 1e-9:
-                plot_x = f"{100 * plot_position}%"
-                plot_y = f"{100 * (1 - score / DINDO_MAX_SCORE)}%"
-                anchor = f'data-timeline-x="{plot_position}"'
-                with plot_guides:
-                    ui.element("line").props(f'{anchor} x1="{plot_x}" x2="{plot_x}" y1="{plot_y}" y2="100%"')
-                with icon_guides:
-                    ui.element("line").props(f'{anchor} x1="{plot_x}" x2="{icon_x}" y1="0%" y2="100%"')
 
         chart.options["series"][0]["data"] = chart_data
         chart.update()
@@ -906,18 +856,6 @@ def render_patient(
             "requestAnimationFrame(() => globalThis.timelinePan.refreshVisibility("
             f'document.getElementById("{scroller.html_id}")))'
         )
-
-    def set_viewport_width(event: events.GenericEventArguments) -> None:
-        nonlocal viewport_width_rem, zoom_width_rem
-        if not isinstance(event.args, dict):
-            return
-        width = event.args.get("widthRem")
-        zoom = event.args.get("zoomWidthRem")
-        if not all(isinstance(size, (int, float)) and isfinite(size) for size in (width, zoom)):
-            return
-        if width > 0 and zoom >= 0 and (width, zoom) != (viewport_width_rem, zoom_width_rem):
-            viewport_width_rem, zoom_width_rem = width, zoom
-            update_patient_view()
 
     def apply_manual_score(entry: TimelineDocument, score: int | None) -> None:
         entry.manual_score = score
@@ -942,17 +880,6 @@ def render_patient(
             apply_manual_score(score_target, score)
             score_dialog.close()
 
-    def set_spacing(event: events.ValueChangeEventArguments) -> None:
-        nonlocal zoom_width_rem
-        patient.spacing_by_time = event.value == "time"
-        if not patient.spacing_by_time:
-            zoom_width_rem = 0.0
-            ui.run_javascript(
-                "requestAnimationFrame(() => globalThis.timelinePan.resetZoom("
-                f'document.getElementById("{scroller.html_id}")))'
-            )
-        update_patient_view()
-
     detail = ui.column().classes("w-full flex-1 min-h-0 gap-0")
 
     with timeline_panel:
@@ -973,17 +900,7 @@ def render_patient(
         with ui.element("div").classes(
             "fnb-box w-full rounded-xl border border-[#4d617e] bg-[#314056] px-4 py-2.5 flex flex-col gap-2"
         ):
-            with ui.row().classes("w-full items-center justify-between gap-2"):
-                ui.label("Časová osa & Skóre Clavien–Dindo").classes("text-xs font-semibold text-[#ebf1f9]")
-                with ui.row().classes("items-center gap-2"):
-                    reset_zoom = ui.button("Zrušit zoom", icon="zoom_out_map", color=None).props(
-                        "dense flat no-caps"
-                    ).classes("text-xs text-[#68b5f0]")
-                    ui.toggle(
-                        {"order": "Podle pořadí", "time": "Podle času"},
-                        value="time" if patient.spacing_by_time else "order",
-                        on_change=set_spacing,
-                    ).props('dense unelevated no-caps toggle-color="primary" color="grey-9" text-color="grey-4"')
+            ui.label("Časová osa & Skóre Clavien–Dindo").classes("text-xs font-semibold text-[#ebf1f9]")
 
             with ui.row(wrap=False).classes(
                 "w-full items-start gap-0 rounded-lg border border-[#4d617e] bg-[#243042] overflow-hidden"
@@ -1003,18 +920,14 @@ def render_patient(
             with plot_row, ui.element("div").classes(
                 "timeline-scroll min-w-0 flex-1 select-none overflow-x-scroll overflow-y-hidden"
             ) as scroller:
-                scroller.on("resize", set_viewport_width, js_handler="(event) => emit(event.detail)")
                 scroller.on("scroll.passive", js_handler="(event) => globalThis.timelinePan.refreshVisibility(event.currentTarget)")
                 for event_name in (
                     "pointerdown", "pointermove", "pointerup", "pointercancel",
-                    "lostpointercapture", "wheel", "click", "contextmenu",
+                    "lostpointercapture", "wheel", "click",
                 ):
                     scroller.on(f"{event_name}.capture", js_handler=f"(event) => globalThis.timelinePan.{event_name}(event)")
 
                 with ui.column().classes("timeline-track relative w-full gap-0") as track:
-                    ui.element("div").classes(
-                        "timeline-zoom-band pointer-events-none absolute inset-y-0 z-10 border-x border-sky-400 bg-sky-400/20"
-                    ).props('aria-hidden="true"').style("display: none")
                     with ui.element("div").classes("relative w-full"):
                         chart = ui.echart({
                             "animation": False,
@@ -1044,44 +957,29 @@ def render_patient(
                             "series": [{
                                 "type": "line", "name": "Skóre", "data": [],
                                 "encode": {"x": 0, "y": 1, "tooltip": [1]},
+                                "connectNulls": True,
                                 "symbol": "circle", "symbolSize": 11, "clip": False,
                                 "lineStyle": {"width": 3},
                                 "itemStyle": {"borderColor": "#243042", "borderWidth": 1.5},
                             }],
                         }, on_point_click=open_chart_score, renderer="svg").classes(f"w-full {CHART_HEIGHT_CLASSES}")
-                        guide_classes = "pointer-events-none absolute inset-x-0 w-full opacity-40"
-                        guide_props = 'aria-hidden="true" stroke="#68b5f0" stroke-width="1" stroke-dasharray="2 3"'
-                        plot_guides = ui.element("svg").classes(guide_classes).props(guide_props).style(
-                            f"top: {CHART_VERTICAL_PADDING}px; height: calc(100% - {2 * CHART_VERTICAL_PADDING}px)"
-                        )
-                        icon_guides = ui.element("svg").classes(guide_classes).props(guide_props).style(
-                            f"top: calc(100% - {CHART_VERTICAL_PADDING}px); "
-                            f"height: calc({CHART_VERTICAL_PADDING}px + {TIMELINE_ICON_CENTER_REM}rem)"
-                        )
                     with ui.element("nav").classes("w-full").props('aria-label="Časová osa dokumentů"') as timeline_nav:
-                        with ui.element("div").classes("relative h-24 w-full") as timeline:
+                        with ui.element("div").classes("relative h-[6.5rem] w-full") as timeline:
                             connector = ui.element("div").classes(
                                 "pointer-events-none absolute h-0.5 bg-[#4d617e]"
                             ).style(f"top: {TIMELINE_ICON_CENTER_REM}rem")
                             for entry in patient.documents:
                                 add_timeline_point(entry)
 
-    reset_zoom.on(
-        "click", js_handler=f'() => globalThis.timelinePan.resetZoom(document.getElementById("{scroller.html_id}"))'
-    )
     update_patient_view()
-    # Select the most informative document (first with highlights, else operation, else last)
-    initial_idx = next(
-        (i for i, d in enumerate(patient.documents) if d.spans),
-        next(
-            (i for i, d in enumerate(patient.documents) if d.record.doc_type == OPERATION_DOCUMENT_TYPE),
-            len(patient.documents) - 1,
-        ),
-    )
-    open_document(patient.documents[initial_idx], points[initial_idx])
+    open_document(patient.documents[-1], points[-1])
     ui.run_javascript(
-        "requestAnimationFrame(() => globalThis.timelinePan.observeViewport("
-        f'document.getElementById("{scroller.html_id}")))'
+        "requestAnimationFrame(() => {"
+        f'const scroller = document.getElementById("{scroller.html_id}");'
+        "if (!scroller) return;"
+        "scroller.scrollLeft = scroller.scrollWidth;"
+        "globalThis.timelinePan.observeViewport(scroller);"
+        "})"
     )
 
 
@@ -1096,17 +994,6 @@ def home() -> None:
     current_patient: TimelinePatient | None = None
     active_step: Literal["load", "workspace"] = "load"
     is_loading = False
-
-    def get_next_case() -> CaseItem | None:
-        if not cases:
-            return None
-        if current_patient is None:
-            return cases[0]
-        ids = [c.case_id for c in cases]
-        if current_patient.case_id not in ids:
-            return cases[0]
-        idx = ids.index(current_patient.case_id)
-        return cases[(idx + 1) % len(cases)]
 
     def update_chrome() -> None:
         has_data = current_patient is not None
@@ -1183,7 +1070,7 @@ def home() -> None:
         update_chrome()
 
     async def run_batch_inference(patient: TimelinePatient) -> None:
-        """Run Gemma2 Spanner once across all loaded documents of the patient."""
+        """Predict the whole case and each report with text."""
         non_empty = [entry for entry in patient.documents if entry.record.content.strip()]
         if not non_empty:
             return
@@ -1194,7 +1081,7 @@ def home() -> None:
         try:
             batch_stage.set_text("Načítání AI modelu…")
             model = await run.io_bound(get_model)
-            batch_stage.set_text("Výpočet predikcí Clavien–Dindo pro celý případ…")
+            batch_stage.set_text("Výpočet AI predikcí pro celý případ…")
             result, spans_by_doc = await run.io_bound(
                 predict_patient, [entry.record for entry in patient.documents], model
             )
@@ -1203,15 +1090,30 @@ def home() -> None:
             ui.notify("AI predikce se nezdařila — zprávy byly načteny bez predikce.", type="warning")
             return
 
-        score = DINDO_MODEL_CLASSES.index(result.predicted_class) if result.predicted_class is not None else None
-        latest_text = next(
-            (i for i in range(len(patient.documents) - 1, -1, -1) if patient.documents[i].record.content.strip()),
-            len(patient.documents) - 1,
-        )
-        for idx, (entry, spans) in enumerate(zip(patient.documents, spans_by_doc, strict=True)):
-            entry.score = score
-            entry.class_probs = result.class_probs if idx == latest_text else {}
+        patient.case_class_probs = result.class_probs
+        latest_report = non_empty[-1]
+        for entry, spans in zip(patient.documents, spans_by_doc, strict=True):
             entry.predicted_spans = spans
+        latest_report.predicted_improvement = result.predicted_improvement
+
+        if len(non_empty) == 1:
+            report_results = [result]
+        else:
+            batch_stage.set_text("Výpočet AI predikcí pro jednotlivé zprávy…")
+            report_texts = [merge_document_text([(entry.record.date_start, entry.record.content)])[0] for entry in non_empty]
+            try:
+                report_results = await run.io_bound(model.predict_batch, report_texts)
+            except Exception:
+                LOGGER.exception("Report inference failed for case %s", patient.case_id)
+                return
+        for entry, report_result in zip(non_empty, report_results, strict=True):
+            entry.class_probs = report_result.class_probs
+            entry.score = (
+                DINDO_MODEL_CLASSES.index(report_result.predicted_class)
+                if report_result.predicted_class is not None else None
+            )
+            if entry is not latest_report:
+                entry.predicted_improvement = report_result.predicted_improvement
 
     async def open_patient_batch(
         case_id: str,
@@ -1280,19 +1182,18 @@ def home() -> None:
                 ui.label("Žádný pacient neodpovídá filtru.").classes("p-4 text-xs text-[#b3c3d9]")
                 return
             for item in filtered[:150]:
-                with ui.row(wrap=False).classes(
-                    "w-full items-center justify-between gap-3 px-4 py-2.5 border-b border-[#4d617e]/60 hover:bg-[#3a4b64] transition-colors"
+                with ui.element("div").classes(
+                    f"{CASE_TABLE_COLUMNS} w-full px-4 py-2.5 border-b border-[#4d617e]/60 hover:bg-[#3a4b64] transition-colors"
                 ):
-                    with ui.row(wrap=False).classes("items-center gap-4 min-w-0 flex-1"):
-                        ui.label(item.case_id).classes("font-mono text-xs font-semibold text-[#ebf1f9] w-44 truncate")
-                        ui.label(item.doc_count_hint).classes("text-xs text-[#b3c3d9] w-24 shrink-0")
-                        ui.label(item.source_label).classes("text-xs text-[#b3c3d9] truncate")
+                    ui.label(item.case_id).classes("font-mono text-xs font-semibold text-[#ebf1f9] truncate")
+                    ui.label(item.last_report_at).classes("text-xs tabular-nums whitespace-nowrap text-[#b3c3d9]")
+                    ui.label(last_save_timestamp(item.case_id)).classes("text-xs tabular-nums whitespace-nowrap text-[#b3c3d9]")
                     ui.button(
                         "Načíst pacienta",
                         color=None,
                         on_click=lambda _, c=item: load_case_item(c),
                     ).props("unelevated dense no-caps").classes(
-                        "px-3 py-1 rounded-md bg-[#68b5f0] text-[#0c1220] text-xs font-semibold shrink-0"
+                        "justify-self-end px-3 py-1 rounded-md bg-[#68b5f0] text-[#0c1220] text-xs font-semibold"
                     )
 
     def refresh_case_list() -> None:
@@ -1312,25 +1213,13 @@ def home() -> None:
             LOGGER.exception("Failed to save review for %s", current_patient.case_id)
             ui.notify("Nepodařilo se uložit změny na disk.", type="negative")
             return
+        render_case_rows()
         manual_count = sum(1 for d in current_patient.documents if d.manual_score is not None)
-        next_case = get_next_case()
         save_modal_desc.set_text(
             f"Případ {current_patient.case_id} uložen do {saved_path.name} "
-            f"({f'{manual_count} ruční úpravy' if manual_count else 'ponechány AI predikce'}). "
-            "Chcete načíst dalšího pacienta?"
+            f"({f'{manual_count} ruční úpravy' if manual_count else 'ponechány AI predikce'})."
         )
-        save_next_id.set_text(next_case.case_id if next_case else "—")
-        save_next_box.set_visibility(next_case is not None)
-        save_next_btn.set_visibility(next_case is not None)
         save_dialog.open()
-
-    async def load_next_from_modal() -> None:
-        next_case = get_next_case()
-        save_dialog.close()
-        if next_case is None:
-            return
-        select_step("load")
-        await load_case_item(next_case)
 
     # =========================================================
     # TOP BAR
@@ -1403,7 +1292,7 @@ def home() -> None:
                                 ui.label("Uložit změny").classes("truncate")
                             lock3 = ui.icon("lock", size="14px").classes("text-[#b3c3d9]")
                         ui.tooltip(
-                            "Uloží aktuální stupně Clavien–Dindo a anotace a nabídne načtení dalšího pacienta."
+                            "Uloží aktuální stupně Clavien–Dindo a anotace."
                         ).props("delay=350")
 
             # Bottom Server FN Brno Status Card
@@ -1451,15 +1340,14 @@ def home() -> None:
                     with ui.element("div").classes(
                         "case-list flex-1 overflow-y-auto rounded-lg border border-[#4d617e] bg-[#243042] min-h-[16rem] max-h-[54vh]"
                     ):
-                        with ui.row(wrap=False).classes(
-                            "sticky top-0 z-10 w-full items-center justify-between px-4 py-2 border-b border-[#4d617e] bg-[#243042] text-xs font-medium text-[#b3c3d9]"
+                        with ui.element("div").classes(
+                            f"{CASE_TABLE_COLUMNS} sticky top-0 z-10 w-full min-w-[38rem] px-4 py-2 border-b border-[#4d617e] bg-[#243042] text-xs font-medium text-[#b3c3d9]"
                         ):
-                            with ui.row(wrap=False).classes("items-center gap-4 flex-1"):
-                                ui.label("Pacient").classes("w-44")
-                                ui.label("Dokumenty").classes("w-24")
-                                ui.label("Zdroj")
-                            ui.label("Akce")
-                        case_list_container = ui.column().classes("w-full gap-0")
+                            ui.label("Pacient")
+                            ui.label("Poslední zpráva")
+                            ui.label("Poslední uložení")
+                            ui.label("Akce").classes("justify-self-end")
+                        case_list_container = ui.column().classes("w-full min-w-[38rem] gap-0")
 
                     with ui.column().classes("w-full gap-1.5 pt-2 border-t border-[#4d617e]") as batch_progress_box:
                         batch_stage = ui.label("Načítání…").classes("text-xs font-medium text-[#ebf1f9]")
@@ -1497,7 +1385,7 @@ def home() -> None:
     timeline_panel = ui.element("footer").classes("w-full shrink-0 px-4 pb-4")
     timeline_panel.set_visibility(False)
 
-    # SAVE CONFIRMATION MODAL (asks whether to load next patient)
+    # SAVE CONFIRMATION MODAL
     with ui.dialog() as save_dialog, ui.card().classes(
         "w-full max-w-md gap-4 rounded-xl border border-[#68b5f0]/60 bg-[#314056] p-5 text-[#ebf1f9]"
     ):
@@ -1510,12 +1398,6 @@ def home() -> None:
                 ui.label("Změny uloženy").classes("text-base font-semibold text-[#ebf1f9]")
                 save_modal_desc = ui.label().classes("text-xs text-[#b3c3d9]")
 
-        with ui.row().classes(
-            "w-full items-center justify-between p-3 rounded-lg border border-[#4d617e] bg-[#243042] text-xs"
-        ) as save_next_box:
-            ui.label("Další pacient v seznamu:").classes("text-[#b3c3d9]")
-            save_next_id = ui.label("—").classes("font-mono font-semibold text-[#68b5f0]")
-
         with ui.row().classes("w-full items-center justify-end gap-2 pt-1"):
             ui.button("Zůstat zde", color=None, on_click=save_dialog.close).props("flat dense no-caps").classes(
                 "px-3 py-1.5 rounded-lg border border-[#4d617e] bg-[#243042] text-xs text-[#b3c3d9]"
@@ -1526,13 +1408,6 @@ def home() -> None:
                 on_click=lambda: (save_dialog.close(), select_step("load")),
             ).props("flat dense no-caps").classes(
                 "px-3 py-1.5 rounded-lg border border-[#4d617e] bg-[#3a4b64] text-xs text-[#ebf1f9]"
-            )
-            save_next_btn = ui.button(
-                "Načíst dalšího pacienta →",
-                color=None,
-                on_click=load_next_from_modal,
-            ).props("unelevated dense no-caps").classes(
-                "px-3.5 py-1.5 rounded-lg bg-[#68b5f0] text-[#0c1220] text-xs font-semibold"
             )
 
     render_case_rows()
