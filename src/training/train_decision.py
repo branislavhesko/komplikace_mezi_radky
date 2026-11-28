@@ -2,51 +2,82 @@
 
 From the repository root, in a separate CUDA Python environment:
     python -m pip install -r src/training/requirements-decision.txt
-    python -m src.training.train_decision --data data/parquet
+    python -m src.training.train_decision
 """
 
 import argparse
 from collections import Counter
+from hashlib import sha256
 import json
+import math
 from pathlib import Path
 import random
 from shutil import copyfile
 
+DEFAULT_SYNTHETIC_DATA = ["data/parquet_martin", "data/parquet_synth_vaclav1", "data/parquet_martin_severe"]
 
-def evaluate(model, tokenizer, prompt_tools, question, examples, max_length):
+
+def evaluate(model, tokenizer, prompt_tools, question, examples, max_length, *, name, cutoff_day=None, split_name="held-out"):
     from tqdm import tqdm
 
     from src.datasets.dataset import CLASSES
+    from src.datasets.decision_dataset import has_postoperative_notes
     from src.modeling.decision_d1 import encode_prompt, grade_probabilities
     from src.training.trainer import classification_metrics
 
     actual, predictions = [], []
-    for example in tqdm(examples, desc="Grading held-out patients"):
-        prompt_ids = encode_prompt(tokenizer, prompt_tools, example.timeline, question, max_length)
+    horizon = "pre-report" if cutoff_day is None else f"D+{cutoff_day}"
+    for example in tqdm(examples, desc=f"{name} model on {horizon} {split_name} patients"):
+        timeline = example.timeline if cutoff_day is None else example.cutoff_timelines.get(cutoff_day)
+        if not timeline or not has_postoperative_notes(timeline):
+            continue
+        prompt_ids = encode_prompt(tokenizer, prompt_tools, timeline, question, max_length)
         probabilities = grade_probabilities(model, tokenizer, prompt_tools, question, prompt_ids)
         prediction = max(probabilities, key=probabilities.__getitem__)
         actual.append(example.class_id)
         predictions.append(CLASSES[prediction])
-    return classification_metrics(actual, predictions)
+    return {**classification_metrics(actual, predictions), "withheld": len(examples) - len(actual)}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--data", nargs="+", default=["data/parquet"], help="Patient Parquet files, directories or globs.")
+    parser.add_argument(
+        "--data", nargs="*", default=DEFAULT_SYNTHETIC_DATA,
+        help="Additional synthetic training Parquets, directories or globs.",
+    )
     parser.add_argument("--output-dir", type=Path, default=Path("outputs/decision-d1"))
     parser.add_argument("--max-length", type=int, default=2048, help="Total token budget including the answer.")
-    parser.add_argument("--epochs", type=float, default=1)
+    parser.add_argument("--epochs", type=float, default=10)
     parser.add_argument("--max-steps", type=int, default=-1, help="Override epochs for a short training run.")
-    parser.add_argument("--held-out-ratio", type=float, default=0.15)
+    parser.add_argument(
+        "--augment-at-day", type=int, action="append", metavar="DAY",
+        help="Add a postoperative cutoff view. Repeat for multiple days.",
+    )
+    parser.add_argument("--resume-from-checkpoint", type=Path, help="Resume from a checkpoint in the run's output directory.")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--load-in-16bit", action="store_true", help="Use 16-bit base weights. Default is 4-bit.")
     parser.add_argument("--data-only", action="store_true", help="Check and summarize the patient split.")
     args = parser.parse_args()
-    if args.max_length < 3 or args.epochs <= 0 or args.max_steps == 0:
+    if args.max_length < 3 or not math.isfinite(args.epochs) or args.epochs <= 0 or args.max_steps == 0:
         parser.error("Use a positive epoch count, at least 3 tokens and a nonzero step limit.")
+    cutoff_days = tuple(sorted(set(args.augment_at_day or [])))
+    if cutoff_days and cutoff_days[0] < 1:
+        parser.error("--augment-at-day requires D+1 or later.")
+    validation_cutoff = cutoff_days[-1] if cutoff_days else None
 
+    checkpoint_dir = args.output_dir / "checkpoints"
+    config_path = args.output_dir / "run_config.json"
+    resume = args.resume_from_checkpoint
+    saved_config = None
     if not args.data_only:
-        if args.output_dir.exists() and (
+        if resume:
+            if resume.resolve().parent != checkpoint_dir.resolve() or not all(
+                (resume / file).is_file()
+                for file in ("trainer_state.json", "adapter_model.safetensors", "optimizer.pt", "scheduler.pt")
+            ) or not config_path.is_file():
+                parser.error("Resume from a complete checkpoint in --output-dir/checkpoints.")
+            saved_config = json.loads(config_path.read_text(encoding="utf-8"))
+        elif args.output_dir.exists() and (
             not args.output_dir.is_dir() or any(args.output_dir.iterdir())
         ):
             parser.error("Choose an empty output directory.")
@@ -67,11 +98,15 @@ def main():
         from trl import SFTConfig, SFTTrainer
 
     from src.datasets.dataset import CLASSES, ID2CLASS
-    from src.datasets.decision_dataset import load_decision_examples, split_decision_examples
+    from src.datasets.decision_dataset import has_postoperative_notes, load_decision_splits
 
-    examples = load_decision_examples(args.data)
-    train, held_out = split_decision_examples(examples, args.held_out_ratio, args.seed)
-    for name, split in (("Train", train), ("Held out", held_out)):
+    train, validation, held_out = load_decision_splits(args.data, cutoff_days=cutoff_days)
+    examples = train + validation + held_out
+    for cutoff in cutoff_days:
+        count = sum(cutoff in example.cutoff_timelines for example in examples)
+        print(f"D+{cutoff} augmentation: {count}/{len(examples)} eligible timelines.", flush=True)
+    splits = (("Train", train), ("Validation", validation), ("Held out", held_out))
+    for name, split in splits:
         counts = Counter(ID2CLASS[example.class_id] for example in split)
         print(f"{name}: {len(split)} patients | " + ", ".join(f"{grade}={counts[grade]}" for grade in CLASSES))
     if args.data_only:
@@ -79,23 +114,95 @@ def main():
 
     from src.modeling.decision_d1 import MODEL_ID, grade_question, load_prompt_tools, training_row
 
-    snapshot = Path(snapshot_download(MODEL_ID, allow_patterns=["prompt.py", "LICENSE"]))
+    snapshot = Path(snapshot_download(
+        MODEL_ID,
+        revision=saved_config["model_revision"] if saved_config else None,
+        allow_patterns=["prompt.py", "LICENSE"],
+    ))
     revision = snapshot.name
+    data_hash = sha256()
+    for example in examples:
+        record = (example.patient_id, example.class_id, example.timeline)
+        if cutoff_days:
+            record += (example.cutoff_timelines,)
+        data_hash.update(json.dumps(record, ensure_ascii=False).encode("utf-8"))
+        data_hash.update(b"\n")
+    run_config = {
+        "model_id": MODEL_ID,
+        "model_revision": revision,
+        "seed": args.seed,
+        "epochs": args.epochs,
+        "max_steps": args.max_steps,
+        "max_length": args.max_length,
+        "load_in_16bit": args.load_in_16bit,
+        "dataset_sha256": data_hash.hexdigest(),
+        "patients": {name: [example.patient_id for example in split] for name, split in splits},
+    }
+    if cutoff_days:
+        run_config["augmentation_cutoff_days"] = list(cutoff_days)
+    if saved_config is not None and run_config != saved_config:
+        parser.error("Resume with the original run settings and patient split.")
+    if saved_config is None:
+        args.output_dir.mkdir(parents=True, exist_ok=True)
+        config_path.write_text(json.dumps(run_config, indent=2), encoding="utf-8")
+
     prompt_path = snapshot / "prompt.py"
     prompt_tools = load_prompt_tools(prompt_path)
     tokenizer = AutoTokenizer.from_pretrained(MODEL_ID, revision=revision)
     rng = random.Random(args.seed)
-    train_dataset = Dataset.from_list([
-        training_row(
-            tokenizer,
-            prompt_tools,
-            example.timeline,
-            grade_question(prompt_tools, rng.sample(list(CLASSES), len(CLASSES))),
-            ID2CLASS[example.class_id],
-            args.max_length,
-        )
-        for example in train
-    ])
+    question = grade_question(prompt_tools)
+
+    def make_dataset(examples, *, shuffle_options=False):
+        rows = []
+        for index, example in enumerate(examples):
+            row_question = grade_question(prompt_tools, rng.sample(list(CLASSES), len(CLASSES))) if shuffle_options else question
+            grade = ID2CLASS[example.class_id]
+            timeline = example.timeline if shuffle_options or validation_cutoff is None else example.cutoff_timelines.get(validation_cutoff)
+            if not timeline or not has_postoperative_notes(timeline):
+                continue
+            row = training_row(tokenizer, prompt_tools, timeline, row_question, grade, args.max_length)
+            if shuffle_options and cutoff_days:
+                row["cutoff_rows"] = [
+                    training_row(tokenizer, prompt_tools, view, row_question, grade, args.max_length)
+                    for view in example.cutoff_timelines.values()
+                ]
+                row["cutoff_phase"] = index
+            rows.append(row)
+        return Dataset.from_list(rows)
+
+    train_dataset = make_dataset(train, shuffle_options=True)
+    validation_dataset = make_dataset(validation)
+    if not len(train_dataset) or not len(validation_dataset):
+        parser.error("Training and validation require examples with dated postoperative notes.")
+    print(f"Eligible for fitting: {len(train_dataset)} train, {len(validation_dataset)} validation.", flush=True)
+    callbacks = []
+    extra_config = {}
+    collate = None
+    if cutoff_days:
+        from transformers import TrainerCallback
+        from trl.trainer.sft_trainer import DataCollatorForLanguageModeling
+
+        class AlternateTimelines(TrainerCallback):
+            epoch = 0
+
+            def on_epoch_begin(self, args, state, control, **kwargs):
+                self.epoch = int(state.epoch or 0)
+
+        alternate = AlternateTimelines()
+        callbacks.append(alternate)
+        pad_token_id = tokenizer.pad_token_id if tokenizer.pad_token_id is not None else tokenizer.eos_token_id
+        pad_batch = DataCollatorForLanguageModeling(pad_token_id=pad_token_id)
+
+        def collate(rows):
+            selected = []
+            for row in rows:
+                variants = row.get("cutoff_rows", [])
+                phase = (row.get("cutoff_phase", 0) + alternate.epoch) % (len(variants) + 1)
+                selected.append(variants[phase - 1] if phase else row)
+            return pad_batch(selected)
+
+        # Rows are already tokenized and the collator needs the alternate view.
+        extra_config = {"dataset_kwargs": {"skip_prepare_dataset": True}, "remove_unused_columns": False}
 
     bf16 = torch.cuda.is_bf16_supported(including_emulation=False)
     model, _ = FastVisionModel.from_pretrained(
@@ -115,15 +222,20 @@ def main():
         use_gradient_checkpointing="unsloth",
         random_state=args.seed,
     )
+    model.peft_config["default"].revision = revision
     FastVisionModel.for_training(model)
     trainer = SFTTrainer(
         model=model,
         processing_class=tokenizer,
         train_dataset=train_dataset,
+        eval_dataset=validation_dataset,
+        callbacks=callbacks,
+        data_collator=collate,
         args=SFTConfig(
-            output_dir=str(args.output_dir),
+            output_dir=str(checkpoint_dir),
             max_length=args.max_length,
             per_device_train_batch_size=1,
+            per_device_eval_batch_size=1,
             gradient_accumulation_steps=16,
             warmup_steps=0 if args.max_steps == 1 else 0.05,
             num_train_epochs=args.epochs,
@@ -136,12 +248,24 @@ def main():
             bf16=bf16,
             fp16=not bf16,
             seed=args.seed,
-            save_strategy="no",
+            eval_strategy="epoch",
+            save_strategy="epoch",
+            save_total_limit=2,
+            prediction_loss_only=True,
+            load_best_model_at_end=True,
+            metric_for_best_model="eval_loss",
+            greater_is_better=False,
             report_to="none",
+            **extra_config,
         ),
     )
-    trainer.train()
-    model.peft_config["default"].revision = revision
+    trainer.train(resume_from_checkpoint=str(resume) if resume else None)
+    validation_results = {
+        "epochs_completed": trainer.state.epoch,
+        "best_loss": trainer.state.best_metric,
+        "history": [entry for entry in trainer.state.log_history if "eval_loss" in entry],
+    }
+    print(f"Selected checkpoint: {trainer.state.best_model_checkpoint}", flush=True)
     model.save_pretrained(args.output_dir)
     tokenizer.save_pretrained(args.output_dir)
     copyfile(prompt_path, args.output_dir / "prompt.py")
@@ -150,20 +274,44 @@ def main():
     torch.cuda.empty_cache()
 
     FastVisionModel.for_inference(model)
-    question = grade_question(prompt_tools)
+    shared_validation = evaluate(
+        model, tokenizer, prompt_tools, question, validation, args.max_length,
+        name="Fine-tuned", split_name="validation",
+    )
+    validation_results["shared_pre_report"] = shared_validation
+    print(
+        f"Shared validation: accuracy={shared_validation['accuracy']:.1%}, "
+        f"macro F1={shared_validation['macro_f1']:.1%}"
+    )
     with model.disable_adapter():
-        baseline = evaluate(model, tokenizer, prompt_tools, question, held_out, args.max_length)
-    fine_tuned = evaluate(model, tokenizer, prompt_tools, question, held_out, args.max_length)
+        baseline = evaluate(model, tokenizer, prompt_tools, question, held_out, args.max_length, name="Base")
+        cutoff_metrics = {
+            cutoff: {"baseline": evaluate(
+                model, tokenizer, prompt_tools, question, held_out, args.max_length, name="Base", cutoff_day=cutoff
+            )}
+            for cutoff in cutoff_days
+        }
+    fine_tuned = evaluate(model, tokenizer, prompt_tools, question, held_out, args.max_length, name="Fine-tuned")
     for name, metrics in (("Base", baseline), ("Fine-tuned", fine_tuned)):
         print(f"{name}: accuracy={metrics['accuracy']:.1%}, macro F1={metrics['macro_f1']:.1%}")
+    for cutoff, cutoff_result in cutoff_metrics.items():
+        cutoff_result["fine_tuned"] = evaluate(
+            model, tokenizer, prompt_tools, question, held_out, args.max_length, name="Fine-tuned", cutoff_day=cutoff
+        )
+        for name, key in (("Base", "baseline"), ("Fine-tuned", "fine_tuned")):
+            metrics = cutoff_result[key]
+            print(f"{name} D+{cutoff}: accuracy={metrics['accuracy']:.1%}, macro F1={metrics['macro_f1']:.1%}, "
+                  f"withheld={metrics['withheld']}")
     with (args.output_dir / "metrics.json").open("w", encoding="utf-8") as file:
         json.dump({
             "seed": args.seed,
             "max_length": args.max_length,
             "class_ids": CLASSES,
             "held_out_patient_ids": [example.patient_id for example in held_out],
+            "validation": validation_results,
             "baseline": baseline,
             "fine_tuned": fine_tuned,
+            **({"cutoffs": cutoff_metrics} if cutoff_metrics else {}),
         }, file, indent=2)
 
 

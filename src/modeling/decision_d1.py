@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 
 from src.datasets.dataset import CLASSES
+from src.datasets.decision_dataset import has_postoperative_notes
 
 
 MODEL_ID = "LiquidAI/d1-3B"
@@ -45,6 +46,8 @@ def grade_question(prompt_tools, grades=tuple(CLASSES)):
 
 def encode_prompt(tokenizer, prompt_tools, timeline: str, question, max_length: int) -> list[int]:
     """Fit the newest notes while preserving the question and both completion tokens."""
+    if not has_postoperative_notes(timeline):
+        raise ValueError("Insufficient postoperative notes. A grade requires a dated note from D+1 or later.")
     budget = max_length - 2
 
     def encode(text: str) -> list[int]:
