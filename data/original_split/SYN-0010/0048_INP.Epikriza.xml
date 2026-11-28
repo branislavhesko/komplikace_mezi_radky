@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 09:30:00" op_end="D+0 13:10:00" window_start="D-4 08:00:00" window_end="D+30 13:10:00" DTPrijeti="D-4 08:00:00" DTPropusteni="D+22 12:00:00">
+    <REDCap dg="D136" op_date_start="D+0" op_time_start="09:30" op_date_end="D+0" op_time_end="13:10" />
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+18 05:47:00" DateEnd="D+18 05:47:00">
+      <Metadata>
+        <Item Key="DG">D136</Item>
+        <Item Key="DateTimeofDocument">D+18 05:47:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+18
+Zákl. dg:D136  Nezhoubný novotvar - slinivka břišní
+
+Dg. souhrn:
+Arteriální hypertenze
+Hypotyreóza
+Gastroezofageální reflux
+St.p. TURP
+
+Epikríza:
+Subj. cítí se dobře, bolesti mírné. Obj.: afebrilní, oběhově stabilní, dýchání čisté bilat., břicho měkké, klidné, peristaltika přítomna, rána hojí se.
+BT 2558/1201, diuréza 2178 ml.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro IPMN hlavy pankreatu. Pobyt: standardní oddělení. Plán: pokračovat v nastavené terapii.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>
