@@ -4,6 +4,8 @@ Run directly or as a module:
     uv run python -m src.training.trainer
     uv run python -m src.training.trainer --epochs 10 --batch-size 2 --grad-accum-steps 4
     uv run python -m src.training.trainer --data-paths data/parquet --val-paths data/parquet_synth_vaclav1
+
+By default, trains on every `data/parquet*` folder except `data/parquet_validation`, which is used for validation.
 """
 
 from __future__ import annotations
@@ -56,11 +58,29 @@ LABEL_STYLES = {
 }
 
 
+DATA_ROOT = Path("data")
+VALIDATION_DIR = DATA_ROOT / "parquet_validation"
+
+
+def default_train_dirs(data_root: Path = DATA_ROOT, validation_dir: Path = VALIDATION_DIR) -> list[str]:
+    """All `data/parquet*` directories containing Parquet files, except the validation folder."""
+    return [
+        str(d)
+        for d in sorted(data_root.glob("parquet*"))
+        if d.is_dir() and d.resolve() != validation_dir.resolve() and any(d.glob("*.parquet"))
+    ]
+
+
+def default_val_dirs(validation_dir: Path = VALIDATION_DIR) -> list[str] | None:
+    """Use the held-out validation folder if it exists, else fall back to a stratified split."""
+    return [str(validation_dir)] if validation_dir.is_dir() and any(validation_dir.glob("*.parquet")) else None
+
+
 @dataclasses.dataclass
 class TrainingConfig:
     model_path: str = "google/embeddinggemma-2"
-    data_paths: list[str] = dataclasses.field(default_factory=lambda: ["data/parquet"])
-    val_paths: list[str] | None = None
+    data_paths: list[str] = dataclasses.field(default_factory=default_train_dirs)
+    val_paths: list[str] | None = dataclasses.field(default_factory=default_val_dirs)
     val_ratio: float = 0.15
     seed: int = 42
 
