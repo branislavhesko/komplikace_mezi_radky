@@ -19,7 +19,9 @@ from src.inference.schema import InferenceResult
 
 
 class RemoteInferenceError(RuntimeError):
-    pass
+    def __init__(self, message: str, *, status_code: int | None = None) -> None:
+        super().__init__(message)
+        self.status_code = status_code
 
 
 class RemoteInferencer:
@@ -42,7 +44,9 @@ class RemoteInferencer:
                 return json.loads(response.read().decode("utf-8"))
         except error.HTTPError as exc:
             detail = exc.read().decode("utf-8", errors="replace")
-            raise RemoteInferenceError(f"{method} {path} failed with HTTP {exc.code}: {detail}") from exc
+            raise RemoteInferenceError(
+                f"{method} {path} failed with HTTP {exc.code}: {detail}", status_code=exc.code
+            ) from exc
         except (error.URLError, TimeoutError, ConnectionError) as exc:
             reason = getattr(exc, "reason", exc)
             raise RemoteInferenceError(f"Cannot reach inference server at {self.base_url}: {reason}") from exc
@@ -64,7 +68,14 @@ class RemoteInferencer:
     def predict_batch(self, texts: Sequence[str], *, threshold: float | None = None) -> list[InferenceResult]:
         if not texts:
             return []
-        data = self._request("POST", "/predict_batch", {"texts": list(texts), "threshold": threshold})
+        try:
+            data = self._request("POST", "/predict_batch", {"texts": list(texts), "threshold": threshold})
+        except RemoteInferenceError as exc:
+            if exc.status_code != 413 or len(texts) == 1:
+                raise
+            midpoint = len(texts) // 2
+            first = self.predict_batch(texts[:midpoint], threshold=threshold)
+            return first + self.predict_batch(texts[midpoint:], threshold=threshold)
         results = [InferenceResult.from_dict(item) for item in data["results"]]
         if len(results) != len(texts):
             raise RemoteInferenceError(f"Expected {len(texts)} results, got {len(results)}")

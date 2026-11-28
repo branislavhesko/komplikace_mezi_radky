@@ -1,5 +1,5 @@
 # Remote inference server (`uv run python -m src.inference.server --host 0.0.0.0 --port 8000`).
-# If it answers /health, the UI runs full inference on it (whole case, every report, daily changes).
+# If it answers /health, it predicts the whole case and scores each report from its history.
 # If it is unreachable, the local model opens the case after scoring the latest report,
 # then scores earlier reports back through the operation day in the background.
 host = "127.0.0.1"

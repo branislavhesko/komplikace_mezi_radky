@@ -39,6 +39,7 @@ SAVED_REVIEWS_DIR = REPO_ROOT / "outputs" / "saved_reviews"
 CHECKPOINT = REPO_ROOT / "models" / "gemma2_spanner.pth"
 # host/port of `src.inference.server`; if it is reachable, all inference runs there.
 INFERENCE_SERVER_CONFIG = Path(__file__).with_name("inference_server.toml")
+REMOTE_REPORT_BATCH_SIZE = 16
 LOGGER = logging.getLogger(__name__)
 MODEL_LOAD_LOCK = Lock()
 LOCAL_PREDICTION_LOCK = Lock()
@@ -357,6 +358,13 @@ class TimelineDocument:
     predicted_improvement: str | None = None
     is_analyzing: bool = False
 
+    def set_prediction(self, result: "InferenceResult", spans: tuple[tuple[int, int, float], ...]) -> None:
+        grade = result.predicted_class
+        self.score = DINDO_MODEL_CLASSES.index(grade) if grade is not None else None
+        self.class_probs = result.class_probs
+        self.predicted_spans = spans
+        self.predicted_improvement = result.predicted_improvement
+
     @property
     def spans(self) -> tuple[tuple[int, int, float | None], ...]:
         if not self.manual_spans and not self.removed_spans:
@@ -399,12 +407,13 @@ class TimelinePatient:
     manual_case_score: int | None = None
     initial_report_index: int = -1
     pending_local_reports: list[int] = field(default_factory=list)
+    case_ai_score: int | None = None
 
-    @property
-    def case_ai_score(self) -> int | None:
-        if not self.case_class_probs:
-            return None
-        return max(range(len(DINDO_MODEL_CLASSES)), key=lambda i: self.case_class_probs[DINDO_MODEL_CLASSES[i]])
+    def set_case_prediction(self, result: "InferenceResult") -> None:
+        # The model chooses the grade before rounding the displayed probabilities.
+        grade = result.predicted_class
+        self.case_ai_score = DINDO_MODEL_CLASSES.index(grade) if grade is not None else None
+        self.case_class_probs = result.class_probs
 
     @property
     def inference_paused(self) -> bool:
@@ -458,27 +467,21 @@ def get_local_model() -> "Inferencer":
         return load_local_model()
 
 
-def predict_patient(documents: list[DocumentRecord], model: "Inferencer | RemoteInferencer") -> tuple[
-    "InferenceResult", list[tuple[tuple[int, int, float], ...]]
-]:
-    text, offsets = merge_document_text((document.date_start, document.content) for document in documents)
-    result = model.predict(text)
-    spans_by_document = [
-        tuple(
-            (max(span.start, start) - start, min(span.end, end) - start, span.score)
-            for span in result.spans
-            if start < end and span.start < end and start < span.end
-        )
-        for start, end in offsets
-    ]
-    return result, spans_by_document
+def spans_in_report(result: "InferenceResult", offsets: tuple[int, int]) -> tuple[tuple[int, int, float], ...]:
+    start, end = offsets
+    return tuple(
+        (max(span.start, start) - start, min(span.end, end) - start, span.score)
+        for span in result.spans
+        if start < end and span.start < end and start < span.end
+    )
 
 
 def predict_local_report(documents: list[DocumentRecord]) -> tuple["InferenceResult", tuple[tuple[int, int, float], ...]]:
     """Run a history prefix locally and retain the spans for its final report."""
+    text, offsets = merge_document_text((document.date_start, document.content) for document in documents)
     with LOCAL_PREDICTION_LOCK:
-        result, spans = predict_patient(documents, get_local_model())
-    return result, spans[-1]
+        result = get_local_model().predict(text)
+    return result, spans_in_report(result, offsets[-1])
 
 
 def is_empty_report(document: DocumentRecord) -> bool:
@@ -1232,63 +1235,14 @@ def home() -> None:
         timeline_panel.set_visibility(step == "workspace")
         update_chrome()
 
-    async def predict_daily_improvement(
-        patient: TimelinePatient,
-        predicted: list[TimelineDocument],
-        latest_report: TimelineDocument,
-        case_result: "InferenceResult",
-        model: "Inferencer | RemoteInferencer",
-    ) -> None:
-        """Set each post-op report's improvement from the patient history up to the end of its day.
-
-        The model was trained on the merged history up to the latest visible day (the improvement label
-        is the change at that day), so a lone report is out of distribution and has nothing to compare
-        against. All reports of one day share one prediction; the latest day reuses the whole-case result.
-        """
-        index_of = {id(entry): i for i, entry in enumerate(patient.documents)}
-        groups: dict[object, list[TimelineDocument]] = {}
-        for entry in predicted:
-            day = _parse_day_and_time(entry.record.date_start)[0]
-            groups.setdefault(day if day != "unknown" else id(entry), []).append(entry)
-
-        latest_idx = index_of[id(latest_report)]
-        prefix_end = {key: max(index_of[id(e)] for e in members) for key, members in groups.items()}
-        prefix_keys = [key for key, end in prefix_end.items() if end < latest_idx]
-        prefix_texts = [
-            merge_document_text(
-                (entry.record.date_start, entry.record.content)
-                for entry in patient.documents[: prefix_end[key] + 1]
-            )[0]
-            for key in prefix_keys
-        ]
-
-        improvement_by_key: dict[object, str | None] = {}
-        if prefix_texts:
-            batch_stage.set_text("Výpočet vývoje stavu pro jednotlivé dny…")
-            try:
-                prefix_results = await run.io_bound(model.predict_batch, prefix_texts)
-            except Exception:
-                LOGGER.exception("Daily improvement inference failed for case %s", patient.case_id)
-                prefix_results = [None] * len(prefix_keys)
-            for key, prefix_result in zip(prefix_keys, prefix_results, strict=True):
-                improvement_by_key[key] = prefix_result.predicted_improvement if prefix_result else None
-
-        for key, members in groups.items():
-            improvement = (
-                improvement_by_key.get(key) if prefix_end[key] < latest_idx else case_result.predicted_improvement
-            )
-            for entry in members:
-                entry.predicted_improvement = improvement
-
     async def run_batch_inference(patient: TimelinePatient) -> None:
         """Run remote inference in full, or prepare the latest local prediction before showing the case."""
-        non_empty = [entry for entry in patient.documents if not is_empty_report(entry.record)]
-        if not non_empty:
+        if all(is_empty_report(entry.record) for entry in patient.documents):
             return
         batch_stage.set_text("Připojování k inferenčnímu serveru…")
         remote = await run.io_bound(get_remote_model)
         if remote is not None:
-            await run_full_inference(patient, non_empty, remote)
+            await run_remote_inference(patient, remote)
         else:
             await run_latest_local_inference(patient)
 
@@ -1296,18 +1250,13 @@ def home() -> None:
         records = [entry.record for entry in patient.documents[:index + 1]]
         result, spans = await run.io_bound(predict_local_report, records)
         entry = patient.documents[index]
-        entry.score = DINDO_MODEL_CLASSES.index(result.predicted_class) if result.predicted_class is not None else None
-        entry.class_probs = result.class_probs
-        entry.predicted_spans = spans
-        entry.predicted_improvement = result.predicted_improvement
+        if not is_preoperative(entry.record):
+            entry.set_prediction(result, spans)
         return result
 
     async def run_latest_local_inference(patient: TimelinePatient) -> None:
-        indices = [
-            index for index, entry in enumerate(patient.documents)
-            if not is_empty_report(entry.record) and not is_preoperative(entry.record)
-        ]
-        if not indices:
+        text_indices = [index for index, entry in enumerate(patient.documents) if not is_empty_report(entry.record)]
+        if not text_indices:
             return
         if not CHECKPOINT.is_file():
             LOGGER.warning("Checkpoint %s not found and inference server unavailable; skipping inference", CHECKPOINT)
@@ -1320,12 +1269,14 @@ def home() -> None:
             ui.notify("AI predikce se nezdařila — zprávy byly načteny bez predikce.", type="warning")
             return
 
-        patient.initial_report_index = indices.pop()
-        patient.pending_local_reports = indices
+        patient.initial_report_index = text_indices.pop()
+        patient.pending_local_reports = [
+            index for index in text_indices if not is_preoperative(patient.documents[index].record)
+        ]
         batch_stage.set_text("Výpočet lokální AI predikce pro poslední zprávu…")
         try:
             result = await infer_local_report(patient, patient.initial_report_index)
-            patient.case_class_probs = result.class_probs
+            patient.set_case_prediction(result)
         except Exception:
             LOGGER.exception("Latest report inference failed for case %s", patient.case_id)
             ui.notify("AI predikce poslední zprávy se nezdařila.", type="warning")
@@ -1349,60 +1300,43 @@ def home() -> None:
                 if current_patient is patient and refresh_workspace_report is not None and not client.is_deleted:
                     refresh_workspace_report(index)
 
-    async def run_full_inference(
-        patient: TimelinePatient, non_empty: list[TimelineDocument], model: "RemoteInferencer"
-    ) -> None:
-        """Predict the whole case and each post-operative report with text (D-X reports are skipped)."""
+    async def run_remote_inference(patient: TimelinePatient, model: "RemoteInferencer") -> None:
+        """Predict the case and each report from the history through its final character."""
+        text, offsets = merge_document_text((entry.record.date_start, entry.record.content) for entry in patient.documents)
         try:
             batch_stage.set_text("Výpočet AI predikcí pro celý případ…")
-            result, spans_by_doc = await run.io_bound(
-                predict_patient, [entry.record for entry in patient.documents], model
-            )
+            case_result = await run.io_bound(model.predict, text)
         except Exception:
             LOGGER.exception("Batch inference failed for case %s", patient.case_id)
             ui.notify("AI predikce se nezdařila — zprávy byly načteny bez predikce.", type="warning")
             return
 
-        patient.case_class_probs = result.class_probs
-        for entry, spans in zip(patient.documents, spans_by_doc, strict=True):
-            if not is_preoperative(entry.record):
-                entry.predicted_spans = spans
+        patient.set_case_prediction(case_result)
+        report_indices = [
+            index for index, (entry, (start, end)) in enumerate(zip(patient.documents, offsets, strict=True))
+            if start < end and not is_preoperative(entry.record)
+        ]
+        if report_indices and offsets[report_indices[-1]][1] == len(text):
+            index = report_indices.pop()
+            patient.documents[index].set_prediction(case_result, spans_in_report(case_result, offsets[index]))
 
-        # Pre-operative reports (D-X) are not predicted.
-        predicted = [entry for entry in non_empty if not is_preoperative(entry.record)]
-        if not predicted:
-            return
-        latest_report = predicted[-1]
-        # Kept even if per-report inference below fails; `predict_daily_improvement` fills the other days.
-        latest_report.predicted_improvement = result.predicted_improvement
-
-        if len(non_empty) == 1:
-            report_results = [result]
-        else:
-            batch_stage.set_text("Výpočet AI predikcí pro jednotlivé zprávy…")
-            report_texts = [merge_document_text([(entry.record.date_start, entry.record.content)])[0] for entry in predicted]
+        for batch_start in range(0, len(report_indices), REMOTE_REPORT_BATCH_SIZE):
+            if client.is_deleted:
+                return
+            indices = report_indices[batch_start:batch_start + REMOTE_REPORT_BATCH_SIZE]
+            batch_stage.set_text(
+                f"Výpočet AI predikcí pro zprávy {batch_start + 1}–{batch_start + len(indices)} z {len(report_indices)}…"
+            )
+            # Each offset ends at the report itself, before any separator or later report.
+            prefixes = [text[:offsets[index][1]] for index in indices]
             try:
-                report_results = await run.io_bound(model.predict_batch, report_texts)
+                results = await run.io_bound(model.predict_batch, prefixes)
             except Exception:
                 LOGGER.exception("Report inference failed for case %s", patient.case_id)
+                ui.notify("Některé zprávy se nepodařilo analyzovat.", type="warning")
                 return
-        for entry, report_result in zip(predicted, report_results, strict=True):
-            entry.class_probs = report_result.class_probs
-            entry.score = (
-                DINDO_MODEL_CLASSES.index(report_result.predicted_class)
-                if report_result.predicted_class is not None else None
-            )
-
-        await predict_daily_improvement(patient, predicted, latest_report, result, model)
-
-        # Reports from the last hospital day show the whole-case (final) prediction.
-        last_day = _parse_day_and_time(latest_report.record.date_start)[0]
-        case_score = DINDO_MODEL_CLASSES.index(result.predicted_class) if result.predicted_class is not None else None
-        for entry in predicted:
-            same_day = last_day != "unknown" and _parse_day_and_time(entry.record.date_start)[0] == last_day
-            if entry is latest_report or same_day:
-                entry.class_probs = dict(result.class_probs)
-                entry.score = case_score
+            for index, result in zip(indices, results, strict=True):
+                patient.documents[index].set_prediction(result, spans_in_report(result, offsets[index]))
 
     async def open_patient_batch(
         case_id: str,
