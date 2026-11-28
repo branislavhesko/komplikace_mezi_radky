@@ -90,8 +90,8 @@ class TrainingConfig:
     postop_only: bool = False
     # Train-only augmentation: drop final report ("ZÁVĚREČNÁ ZPRÁVA") / up to N% newest D+X docs.
     augment: bool = True
-    final_report_drop_prob: float = 0.75
-    max_drop_newest_frac: float = 0.9
+    final_report_drop_prob: float = 0.5
+    max_drop_newest_frac: float = 0.5
     # 22 covers all gold spans in data/parquet except one 26-word span (18 dropped 35 spans / 0.8%).
     max_width: int = 22
     span_hidden: int = 256

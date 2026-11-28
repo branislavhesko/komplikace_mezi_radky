@@ -24,9 +24,19 @@ _REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
-from src.datasets.dataset import CLASSES, ID2CLASS, LABELS, Dataset, SpanCollator  # noqa: E402
+from src.datasets.dataset import (  # noqa: E402
+    CLASS_IGNORE_INDEX,
+    CLASSES,
+    ID2CLASS,
+    ID2IMPROVEMENT,
+    IMPROVEMENT,
+    LABELS,
+    Dataset,
+    SpanCollator,
+)
 from src.modeling.detector_gemma2 import get_embedding_gemma2_spanner, load_spanner_state_dict  # noqa: E402
 from src.training.trainer import (  # noqa: E402
+    classification_metrics,
     decode,
     dedup_char_spans,
     resolve_device,
@@ -69,13 +79,15 @@ def load_model(ckpt_path: str, device_name: str) -> tuple[Any, Any, dict[str, An
         dropout=0.0,
         gradient_checkpointing=False,
     )
-    load_spanner_state_dict(model, ckpt["model_state_dict"])
+    missing_heads = load_spanner_state_dict(model, ckpt["model_state_dict"])
     model.to(device).eval()
     tokenizer = AutoTokenizer.from_pretrained(cfg["model_path"])
     info = {
         "config": cfg,
         "epoch": ckpt.get("epoch"),
         "best_threshold": (ckpt.get("metrics") or {}).get("best_threshold"),
+        # Pre-improvement checkpoints leave the improvement head randomly initialised.
+        "has_improvement_head": not any(k.startswith("improvement_classification.") for k in missing_heads),
     }
     return model, tokenizer, info, device, amp_dtype
 
@@ -87,7 +99,7 @@ def run_model(
     device_name: str,
     postop_only: bool,
 ) -> dict[str, Any]:
-    """Run the model over all windows of one patient; returns raw spans (with scores) and class probs."""
+    """Run the model over all windows of one patient; returns raw spans (with scores), class and improvement probs."""
     model, tokenizer, info, device, amp_dtype = load_model(ckpt_path, device_name)
     cfg = info["config"]
     K = model.K
@@ -104,12 +116,13 @@ def run_model(
 
     raw_spans: list[tuple[int, int, str, float, bool]] = []
     class_logits: list[torch.Tensor] = []
+    imp_logits: list[torch.Tensor] = []
     n_items = len(ds)
     for i, item in enumerate(ds.items):
         batch = collate([item])
         args = [batch[k].to(device) for k in ("input_ids", "attention_mask", "word_pos", "word_mask")]
         with torch.autocast(device_type=device.type, dtype=amp_dtype, enabled=use_amp):
-            span_logits, valid, cls_logits, _ = model(*args)
+            span_logits, valid, cls_logits, win_imp_logits = model(*args)
         chars = item["word_chars"]
         n_words = int(chars.shape[0])
         first_win = int(item.get("word_offset", 0)) == 0
@@ -118,6 +131,7 @@ def run_model(
             clipped = (not first_win and s == 0) or (not last_win and e == n_words - 1)
             raw_spans.append((int(chars[s, 0]), int(chars[e, 1]), label, score, clipped))
         class_logits.append(cls_logits.float().cpu()[0])
+        imp_logits.append(win_imp_logits.float().cpu()[0])
 
     row = ds.data.iloc[0]
     probs = (
@@ -125,6 +139,19 @@ def run_model(
         if class_logits
         else [0.0] * len(CLASSES)
     )
+    # Patient-level improvement: softmax of window-mean logits, as in `Trainer.predict_dataset`.
+    imp_probs = (
+        F.softmax(torch.stack(imp_logits).mean(0), dim=-1).tolist()
+        if imp_logits
+        else [0.0] * len(IMPROVEMENT)
+    )
+    window_imp_probs = [F.softmax(lg, dim=-1).tolist() for lg in imp_logits]
+    docs = row.get("docs")
+    timeline = [
+        {"day": d.get("day"), "doc_type": d.get("doc_type", ""), "change": d.get("change")}
+        for d in (docs if isinstance(docs, list) else [])
+    ]
+    gold_imp = row.get("improvement_label", CLASS_IGNORE_INDEX)
     return {
         "doc_id": str(row["doc_id"]),
         "text": str(row["text"]),
@@ -133,8 +160,47 @@ def run_model(
         "grade": row.get("grade", ""),
         "raw_spans": raw_spans,
         "class_probs": probs,
+        "gold_improvement": int(gold_imp) if pd.notna(gold_imp) else CLASS_IGNORE_INDEX,
+        "improvement_probs": imp_probs,
+        "window_improvement_probs": window_imp_probs,
+        "timeline": timeline,
         "n_windows": n_items,
     }
+
+
+def _argmax(xs: list[float]) -> int:
+    return max(range(len(xs)), key=xs.__getitem__)
+
+
+def evaluate_folder(
+    files: list[str],
+    ckpt_path: str,
+    device_name: str,
+    postop_only: bool,
+    cache: dict[tuple, dict[str, Any]],
+) -> pd.DataFrame:
+    """Run (or reuse cached) inference on every file; one row per patient with gold/pred improvement and class."""
+    rows = []
+    bar = st.progress(0.0, text="Evaluating folder…")
+    for n, f in enumerate(files):
+        key = (f, ckpt_path, device_name, postop_only)
+        if key not in cache:
+            cache[key] = run_model(f, ckpt_path, device_name, postop_only)
+        res = cache[key]
+        ip, cp = res["improvement_probs"], res["class_probs"]
+        rows.append(
+            {
+                "patient": Path(f).stem,
+                "gold_improvement": res["gold_improvement"],
+                "pred_improvement": _argmax(ip),
+                "improvement_conf": ip[_argmax(ip)],
+                "gold_class": res["gold_class"],
+                "pred_class": _argmax(cp),
+            }
+        )
+        bar.progress((n + 1) / len(files), text=f"Evaluating folder… {n + 1}/{len(files)}")
+    bar.empty()
+    return pd.DataFrame(rows)
 
 
 # ---------------------------------------------------------------- rendering
@@ -227,30 +293,30 @@ CSS = """
 # ---------------------------------------------------------------- UI
 
 
-def _pick_parquet(data_dir: str) -> tuple[str | None, str | None]:
-    """Return (local path, display name) from an upload or a local file picker."""
+def _pick_parquet(data_dir: str) -> tuple[str | None, str | None, list[str]]:
+    """Return (local path, display name, all Parquet files in the chosen folder) from an upload or a local picker."""
     source = st.sidebar.radio("Input", ["Local file", "Upload"], horizontal=True)
     if source == "Upload":
         up = st.sidebar.file_uploader("Patient Parquet", type=["parquet"])
         if up is None:
-            return None, None
+            return None, None, []
         data = up.getvalue()
         digest = hashlib.sha1(data).hexdigest()[:12]
         tmp = Path(tempfile.gettempdir()) / "spanner_viewer" / f"{Path(up.name).stem}-{digest}.parquet"
         tmp.parent.mkdir(parents=True, exist_ok=True)
         if not tmp.exists():
             tmp.write_bytes(data)
-        return str(tmp), up.name
+        return str(tmp), up.name, []
 
     root = Path(data_dir)
     dirs = sorted({p.parent for p in root.rglob("*.parquet")})
     if not dirs:
         st.sidebar.info(f"No Parquet files under {root}/ — use Upload.")
-        return None, None
+        return None, None, []
     d = st.sidebar.selectbox("Folder", dirs, format_func=lambda p: str(p))
     files = sorted(d.glob("*.parquet"))
     f = st.sidebar.selectbox("Patient", files, format_func=lambda p: p.stem)
-    return str(f), f.name
+    return str(f), f.name, [str(p) for p in files]
 
 
 def main() -> None:
@@ -269,7 +335,7 @@ def main() -> None:
     st.sidebar.caption(f"epoch {info['epoch']} · K={cfg['max_width']} · max_length={cfg['max_length']}")
 
     st.sidebar.header("Data")
-    path, name = _pick_parquet(args.data_dir)
+    path, name, folder_files = _pick_parquet(args.data_dir)
     postop_only = st.sidebar.checkbox("Post-op documents only", value=bool(cfg.get("postop_only", False)))
 
     st.sidebar.header("Display")
@@ -277,11 +343,26 @@ def main() -> None:
     thr = st.sidebar.slider("Span threshold", MIN_DECODE_THR, 0.95, default_thr, 0.01)
     show_gold = st.sidebar.checkbox("Show gold spans", value=True)
 
+    if not info["has_improvement_head"]:
+        st.warning("This checkpoint has no trained improvement head — improvement predictions are random.")
+
+    cache = st.session_state.setdefault("results", {})
+    folder_evals = st.session_state.setdefault("folder_evals", {})
+    if folder_files:
+        st.sidebar.header("Folder evaluation")
+        st.sidebar.caption(f"{len(folder_files)} patient(s) in folder")
+        if st.sidebar.button("Evaluate improvement on folder"):
+            fkey = (tuple(folder_files), ckpt_path, device_name, postop_only)
+            folder_evals[fkey] = evaluate_folder(folder_files, ckpt_path, device_name, postop_only, cache)
+            st.session_state["folder_eval_key"] = fkey
+        fkey = st.session_state.get("folder_eval_key")
+        if fkey is not None and fkey[0] == tuple(folder_files) and fkey in folder_evals:
+            render_folder_eval(folder_evals[fkey])
+
     if path is None:
         st.info("Choose a patient Parquet file in the sidebar.")
         return
 
-    cache = st.session_state.setdefault("results", {})
     key = (path, ckpt_path, device_name, postop_only)
     if key not in cache:
         with st.spinner(f"Running model on {name}…"):
@@ -312,6 +393,25 @@ def main() -> None:
     prob_df = pd.DataFrame({"class": [ID2CLASS[i] for i in range(len(probs))], "probability": probs})
     st.bar_chart(prob_df, x="class", y="probability", horizontal=True, height=260, sort=False)
 
+    # --- improvement (latest visible day)
+    st.subheader("Improvement at latest day")
+    imp_probs = res["improvement_probs"]
+    pred_imp = _argmax(imp_probs)
+    gold_imp = res["gold_improvement"]
+    has_gold_imp = gold_imp in ID2IMPROVEMENT
+    i1, i2, i3 = st.columns(3)
+    i1.metric("Predicted", ID2IMPROVEMENT[pred_imp], f"{imp_probs[pred_imp]:.0%} confidence", delta_color="off")
+    i2.metric("Gold", ID2IMPROVEMENT[gold_imp] if has_gold_imp else "—")
+    if has_gold_imp:
+        ok = pred_imp == gold_imp
+        i3.metric("Result", "✅ correct" if ok else "❌ wrong", f"p(gold) {imp_probs[gold_imp]:.0%}", delta_color="off")
+    else:
+        i3.metric("Result", "no gold label")
+    imp_df = pd.DataFrame(
+        {"improvement": [ID2IMPROVEMENT[i] for i in range(len(imp_probs))], "probability": imp_probs}
+    )
+    st.bar_chart(imp_df, x="improvement", y="probability", horizontal=True, height=150, sort=False)
+
     # --- text
     legend = (
         '<span class="tp">correct</span><span class="fp">false positive</span>'
@@ -320,7 +420,7 @@ def main() -> None:
         else '<span class="pred">predicted span</span>'
     )
     st.markdown(f'<div class="legend doc" style="padding:.25rem;border:none">{legend}</div>', unsafe_allow_html=True)
-    tab_text, tab_spans = st.tabs(["Text", "Spans"])
+    tab_text, tab_spans, tab_imp = st.tabs(["Text", "Spans", "Improvement"])
     with tab_text:
         html = render_text(res["text"], preds, gold, show_gold and has_gold)
         st.markdown(f'<div class="doc">{html}</div>', unsafe_allow_html=True)
@@ -343,6 +443,73 @@ def main() -> None:
             missed = [{"text": res["text"][s:e], "start": s, "end": e} for s, e in gold if (s, e) not in pred_set]
             st.subheader(f"Missed gold spans ({len(missed)})")
             st.dataframe(pd.DataFrame(missed), hide_index=True)
+    with tab_imp:
+        st.markdown("**Per-window probabilities** (patient prediction = softmax of mean window logits)")
+        win_rows = [
+            {
+                "window": w,
+                "pred": ID2IMPROVEMENT[_argmax(pw)],
+                **{ID2IMPROVEMENT[c]: round(pw[c], 3) for c in range(len(pw))},
+            }
+            for w, pw in enumerate(res["window_improvement_probs"])
+        ]
+        st.dataframe(pd.DataFrame(win_rows), hide_index=True)
+        st.markdown("**Gold `change` per document** (gold label = latest day with a valid value)")
+        if res["timeline"]:
+            st.dataframe(pd.DataFrame(res["timeline"]), hide_index=True)
+        else:
+            st.caption("No per-document timeline available.")
+
+
+def render_folder_eval(df: pd.DataFrame) -> None:
+    """Main-area summary of improvement (and Clavien-Dindo) performance across a folder."""
+    with st.expander(f"Folder evaluation — {len(df)} patient(s)", expanded=True):
+        im = classification_metrics(
+            df["gold_improvement"].tolist(),
+            df["pred_improvement"].tolist(),
+            num_classes=len(IMPROVEMENT),
+            names=ID2IMPROVEMENT,
+        )
+        cm_cls = classification_metrics(df["gold_class"].tolist(), df["pred_class"].tolist())
+        n_ignored = len(df) - im["total"]
+        a, b, c, d = st.columns(4)
+        a.metric("Improvement accuracy", f"{im['accuracy']:.3f}", f"{im['correct']}/{im['total']}", delta_color="off")
+        b.metric("Improvement macro F1", f"{im['macro_f1']:.3f}", f"weighted {im['weighted_f1']:.3f}", delta_color="off")
+        c.metric("Unlabelled (ignored)", n_ignored)
+        d.metric("Clavien-Dindo accuracy", f"{cm_cls['accuracy']:.3f}", f"macro F1 {cm_cls['macro_f1']:.3f}",
+                 delta_color="off")
+        names = [ID2IMPROVEMENT[i] for i in range(len(IMPROVEMENT))]
+        left, right = st.columns(2)
+        with left:
+            st.markdown("**Per-class**")
+            st.dataframe(
+                pd.DataFrame(
+                    [
+                        {
+                            "class": v["name"],
+                            "support": v["support"],
+                            "predicted": v["pred"],
+                            "precision": round(v["precision"], 3),
+                            "recall": round(v["recall"], 3),
+                            "f1": round(v["f1"], 3),
+                        }
+                        for v in im["per_class"].values()
+                    ]
+                ),
+                hide_index=True,
+            )
+        with right:
+            st.markdown("**Confusion matrix** (rows = gold, cols = predicted)")
+            st.dataframe(pd.DataFrame(im["confusion_matrix"], index=names, columns=names))
+        st.markdown("**Per patient**")
+        view = df.assign(
+            gold_improvement=df["gold_improvement"].map(lambda x: ID2IMPROVEMENT.get(int(x), "—")),
+            pred_improvement=df["pred_improvement"].map(ID2IMPROVEMENT),
+            improvement_conf=df["improvement_conf"].round(3),
+            gold_class=df["gold_class"].map(lambda x: ID2CLASS.get(int(x), "—")),
+            pred_class=df["pred_class"].map(ID2CLASS),
+        )
+        st.dataframe(view, hide_index=True)
 
 
 if __name__ == "__main__":  # streamlit runs scripts as __main__

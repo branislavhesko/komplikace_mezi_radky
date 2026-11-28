@@ -84,7 +84,12 @@ class SpanNER(nn.Module):
         ).clamp(min=1.0)
         head_dtype = self.out.weight.dtype
         class_logits = self.classification(pooled.to(head_dtype))  # [B, num_classes]
-        improvement_logits = self.improvement_classification(pooled.to(head_dtype))  # [B, len(IMPROVEMENT)]
+        # Improvement describes the latest day only, so use the last non-padding token (EOS when present)
+        # instead of mean pooling, which dilutes the final day across the whole patient text.
+        positions = torch.arange(token_h.size(1), device=token_h.device)  # [L]
+        last_idx = (attention_mask.long() * positions).max(dim=1).values  # [B]; works for any padding side
+        last_h = token_h[torch.arange(token_h.size(0), device=token_h.device), last_idx]  # [B, D]
+        improvement_logits = self.improvement_classification(last_h.to(head_dtype))  # [B, len(IMPROVEMENT)]
 
         h = token_h.gather(1, word_pos[..., None].expand(-1, -1, token_h.size(-1))).to(head_dtype)  # [B, N, D]
 
