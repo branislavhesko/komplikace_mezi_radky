@@ -1,0 +1,7 @@
+SYN-VACLAV1-0014 | 65 let, žena | adenokarcinom hlavy pankreatu (C250)
+
+Pacientka s dyslipidémií přišla k vyšetření pro nechutenství a úbytek pěti kilogramů. Na CT 24mm léze hlavy pankreatu, bez metastáz, biopticky adenokarcinom. Komise D-16 doporučila resekci. Při přijetí D-1 byla afebrilní, bez dysurie a bez ikteru.
+
+D+0 proběhla pylorus šetřící pankreatoduodenektomie s krevní ztrátou 300 ml. Močový katétr odstraněn D+3, do té doby moč čirá. D+4 první stolice. D+5 se objevilo pálení při močení, urgence a teplota 38,4 °C. V moči pyurie a pozitivní nitrit, bez bolesti v bedrech. Po odběru kultivace zahájen ceftriaxon. D+6 již bez febrilní špičky, D+7 potvrzena E. coli citlivá na podanou léčbu i na amoxicilin s klavulanátem. Po obdržení výsledku převedena na perorální léčbu. Poslední dávka D+11, celkem sedm dnů antibiotik. Nitrobřišní drén odstraněn D+6 při nízké amyláze, operační rána se hojila primárně. Koncem pobytu se zlepšil i příjem stravy. Propuštěna D+15, ambulantní kontrola naplánována na D+26.
+
+Clavien–Dindo II. Stupeň určuje léčba symptomatické infekce močových cest antibiotiky. Šlo o novou léčbu po skončení perioperační profylaxe.
