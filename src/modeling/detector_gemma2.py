@@ -40,7 +40,6 @@ class SpanNER(nn.Module):
                 nn.Dropout(dropout),
                 nn.Linear(hidden, span_hidden, bias=False),
             )
-
         self.start = make_endpoint_mlp()
         self.end = make_endpoint_mlp()
         self.width = nn.Embedding(max_width, span_hidden)
@@ -109,12 +108,11 @@ def get_embedding_gemma2_spanner(
     max_width: int = 18,
     span_hidden: int = 256,
     dropout: float = 0.1,
-    attn_implementation: str = "sdpa",
     gradient_checkpointing: bool = True,
     freeze_encoder: bool = False,
 ) -> SpanNER:
     """Load EmbeddingGemma-2 text encoder wrapped in the low-memory `SpanNER` head."""
-    enc = AutoModel.from_pretrained(model_path, attn_implementation=attn_implementation)
+    enc = AutoModel.from_pretrained(model_path)
     text_cfg = getattr(enc.config, "text_config", enc.config)
     if gradient_checkpointing and hasattr(enc, "gradient_checkpointing_enable"):
         for cfg in (enc.config, text_cfg):
@@ -122,7 +120,11 @@ def get_embedding_gemma2_spanner(
                 cfg.use_cache = False
         enc.gradient_checkpointing_enable()
 
-    resolved_hidden = hidden if hidden is not None else int(getattr(text_cfg, "hidden_size", 768))
+    resolved_hidden = (
+        hidden
+        if hidden is not None
+        else int(getattr(text_cfg, "embedding_dim", getattr(text_cfg, "hidden_size", 768)))
+    )
     model = SpanNER(
         enc,
         hidden=resolved_hidden,
@@ -140,7 +142,7 @@ def get_embedding_gemma2_spanner(
 if __name__ == "__main__":
     from src.datasets.dataset import get_dataloader
 
-    model = get_embedding_gemma2_spanner(attn_implementation="eager")
+    model = get_embedding_gemma2_spanner()
     text_cfg = getattr(model.enc.config, "text_config", model.enc.config)
     max_pos = getattr(text_cfg, "max_position_embeddings", None)
     hidden_sz = getattr(text_cfg, "hidden_size", None)

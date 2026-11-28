@@ -41,8 +41,10 @@ from src.datasets.dataset import (
     LABELS,
     Dataset,
     SpanCollator,
+    align_char_spans_to_words,
     resolve_class_label,
     resolve_parquet_paths,
+    split_words,
 )
 from src.modeling.detector_gemma2 import get_embedding_gemma2_spanner
 from src.modeling.focal_loss import focal_loss
@@ -63,7 +65,8 @@ class TrainingConfig:
 
     # Dataset / windowing
     postop_only: bool = False
-    max_width: int = 18
+    # 22 covers all gold spans in data/parquet except one 26-word span (18 dropped 35 spans / 0.8%).
+    max_width: int = 22
     span_hidden: int = 256
     max_length: int = 8192
     stride: int = 128
@@ -95,6 +98,10 @@ class TrainingConfig:
 
     # Evaluation & checkpointing
     threshold: float = 0.3
+    # Span thresholds evaluated each epoch; the best exact F1 among them drives checkpoint selection.
+    threshold_sweep: list[float] = dataclasses.field(
+        default_factory=lambda: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6]
+    )
     eval_show_docs: int = 5
     eval_show_text: bool = False
     save_path: str = "models/gemma2_spanner.pth"
@@ -210,14 +217,46 @@ def decode(logits: torch.Tensor, valid: torch.Tensor, K: int, thr: float = 0.3) 
 
 
 def dedup_char_spans(
-    spans: Sequence[tuple[int, int, str, float]],
+    spans: Sequence[tuple],
 ) -> list[tuple[int, int, str, float]]:
-    """Keep highest-scoring non-overlapping character spans across overlapping windows."""
+    """Keep non-overlapping character spans across overlapping windows.
+
+    Accepts `(start, end, label, score)` or `(start, end, label, score, clipped)` tuples. Spans
+    flagged `clipped` touch an internal window boundary and may be truncated, so every unclipped
+    span is preferred over any clipped one; ties within each group are broken by score.
+    """
+    def _key(x: tuple) -> tuple[bool, float]:
+        clipped = bool(x[4]) if len(x) > 4 else False
+        return (clipped, -x[3])
+
     kept: list[tuple[int, int, str, float]] = []
-    for s, e, label, score in sorted(spans, key=lambda x: -x[3]):
+    for sp in sorted(spans, key=_key):
+        s, e, label, score = sp[:4]
         if all(e <= ks or s >= ke for ks, ke, _, _ in kept):
             kept.append((s, e, label, score))
     return sorted(kept)
+
+
+def filter_gold_by_width(
+    gold_entities: Sequence[Sequence[dict[str, Any]]],
+    texts: Sequence[str],
+    max_width: int,
+) -> tuple[list[list[dict[str, Any]]], int]:
+    """Drop gold entities wider than `max_width` words (unreachable for the model, and excluded from
+    training targets). Returns the kept entities per doc and the number skipped."""
+    kept_all: list[list[dict[str, Any]]] = []
+    skipped = 0
+    for ents, text in zip(gold_entities, texts):
+        _, word_chars = split_words(str(text))
+        kept: list[dict[str, Any]] = []
+        for en in ents:
+            aligned = align_char_spans_to_words([en], word_chars)
+            if aligned and aligned[0][1] - aligned[0][0] < max_width:
+                kept.append(en)
+            else:
+                skipped += 1
+        kept_all.append(kept)
+    return kept_all, skipped
 
 
 def span_metrics(
@@ -378,10 +417,16 @@ class SpanNERTrainer:
             max_width=config.max_width,
             span_hidden=config.span_hidden,
             dropout=config.dropout,
-            attn_implementation=config.attn_implementation,
             gradient_checkpointing=config.gradient_checkpointing,
             freeze_encoder=config.freeze_encoder,
         )
+        # The span target layout (`s * K + width`) must match the model head; trust the model's K.
+        model_k = int(getattr(self.model, "K", config.max_width))
+        if model_k != config.max_width:
+            self.console.print(
+                f"[bold yellow]config.max_width={config.max_width} != model.K={model_k}; using {model_k}[/bold yellow]"
+            )
+            config.max_width = model_k
         self.model.to(self.device)
         # Keep trainable weights in fp32 so small AdamW updates do not underflow in bf16;
         # only cast a frozen encoder to amp_dtype.
@@ -615,9 +660,10 @@ class SpanNERTrainer:
             epoch_record = {"epoch": epoch, **train_stats, **eval_metrics}
             history.append(epoch_record)
 
+            # Select on span F1 at the best swept threshold (stored as metrics["best_threshold"]).
             combined = 0.5 * (
                 eval_metrics["classification"]["macro_f1"]
-                + eval_metrics["spans"]["exact_f1"]
+                + eval_metrics["best_span_exact_f1"]
             )
             if combined > self.best_score:
                 self.best_score = combined
@@ -631,15 +677,25 @@ class SpanNERTrainer:
         dataset: Dataset,
         thr: float | None = None,
         batch_size: int | None = None,
+        sweep_thresholds: Sequence[float] | None = None,
     ) -> dict[str, Any]:
-        """Run inference over a tokenized `Dataset`, aggregating spans and class logits per patient."""
+        """Run inference over a tokenized `Dataset`, aggregating spans and class logits per patient.
+
+        Window-level NMS is run once at the lowest requested threshold; per-threshold results are then
+        obtained by filtering by score (equivalent to re-decoding, since greedy NMS processes spans in
+        descending score order) followed by cross-window dedup.
+        """
         self.model.eval()
         threshold = self.config.threshold if thr is None else thr
+        thresholds = sorted({float(threshold), *(float(t) for t in (sweep_thresholds or []))})
+        decode_thr = thresholds[0]
         bs = self.config.batch_size if batch_size is None else batch_size
         K = self.model.K
         n_docs = len(dataset.data)
+        n_items = len(dataset)
 
-        found_spans: list[list[tuple[int, int, str, float]]] = [[] for _ in range(n_docs)]
+        # (char_start, char_end, label, score, clipped)
+        found_spans: list[list[tuple[int, int, str, float, bool]]] = [[] for _ in range(n_docs)]
         doc_class_logits: list[list[torch.Tensor]] = [[] for _ in range(n_docs)]
 
         val_total_loss = 0.0
@@ -663,16 +719,26 @@ class SpanNERTrainer:
             valid_cpu = valid.cpu()
             class_logits_cpu = class_logits.cpu()
 
-            for j, spans in enumerate(decode(span_logits_cpu, valid_cpu, K, threshold)):
-                doc_i = dataset.doc_index[b0 + j]
+            for j, spans in enumerate(decode(span_logits_cpu, valid_cpu, K, decode_thr)):
+                item_i = b0 + j
+                doc_i = dataset.doc_index[item_i]
                 chars = items[j]["word_chars"]
+                n_win_words = int(chars.shape[0])
+                first_win = int(items[j].get("word_offset", 0)) == 0
+                last_win = item_i + 1 >= n_items or dataset.doc_index[item_i + 1] != doc_i
                 for s, e, label, score in spans:
+                    # A span touching an internal window edge may be truncated by the window cut.
+                    clipped = (not first_win and s == 0) or (not last_win and e == n_win_words - 1)
                     found_spans[doc_i].append(
-                        (int(chars[s, 0].item()), int(chars[e, 1].item()), label, score)
+                        (int(chars[s, 0].item()), int(chars[e, 1].item()), label, score, clipped)
                     )
                 doc_class_logits[doc_i].append(class_logits_cpu[j])
 
-        pred_spans = [dedup_char_spans(sp) for sp in found_spans]
+        spans_by_thr = {
+            t: [dedup_char_spans([sp for sp in doc if sp[3] > t]) for doc in found_spans]
+            for t in thresholds
+        }
+        pred_spans = spans_by_thr[float(threshold)]
 
         pred_classes: list[int] = []
         pred_probs: list[list[float]] = []
@@ -693,6 +759,7 @@ class SpanNERTrainer:
 
         return {
             "spans": pred_spans,
+            "spans_by_thr": spans_by_thr,
             "class_preds": pred_classes,
             "class_probs": pred_probs,
             "class_confs": pred_confs,
@@ -734,15 +801,29 @@ class SpanNERTrainer:
         preview_n = self.config.eval_show_docs if n_docs is None else n_docs
         render_text = self.config.eval_show_text if show_text is None else show_text
 
-        outputs = self.predict_dataset(eval_ds, thr=threshold)
+        outputs = self.predict_dataset(
+            eval_ds, thr=threshold, sweep_thresholds=self.config.threshold_sweep
+        )
         pred_spans = outputs["spans"]
         pred_classes = outputs["class_preds"]
         pred_confs = outputs["class_confs"]
 
         gold_entities = eval_ds.data["entities"].tolist()
         gold_classes = eval_ds.data["class_label"].tolist()
+        # Score spans against the gold the model can actually produce (width <= K), as in training.
+        gold_reachable, n_gold_skipped = filter_gold_by_width(
+            gold_entities, eval_ds.data["text"].tolist(), self.model.K
+        )
 
-        s_metrics = span_metrics(pred_spans, gold_entities)
+        span_sweep: dict[float, dict[str, float | int]] = {}
+        for t, spans_t in outputs["spans_by_thr"].items():
+            m = span_metrics(spans_t, gold_reachable)
+            m["n_gold_skipped"] = n_gold_skipped
+            m["exact_r_all"] = m["exact_tp"] / max(m["n_gold"] + n_gold_skipped, 1)
+            span_sweep[t] = m
+        s_metrics = span_sweep[float(threshold)]
+        best_thr = max(span_sweep, key=lambda t: (span_sweep[t]["exact_f1"], -abs(t - threshold)))
+        best_s = span_sweep[best_thr]
         c_metrics = classification_metrics(gold_classes, pred_classes, num_classes=len(CLASSES))
 
         header = f"Validation (epoch {epoch}, thr={threshold})" if epoch is not None else f"Validation (thr={threshold})"
@@ -782,7 +863,34 @@ class SpanNERTrainer:
             f"{s_metrics['overlap_p']:.3f} / {s_metrics['overlap_r']:.3f} / {s_metrics['overlap_f1']:.3f} "
             f"(tp={s_metrics['overlap_tp']})",
         )
+        summary.add_row(
+            f"Gold spans > K={self.model.K} words (excluded)",
+            f"{n_gold_skipped} (exact R incl. them: {s_metrics['exact_r_all']:.3f})",
+        )
+        summary.add_row(
+            "Best Span Threshold (exact F1)",
+            f"{best_thr:.2f} -> {best_s['exact_f1']:.3f}",
+        )
         self.console.print(summary)
+
+        if len(span_sweep) > 1:
+            sweep_table = Table(title="Span Threshold Sweep", show_lines=False)
+            sweep_table.add_column("Thr", justify="right")
+            for col in ("Exact P", "Exact R", "Exact F1", "Overlap F1", "Pred"):
+                sweep_table.add_column(col, justify="right")
+            for t in sorted(span_sweep):
+                m = span_sweep[t]
+                style = "bold green" if t == best_thr else ""
+                sweep_table.add_row(
+                    f"{t:.2f}",
+                    f"{m['exact_p']:.3f}",
+                    f"{m['exact_r']:.3f}",
+                    f"{m['exact_f1']:.3f}",
+                    f"{m['overlap_f1']:.3f}",
+                    str(m["n_pred"]),
+                    style=style,
+                )
+            self.console.print(sweep_table)
 
         # 2. Per-class classification metrics table
         cls_table = Table(title="Per-Class Clavien-Dindo Metrics", show_lines=False)
@@ -878,6 +986,9 @@ class SpanNERTrainer:
             "val_span_loss": outputs["val_span_loss"],
             "val_cls_loss": outputs["val_cls_loss"],
             "spans": s_metrics,
+            "span_sweep": span_sweep,
+            "best_threshold": best_thr,
+            "best_span_exact_f1": best_s["exact_f1"],
             "classification": c_metrics,
         }
 
@@ -908,6 +1019,7 @@ def _parse_cli_args(argv: list[str] | None = None) -> TrainingConfig:
     parser.add_argument("--device", type=str, default=defaults.device)
     parser.add_argument("--dtype", type=str, default=defaults.dtype)
     parser.add_argument("--threshold", type=float, default=defaults.threshold)
+    parser.add_argument("--threshold-sweep", type=float, nargs="+", default=defaults.threshold_sweep)
     parser.add_argument("--eval-show-docs", type=int, default=defaults.eval_show_docs)
     parser.add_argument("--eval-show-text", action="store_true", default=defaults.eval_show_text)
     parser.add_argument("--save-path", type=str, default=defaults.save_path)
@@ -937,6 +1049,7 @@ def _parse_cli_args(argv: list[str] | None = None) -> TrainingConfig:
         device=args.device,
         dtype=args.dtype,
         threshold=args.threshold,
+        threshold_sweep=args.threshold_sweep,
         eval_show_docs=args.eval_show_docs,
         eval_show_text=args.eval_show_text,
         save_path=args.save_path,
