@@ -86,6 +86,10 @@ class TrainingConfig:
 
     # Dataset / windowing
     postop_only: bool = False
+    # Train-only augmentation: drop final report ("ZÁVĚREČNÁ ZPRÁVA") / up to N% newest D+X docs.
+    augment: bool = True
+    final_report_drop_prob: float = 0.5
+    max_drop_newest_frac: float = 0.5
     # 22 covers all gold spans in data/parquet except one 26-word span (18 dropped 35 spans / 0.8%).
     max_width: int = 22
     span_hidden: int = 256
@@ -504,6 +508,9 @@ class SpanNERTrainer:
             max_length=config.max_length,
             stride=config.stride,
             postop_only=config.postop_only,
+            augment=config.augment,
+            final_report_drop_prob=config.final_report_drop_prob,
+            max_drop_newest_frac=config.max_drop_newest_frac,
         )
         self.val_dataset = Dataset(
             self.val_paths,
@@ -1078,6 +1085,9 @@ def _parse_cli_args(argv: list[str] | None = None) -> TrainingConfig:
     parser.add_argument("--val-ratio", type=float, default=defaults.val_ratio)
     parser.add_argument("--seed", type=int, default=defaults.seed)
     parser.add_argument("--postop-only", action="store_true", default=defaults.postop_only)
+    parser.add_argument("--no-augment", action="store_true", help="Disable train-time document-removal augmentation.")
+    parser.add_argument("--final-report-drop-prob", type=float, default=defaults.final_report_drop_prob)
+    parser.add_argument("--max-drop-newest-frac", type=float, default=defaults.max_drop_newest_frac)
     parser.add_argument("--max-width", type=int, default=defaults.max_width)
     parser.add_argument("--max-length", type=int, default=defaults.max_length)
     parser.add_argument("--stride", type=int, default=defaults.stride)
@@ -1112,6 +1122,9 @@ def _parse_cli_args(argv: list[str] | None = None) -> TrainingConfig:
         val_ratio=args.val_ratio,
         seed=args.seed,
         postop_only=args.postop_only,
+        augment=not args.no_augment,
+        final_report_drop_prob=args.final_report_drop_prob,
+        max_drop_newest_frac=args.max_drop_newest_frac,
         max_width=args.max_width,
         max_length=args.max_length,
         stride=args.stride,

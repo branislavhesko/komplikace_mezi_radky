@@ -1,10 +1,10 @@
 # Prompt for generating Martin cases
 
-Attach [DATA_GENERATION_RULES.md](DATA_GENERATION_RULES.md) and use the [original Parquet cohort](../parquet) or a cross-section of its records. The standard Martin batch has 100 patient files.
+Attach [DATA_GENERATION_RULES_M.md](DATA_GENERATION_RULES_M.md) and use the [original Parquet cohort](../parquet) or a cross-section of its records. The standard Martin batch has 100 patient files.
 
 ```text
 Write {case_count, default 100} independently authored fictional Czech surgical
-cases for the Martin synthetic dataset. Apply DATA_GENERATION_RULES.md.
+cases for the Martin synthetic dataset. Apply DATA_GENERATION_RULES_M.md.
 
 ASSIGNMENT
 - Cohort reference: {aggregate statistics and examples from the originals}
@@ -60,3 +60,32 @@ ASSIGNMENT
 ```
 
 A seed can repeat configured sampling of dates and measurements. The authored Czech prose can vary between runs. Keep the validated Parquet files for exact reuse.
+
+## Severe-grade training supplement
+
+```text
+Apply the Martin generation rules and write 34 new fictional Czech surgical
+cases: 6 IVa, 11 IVb, and 17 V. Use MARTIN-SYN-0121 through MARTIN-SYN-0154,
+writing one Parquet per patient to data/parquet_martin_severe. These cases are
+for training. Keep data/parquet_validation and the original patients listed
+in data/decision_test_patients.txt reserved for evaluation.
+
+Write each clinical course independently. Vary the surgical indication,
+timing of deterioration, underlying complication, organ support, and outcome.
+Use IVa when one dysfunctional organ requires intensive care, IVb when two
+or more organs fail, and V for death from a postoperative complication.
+Include operations and interventions in the record when they occurred.
+Vary onset before and after D+3. In early notes, use only observations and
+decisions available by that date. Keep the final case grade in the label
+columns and mark the exact evidence in the annotated clinical text.
+
+Give survivors a coherent discharge destination and documented medication
+plan. End fatal cases at the final report. Check time order, the 17-column
+schema, exact span round trips, and distinct notes and timelines. Report
+the final grade counts and the number of cases with notes available by D+3.
+```
+
+The next run uses Braňo’s 100 original validation cases and 100 separate
+original test cases. With the remaining originals and all synthetic cohorts
+in training, this supplement brings the training counts to 25 patients
+each for grades IIIb, IVa, IVb, and V.

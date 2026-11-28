@@ -7,7 +7,9 @@ For each patient Parquet file:
 3. Extracts `<span>...</span>` annotations from `content_annotated` (when present) as exact
    character positions in the merged text and aligns them to word-level `(start_word, end_word, label_id)`
    span positions for `SpanNER` (`src/modeling/detector_gemma2.py`).
-4. When a HuggingFace tokenizer is provided, tokenizes into sliding windows producing
+4. Optionally (`augment=True`, training only) re-merges each patient on every access after randomly
+   removing the final report ("ZÁVĚREČNÁ ZPRÁVA") and up to 30% of the newest `D+X` documents.
+5. When a HuggingFace tokenizer is provided, tokenizes into sliding windows producing
    `input_ids`, `attention_mask`, `word_pos`, `word_mask`, `word_chars`, dense span `targets`
    of shape `[B, N * K, C]`, and classification `class_labels` of shape `[B]` for cross-entropy.
 
@@ -21,6 +23,8 @@ from __future__ import annotations
 
 import argparse
 import glob
+import math
+import random
 import re
 from pathlib import Path
 from typing import Any, Sequence
@@ -59,6 +63,9 @@ CLASSES = {
 }
 ID2CLASS: dict[int, str] = {idx: name for name, idx in CLASSES.items()}
 CLASS_IGNORE_INDEX = -100
+
+FINAL_REPORT_DOC_TYPE = "INP.ZaverecnaZprava"
+FINAL_REPORT_MARKER = "ZÁVĚREČNÁ ZPRÁVA"
 
 
 def resolve_class_label(
@@ -169,6 +176,88 @@ def align_char_spans_to_words(
     return word_spans
 
 
+def merge_documents(
+    docs: Sequence[dict[str, Any]],
+    *,
+    label: str = DEFAULT_LABEL,
+) -> tuple[str, list[dict[str, Any]]]:
+    """Merge per-document `{dx, text, spans}` dicts into one patient text with `<date>D+X</date>` headers.
+
+    Returns `(merged_text, entities)` where entities carry character offsets in the merged text.
+    """
+    chunks: list[str] = []
+    entities: list[dict[str, Any]] = []
+    cursor = 0
+    current_day: str | None = None
+
+    for doc in docs:
+        clean_text = doc["text"]
+        dx = doc["dx"]
+        if chunks:
+            sep = "\n\n"
+            chunks.append(sep)
+            cursor += len(sep)
+
+        if dx != current_day:
+            date_header = f"<date>{dx}</date>\n"
+            chunks.append(date_header)
+            cursor += len(date_header)
+            current_day = dx
+
+        doc_offset = cursor
+        chunks.append(clean_text)
+        cursor += len(clean_text)
+
+        for ls, le in doc["spans"]:
+            entities.append(
+                {
+                    "start": doc_offset + ls,
+                    "end": doc_offset + le,
+                    "text": clean_text[ls:le],
+                    "label": label,
+                }
+            )
+
+    return "".join(chunks), entities
+
+
+def is_final_report(doc: dict[str, Any]) -> bool:
+    """True for the discharge summary (`INP.ZaverecnaZprava` / text containing "ZÁVĚREČNÁ ZPRÁVA")."""
+    return doc.get("doc_type") == FINAL_REPORT_DOC_TYPE or FINAL_REPORT_MARKER in doc.get("text", "")
+
+
+def augment_documents(
+    docs: Sequence[dict[str, Any]],
+    *,
+    rng: random.Random | None = None,
+    final_report_drop_prob: float = 0.5,
+    max_drop_newest_frac: float = 0.3,
+) -> list[dict[str, Any]]:
+    """Randomly hide information so the model must infer the outcome from limited data.
+
+    1. With probability `final_report_drop_prob`, removes the final report ("ZÁVĚREČNÁ ZPRÁVA").
+    2. Removes the newest `k ~ U{0, floor(max_drop_newest_frac * n)}` postoperative (`D+X`, X >= 0)
+       documents, where `n` is the number of postoperative documents remaining after step 1.
+    """
+    rng = rng or random
+    kept = list(docs)
+
+    if final_report_drop_prob > 0 and rng.random() < final_report_drop_prob:
+        kept = [d for d in kept if not is_final_report(d)]
+
+    postop_idx = [i for i, d in enumerate(kept) if d.get("day") is not None and d["day"] >= 0]
+    max_drop = int(math.floor(max_drop_newest_frac * len(postop_idx)))
+    if max_drop > 0:
+        k = rng.randint(0, max_drop)
+        if k > 0:
+            # Docs are in chronological `doc_index` order, so the newest are the last ones.
+            drop = set(postop_idx[-k:])
+            kept = [d for i, d in enumerate(kept) if i not in drop]
+
+    # Never return an empty patient.
+    return kept if kept else list(docs)
+
+
 def load_patient_parquet(
     path: str | Path,
     *,
@@ -203,18 +292,13 @@ def load_patient_parquet(
         else None
     )
 
-    chunks: list[str] = []
-    entities: list[dict[str, Any]] = []
-    cursor = 0
-    current_day: str | None = None
-
+    docs: list[dict[str, Any]] = []
     for row in df.to_dict(orient="records"):
         dx_raw = row.get("D-X")
         dx = str(dx_raw).strip() if dx_raw is not None and pd.notna(dx_raw) else "unknown"
-        if postop_only:
-            day_num = parse_day_offset(dx)
-            if day_num is not None and day_num < 0:
-                continue
+        day_num = parse_day_offset(dx)
+        if postop_only and day_num is not None and day_num < 0:
+            continue
 
         raw_content = row.get("content")
         content = "" if raw_content is None or (isinstance(raw_content, float) and pd.isna(raw_content)) else str(raw_content)
@@ -231,34 +315,19 @@ def load_patient_parquet(
         else:
             clean_text, local_spans = content, []
 
-        if chunks:
-            sep = "\n\n"
-            chunks.append(sep)
-            cursor += len(sep)
+        raw_type = row.get("typ_dokumentu")
+        doc_type = str(raw_type) if raw_type is not None and pd.notna(raw_type) else ""
+        docs.append(
+            {
+                "dx": dx,
+                "day": day_num,
+                "doc_type": doc_type,
+                "text": clean_text,
+                "spans": local_spans,
+            }
+        )
 
-        if dx != current_day:
-            date_header = f"<date>{dx}</date>\n"
-            chunks.append(date_header)
-            cursor += len(date_header)
-            current_day = dx
-
-        doc_offset = cursor
-        chunks.append(clean_text)
-        cursor += len(clean_text)
-
-        for ls, le in local_spans:
-            gs = doc_offset + ls
-            ge = doc_offset + le
-            entities.append(
-                {
-                    "start": gs,
-                    "end": ge,
-                    "text": clean_text[ls:le],
-                    "label": label,
-                }
-            )
-
-    merged_text = "".join(chunks)
+    merged_text, entities = merge_documents(docs, label=label)
     class_label = resolve_class_label(grade, dindo_clavien)
     return {
         "doc_id": doc_id,
@@ -268,6 +337,7 @@ def load_patient_parquet(
         "grade": grade,
         "dindo_clavien": dindo_clavien,
         "class_label": class_label,
+        "docs": docs,
     }
 
 
@@ -433,6 +503,12 @@ class Dataset(data.Dataset):
         max_length: Maximum subword sequence length per window when `tokenizer` is provided.
         stride: Subword token overlap between consecutive windows for long patients.
         postop_only: If True, include only postoperative documents (`D+0` and later).
+        augment: If True, every `__getitem__` re-merges the patient's documents after random
+            removal (see `augment_documents`): the final report ("ZÁVĚREČNÁ ZPRÁVA") is dropped with
+            probability `final_report_drop_prob`, and up to `max_drop_newest_frac` of the newest
+            `D+X` documents are dropped. Use only for the training split.
+        final_report_drop_prob: Probability of removing the final report when `augment=True`.
+        max_drop_newest_frac: Maximum fraction of newest postoperative documents removed when `augment=True`.
     """
 
     def __init__(
@@ -444,8 +520,14 @@ class Dataset(data.Dataset):
         max_length: int = 8192,
         stride: int = 512,
         postop_only: bool = False,
+        augment: bool = False,
+        final_report_drop_prob: float = 0.5,
+        max_drop_newest_frac: float = 0.3,
     ) -> None:
         self.tokenizer = tokenizer
+        self.augment = augment
+        self.final_report_drop_prob = final_report_drop_prob
+        self.max_drop_newest_frac = max_drop_newest_frac
         self.max_width = max_width
         self.max_length = max_length
         self.stride = stride
@@ -468,9 +550,12 @@ class Dataset(data.Dataset):
                 raise FileNotFoundError(f"No Parquet files found for source: {source}")
             records = [load_patient_parquet(p, postop_only=postop_only) for p in file_paths]
 
+        self.records = records
         self.data = pd.DataFrame(records)
         self.items: list[dict[str, Any]] = []
         self.doc_index: list[int] = []
+        # Position of each item among its patient's windows (used to pick the matching augmented window).
+        self.window_pos: list[int] = []
 
         for doc_idx, rec in enumerate(records):
             if tokenizer is not None:
@@ -482,35 +567,69 @@ class Dataset(data.Dataset):
                     stride=stride,
                     max_width=max_width,
                 )
-                for win in windows:
+                for pos, win in enumerate(windows):
                     self.items.append(win)
                     self.doc_index.append(doc_idx)
+                    self.window_pos.append(pos)
             else:
-                words, word_chars = split_words(rec["text"])
-                word_spans = align_char_spans_to_words(rec["entities"], word_chars)
-                self.items.append(
-                    {
-                        "doc_id": rec["doc_id"],
-                        "doc_idx": doc_idx,
-                        "text": rec["text"],
-                        "words": words,
-                        "word_chars": torch.tensor(word_chars, dtype=torch.long)
-                        if word_chars
-                        else torch.zeros((0, 2), dtype=torch.long),
-                        "entities": rec["entities"],
-                        "spans": word_spans,
-                        "grade": rec.get("grade", ""),
-                        "dindo_clavien": rec.get("dindo_clavien"),
-                        "class_label": rec["class_label"],
-                    }
-                )
+                self.items.append(self._build_raw_item(doc_idx, rec))
                 self.doc_index.append(doc_idx)
+                self.window_pos.append(0)
+
+    @staticmethod
+    def _build_raw_item(doc_idx: int, rec: dict[str, Any]) -> dict[str, Any]:
+        words, word_chars = split_words(rec["text"])
+        word_spans = align_char_spans_to_words(rec["entities"], word_chars)
+        return {
+            "doc_id": rec["doc_id"],
+            "doc_idx": doc_idx,
+            "text": rec["text"],
+            "words": words,
+            "word_chars": torch.tensor(word_chars, dtype=torch.long)
+            if word_chars
+            else torch.zeros((0, 2), dtype=torch.long),
+            "entities": rec["entities"],
+            "spans": word_spans,
+            "grade": rec.get("grade", ""),
+            "dindo_clavien": rec.get("dindo_clavien"),
+            "class_label": rec["class_label"],
+        }
+
+    def _augmented_record(self, rec: dict[str, Any]) -> dict[str, Any]:
+        docs = augment_documents(
+            rec["docs"],
+            final_report_drop_prob=self.final_report_drop_prob,
+            max_drop_newest_frac=self.max_drop_newest_frac,
+        )
+        text, entities = merge_documents(docs)
+        return {**rec, "text": text, "entities": entities, "docs": docs}
 
     def __len__(self) -> int:
         return len(self.items)
 
     def __getitem__(self, index: int) -> dict[str, Any]:
-        return self.items[index]
+        doc_idx = self.doc_index[index]
+        rec = self.records[doc_idx]
+        if not self.augment or not isinstance(rec.get("docs"), list):
+            return self.items[index]
+
+        aug_rec = self._augmented_record(rec)
+        if self.tokenizer is None:
+            return self._build_raw_item(doc_idx, aug_rec)
+
+        windows = _build_windows_for_patient(
+            doc_idx=doc_idx,
+            record=aug_rec,
+            tokenizer=self.tokenizer,
+            max_length=self.max_length,
+            stride=self.stride,
+            max_width=self.max_width,
+        )
+        if not windows:
+            return self.items[index]
+        pos = self.window_pos[index]
+        # Truncated patients may have fewer windows than the original; pick a random one then.
+        return windows[pos] if pos < len(windows) else random.choice(windows)
 
 
 class SpanCollator:
@@ -599,6 +718,9 @@ def get_dataloader(
     shuffle: bool = True,
     postop_only: bool = False,
     num_workers: int = 0,
+    augment: bool = False,
+    final_report_drop_prob: float = 0.5,
+    max_drop_newest_frac: float = 0.3,
 ) -> data.DataLoader:
     """Create a DataLoader yielding `SpanNER`-ready batches for SYN Parquet files."""
     ds = Dataset(
@@ -608,6 +730,9 @@ def get_dataloader(
         max_length=max_length,
         stride=stride,
         postop_only=postop_only,
+        augment=augment,
+        final_report_drop_prob=final_report_drop_prob,
+        max_drop_newest_frac=max_drop_newest_frac,
     )
     collate = SpanCollator(
         pad_token_id=tokenizer.pad_token_id,
@@ -661,6 +786,11 @@ def _parse_cli_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="Subword overlap between sliding windows when --tokenizer is provided (default: 128).",
     )
     parser.add_argument(
+        "--augment",
+        action="store_true",
+        help="Apply random final-report / newest-D+X removal augmentation to the inspected items.",
+    )
+    parser.add_argument(
         "--tokenizer",
         type=str,
         default=None,
@@ -684,6 +814,7 @@ if __name__ == "__main__":
         tokenizer=None,
         max_width=args.max_width,
         postop_only=args.postop_only,
+        augment=args.augment,
     )
     print(f"Loaded {len(raw_ds)} patient(s) from {args.paths}")
     for item in raw_ds:

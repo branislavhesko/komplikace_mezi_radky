@@ -8,3 +8,6 @@ __pycache__
 models
 
 *.db
+
+AGENTS.md
+/outputs/
