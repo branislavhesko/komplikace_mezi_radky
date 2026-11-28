@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:00:00" op_end="D+0 11:30:00" window_start="D-6 08:00:00" window_end="D+30 11:30:00" DTPrijeti="D-6 08:00:00" DTPropusteni="D+14 12:00:00">
+    <REDCap dg="C240" op_date_start="D+0" op_time_start="08:00" op_date_end="D+0" op_time_end="11:30" />
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+13 07:39:00" DateEnd="D+13 07:39:00">
+      <Metadata>
+        <Item Key="DG">C240</Item>
+        <Item Key="DateTimeofDocument">D+13 07:39:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+13
+Zákl. dg:C240  ZN - extrahepatální žlučovod
+
+Dg. souhrn:
+CHOPN
+St.p. hysterektomii
+
+Epikríza:
+Subj. bez obtíží. Obj.: afebrilní, oběhově stabilní, dýchání bazálně oslabené, břicho měkké, citlivé v okolí rány, peristaltika přítomna, rána klidná.
+BT 3331/2946, diuréza 1817 ml.
+Lab.: CRP 56, leu 8,0, Hb 121, vnitřní prostředí kompenzované.
+NGS ponechána dle zvyklostí pracoviště, odpady minimální.
+
+EPIKRÍZA: D+0 pankreatoduodenektomie dle Whipplea pro karcinom distálního choledochu. Pobyt: standardní oddělení. Plán: mobilizace, RHB, postupná perorální zátěž.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

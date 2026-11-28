@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:00:00" op_end="D+0 12:50:00" window_start="D-6 08:00:00" window_end="D+30 12:50:00" DTPrijeti="D-6 08:00:00" DTPropusteni="D+10 12:00:00">
+    <REDCap dg="D377" op_date_start="D+0" op_time_start="08:00" op_date_end="D+0" op_time_end="12:50" />
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+5 05:22:00" DateEnd="D+5 05:22:00">
+      <Metadata>
+        <Item Key="DG">D377</Item>
+        <Item Key="DateTimeofDocument">D+5 05:22:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+5
+Zákl. dg:D377  Novotvar nejistého chování - jiné trávicí orgány
+
+Dg. souhrn:
+Diabetes mellitus 2. typu na inzulinu
+St.p. hernioplastice tříselné kýly vpravo
+
+Epikríza:
+Subj. cítí se dobře, bolesti mírné. Obj.: afebrilní, oběhově stabilní, dýchání bazálně oslabené, břicho měkké, citlivé v okolí rány, peristaltika přítomna, rána klidná.
+BT 3143/1761, diuréza 1247 ml.
+Lab.: CRP 13, leu 10,5, Hb 125, vnitřní prostředí kompenzované.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro NET pankreatu. Pobyt: standardní oddělení. Plán: mobilizace, RHB, postupná perorální zátěž.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

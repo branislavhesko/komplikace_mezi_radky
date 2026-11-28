@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 09:00:00" op_end="D+0 14:15:00" window_start="D-3 08:00:00" window_end="D+30 14:15:00" DTPrijeti="D-3 08:00:00" DTPropusteni="D+4 12:00:00">
+    <REDCap dg="C241" op_date_start="D+0" op_time_start="09:00" op_date_end="D+0" op_time_end="14:15" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="same CisloPripadu" DateStart="D+20 10:11:00" DateEnd="D+20 12:00:00">
+      <Metadata>
+        <Item Key="DG">C241</Item>
+        <Item Key="DateTimeofDocument">D+20 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0101 ([muž, 85 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-3  do: D+20
+
+Operační výkon: ANO
+
+DG: C241 karcinom Vaterské papily
+                  Arteriální hypertenze
+                  Diabetes mellitus 2. typu na PAD
+                  Depresivní porucha
+
+PRŮBĚH HOSPITALIZACE:
+ Pacient přijat plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. V pooperačním průběhu: D+4 respirační selhání při pneumonii, překlad na ORIM, UPV 6 dní, extubace, zpět na chirurgii. Následně stav stabilizován, rána se hojí, dieta tolerována, mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+30, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: diabetická
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: matka zemřela v 67 letech na CMP, otec zemřel v 87 letech, příčinu neví
+OA: karcinom Vaterské papily
+    Arteriální hypertenze
+    Diabetes mellitus 2. typu na PAD
+    Depresivní porucha
+Operace: st.p. TEP kyčle vlevo
+Úrazy: 0
+FA: Tritace 2,5 mg 1-0-0, Metformin 850 mg 1-0-1, Sertralin 50 mg 1-0-0
+Abusus: kouří 10 cig./den, alkohol příležitostně
+PSA: SD, dříve zemědělec, žije sám
+FF: hmotnost stabilní, chuť k jídlu dobrá
+PL: MUDr.
+Alergie: jód - kopřivka
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(5) Výst.(32) Min.(11) Max.(297); Leu : Vst.(8,8) Výst.(6,2) Min.(6,1) Max.(22,0); HGB : Vst.(122) Výst.(105) Min.(92) Max.(139); Kreat : Vst.(74) Výst.(99) Min.(56) Max.(97); Bi-cel : Vst.(16) Výst.(25) Min.(6) Max.(58); AMS : Vst.(0,7) Výst.(0,6) Min.(0,5) Max.(3,9); Na : Vst.(138) Výst.(141) Min.(132) Max.(140); K : Vst.(3,9) Výst.(4,4) Min.(3,7) Max.(5,4); Urea : Vst.(8,0) Výst.(6,3) Min.(3,2) Max.(20,8); ALT : Vst.(1,1) Výst.(0,4) Min.(0,3) Max.(3,9); GGT : Vst.(5,8) Výst.(2,4) Min.(0,4) Max.(4,0); Albumin : Vst.(40,9) Výst.(31,6) Min.(25,8) Max.(45,0); PLT : Vst.(292) Výst.(406) Min.(91) Max.(331); INR : Vst.(1,1) Výst.(1,0) Min.(0,9) Max.(1,9); Glukóza : Vst.(8,0) Výst.(7,5) Min.(4,5) Max.(13,9)
+
+Dne: D+20 12:38
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+  </Operation>
+</PatientDocuments>

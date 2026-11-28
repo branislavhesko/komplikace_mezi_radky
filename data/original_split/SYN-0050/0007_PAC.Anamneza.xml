@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:00:00" op_end="D+0 12:15:00" window_start="D-2 08:00:00" window_end="D+35 12:15:00" DTPrijeti="D-2 08:00:00" DTPropusteni="D+7 12:00:00">
+    <REDCap dg="C252" op_date_start="D+0" op_time_start="08:00" op_date_end="D+0" op_time_end="12:15" />
+    <Document TypDokumentu="PAC.Anamneza" Reason="child of hospitalisation" DateStart="D-2 09:56:00" DateEnd="D-2 09:56:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-2 09:56:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Základní anamnéza:
+RA: bratr ca tlustého střeva, sestra hypertenze
+OA: adenoCa kaudy pankreatu
+    Hyperlipoproteinémie
+    Hypotyreóza
+    St.p. COVID-19 bez nutnosti hospitalizace
+Operace: 0
+Úrazy: 0
+FA: Rosuvastatin 10 mg 0-0-1, Euthyrox 75 µg 1-0-0
+Abusus: nekouří, alkohol pivo denně
+PSA: OSVČ, stavebnictví, žije s manželkou
+FF: váhový úbytek 7 kg za 3 měsíce
+PL: MUDr.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 09:30:00" op_end="D+0 13:15:00" window_start="D-2 08:00:00" window_end="D+30 13:15:00" DTPrijeti="D-2 08:00:00" DTPropusteni="D+9 12:00:00">
+    <REDCap dg="C240" op_date_start="D+0" op_time_start="09:30" op_date_end="D+0" op_time_end="13:15" />
+    <Document TypDokumentu="RCP.Lek" Reason="date in window" DateStart="D+9 07:33:00" DateEnd="D+9 07:33:00">
+      <Metadata>
+        <Item Key="ATC">A09AA02</Item>
+        <Item Key="DG">C240</Item>
+        <Item Key="DateTimeofDocument">D+9 07:33:00</Item>
+        <Item Key="Davkovani">1-1-1</Item>
+        <Item Key="LekKod">[ID]</Item>
+        <Item Key="LekNazev">PANCREOLAN</Item>
+        <Item Key="PocetBaleni">1.000</Item>
+        <Item Key="Uhrada">I</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content />
+    </Document>
+    </Operation>
+</PatientDocuments>

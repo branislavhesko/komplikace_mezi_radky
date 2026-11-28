@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 07:30:00" op_end="D+0 13:35:00" window_start="D-1 08:00:00" window_end="D+30 13:35:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+16 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="07:30" op_date_end="D+0" op_time_end="13:35" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+16 08:50:00" DateEnd="D+16 12:00:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+16 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0021 ([muž, 59 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-1  do: D+16
+
+Operační výkon: ANO
+
+DG: C250 adenoCa hlavy pankreatu
+                  Fibrilace síní permanentní
+
+PRŮBĚH HOSPITALIZACE:
+ Pacient přijat plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. V pooperačním průběhu: D+2 paroxysmus FiS, kardioverze amiodaronem. D+3 hypokalémie, substituce iontů. Následně stav stabilizován, rána se hojí, dieta tolerována, mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+26, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: matka zemřela v 88 letech na CMP, otec zemřel na IM v 77 letech
+OA: adenoCa hlavy pankreatu
+    Fibrilace síní permanentní
+Operace: st.p. operaci varixů DKK
+Úrazy: 0
+FA: Digoxin 0,125 mg 1-0-0
+Abusus: bývalý kuřák, alkohol příležitostně
+PSA: SD, dříve prodavačka, žije s rodinou
+FF: váhový úbytek 10 kg za 6 měsíce
+PL: MUDr.
+Alergie: neguje
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(5) Výst.(59) Min.(3) Max.(209); Leu : Vst.(5,6) Výst.(6,9) Min.(6,2) Max.(25,9); HGB : Vst.(135) Výst.(121) Min.(108) Max.(139); Kreat : Vst.(89) Výst.(61) Min.(76) Max.(91); Bi-cel : Vst.(19) Výst.(25) Min.(4) Max.(51); AMS : Vst.(0,5) Výst.(0,9) Min.(0,3) Max.(2,8); Na : Vst.(136) Výst.(143) Min.(135) Max.(148); K : Vst.(4,2) Výst.(4,5) Min.(3,5) Max.(4,5); Urea : Vst.(3,4) Výst.(7,5) Min.(3,4) Max.(10,6); ALT : Vst.(1,3) Výst.(0,8) Min.(0,2) Max.(2,3); GGT : Vst.(6,5) Výst.(2,9) Min.(0,7) Max.(5,8); Albumin : Vst.(41,1) Výst.(30,7) Min.(27,5) Max.(44,7); PLT : Vst.(266) Výst.(158) Min.(139) Max.(475); INR : Vst.(1,0) Výst.(1,0) Min.(1,0) Max.(1,4); Glukóza : Vst.(7,0) Výst.(5,8) Min.(4,5) Max.(15,5)
+
+Dne: D+16 10:06
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

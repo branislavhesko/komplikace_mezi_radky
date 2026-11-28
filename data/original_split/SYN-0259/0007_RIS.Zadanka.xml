@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 10:45:00" op_end="D+0 14:05:00" window_start="D-1 08:00:00" window_end="D+30 14:05:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+0 12:00:00">
+    <REDCap dg="C240" op_date_start="D+0" op_time_start="10:45" op_date_end="D+0" op_time_end="14:05" />
+    <Document TypDokumentu="RIS.Zadanka" Reason="date in window" DateStart="D-1 08:28:00" DateEnd="D-1 08:28:00">
+      <Metadata>
+        <Item Key="CisloZadanky">[ID]</Item>
+        <Item Key="DateTimeofDocument">D-1 08:28:00</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content />
+    </Document>
+    </Operation>
+</PatientDocuments>

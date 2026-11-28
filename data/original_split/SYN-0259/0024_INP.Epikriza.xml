@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 10:45:00" op_end="D+0 14:05:00" window_start="D-1 08:00:00" window_end="D+30 14:05:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+0 12:00:00">
+    <REDCap dg="C240" op_date_start="D+0" op_time_start="10:45" op_date_end="D+0" op_time_end="14:05" />
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+5 07:57:00" DateEnd="D+5 07:57:00">
+      <Metadata>
+        <Item Key="DG">C240</Item>
+        <Item Key="DateTimeofDocument">D+5 07:57:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+5
+Zákl. dg:C240  ZN - extrahepatální žlučovod
+
+Dg. souhrn:
+Arteriální hypertenze
+Gastroezofageální reflux
+St.p. operaci menisku
+
+Epikríza:
+Subj. bolesti v ráně tlumené analgetiky. Obj.: afebrilní, oběhově stabilní, dýchání sklípkové čisté, břicho měkké, citlivé v okolí rány, peristaltika přítomna, rána klidná.
+BT 2113/1365, diuréza 2332 ml.
+
+EPIKRÍZA: D+0 pankreatoduodenektomie dle Whipplea pro karcinom distálního choledochu. Pobyt: standardní oddělení. Plán: extrakce drénů.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

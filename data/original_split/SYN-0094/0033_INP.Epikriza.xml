@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 07:30:00" op_end="D+0 11:45:00" window_start="D-1 08:00:00" window_end="D+30 11:45:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+17 12:00:00">
+    <REDCap dg="C241" op_date_start="D+0" op_time_start="07:30" op_date_end="D+0" op_time_end="11:45" />
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+12 05:21:00" DateEnd="D+12 05:21:00">
+      <Metadata>
+        <Item Key="DG">C241</Item>
+        <Item Key="DateTimeofDocument">D+12 05:21:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+12
+Zákl. dg:C241  ZN - Vaterská ampula
+
+Dg. souhrn:
+ICHS, st.p. PCI
+St.p. hysterektomii
+
+Epikríza:
+Subj. cítí se slabší. Obj.: subfebrilní, oběhově stabilní, dýchání sklípkové čisté, břicho měkké, citlivé v okolí rány, peristaltika přítomna, rána bez sekrece.
+BT 2328/1012, diuréza 1992 ml, z drénů 48 a 29 ml serózní sekrece.
+Z hrudního drénu klesající odpady, dýchání se zlepšuje.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro karcinom Vaterské papily. Pobyt: JIP. Plán: pokračovat v nastavené terapii.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

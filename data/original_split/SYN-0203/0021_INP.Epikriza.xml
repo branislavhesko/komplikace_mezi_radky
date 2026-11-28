@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:00:00" op_end="D+0 12:20:00" window_start="D-1 08:00:00" window_end="D+30 12:20:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+8 12:00:00">
+    <REDCap dg="K861" op_date_start="D+0" op_time_start="08:00" op_date_end="D+0" op_time_end="12:20" />
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+4 06:45:00" DateEnd="D+4 06:45:00">
+      <Metadata>
+        <Item Key="DG">K861</Item>
+        <Item Key="DateTimeofDocument">D+4 06:45:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+4
+Zákl. dg:K861  Jiná chronická pankreatitida
+
+Dg. souhrn:
+Arteriální hypertenze
+Hyperlipoproteinémie
+Hypotyreóza
+Benigní hyperplazie prostaty
+Gastroezofageální reflux
+St.p. LCHCE
+St.p. operaci menisku
+
+Epikríza:
+Subj. bez obtíží. Obj.: afebrilní, oběhově stabilní, dýchání čisté bilat., břicho mírně meteoristické, peristaltika přítomna, rána klidná.
+BT 2266/2830, diuréza 1842 ml, z drénů 98 a 70 ml serózní sekrece.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro chronická pankreatitida s pseudotumorem hlavy. Pobyt: standardní oddělení. Plán: extrakce NGS, čaj po lžičkách; pasáž GIT obnovena, tekutá dieta, extrakce epidurálního katetru.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

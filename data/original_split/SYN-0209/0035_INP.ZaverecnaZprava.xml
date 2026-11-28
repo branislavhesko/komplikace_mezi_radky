@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 07:30:00" op_end="D+0 11:55:00" window_start="D-4 08:00:00" window_end="D+30 11:55:00" DTPrijeti="D-4 08:00:00" DTPropusteni="D+14 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="07:30" op_date_end="D+0" op_time_end="11:55" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+14 10:17:00" DateEnd="D+14 12:00:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+14 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0209 ([muž, 80 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-4  do: D+14
+
+Operační výkon: ANO
+
+DG: C250 adenoCa hlavy pankreatu
+                  Hyperlipoproteinémie
+
+PRŮBĚH HOSPITALIZACE:
+ Pacient přijat plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Pooperační průběh bez komplikací, zpočátku bolesti zvládnuté standardní analgezií. Pasáž GIT obnovena 5. pooperační den, drény extrahovány, rána klidná, zatížen dietou s uspokojivou tolerancí, plně mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+25, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící, častěji menší porce
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: otec měl ca plic, sestra hypertenze
+OA: adenoCa hlavy pankreatu po neoadjuvantní CHT (FOLFIRINOX)
+    Hyperlipoproteinémie
+Operace: st.p. TEP kyčle vlevo
+Úrazy: 0
+FA: Atorvastatin 20 mg 0-0-1
+Abusus: bývalý kuřák, alkohol pivo denně
+PSA: SD, dříve úřednice, žije s rodinou
+FF: hmotnost stabilní, chuť k jídlu dobrá
+PL: MUDr.
+Alergie: neguje
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(6) Výst.(27) Min.(9) Max.(158); Leu : Vst.(7,4) Výst.(8,4) Min.(6,8) Max.(12,2); HGB : Vst.(130) Výst.(111) Min.(100) Max.(135); Kreat : Vst.(76) Výst.(68) Min.(78) Max.(114); Bi-cel : Vst.(19) Výst.(9) Min.(10) Max.(58); AMS : Vst.(0,8) Výst.(0,9) Min.(0,2) Max.(1,2); Na : Vst.(140) Výst.(144) Min.(134) Max.(146); K : Vst.(4,8) Výst.(3,8) Min.(3,8) Max.(4,5); Urea : Vst.(6,3) Výst.(7,8) Min.(3,3) Max.(10,5); ALT : Vst.(1,7) Výst.(0,7) Min.(0,2) Max.(2,7); GGT : Vst.(2,9) Výst.(2,0) Min.(0,9) Max.(4,1); Albumin : Vst.(38,6) Výst.(33,7) Min.(28,9) Max.(41,2); PLT : Vst.(213) Výst.(374) Min.(158) Max.(485); INR : Vst.(1,1) Výst.(1,1) Min.(1,0) Max.(1,4); Glukóza : Vst.(5,7) Výst.(8,6) Min.(4,5) Max.(10,7)
+
+Dne: D+14 13:35
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

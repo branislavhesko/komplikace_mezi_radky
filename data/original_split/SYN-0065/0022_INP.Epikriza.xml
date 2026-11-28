@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 10:45:00" op_end="D+0 14:15:00" window_start="D-4 08:00:00" window_end="D+30 14:15:00" DTPrijeti="D-4 08:00:00" DTPropusteni="D+15 12:00:00">
+    <REDCap dg="C251" op_date_start="D+0" op_time_start="10:45" op_date_end="D+0" op_time_end="14:15" />
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+4 06:23:00" DateEnd="D+4 06:23:00">
+      <Metadata>
+        <Item Key="DG">C251</Item>
+        <Item Key="DateTimeofDocument">D+4 06:23:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+4
+Zákl. dg:C251  ZN - tělo slinivky břišní [corpus pancreatis]
+
+Dg. souhrn:
+Hyperlipoproteinémie
+Gastroezofageální reflux
+St.p. operaci menisku
+
+Epikríza:
+Subj. cítí se slabší. Obj.: subfebrilní, oběhově stabilní, dýchání bazálně oslabené, břicho mírně meteoristické, peristaltika přítomna, rána bez sekrece.
+BT 2229/1479, diuréza 1884 ml.
+Z drénu 450 ml čiré sekrece, amyláza klesá, klinicky bez dopadu.
+
+EPIKRÍZA: D+0 distální pankreatektomie se splenektomií pro adenoCa těla pankreatu. Pobyt: standardní oddělení. Plán: překlad na standardní oddělení.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

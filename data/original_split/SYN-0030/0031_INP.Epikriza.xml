@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 09:00:00" op_end="D+0 13:10:00" window_start="D-1 08:00:00" window_end="D+30 13:10:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+26 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="09:00" op_date_end="D+0" op_time_end="13:10" />
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+8 07:51:00" DateEnd="D+8 07:51:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+8 07:51:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+8
+Zákl. dg:C250  ZN - hlava slinivky břišní [caput pancreatis]
+
+Dg. souhrn:
+Hyperlipoproteinémie
+St.p. TEP kyčle vlevo
+
+Epikríza:
+Subj. cítí se slabší. Obj.: afebrilní, oběhově stabilní, dýchání čisté bilat., břicho měkké, klidné, peristaltika přítomna, rána bez sekrece.
+BT 2993/982, diuréza 2140 ml.
+Po drenáži pod CT kontrolou v LA (pigtail 10F) evakuováno 300 ml hnisu, kultivace, ATB (Tazocin 4,5 g i.v. á 8 h, dle citlivosti), z drénu 40 ml.
+Z drénu 600 ml čiré sekrece, amyláza klesá, klinicky bez dopadu.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro adenoCa hlavy pankreatu. Pobyt: JIP. Plán: terapie beze změn.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

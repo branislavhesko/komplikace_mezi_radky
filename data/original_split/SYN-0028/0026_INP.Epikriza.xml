@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 10:45:00" op_end="D+0 17:00:00" window_start="D-1 08:00:00" window_end="D+30 17:00:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+15 12:00:00">
+    <REDCap dg="D136" op_date_start="D+0" op_time_start="10:45" op_date_end="D+0" op_time_end="17:00" />
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+9 07:32:00" DateEnd="D+9 07:32:00">
+      <Metadata>
+        <Item Key="DG">D136</Item>
+        <Item Key="DateTimeofDocument">D+9 07:32:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+9
+Zákl. dg:D136  Nezhoubný novotvar - slinivka břišní
+
+Dg. souhrn:
+Arteriální hypertenze
+Hyperlipoproteinémie
+Obezita
+St.p. TEP kyčle vlevo
+St.p. operaci menisku
+
+Epikríza:
+Subj. zcela bez potíží. Obj.: afebrilní, oběhově stabilní, dýchání čisté bilat., břicho měkké, citlivé v okolí rány, peristaltika přítomna, rána hojí se.
+BT 3394/1086, diuréza 1377 ml.
+Lab.: CRP 10, leu 12,8, Hb 115, vnitřní prostředí kompenzované.
+Kontrola rány: klidná, bez prosaku, bez známek infekce.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro IPMN hlavy pankreatu. Pobyt: standardní oddělení. Plán: mobilizace, RHB, postupná perorální zátěž.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

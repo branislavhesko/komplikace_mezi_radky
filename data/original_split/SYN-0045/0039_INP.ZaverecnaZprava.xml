@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 10:45:00" op_end="D+0 16:10:00" window_start="D-2 08:00:00" window_end="D+30 16:10:00" DTPrijeti="D-2 08:00:00" DTPropusteni="D+13 12:00:00">
+    <REDCap dg="C241" op_date_start="D+0" op_time_start="10:45" op_date_end="D+0" op_time_end="16:10" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+13 12:21:00" DateEnd="D+13 12:00:00">
+      <Metadata>
+        <Item Key="DG">C241</Item>
+        <Item Key="DateTimeofDocument">D+13 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0045 ([žena, 56 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-2  do: D+13
+
+Operační výkon: ANO
+
+DG: C241 karcinom Vaterské papily
+                  Gastroezofageální reflux
+
+PRŮBĚH HOSPITALIZACE:
+ Pacientka přijata plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Pooperační průběh bez komplikací, D+2 mírná nauzea, odezněla spontánně. Pasáž GIT obnovena 5. pooperační den, drény extrahovány, rána klidná, zatížena dietou s uspokojivou tolerancí, plně mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+23, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící, častěji menší porce
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: bratr ca tlustého střeva
+OA: karcinom Vaterské papily
+    Gastroezofageální reflux
+Operace: 0
+Úrazy: bez závažnějších
+FA: Controloc 20 mg 1-0-0
+Abusus: bývalý kuřák, alkohol pivo denně
+PSA: SD, dříve dělník ve strojírenství, žije sama
+FF: stolice světlejší, moč tmavá, úbytek 10 kg
+PL: MUDr.
+Alergie: neguje
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(5) Výst.(14) Min.(9) Max.(174); Leu : Vst.(8,2) Výst.(9,0) Min.(6,3) Max.(14,2); HGB : Vst.(124) Výst.(109) Min.(109) Max.(138); Kreat : Vst.(100) Výst.(94) Min.(71) Max.(101); Bi-cel : Vst.(17) Výst.(11) Min.(8) Max.(68); AMS : Vst.(1,0) Výst.(0,5) Min.(0,4) Max.(1,1); Na : Vst.(142) Výst.(141) Min.(134) Max.(142); K : Vst.(4,3) Výst.(4,7) Min.(3,7) Max.(5,5); Urea : Vst.(3,3) Výst.(4,4) Min.(3,3) Max.(10,1); ALT : Vst.(1,0) Výst.(0,5) Min.(0,4) Max.(3,3); GGT : Vst.(2,4) Výst.(2,4) Min.(1,0) Max.(13,5); Albumin : Vst.(38,0) Výst.(28,7) Min.(26,5) Max.(41,1); PLT : Vst.(336) Výst.(301) Min.(143) Max.(395); INR : Vst.(1,0) Výst.(1,1) Min.(1,0) Max.(1,4); Glukóza : Vst.(5,4) Výst.(6,8) Min.(4,0) Max.(10,3)
+
+Dne: D+13 10:06
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

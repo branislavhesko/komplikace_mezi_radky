@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:00:00" op_end="D+0 11:50:00" window_start="D-4 08:00:00" window_end="D+30 11:50:00" DTPrijeti="D-4 08:00:00" DTPropusteni="D+14 12:00:00">
+    <REDCap dg="C252" op_date_start="D+0" op_time_start="08:00" op_date_end="D+0" op_time_end="11:50" />
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+1 06:22:00" DateEnd="D+1 06:22:00">
+      <Metadata>
+        <Item Key="DG">C252</Item>
+        <Item Key="DateTimeofDocument">D+1 06:22:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+1
+Zákl. dg:C252  ZN - ocas slinivky břišní [cauda pancreatis]
+
+Dg. souhrn:
+Arteriální hypertenze
+Hyperlipoproteinémie
+St.p. operaci menisku
+St.p. TURP
+
+Epikríza:
+Subj. bolesti v ráně tlumené analgetiky. Obj.: afebrilní, oběhově stabilní, dýchání sklípkové čisté, břicho mírně meteoristické, rána hojí se.
+BT 3052/1813, diuréza 2151 ml, z drénů 103 a 71 ml serózní sekrece, z NGS 116 ml.
+
+EPIKRÍZA: D+0 distální pankreatektomie se splenektomií pro adenoCa kaudy pankreatu. Pobyt: JIP. Plán: zahájení EV cestou NJS 10 ml/h, vertikalizace, dechová RHB.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

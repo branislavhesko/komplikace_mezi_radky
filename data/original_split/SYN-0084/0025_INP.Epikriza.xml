@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:00:00" op_end="D+0 13:45:00" window_start="D-3 08:00:00" window_end="D+30 13:45:00" DTPrijeti="D-3 08:00:00" DTPropusteni="D+9 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="08:00" op_date_end="D+0" op_time_end="13:45" />
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+4 05:02:00" DateEnd="D+4 05:02:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+4 05:02:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+4
+Zákl. dg:C250  ZN - hlava slinivky břišní [caput pancreatis]
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na inzulinu
+Depresivní porucha
+Obezita
+St.p. strumektomii
+St.p. TEP kyčle vlevo
+
+Epikríza:
+Subj. cítí se dobře, bolesti mírné. Obj.: afebrilní, oběhově stabilní, dýchání čisté bilat., břicho mírně meteoristické, peristaltika přítomna, rána hojí se.
+BT 2046/2337, diuréza 979 ml.
+Lab.: CRP 80, leu 9,1, Hb 117, vnitřní prostředí kompenzované.
+Amyláza v drénu 2,5 µkat/l, méně než trojnásobek sérové hodnoty - bez známek píštěle.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro adenoCa hlavy pankreatu. Pobyt: standardní oddělení. Plán: extrakce drénů; pasáž GIT obnovena, tekutá dieta, extrakce epidurálního katetru.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

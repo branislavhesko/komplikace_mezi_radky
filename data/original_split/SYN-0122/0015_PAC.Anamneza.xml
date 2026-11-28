@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 07:30:00" op_end="D+0 11:45:00" window_start="D-1 08:00:00" window_end="D+30 11:45:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+12 12:00:00">
+    <REDCap dg="D136" op_date_start="D+0" op_time_start="07:30" op_date_end="D+0" op_time_end="11:45" />
+    <Document TypDokumentu="PAC.Anamneza" Reason="date in window" DateStart="D-1 09:56:00" DateEnd="D-1 09:56:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-1 09:56:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>RA: matka DM 2. typu, matka zemřela v 67 letech na CMP
+OA: IPMN hlavy pankreatu
+    St.p. COVID-19 bez nutnosti hospitalizace
+Operace: 0
+Úrazy: 0
+FA: bez pravidelné medikace
+Abusus: bývalý kuřák, alkohol neguje
+PSA: SD, dříve dělník ve strojírenství, žije sám
+FF: váhový úbytek 6 kg za 6 měsíce
+PL: MUDr.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

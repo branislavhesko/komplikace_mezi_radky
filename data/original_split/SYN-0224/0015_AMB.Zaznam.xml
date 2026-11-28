@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:15:00" op_end="D+0 13:55:00" window_start="D-1 08:00:00" window_end="D+30 13:55:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+8 12:00:00">
+    <REDCap dg="D136" op_date_start="D+0" op_time_start="08:15" op_date_end="D+0" op_time_end="13:55" />
+    <Document TypDokumentu="AMB.Zaznam" Reason="date in window" DateStart="D-1 12:50:00" DateEnd="D-1 12:50:00">
+      <Metadata>
+        <Item Key="DGH">D136</Item>
+        <Item Key="DGHText">Nezhoubný novotvar - slinivka břišní</Item>
+        <Item Key="DateTimeofDocument">D-1 12:50:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Počátek vyšetření: D-1 13:17
+Předoperační anesteziologické vyšetření před plánovanou pylorus šetřící pankreatoduodenektomie.
+OA: Hyperlipoproteinémie
+FA: Atorvastatin 20 mg 0-0-1
+Alergie: neguje
+Váha: 75 kg  Výška: 178 cm  BMI: 23,7
+Lab.: KO v normě, koagulace v normě, bilirubin 7 µmol/l, kreatinin 111 µmol/l
+EKG: SR, bez ischemie
+ASA: 2   Mallampati: 2
+Plán: CA + epidurální katetr Th8-9, CVK, invazivní monitorace TK.
+Pacient poučen, informovaný souhlas podepsán.
+Premedikace: chron. medikace, večer před výkonem LMWH, ráno bandáže DKK.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:00:00" op_end="D+0 12:05:00" window_start="D-2 08:00:00" window_end="D+30 12:05:00" DTPrijeti="D-2 08:00:00" DTPropusteni="D+12 12:00:00">
+    <REDCap dg="C251" op_date_start="D+0" op_time_start="08:00" op_date_end="D+0" op_time_end="12:05" />
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+0 06:28:00" DateEnd="D+0 06:28:00">
+      <Metadata>
+        <Item Key="DG">C251</Item>
+        <Item Key="DateTimeofDocument">D+0 06:28:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+0
+Zákl. dg:C251  ZN - tělo slinivky břišní [corpus pancreatis]
+
+Dg. souhrn:
+
+
+Epikríza:
+Přivezen z COS po distální pankreatektomie se splenektomií pro adenoCa těla pankreatu, peroperačně bez komplikací, krevní ztráta 900 ml. Vzbuzen, spontánně ventiluje, oběhově stabilní, z drénů minimální odpady, NGS in situ, diuréza přiměřená.
+
+EPIKRÍZA: D+0 distální pankreatektomie se splenektomií pro adenoCa těla pankreatu. Pobyt: JIP. Plán: Analgezie epidurálně, LMWH.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 10:45:00" op_end="D+0 14:25:00" window_start="D-1 08:00:00" window_end="D+30 14:25:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+13 12:00:00">
+    <REDCap dg="C252" op_date_start="D+0" op_time_start="10:45" op_date_end="D+0" op_time_end="14:25" />
+    <Document TypDokumentu="PAC.Anamneza" Reason="date in window" DateStart="D-1 09:56:00" DateEnd="D-1 09:56:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-1 09:56:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>RA: matka DM 2. typu, otec zemřel v 87 letech, příčinu neví
+OA: adenoCa kaudy pankreatu
+Operace: 0
+Úrazy: fr. předloktí v dětství
+FA: bez pravidelné medikace
+Abusus: kouří 10 cig./den, alkohol pivo denně
+PSA: SD, dříve zemědělec, žije sám
+FF: stolice světlejší, moč tmavá, úbytek 5 kg
+PL: MUDr.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

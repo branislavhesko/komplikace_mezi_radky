@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:15:00" op_end="D+0 14:20:00" window_start="D-2 08:00:00" window_end="D+30 14:20:00" DTPrijeti="D-2 08:00:00" DTPropusteni="D+0 12:00:00">
+    <REDCap dg="K831" op_date_start="D+0" op_time_start="08:15" op_date_end="D+0" op_time_end="14:20" />
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+11 06:36:00" DateEnd="D+11 06:36:00">
+      <Metadata>
+        <Item Key="DG">K831</Item>
+        <Item Key="DateTimeofDocument">D+11 06:36:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+11
+Zákl. dg:K831  Neprůchodnost žlučovodu
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+St.p. hysterektomii
+St.p. hernioplastice tříselné kýly vpravo
+
+Epikríza:
+Subj. cítí se dobře, bolesti mírné. Obj.: afebrilní, oběhově stabilní, dýchání bazálně oslabené, břicho měkké, klidné, peristaltika přítomna, rána bez sekrece.
+BT 2144/1050, diuréza 1084 ml.
+Lab.: CRP 25, leu 11,2, Hb 120, vnitřní prostředí kompenzované.
+ATB profylaxe ukončena, bez známek infekce.
+
+EPIKRÍZA: D+0 pankreatoduodenektomie dle Whipplea pro stenóza distálního choledochu nejasné etiologie. Pobyt: standardní oddělení. Plán: terapie beze změn.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

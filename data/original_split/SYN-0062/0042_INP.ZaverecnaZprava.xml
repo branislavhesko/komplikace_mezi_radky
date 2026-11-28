@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 09:30:00" op_end="D+0 13:10:00" window_start="D-6 08:00:00" window_end="D+30 13:10:00" DTPrijeti="D-6 08:00:00" DTPropusteni="D+23 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="09:30" op_date_end="D+0" op_time_end="13:10" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+23 07:37:00" DateEnd="D+23 12:00:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+23 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0062 ([muž, 79 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-6  do: D+23
+
+Operační výkon: ANO
+
+DG: C250 adenoCa hlavy pankreatu
+                  Arteriální hypertenze
+                  Hyperlipoproteinémie
+                  St.p. COVID-19 bez nutnosti hospitalizace
+                  Obezita
+
+PRŮBĚH HOSPITALIZACE:
+ Pacient přijat plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Pooperační průběh komplikován: D+3 pankreatická píštěl grade B, terapeutický somatostatin, ATB, prolongovaná drenáž, kombinovaná výživa. D+3 biochemický únik z drénu bez klinického dopadu, drén ponechán do D+6. Následně stav stabilizován, rána se hojí, dieta tolerována, mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+37, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící, častěji menší porce
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: matka zemřela v 66 letech na CMP, otec zemřel v 59 letech, příčinu neví
+OA: adenoCa hlavy pankreatu
+    Arteriální hypertenze
+    Hyperlipoproteinémie
+    St.p. COVID-19 bez nutnosti hospitalizace
+    Obezita
+Operace: st.p. TEP kyčle vlevo, st.p. strumektomii
+Úrazy: fr. předloktí v dětství
+FA: Concor 5 mg 1-0-0, Rosuvastatin 10 mg 0-0-1
+Abusus: bývalý kuřák, alkohol pivo denně
+PSA: pracuje v kanceláři, žije s manželkou
+FF: váhový úbytek 12 kg za 2 měsíce
+PL: MUDr.
+Alergie: neguje
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(3) Výst.(48) Min.(7) Max.(260); Leu : Vst.(8,1) Výst.(7,8) Min.(5,5) Max.(27,7); HGB : Vst.(123) Výst.(110) Min.(99) Max.(128); Kreat : Vst.(74) Výst.(84) Min.(59) Max.(94); Bi-cel : Vst.(21) Výst.(22) Min.(5) Max.(58); AMS : Vst.(0,5) Výst.(0,3) Min.(0,4) Max.(1,9); Na : Vst.(142) Výst.(138) Min.(131) Max.(141); K : Vst.(4,7) Výst.(3,8) Min.(3,8) Max.(5,1); Urea : Vst.(4,9) Výst.(3,1) Min.(4,0) Max.(10,8); ALT : Vst.(0,8) Výst.(1,5) Min.(0,2) Max.(3,6); GGT : Vst.(7,9) Výst.(3,8) Min.(0,6) Max.(11,6); Albumin : Vst.(38,2) Výst.(27,9) Min.(28,9) Max.(44,8); PLT : Vst.(208) Výst.(219) Min.(133) Max.(398); INR : Vst.(1,0) Výst.(1,1) Min.(1,0) Max.(1,5); Glukóza : Vst.(6,0) Výst.(6,1) Min.(4,8) Max.(13,5)
+
+Dne: D+23 9:34
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

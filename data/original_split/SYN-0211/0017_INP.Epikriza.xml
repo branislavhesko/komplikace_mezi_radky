@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 10:45:00" op_end="D+0 13:50:00" window_start="D-1 08:00:00" window_end="D+30 13:50:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+13 12:00:00">
+    <REDCap dg="C251" op_date_start="D+0" op_time_start="10:45" op_date_end="D+0" op_time_end="13:50" />
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+4 06:48:00" DateEnd="D+4 06:48:00">
+      <Metadata>
+        <Item Key="DG">C251</Item>
+        <Item Key="DateTimeofDocument">D+4 06:48:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+4
+Zákl. dg:C251  ZN - tělo slinivky břišní [corpus pancreatis]
+
+Dg. souhrn:
+Diabetes mellitus 2. typu na PAD
+ICHS, st.p. PCI
+Dna
+Gastroezofageální reflux
+St.p. operaci menisku
+St.p. strumektomii
+
+Epikríza:
+Subj. cítí se dobře, bolesti mírné. Obj.: afebrilní, oběhově stabilní, dýchání bazálně oslabené, břicho mírně meteoristické, peristaltika přítomna, rána bez sekrece.
+BT 2978/2199, diuréza 2181 ml, z drénů 104 a 89 ml serózní sekrece.
+
+EPIKRÍZA: D+0 distální pankreatektomie se splenektomií pro adenoCa těla pankreatu. Pobyt: standardní oddělení. Plán: pasáž GIT obnovena, tekutá dieta, extrakce epidurálního katetru.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

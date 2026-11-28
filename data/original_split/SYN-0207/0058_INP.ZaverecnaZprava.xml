@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 10:45:00" op_end="D+0 16:45:00" window_start="D-6 08:00:00" window_end="D+30 16:45:00" DTPrijeti="D-6 08:00:00" DTPropusteni="D+25 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="10:45" op_date_end="D+0" op_time_end="16:45" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+25 08:29:00" DateEnd="D+25 12:00:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+25 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0207 ([muž, 73 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-6  do: D+25
+
+Operační výkon: ANO
+
+DG: C250 adenoCa hlavy pankreatu
+                  Arteriální hypertenze
+
+PRŮBĚH HOSPITALIZACE:
+ Pacient přijat plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Pooperačně: D+6 porucha evakuace žaludku grade B, NGS, parenterální výživa po dobu 8 dní. D+7 absces v subhepatiu, CT navigovaná perkutánní drenáž v LA, ATB. Následně stav stabilizován, rána se hojí, dieta tolerována, mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+38, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: otec měl ca plic
+OA: adenoCa hlavy pankreatu
+    Arteriální hypertenze
+Operace: st.p. TEP kyčle vlevo, st.p. LCHCE
+Úrazy: 0
+FA: Amlodipin 5 mg 1-0-0
+Abusus: bývalý kuřák, alkohol neguje
+PSA: SD, dříve úřednice, žije sám
+FF: hmotnost stabilní, chuť k jídlu dobrá
+PL: MUDr.
+Alergie: neguje
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(3) Výst.(36) Min.(12) Max.(253); Leu : Vst.(8,2) Výst.(6,7) Min.(5,2) Max.(15,3); HGB : Vst.(141) Výst.(102) Min.(97) Max.(139); Kreat : Vst.(81) Výst.(88) Min.(59) Max.(70); Bi-cel : Vst.(53) Výst.(16) Min.(8) Max.(34); AMS : Vst.(0,4) Výst.(0,6) Min.(0,4) Max.(1,3); Na : Vst.(139) Výst.(145) Min.(133) Max.(145); K : Vst.(4,7) Výst.(3,9) Min.(3,6) Max.(5,5); Urea : Vst.(7,4) Výst.(7,9) Min.(3,5) Max.(10,7); ALT : Vst.(0,7) Výst.(0,2) Min.(0,2) Max.(3,4); GGT : Vst.(10,3) Výst.(0,9) Min.(1,0) Max.(9,7); Albumin : Vst.(41,7) Výst.(28,4) Min.(27,3) Max.(38,7); PLT : Vst.(232) Výst.(238) Min.(132) Max.(437); INR : Vst.(1,0) Výst.(1,0) Min.(1,0) Max.(1,4); Glukóza : Vst.(8,3) Výst.(5,8) Min.(4,8) Max.(11,3)
+
+Dne: D+25 9:46
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+  </Operation>
+</PatientDocuments>

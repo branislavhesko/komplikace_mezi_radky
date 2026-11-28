@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 09:30:00" op_end="D+0 13:00:00" window_start="D-3 08:00:00" window_end="D+30 13:00:00" DTPrijeti="D-3 08:00:00" DTPropusteni="D+19 12:00:00">
+    <REDCap dg="K861" op_date_start="D+0" op_time_start="09:30" op_date_end="D+0" op_time_end="13:00" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+19 11:33:00" DateEnd="D+19 12:00:00">
+      <Metadata>
+        <Item Key="DG">K861</Item>
+        <Item Key="DateTimeofDocument">D+19 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0262 ([muž, 88 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-3  do: D+19
+
+Operační výkon: ANO
+
+DG: K861 chronická pankreatitida s pseudotumorem hlavy
+                  Arteriální hypertenze
+                  Hyperlipoproteinémie
+                  ICHS, st.p. PCI
+                  Dna
+
+PRŮBĚH HOSPITALIZACE:
+ Pacient přijat plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Pooperační průběh celkově příznivý, D+3 nauzea a zvracení, opakované zavedení NGS, antiemetika. D+8 povrchová infekce rány, rozpuštění rány, ATB dle kultivace. Následně stav stabilizován, rána klidná, dieta tolerována, mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+29.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: sestra hypertenze, bratr ca tlustého střeva
+OA: chronická pankreatitida s pseudotumorem hlavy
+    Arteriální hypertenze
+    Hyperlipoproteinémie
+    ICHS, st.p. PCI
+    Dna
+    Depresivní porucha
+Operace: st.p. hernioplastice tříselné kýly vpravo
+Úrazy: fr. předloktí v dětství
+FA: Concor 5 mg 1-0-0, Rosuvastatin 10 mg 0-0-1, ASA 100 mg 1-0-0, Milurit 100 mg 1-0-0, Sertralin 50 mg 1-0-0
+Abusus: bývalý kuřák, alkohol příležitostně
+PSA: pracuje jako technik, žije s manželkou
+FF: nechutenství, úbytek hmotnosti 10 kg
+PL: MUDr.
+Alergie: neguje
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(11) Výst.(25) Min.(9) Max.(168); Leu : Vst.(7,0) Výst.(8,1) Min.(6,5) Max.(27,6); HGB : Vst.(137) Výst.(108) Min.(106) Max.(127); Kreat : Vst.(61) Výst.(107) Min.(59) Max.(92); Bi-cel : Vst.(20) Výst.(19) Min.(8) Max.(53); AMS : Vst.(1,2) Výst.(0,3) Min.(0,5) Max.(3,1); Na : Vst.(135) Výst.(135) Min.(133) Max.(145); K : Vst.(3,9) Výst.(4,6) Min.(3,7) Max.(4,8); Urea : Vst.(7,2) Výst.(7,5) Min.(3,7) Max.(7,6); ALT : Vst.(1,8) Výst.(0,8) Min.(0,2) Max.(1,6); GGT : Vst.(8,4) Výst.(3,0) Min.(0,8) Max.(5,7); Albumin : Vst.(40,2) Výst.(29,9) Min.(29,1) Max.(39,2); PLT : Vst.(276) Výst.(244) Min.(144) Max.(329); INR : Vst.(1,1) Výst.(1,1) Min.(1,0) Max.(1,4); Glukóza : Vst.(7,6) Výst.(6,1) Min.(4,7) Max.(13,1)
+
+Dne: D+19 11:09
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+  </Operation>
+</PatientDocuments>

@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 09:30:00" op_end="D+0 13:05:00" window_start="D-3 08:00:00" window_end="D+30 13:05:00" DTPrijeti="D-3 08:00:00" DTPropusteni="D+25 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="09:30" op_date_end="D+0" op_time_end="13:05" />
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+11 07:53:00" DateEnd="D+11 07:53:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+11 07:53:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+11
+Zákl. dg:C250  ZN - hlava slinivky břišní [caput pancreatis]
+
+Dg. souhrn:
+Diabetes mellitus 2. typu na PAD
+St.p. operaci varixů DKK
+
+Epikríza:
+Subj. bez větších změn. Obj.: febrilní, oběhově stabilní, dýchání čisté bilat., břicho měkké, klidné, peristaltika přítomna, rána bez sekrece.
+BT 3271/1332, diuréza 1297 ml.
+Po drenáži pod CT kontrolou v LA (pigtail 10F) evakuováno 80 ml hnisu, kultivace, ATB (Tazocin 4,5 g i.v. á 8 h, dle citlivosti), z drénu 200 ml.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro adenoCa hlavy pankreatu. Pobyt: JIP. Plán: pokračovat v nastavené terapii.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

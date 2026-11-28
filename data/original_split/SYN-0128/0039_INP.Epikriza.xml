@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:15:00" op_end="D+0 11:55:00" window_start="D-6 08:00:00" window_end="D+30 11:55:00" DTPrijeti="D-6 08:00:00" DTPropusteni="D+21 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="08:15" op_date_end="D+0" op_time_end="11:55" />
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+15 07:42:00" DateEnd="D+15 07:42:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+15 07:42:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+15
+Zákl. dg:C250  ZN - hlava slinivky břišní [caput pancreatis]
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+Hyperlipoproteinémie
+St.p. operaci menisku
+St.p. hysterektomii
+
+Epikríza:
+Subj. udává bolesti břicha. Obj.: subfebrilní, oběhově stabilní, dýchání bazálně oslabené, břicho měkké, citlivé v okolí rány, peristaltika přítomna, rána hojí se.
+BT 1872/2735, diuréza 2160 ml, z drénů 47 a 46 ml serózní sekrece.
+Rána otevřená, převazy, spodina se čistí, kultivačně S. aureus, ATB dle citlivosti.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro adenoCa hlavy pankreatu. Pobyt: standardní oddělení. Plán: nadále sledování, RHB.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

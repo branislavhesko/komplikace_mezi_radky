@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:15:00" op_end="D+0 13:50:00" window_start="D-1 08:00:00" window_end="D+33 13:50:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+9 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="08:15" op_date_end="D+0" op_time_end="13:50" />
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+21 05:18:00" DateEnd="D+21 05:18:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+21 05:18:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+21
+Zákl. dg:C250  ZN - hlava slinivky břišní [caput pancreatis]
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+Hyperlipoproteinémie
+Gastroezofageální reflux
+St.p. strumektomii
+
+Epikríza:
+Subj. cítí se slabší. Obj.: afebrilní, oběhově stabilní, dýchání sklípkové čisté, břicho měkké, klidné, peristaltika přítomna, rána hojí se.
+BT 3274/2056, diuréza 1986 ml.
+ORIM: na UPV, noradrenalin, CVVHDF pro AKI, DIC korigována, Hb 85 g/l.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro adenoCa hlavy pankreatu. Pobyt: JIP. Plán: pokračovat v nastavené terapii.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

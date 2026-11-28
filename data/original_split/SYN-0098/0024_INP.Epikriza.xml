@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 09:30:00" op_end="D+0 13:05:00" window_start="D-2 08:00:00" window_end="D+30 13:05:00" DTPrijeti="D-2 08:00:00" DTPropusteni="D+15 12:00:00">
+    <REDCap dg="K861" op_date_start="D+0" op_time_start="09:30" op_date_end="D+0" op_time_end="13:05" />
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+2 07:58:00" DateEnd="D+2 07:58:00">
+      <Metadata>
+        <Item Key="DG">K861</Item>
+        <Item Key="DateTimeofDocument">D+2 07:58:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+2
+Zákl. dg:K861  Jiná chronická pankreatitida
+
+Dg. souhrn:
+Hypotyreóza
+
+Epikríza:
+Subj. udává bolesti břicha. Obj.: febrilní, oběhově stabilní, dýchání bazálně oslabené, břicho měkké, klidné, peristaltika přítomna, rána klidná.
+BT 2212/1119, diuréza 1117 ml, z drénů 106 a 60 ml serózní sekrece, z NGS 140 ml.
+Meléna, z NGS natrávená krev, pokles Hb na 85 g/l, tachykardie. Akutní GFS: krvácení z linie gastrojejunoanastomózy, hemostáza klipy a aplikace adrenalinu. Podány 2 TU erymasy.
+Peroperačně podána 1 TU erymasy, nyní Hb stabilní.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro chronická pankreatitida s pseudotumorem hlavy. Pobyt: JIP. Plán: pokračovat v nastavené terapii.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

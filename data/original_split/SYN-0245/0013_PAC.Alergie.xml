@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:00:00" op_end="D+0 11:25:00" window_start="D-2 08:00:00" window_end="D+30 11:25:00" DTPrijeti="D-2 08:00:00" DTPropusteni="D+11 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="08:00" op_date_end="D+0" op_time_end="11:25" />
+    <Document TypDokumentu="PAC.Alergie" Reason="date in window" DateStart="D-2 09:55:00" DateEnd="D-2 09:55:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-2 09:55:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>neguje</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

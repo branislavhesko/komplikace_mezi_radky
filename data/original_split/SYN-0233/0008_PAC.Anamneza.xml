@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 09:30:00" op_end="D+0 14:05:00" window_start="D-1 08:00:00" window_end="D+30 14:05:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+23 12:00:00">
+    <REDCap dg="D136" op_date_start="D+0" op_time_start="09:30" op_date_end="D+0" op_time_end="14:05" />
+    <Document TypDokumentu="PAC.Anamneza" Reason="date in window" DateStart="D-1 09:56:00" DateEnd="D-1 09:56:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-1 09:56:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>RA: matka zemřela na ca prsu v 74 letech, sestra hypertenze
+OA: IPMN hlavy pankreatu
+    Arteriální hypertenze
+    Dna
+    St.p. COVID-19 bez nutnosti hospitalizace
+Operace: st.p. hernioplastice tříselné kýly vpravo
+Úrazy: bez závažnějších
+FA: Amlodipin 5 mg 1-0-0, Milurit 100 mg 1-0-0
+Abusus: nekouří, alkohol příležitostně
+PSA: pracuje v kanceláři, žije s manželkou
+FF: stolice světlejší, moč tmavá, úbytek 8 kg
+PL: MUDr.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

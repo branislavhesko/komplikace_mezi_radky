@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:00:00" op_end="D+0 12:20:00" window_start="D-1 08:00:00" window_end="D+30 12:20:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+8 12:00:00">
+    <REDCap dg="K861" op_date_start="D+0" op_time_start="08:00" op_date_end="D+0" op_time_end="12:20" />
+    <Document TypDokumentu="PAC.Anamneza" Reason="child of hospitalisation" DateStart="D-1 09:56:00" DateEnd="D-1 09:56:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-1 09:56:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Základní anamnéza:
+RA: rodiče bez závažných onemocnění, sestra hypertenze
+OA: chronická pankreatitida s pseudotumorem hlavy
+    Arteriální hypertenze
+    Hyperlipoproteinémie
+    Hypotyreóza
+    Benigní hyperplazie prostaty
+    Gastroezofageální reflux
+Operace: st.p. LCHCE, st.p. operaci menisku
+Úrazy: 0
+FA: Concor 5 mg 1-0-0, Atorvastatin 20 mg 0-0-1, Euthyrox 75 µg 1-0-0, Tamsulosin 0,4 mg 0-0-1, Controloc 20 mg 1-0-0
+Abusus: nekouří, alkohol příležitostně
+PSA: SD, dříve úřednice, žije s rodinou
+FF: stolice světlejší, moč tmavá, úbytek 8 kg
+PL: MUDr.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

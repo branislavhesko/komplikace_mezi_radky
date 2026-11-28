@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 09:30:00" op_end="D+0 14:10:00" window_start="D-6 08:00:00" window_end="D+30 14:10:00" DTPrijeti="D-6 08:00:00" DTPropusteni="D+22 12:00:00">
+    <REDCap dg="C240" op_date_start="D+0" op_time_start="09:30" op_date_end="D+0" op_time_end="14:10" />
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+4 06:29:00" DateEnd="D+4 06:29:00">
+      <Metadata>
+        <Item Key="DG">C240</Item>
+        <Item Key="DateTimeofDocument">D+4 06:29:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+4
+Zákl. dg:C240  ZN - extrahepatální žlučovod
+
+Dg. souhrn:
+Arteriální hypertenze
+ICHS, st.p. PCI
+St.p. operaci menisku
+
+Epikríza:
+Subj. zcela bez potíží. Obj.: afebrilní, oběhově stabilní, dýchání sklípkové čisté, břicho měkké, klidné, peristaltika přítomna, rána hojí se.
+BT 2892/2342, diuréza 2118 ml, z drénů 30 a 44 ml serózní sekrece.
+ATB profylaxe ukončena, bez známek infekce.
+
+EPIKRÍZA: D+0 pankreatoduodenektomie dle Whipplea pro karcinom distálního choledochu. Pobyt: standardní oddělení. Plán: pasáž GIT obnovena, tekutá dieta, extrakce epidurálního katetru.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

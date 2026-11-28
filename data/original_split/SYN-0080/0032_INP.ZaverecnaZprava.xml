@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 10:45:00" op_end="D+0 15:10:00" window_start="D-1 08:00:00" window_end="D+30 15:10:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+9 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="10:45" op_date_end="D+0" op_time_end="15:10" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+9 10:07:00" DateEnd="D+9 12:00:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+9 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0080 ([žena, 72 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-1  do: D+9
+
+Operační výkon: ANO
+
+DG: C250 adenoCa hlavy pankreatu
+                  Arteriální hypertenze
+                  CHOPN
+                  St.p. COVID-19 bez nutnosti hospitalizace
+
+PRŮBĚH HOSPITALIZACE:
+ Pacientka přijata plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Pooperační průběh bez komplikací, zpočátku bolesti zvládnuté standardní analgezií. Pasáž GIT obnovena 5. pooperační den, drény extrahovány, rána klidná, zatížena dietou s uspokojivou tolerancí, plně mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+25, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící, častěji menší porce
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: otec zemřel v 67 letech, příčinu neví, matka zemřela v 79 letech na CMP
+OA: adenoCa hlavy pankreatu po neoadjuvantní CHT (FOLFIRINOX)
+    Arteriální hypertenze
+    CHOPN
+    St.p. COVID-19 bez nutnosti hospitalizace
+Operace: 0
+Úrazy: fr. předloktí v dětství
+FA: Lozap 50 mg 1-0-0, Spiolto Respimat 2 vdechy ráno
+Abusus: kouří 10 cig./den, alkohol neguje
+PSA: SD, dříve úřednice, žije s rodinou
+FF: hmotnost stabilní, chuť k jídlu dobrá
+PL: MUDr.
+Alergie: neguje
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(2) Výst.(22) Min.(5) Max.(95); Leu : Vst.(8,2) Výst.(6,4) Min.(6,9) Max.(11,4); HGB : Vst.(133) Výst.(103) Min.(96) Max.(128); Kreat : Vst.(65) Výst.(101) Min.(59) Max.(73); Bi-cel : Vst.(11) Výst.(18) Min.(5) Max.(57); AMS : Vst.(0,4) Výst.(1,0) Min.(0,3) Max.(1,4); Na : Vst.(135) Výst.(134) Min.(131) Max.(144); K : Vst.(4,0) Výst.(4,3) Min.(3,7) Max.(5,1); Urea : Vst.(4,8) Výst.(3,6) Min.(3,1) Max.(8,8); ALT : Vst.(1,8) Výst.(1,0) Min.(0,3) Max.(2,8); GGT : Vst.(4,9) Výst.(0,9) Min.(0,8) Max.(8,7); Albumin : Vst.(34,2) Výst.(27,6) Min.(29,2) Max.(45,9); PLT : Vst.(289) Výst.(206) Min.(125) Max.(380); INR : Vst.(1,0) Výst.(1,1) Min.(0,9) Max.(1,4); Glukóza : Vst.(8,4) Výst.(8,1) Min.(4,5) Max.(14,8)
+
+Dne: D+9 12:23
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

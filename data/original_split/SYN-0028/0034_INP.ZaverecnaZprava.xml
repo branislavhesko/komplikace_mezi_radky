@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 10:45:00" op_end="D+0 17:00:00" window_start="D-1 08:00:00" window_end="D+30 17:00:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+15 12:00:00">
+    <REDCap dg="D136" op_date_start="D+0" op_time_start="10:45" op_date_end="D+0" op_time_end="17:00" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+15 09:52:00" DateEnd="D+15 12:00:00">
+      <Metadata>
+        <Item Key="DG">D136</Item>
+        <Item Key="DateTimeofDocument">D+15 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0028 ([žena, 65 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-1  do: D+15
+
+Operační výkon: ANO
+
+DG: D136 IPMN hlavy pankreatu
+                  Arteriální hypertenze
+                  Hyperlipoproteinémie
+                  Obezita
+
+PRŮBĚH HOSPITALIZACE:
+ Pacientka přijata plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Pooperační průběh komplikován: D+2 nauzea a zvracení, opakované zavedení NGS, antiemetika. Následně stav stabilizován, rána se hojí, dieta tolerována, mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+26.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: sestra hypertenze, matka DM 2. typu
+OA: IPMN hlavy pankreatu
+    Arteriální hypertenze
+    Hyperlipoproteinémie
+    Obezita
+Operace: st.p. TEP kyčle vlevo, st.p. operaci menisku
+Úrazy: bez závažnějších
+FA: Amlodipin 5 mg 1-0-0, Atorvastatin 20 mg 0-0-1
+Abusus: kouří 10 cig./den, alkohol neguje
+PSA: SD, dříve zdravotní laborantka, žije s rodinou
+FF: váhový úbytek 11 kg za 5 měsíce
+PL: MUDr.
+Alergie: neguje
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(10) Výst.(11) Min.(4) Max.(132); Leu : Vst.(8,4) Výst.(10,0) Min.(5,5) Max.(12,4); HGB : Vst.(126) Výst.(121) Min.(112) Max.(143); Kreat : Vst.(97) Výst.(63) Min.(62) Max.(87); Bi-cel : Vst.(26) Výst.(17) Min.(10) Max.(29); AMS : Vst.(1,0) Výst.(0,7) Min.(0,3) Max.(3,4); Na : Vst.(142) Výst.(136) Min.(131) Max.(144); K : Vst.(4,1) Výst.(4,2) Min.(3,9) Max.(5,3); Urea : Vst.(3,6) Výst.(5,9) Min.(3,1) Max.(8,3); ALT : Vst.(0,3) Výst.(0,3) Min.(0,2) Max.(3,1); GGT : Vst.(9,2) Výst.(3,6) Min.(0,6) Max.(13,2); Albumin : Vst.(40,4) Výst.(26,2) Min.(26,5) Max.(40,1); PLT : Vst.(193) Výst.(170) Min.(121) Max.(430); INR : Vst.(1,1) Výst.(1,0) Min.(1,0) Max.(1,4); Glukóza : Vst.(6,8) Výst.(5,2) Min.(4,8) Max.(10,3)
+
+Dne: D+15 12:23
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:30:00" op_end="D+0 14:05:00" window_start="D-3 08:00:00" window_end="D+30 14:05:00" DTPrijeti="D-3 08:00:00" DTPropusteni="D+15 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="08:30" op_date_end="D+0" op_time_end="14:05" />
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+6 05:00:00" DateEnd="D+6 05:00:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+6 05:00:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+6
+Zákl. dg:C250  ZN - hlava slinivky břišní [caput pancreatis]
+
+Dg. souhrn:
+Hyperlipoproteinémie
+Dna
+St.p. hysterektomii
+
+Epikríza:
+Subj. cítí se slabší. Obj.: febrilní, oběhově stabilní, dýchání sklípkové čisté, břicho měkké, citlivé v okolí rány, peristaltika přítomna, rána klidná.
+BT 3579/1490, diuréza 1983 ml, z drénů 40 a 89 ml serózní sekrece.
+Z NGS klesající odpady (80 ml), nauzea ustupuje, antiemetika dle potřeby.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro adenoCa hlavy pankreatu. Pobyt: standardní oddělení. Plán: nadále sledování, RHB.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

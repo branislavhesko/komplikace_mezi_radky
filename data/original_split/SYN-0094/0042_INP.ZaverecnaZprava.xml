@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 07:30:00" op_end="D+0 11:45:00" window_start="D-1 08:00:00" window_end="D+30 11:45:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+17 12:00:00">
+    <REDCap dg="C241" op_date_start="D+0" op_time_start="07:30" op_date_end="D+0" op_time_end="11:45" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+17 09:41:00" DateEnd="D+17 12:00:00">
+      <Metadata>
+        <Item Key="DG">C241</Item>
+        <Item Key="DateTimeofDocument">D+17 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0094 ([žena, 50 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-1  do: D+17
+
+Operační výkon: ANO
+
+DG: C241 karcinom Vaterské papily
+                  ICHS, st.p. PCI
+
+PRŮBĚH HOSPITALIZACE:
+ Pacientka přijata plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Pooperačně: D+6 fluidothorax vpravo, hrudní drenáž v LA. Následně stav stabilizován, rána klidná, dieta tolerována, mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+29, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: otec měl ca plic, sestra hypertenze
+OA: karcinom Vaterské papily po neoadjuvantní CHT (FOLFIRINOX)
+    ICHS, st.p. PCI
+Operace: st.p. hysterektomii
+Úrazy: 0
+FA: Atoris 40 mg 0-0-1
+Abusus: bývalý kuřák, alkohol neguje
+PSA: SD, bývalý řidič, žije s rodinou
+FF: hmotnost stabilní, chuť k jídlu dobrá
+PL: MUDr.
+Alergie: PNC - exantém
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(4) Výst.(33) Min.(6) Max.(211); Leu : Vst.(8,7) Výst.(6,8) Min.(6,3) Max.(15,2); HGB : Vst.(125) Výst.(102) Min.(96) Max.(143); Kreat : Vst.(94) Výst.(98) Min.(61) Max.(106); Bi-cel : Vst.(9) Výst.(18) Min.(10) Max.(49); AMS : Vst.(0,4) Výst.(0,6) Min.(0,4) Max.(2,6); Na : Vst.(141) Výst.(138) Min.(130) Max.(149); K : Vst.(4,0) Výst.(4,7) Min.(3,5) Max.(4,9); Urea : Vst.(3,2) Výst.(5,7) Min.(3,4) Max.(7,6); ALT : Vst.(1,4) Výst.(0,6) Min.(0,3) Max.(2,4); GGT : Vst.(1,4) Výst.(2,1) Min.(0,6) Max.(2,4); Albumin : Vst.(35,9) Výst.(34,5) Min.(27,7) Max.(45,4); PLT : Vst.(256) Výst.(395) Min.(168) Max.(415); INR : Vst.(1,0) Výst.(1,1) Min.(1,0) Max.(1,4); Glukóza : Vst.(7,2) Výst.(7,5) Min.(4,8) Max.(13,0)
+
+Dne: D+17 13:06
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+  </Operation>
+</PatientDocuments>

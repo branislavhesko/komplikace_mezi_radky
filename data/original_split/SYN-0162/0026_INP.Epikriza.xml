@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:15:00" op_end="D+0 13:35:00" window_start="D-4 08:00:00" window_end="D+30 13:35:00" DTPrijeti="D-4 08:00:00" DTPropusteni="D+13 12:00:00">
+    <REDCap dg="K861" op_date_start="D+0" op_time_start="08:15" op_date_end="D+0" op_time_end="13:35" />
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+4 07:12:00" DateEnd="D+4 07:12:00">
+      <Metadata>
+        <Item Key="DG">K861</Item>
+        <Item Key="DateTimeofDocument">D+4 07:12:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+4
+Zákl. dg:K861  Jiná chronická pankreatitida
+
+Dg. souhrn:
+St.p. COVID-19 bez nutnosti hospitalizace
+St.p. strumektomii
+
+Epikríza:
+Subj. zcela bez potíží. Obj.: afebrilní, oběhově stabilní, dýchání čisté bilat., břicho mírně meteoristické, peristaltika přítomna, rána hojí se.
+BT 3512/1643, diuréza 2021 ml.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro chronická pankreatitida s pseudotumorem hlavy. Pobyt: standardní oddělení. Plán: extrakce drénů; pasáž GIT obnovena, tekutá dieta, extrakce epidurálního katetru.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

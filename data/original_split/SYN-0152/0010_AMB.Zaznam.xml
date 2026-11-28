@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 10:45:00" op_end="D+0 14:25:00" window_start="D-3 08:00:00" window_end="D+30 14:25:00" DTPrijeti="D-3 08:00:00" DTPropusteni="D+25 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="10:45" op_date_end="D+0" op_time_end="14:25" />
+    <Document TypDokumentu="AMB.Zaznam" Reason="date in window" DateStart="D-3 12:20:00" DateEnd="D-3 12:50:00">
+      <Metadata>
+        <Item Key="DGH">C250</Item>
+        <Item Key="DGHText">ZN - hlava slinivky břišní [caput pancreatis]</Item>
+        <Item Key="DateTimeofDocument">D-3 12:50:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Počátek vyšetření: D-3 13:31
+Předoperační anesteziologické vyšetření před plánovanou pylorus šetřící pankreatoduodenektomie.
+OA: Hyperlipoproteinémie, Dna
+FA: Rosuvastatin 10 mg 0-0-1, Milurit 100 mg 1-0-0
+Alergie: neguje
+Váha: 68 kg  Výška: 168 cm  BMI: 24,1
+Lab.: KO v normě, koagulace v normě, bilirubin 57 µmol/l, kreatinin 107 µmol/l
+EKG: SR, bez akutních změn
+ASA: 3   Mallampati: 2
+Plán: CA + epidurální katetr Th9-9, CVK, invazivní monitorace TK.
+Pacientka poučena, informovaný souhlas podepsán.
+Premedikace: chron. medikace, večer před výkonem LMWH, ráno bandáže DKK.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

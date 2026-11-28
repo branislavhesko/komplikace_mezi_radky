@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 07:45:00" op_end="D+0 14:05:00" window_start="D-2 08:00:00" window_end="D+30 14:05:00" DTPrijeti="D-2 08:00:00" DTPropusteni="D+26 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="07:45" op_date_end="D+0" op_time_end="14:05" />
+    <Document TypDokumentu="RIS.Nalez" Reason="date in window" DateStart="D+7 10:15:00" DateEnd="D+7 10:15:00">
+      <Metadata>
+        <Item Key="CisloNalezu">[ID]</Item>
+        <Item Key="CisloZadanky">[ID]</Item>
+        <Item Key="DateTimeofDocument">D+7 10:15:00</Item>
+        <Item Key="DatumNalezu">D+7 10:15:00</Item>
+        <Item Key="DatumVysetreni">D+7 10:15:00</Item>
+        <Item Key="LekarJmeno">MUDr.</Item>
+        <Item Key="MessageType">ORU^R01</Item>
+        <Item Key="MimeType">text/plain</Item>
+        <Item Key="ProvadejiciPracoviste">RDG-CT</Item>
+        <Item Key="StavVysledku">F</Item>
+        <Item Key="Text">CT břicha s k.l.~~V subhepatiu ohraničená kolekce s plynem a sycením stěny, rozměr cca 43x59 mm, v kontaktu s anastomózou.~~Závěr: absces v subhepatiu, vhodný k perkutánní drenáži.</Item>
+        <Item Key="ZadajiciPracoviste">JIP</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>CT břicha s k.l.
+
+V subhepatiu ohraničená kolekce s plynem a sycením stěny, rozměr cca 43x59 mm, v kontaktu s anastomózou.
+
+Závěr: absces v subhepatiu, vhodný k perkutánní drenáži.
+
+MUDr.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

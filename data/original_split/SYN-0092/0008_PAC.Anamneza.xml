@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 10:45:00" op_end="D+0 16:15:00" window_start="D-1 08:00:00" window_end="D+30 16:15:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+19 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="10:45" op_date_end="D+0" op_time_end="16:15" />
+    <Document TypDokumentu="PAC.Anamneza" Reason="child of hospitalisation" DateStart="D-1 09:56:00" DateEnd="D-1 09:56:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-1 09:56:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Základní anamnéza:
+RA: matka DM 2. typu, matka zemřela na ca prsu v 78 letech
+OA: adenoCa hlavy pankreatu po neoadjuvantní CHT (FOLFIRINOX)
+    Arteriální hypertenze
+    CHOPN
+    Obezita
+Operace: st.p. operaci menisku
+Úrazy: fr. předloktí v dětství
+FA: Amlodipin 5 mg 1-0-0, Spiolto Respimat 2 vdechy ráno
+Abusus: nekouří, alkohol neguje
+PSA: SD, bývalý řidič, žije s rodinou
+FF: stolice světlejší, moč tmavá, úbytek 2 kg
+PL: MUDr.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:00:00" op_end="D+0 12:40:00" window_start="D-2 08:00:00" window_end="D+30 12:40:00" DTPrijeti="D-2 08:00:00" DTPropusteni="D+13 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="08:00" op_date_end="D+0" op_time_end="12:40" />
+    <Document TypDokumentu="INP.PrijmaciZprava" Reason="child of hospitalisation" DateStart="D-2 09:58:00" DateEnd="D-2 09:58:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D-2 09:58:00</Item>
+        <Item Key="Dechu">14</Item>
+        <Item Key="Diastolicky">93</Item>
+        <Item Key="MimeType">text/plain</Item>
+        <Item Key="Systolicky">159</Item>
+        <Item Key="Tep">63</Item>
+        <Item Key="Teplota">36.2</Item>
+        <Item Key="Vaha">84.000</Item>
+        <Item Key="Vyska">184.0</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Váha: 84 kg   TK: 159/93 mmHg   Tep: 63/min   Teplota: 36,2 °C
+Výška: 184 cm   BMI: 24,8   Poč. dechů: 14 za min.
+
+Při vědomí, orientován, spolupracuje, kůže bez ikteru, bez cyanózy, eupnoický.
+Hlava a krk: zornice izokorické, jazyk vlhký, štítná žláza nezvětšena, uzliny nehmatné.
+Hrudník: dýchání sklípkové bilat. čisté, AS pravidelná, ozvy ohraničené.
+Břicho: měkké, prohmatné, nebolestivé, játra nezvětšena, peristaltika přítomna.
+DKK: bez otoků, bez známek TEN, pulzace hmatné.
+
+MUDr.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

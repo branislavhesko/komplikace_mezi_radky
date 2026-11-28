@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 10:45:00" op_end="D+0 14:05:00" window_start="D-1 08:00:00" window_end="D+30 14:05:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+0 12:00:00">
+    <REDCap dg="C240" op_date_start="D+0" op_time_start="10:45" op_date_end="D+0" op_time_end="14:05" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="same CisloPripadu" DateStart="D+18 11:42:00" DateEnd="D+18 12:00:00">
+      <Metadata>
+        <Item Key="DG">C240</Item>
+        <Item Key="DateTimeofDocument">D+18 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0259 ([žena, 88 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-1  do: D+18
+
+Operační výkon: ANO
+
+DG: C240 karcinom distálního choledochu
+                  Arteriální hypertenze
+                  Gastroezofageální reflux
+
+PRŮBĚH HOSPITALIZACE:
+ Pacientka přijata plánovaně k operačnímu řešení. Dne D+0 provedena pankreatoduodenektomie dle Whipplea, peroperačně bez komplikací. Časné pooperační období na ORIM k monitoraci, bez komplikací, D+2 zpět na JIP. Pooperačně: D+9 sentinel bleeding, pseudoaneurysma a. gastroduodenalis, embolizace. Následně stav stabilizován, rána klidná, dieta tolerována, mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia (Whipple)
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+31, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící, častěji menší porce
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: otec měl ca plic, matka DM 2. typu
+OA: karcinom distálního choledochu po neoadjuvantní CHT (FOLFIRINOX)
+    Arteriální hypertenze
+    Gastroezofageální reflux
+Operace: st.p. operaci menisku
+Úrazy: 0
+FA: Tritace 2,5 mg 1-0-0, Controloc 20 mg 1-0-0
+Abusus: kouří 10 cig./den, alkohol neguje
+PSA: pracuje jako technik, žije sama
+FF: nechutenství, úbytek hmotnosti 8 kg
+PL: MUDr.
+Alergie: Algifen
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(7) Výst.(29) Min.(10) Max.(251); Leu : Vst.(5,0) Výst.(8,8) Min.(5,8) Max.(23,2); HGB : Vst.(139) Výst.(94) Min.(94) Max.(128); Kreat : Vst.(76) Výst.(73) Min.(73) Max.(91); Bi-cel : Vst.(34) Výst.(22) Min.(5) Max.(21); AMS : Vst.(0,6) Výst.(0,9) Min.(0,4) Max.(3,9); Na : Vst.(135) Výst.(138) Min.(133) Max.(140); K : Vst.(4,3) Výst.(4,4) Min.(3,5) Max.(4,8); Urea : Vst.(7,3) Výst.(6,6) Min.(2,9) Max.(9,9); ALT : Vst.(1,7) Výst.(1,1) Min.(0,3) Max.(3,3); GGT : Vst.(10,5) Výst.(1,1) Min.(0,8) Max.(2,2); Albumin : Vst.(35,6) Výst.(31,3) Min.(22,1) Max.(44,0); PLT : Vst.(369) Výst.(241) Min.(113) Max.(338); INR : Vst.(1,1) Výst.(1,1) Min.(1,0) Max.(1,4); Glukóza : Vst.(7,0) Výst.(5,2) Min.(4,4) Max.(11,7)
+
+Dne: D+18 11:25
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+  </Operation>
+</PatientDocuments>

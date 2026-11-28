@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:00:00" op_end="D+0 11:45:00" window_start="D-3 08:00:00" window_end="D+30 11:45:00" DTPrijeti="D-3 08:00:00" DTPropusteni="D+23 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="08:00" op_date_end="D+0" op_time_end="11:45" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+23 12:08:00" DateEnd="D+23 12:00:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+23 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0110 ([muž, 71 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-3  do: D+23
+
+Operační výkon: ANO
+
+DG: C250 adenoCa hlavy pankreatu
+                  ICHS, st.p. PCI
+
+PRŮBĚH HOSPITALIZACE:
+ Pacient přijat plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Pooperační průběh komplikován: D+11 sentinel bleeding, pseudoaneurysma a. gastroduodenalis, embolizace. Následně stav stabilizován, rána se hojí, dieta tolerována, mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+33, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: otec zemřel v 60 letech, příčinu neví, sestra hypertenze
+OA: adenoCa hlavy pankreatu
+    ICHS, st.p. PCI
+Operace: st.p. strumektomii, st.p. TURP
+Úrazy: 0
+FA: ASA 100 mg 1-0-0
+Abusus: nekouří, alkohol neguje
+PSA: pracuje jako technik, žije s manželkou
+FF: stolice světlejší, moč tmavá, úbytek 5 kg
+PL: MUDr.
+Alergie: neguje
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(5) Výst.(40) Min.(9) Max.(259); Leu : Vst.(5,5) Výst.(9,2) Min.(5,5) Max.(20,4); HGB : Vst.(143) Výst.(85) Min.(85) Max.(145); Kreat : Vst.(87) Výst.(62) Min.(61) Max.(92); Bi-cel : Vst.(22) Výst.(12) Min.(10) Max.(58); AMS : Vst.(1,0) Výst.(0,9) Min.(0,4) Max.(1,7); Na : Vst.(138) Výst.(141) Min.(130) Max.(149); K : Vst.(4,3) Výst.(4,7) Min.(3,8) Max.(5,5); Urea : Vst.(7,4) Výst.(5,4) Min.(3,9) Max.(8,0); ALT : Vst.(0,2) Výst.(1,5) Min.(0,2) Max.(3,3); GGT : Vst.(3,7) Výst.(2,1) Min.(1,0) Max.(11,2); Albumin : Vst.(35,3) Výst.(30,8) Min.(22,9) Max.(38,2); PLT : Vst.(292) Výst.(231) Min.(134) Max.(501); INR : Vst.(1,1) Výst.(1,0) Min.(0,9) Max.(1,3); Glukóza : Vst.(8,8) Výst.(5,9) Min.(4,4) Max.(14,0)
+
+Dne: D+23 9:47
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+  </Operation>
+</PatientDocuments>

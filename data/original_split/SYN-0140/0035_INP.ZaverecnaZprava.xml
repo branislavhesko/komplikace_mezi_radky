@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:00:00" op_end="D+0 13:15:00" window_start="D-3 08:00:00" window_end="D+30 13:15:00" DTPrijeti="D-3 08:00:00" DTPropusteni="D+0 12:00:00">
+    <REDCap dg="C241" op_date_start="D+0" op_time_start="08:00" op_date_end="D+0" op_time_end="13:15" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="same CisloPripadu" DateStart="D+15 11:51:00" DateEnd="D+15 12:00:00">
+      <Metadata>
+        <Item Key="DG">C241</Item>
+        <Item Key="DateTimeofDocument">D+15 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0140 ([muž, 74 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-3  do: D+15
+
+Operační výkon: ANO
+
+DG: C241 karcinom Vaterské papily
+                  Diabetes mellitus 2. typu na PAD
+                  Hyperlipoproteinémie
+                  St.p. COVID-19 bez nutnosti hospitalizace
+
+PRŮBĚH HOSPITALIZACE:
+ Pacient přijat plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Časné pooperační období na ORIM k monitoraci, bez komplikací, D+2 zpět na JIP. Pooperační průběh bez komplikací, zpočátku bolesti zvládnuté standardní analgezií. Pasáž GIT obnovena 5. pooperační den, drény extrahovány, rána klidná, zatížen dietou s uspokojivou tolerancí, plně mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+28, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: diabetická
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: rodiče bez závažných onemocnění, otec zemřel v 63 letech, příčinu neví
+OA: karcinom Vaterské papily po neoadjuvantní CHT (FOLFIRINOX)
+    Diabetes mellitus 2. typu na PAD
+    Hyperlipoproteinémie
+    St.p. COVID-19 bez nutnosti hospitalizace
+Operace: 0
+Úrazy: 0
+FA: Gliclazid 60 mg 1-0-0, Rosuvastatin 10 mg 0-0-1
+Abusus: nekouří, alkohol neguje
+PSA: OSVČ, stavebnictví, žije s manželkou
+FF: nechutenství, úbytek hmotnosti 8 kg
+PL: MUDr.
+Alergie: neguje
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(4) Výst.(53) Min.(8) Max.(170); Leu : Vst.(8,8) Výst.(8,5) Min.(6,9) Max.(13,2); HGB : Vst.(136) Výst.(120) Min.(110) Max.(144); Kreat : Vst.(85) Výst.(77) Min.(66) Max.(70); Bi-cel : Vst.(10) Výst.(14) Min.(7) Max.(61); AMS : Vst.(1,0) Výst.(1,0) Min.(0,2) Max.(2,9); Na : Vst.(137) Výst.(138) Min.(133) Max.(149); K : Vst.(4,0) Výst.(4,9) Min.(3,8) Max.(5,1); Urea : Vst.(6,0) Výst.(5,8) Min.(3,2) Max.(10,0); ALT : Vst.(1,9) Výst.(0,9) Min.(0,3) Max.(3,7); GGT : Vst.(3,7) Výst.(0,8) Min.(0,9) Max.(8,7); Albumin : Vst.(40,4) Výst.(31,0) Min.(26,4) Max.(43,1); PLT : Vst.(362) Výst.(354) Min.(158) Max.(380); INR : Vst.(1,0) Výst.(1,0) Min.(0,9) Max.(1,3); Glukóza : Vst.(7,0) Výst.(7,0) Min.(4,2) Max.(9,5)
+
+Dne: D+15 11:31
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+  </Operation>
+</PatientDocuments>

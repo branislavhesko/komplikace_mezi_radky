@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 09:00:00" op_end="D+0 15:15:00" window_start="D-1 08:00:00" window_end="D+30 15:15:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+5 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="09:00" op_date_end="D+0" op_time_end="15:15" />
+    <Document TypDokumentu="PAC.Anamneza" Reason="child of hospitalisation" DateStart="D-1 09:56:00" DateEnd="D-1 09:56:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-1 09:56:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Základní anamnéza:
+RA: matka DM 2. typu, matka zemřela na ca prsu v 70 letech
+OA: adenoCa hlavy pankreatu po neoadjuvantní CHT (FOLFIRINOX)
+    Diabetes mellitus 2. typu na PAD
+    Obezita
+Operace: st.p. strumektomii
+Úrazy: 0
+FA: Gliclazid 60 mg 1-0-0
+Abusus: nekouří, alkohol příležitostně
+PSA: OSVČ, stavebnictví, žije s manželkou
+FF: nechutenství, úbytek hmotnosti 4 kg
+PL: MUDr.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

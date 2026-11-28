@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 07:45:00" op_end="D+0 11:30:00" window_start="D-1 08:00:00" window_end="D+30 11:30:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+0 12:00:00">
+    <REDCap dg="K861" op_date_start="D+0" op_time_start="07:45" op_date_end="D+0" op_time_end="11:30" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="same CisloPripadu" DateStart="D+17 11:08:00" DateEnd="D+17 12:00:00">
+      <Metadata>
+        <Item Key="DG">K861</Item>
+        <Item Key="DateTimeofDocument">D+17 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0019 ([žena, 49 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-1  do: D+17
+
+Operační výkon: ANO
+
+DG: K861 chronická pankreatitida s pseudotumorem hlavy
+                  Arteriální hypertenze
+                  Hyperlipoproteinémie
+                  Hypotyreóza
+                  Obezita
+
+PRŮBĚH HOSPITALIZACE:
+ Pacientka přijata plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Časné pooperační období na ORIM k monitoraci, bez komplikací, D+2 zpět na JIP. Pooperačně: D+6 uroinfekce E. coli, ATB dle citlivosti. D+8 fluidothorax vpravo, hrudní drenáž v LA. Následně stav stabilizován, rána se hojí, dieta tolerována, mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+29.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící, častěji menší porce
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: otec zemřel v 64 letech, příčinu neví, matka zemřela na ca prsu v 80 letech
+OA: chronická pankreatitida s pseudotumorem hlavy
+    Arteriální hypertenze
+    Hyperlipoproteinémie
+    Hypotyreóza
+    Obezita
+Operace: st.p. strumektomii
+Úrazy: 0
+FA: Tritace 2,5 mg 1-0-0, Atorvastatin 20 mg 0-0-1, Euthyrox 75 µg 1-0-0
+Abusus: nekouří, alkohol neguje
+PSA: pracuje v kanceláři, žije s rodinou
+FF: váhový úbytek 5 kg za 3 měsíce
+PL: MUDr.
+Alergie: Algifen
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(9) Výst.(30) Min.(11) Max.(217); Leu : Vst.(7,9) Výst.(9,2) Min.(6,0) Max.(25,3); HGB : Vst.(145) Výst.(125) Min.(110) Max.(139); Kreat : Vst.(75) Výst.(89) Min.(80) Max.(94); Bi-cel : Vst.(27) Výst.(21) Min.(9) Max.(49); AMS : Vst.(0,6) Výst.(0,8) Min.(0,5) Max.(3,2); Na : Vst.(138) Výst.(134) Min.(133) Max.(147); K : Vst.(4,3) Výst.(4,8) Min.(3,7) Max.(4,8); Urea : Vst.(3,0) Výst.(3,8) Min.(3,9) Max.(7,8); ALT : Vst.(1,9) Výst.(0,4) Min.(0,4) Max.(1,7); GGT : Vst.(11,2) Výst.(1,7) Min.(0,5) Max.(6,6); Albumin : Vst.(40,8) Výst.(28,7) Min.(27,2) Max.(44,3); PLT : Vst.(218) Výst.(274) Min.(133) Max.(490); INR : Vst.(1,0) Výst.(1,0) Min.(1,0) Max.(1,5); Glukóza : Vst.(8,9) Výst.(5,9) Min.(4,1) Max.(10,1)
+
+Dne: D+17 8:54
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+  </Operation>
+</PatientDocuments>

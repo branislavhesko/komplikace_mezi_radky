@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 09:00:00" op_end="D+0 12:45:00" window_start="D-2 08:00:00" window_end="D+30 12:45:00" DTPrijeti="D-2 08:00:00" DTPropusteni="D+4 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="09:00" op_date_end="D+0" op_time_end="12:45" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="same CisloPripadu" DateStart="D+20 07:17:00" DateEnd="D+20 12:00:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+20 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0008 ([žena, 66 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-2  do: D+20
+
+Operační výkon: ANO
+
+DG: C250 adenoCa hlavy pankreatu
+                  Arteriální hypertenze
+                  Diabetes mellitus 2. typu na PAD
+                  Hyperlipoproteinémie
+                  St.p. COVID-19 bez nutnosti hospitalizace
+
+PRŮBĚH HOSPITALIZACE:
+ Pacientka přijata plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Pooperačně: D+4 pankreatická píštěl grade C, septický šok, relaparotomie, ORIM, progrese MODS. D+9 povrchová infekce rány, rozpuštění rány, ATB dle kultivace. 
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+Dne D+20 přes maximální intenzivní terapii exitus letalis.
+Bezprostřední příčina smrti: septický šok s MODS.
+Pitva: indikována.
+
+Nemocný ZEMŘEL
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: bratr ca tlustého střeva
+OA: adenoCa hlavy pankreatu po neoadjuvantní CHT (FOLFIRINOX)
+    Arteriální hypertenze
+    Diabetes mellitus 2. typu na PAD
+    Hyperlipoproteinémie
+    St.p. COVID-19 bez nutnosti hospitalizace
+    Gastroezofageální reflux
+Operace: st.p. strumektomii
+Úrazy: fr. předloktí v dětství
+FA: Prestarium Neo 5 mg 1-0-0, Metformin 850 mg 1-0-1, Atorvastatin 20 mg 0-0-1, Controloc 20 mg 1-0-0
+Abusus: nekouří, alkohol pivo denně
+PSA: pracuje jako učitel, žije sama
+FF: stolice světlejší, moč tmavá, úbytek 3 kg
+PL: MUDr.
+Alergie: neguje
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(8) Výst.(306) Min.(5) Max.(306); Leu : Vst.(6,9) Výst.(6,6) Min.(4,9) Max.(27,7); HGB : Vst.(140) Výst.(114) Min.(104) Max.(145); Kreat : Vst.(67) Výst.(391) Min.(72) Max.(391); Bi-cel : Vst.(18) Výst.(6) Min.(8) Max.(42); AMS : Vst.(0,7) Výst.(0,7) Min.(0,4) Max.(3,5); Na : Vst.(140) Výst.(144) Min.(134) Max.(141); K : Vst.(4,7) Výst.(4,5) Min.(3,7) Max.(4,5); Urea : Vst.(6,5) Výst.(8,4) Min.(3,2) Max.(10,5); ALT : Vst.(2,5) Výst.(1,0) Min.(0,4) Max.(2,8); GGT : Vst.(7,6) Výst.(3,6) Min.(0,6) Max.(10,1); Albumin : Vst.(38,8) Výst.(34,4) Min.(26,9) Max.(40,6); PLT : Vst.(319) Výst.(246) Min.(155) Max.(391); INR : Vst.(1,1) Výst.(1,0) Min.(0,9) Max.(2,0); Glukóza : Vst.(5,8) Výst.(5,7) Min.(4,2) Max.(9,4)
+
+Dne: D+20 9:00
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+  </Operation>
+</PatientDocuments>

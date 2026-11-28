@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 09:00:00" op_end="D+0 14:45:00" window_start="D-6 08:00:00" window_end="D+30 14:45:00" DTPrijeti="D-6 08:00:00" DTPropusteni="D+8 12:00:00">
+    <REDCap dg="D136" op_date_start="D+0" op_time_start="09:00" op_date_end="D+0" op_time_end="14:45" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+8 11:58:00" DateEnd="D+8 12:00:00">
+      <Metadata>
+        <Item Key="DG">D136</Item>
+        <Item Key="DateTimeofDocument">D+8 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0191 ([žena, 69 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-6  do: D+8
+
+Operační výkon: ANO
+
+DG: D136 IPMN hlavy pankreatu
+                  Arteriální hypertenze
+                  Gastroezofageální reflux
+
+PRŮBĚH HOSPITALIZACE:
+ Pacientka přijata plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Pooperační průběh bez komplikací. Pasáž GIT obnovena 3. pooperační den, drény extrahovány, rána klidná, zatížena dietou s uspokojivou tolerancí, plně mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+22.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící, častěji menší porce
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: matka zemřela v 82 letech na CMP, rodiče bez závažných onemocnění
+OA: IPMN hlavy pankreatu
+    Arteriální hypertenze
+    Gastroezofageální reflux
+Operace: st.p. operaci varixů DKK
+Úrazy: bez závažnějších
+FA: Tritace 2,5 mg 1-0-0, Controloc 20 mg 1-0-0
+Abusus: nekouří, alkohol příležitostně
+PSA: SD, dříve zdravotní laborantka, žije s rodinou
+FF: nechutenství, úbytek hmotnosti 6 kg
+PL: MUDr.
+Alergie: neguje
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(2) Výst.(44) Min.(4) Max.(161); Leu : Vst.(8,3) Výst.(7,3) Min.(5,1) Max.(12,3); HGB : Vst.(126) Výst.(119) Min.(112) Max.(145); Kreat : Vst.(77) Výst.(92) Min.(79) Max.(81); Bi-cel : Vst.(10) Výst.(15) Min.(7) Max.(37); AMS : Vst.(0,8) Výst.(0,4) Min.(0,3) Max.(2,9); Na : Vst.(141) Výst.(136) Min.(135) Max.(146); K : Vst.(4,3) Výst.(4,3) Min.(3,6) Max.(4,8); Urea : Vst.(5,5) Výst.(8,5) Min.(3,4) Max.(7,4); ALT : Vst.(2,3) Výst.(0,8) Min.(0,2) Max.(3,3); GGT : Vst.(5,3) Výst.(3,5) Min.(0,8) Max.(4,4); Albumin : Vst.(39,8) Výst.(35,2) Min.(27,9) Max.(43,5); PLT : Vst.(213) Výst.(255) Min.(124) Max.(499); INR : Vst.(1,0) Výst.(1,1) Min.(1,0) Max.(1,4); Glukóza : Vst.(6,5) Výst.(6,2) Min.(5,1) Max.(11,4)
+
+Dne: D+8 9:30
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

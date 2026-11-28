@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 07:30:00" op_end="D+0 12:45:00" window_start="D-3 08:00:00" window_end="D+30 12:45:00" DTPrijeti="D-3 08:00:00" DTPropusteni="D+13 12:00:00">
+    <REDCap dg="D136" op_date_start="D+0" op_time_start="07:30" op_date_end="D+0" op_time_end="12:45" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+13 08:01:00" DateEnd="D+13 12:00:00">
+      <Metadata>
+        <Item Key="DG">D136</Item>
+        <Item Key="DateTimeofDocument">D+13 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0202 ([muž, 81 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-3  do: D+13
+
+Operační výkon: ANO
+
+DG: D136 IPMN hlavy pankreatu
+                  Arteriální hypertenze
+                  Fibrilace síní permanentní
+                  St.p. COVID-19 bez nutnosti hospitalizace
+                  Obezita
+
+PRŮBĚH HOSPITALIZACE:
+ Pacient přijat plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Pooperační průběh bez komplikací, zpočátku bolesti zvládnuté standardní analgezií. Pasáž GIT obnovena 3. pooperační den, drény extrahovány, rána klidná, zatížen dietou s uspokojivou tolerancí, plně mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+27.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: otec zemřel na IM v 66 letech, otec zemřel v 62 letech, příčinu neví
+OA: IPMN hlavy pankreatu
+    Arteriální hypertenze
+    Fibrilace síní permanentní
+    St.p. COVID-19 bez nutnosti hospitalizace
+    Obezita
+Operace: 0
+Úrazy: fr. předloktí v dětství
+FA: Prestarium Neo 5 mg 1-0-0, Digoxin 0,125 mg 1-0-0
+Abusus: nekouří, alkohol příležitostně
+PSA: pracuje jako učitel, žije s rodinou
+FF: hmotnost stabilní, chuť k jídlu dobrá
+PL: MUDr.
+Alergie: Algifen
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(1) Výst.(52) Min.(8) Max.(104); Leu : Vst.(5,8) Výst.(6,0) Min.(5,4) Max.(15,0); HGB : Vst.(133) Výst.(110) Min.(109) Max.(144); Kreat : Vst.(92) Výst.(68) Min.(69) Max.(108); Bi-cel : Vst.(6) Výst.(6) Min.(6) Max.(42); AMS : Vst.(1,2) Výst.(0,6) Min.(0,2) Max.(2,2); Na : Vst.(137) Výst.(136) Min.(131) Max.(140); K : Vst.(4,3) Výst.(4,5) Min.(3,5) Max.(4,8); Urea : Vst.(7,2) Výst.(7,1) Min.(3,1) Max.(9,8); ALT : Vst.(0,4) Výst.(0,5) Min.(0,2) Max.(3,1); GGT : Vst.(11,0) Výst.(3,1) Min.(0,8) Max.(13,3); Albumin : Vst.(36,9) Výst.(31,1) Min.(27,6) Max.(41,1); PLT : Vst.(365) Výst.(191) Min.(150) Max.(454); INR : Vst.(1,0) Výst.(1,1) Min.(0,9) Max.(1,4); Glukóza : Vst.(7,8) Výst.(8,7) Min.(4,9) Max.(14,8)
+
+Dne: D+13 10:10
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 10:45:00" op_end="D+0 14:50:00" window_start="D-4 08:00:00" window_end="D+30 14:50:00" DTPrijeti="D-4 08:00:00" DTPropusteni="D+13 12:00:00">
+    <REDCap dg="K831" op_date_start="D+0" op_time_start="10:45" op_date_end="D+0" op_time_end="14:50" />
+    <Document TypDokumentu="AMB.Zaznam" Reason="date in window" DateStart="D+28 08:21:00" DateEnd="D+28 08:59:00">
+      <Metadata>
+        <Item Key="DGH">K831</Item>
+        <Item Key="DGHText">Neprůchodnost žlučovodu</Item>
+        <Item Key="DateTimeofDocument">D+28 08:59:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Počátek vyšetření: D+28 08:27
+Kontrola po pankreatoduodenektomie dle Whipplea D+0.
+subj.: únava, chuť k jídlu se lepší
+obj.: břicho klidné, rána zhojená, stehy extrahovány.
+Histologie benigní.
+Dop.: kontrola za 3 měsíce.</Content>
+    </Document>
+  </Operation>
+</PatientDocuments>

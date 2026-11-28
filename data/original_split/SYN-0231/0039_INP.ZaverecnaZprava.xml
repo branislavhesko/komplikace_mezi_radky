@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 09:00:00" op_end="D+0 15:05:00" window_start="D-2 08:00:00" window_end="D+30 15:05:00" DTPrijeti="D-2 08:00:00" DTPropusteni="D+14 12:00:00">
+    <REDCap dg="D136" op_date_start="D+0" op_time_start="09:00" op_date_end="D+0" op_time_end="15:05" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+14 12:27:00" DateEnd="D+14 12:00:00">
+      <Metadata>
+        <Item Key="DG">D136</Item>
+        <Item Key="DateTimeofDocument">D+14 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0231 ([žena, 74 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-2  do: D+14
+
+Operační výkon: ANO
+
+DG: D136 IPMN hlavy pankreatu
+                  Arteriální hypertenze
+                  Diabetes mellitus 2. typu na PAD
+                  Diabetes mellitus 2. typu na inzulinu
+
+PRŮBĚH HOSPITALIZACE:
+ Pacientka přijata plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Pooperační průběh bez závažnějších komplikací, D+3 biochemický únik z drénu bez klinického dopadu, drén ponechán do D+6. Následně stav stabilizován, rána se hojí, dieta tolerována, mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+29.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: diabetická
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: otec zemřel na IM v 87 letech, sestra hypertenze
+OA: IPMN hlavy pankreatu
+    Arteriální hypertenze
+    Diabetes mellitus 2. typu na PAD
+    Diabetes mellitus 2. typu na inzulinu
+Operace: st.p. operaci menisku, st.p. APPE v mládí
+Úrazy: fr. předloktí v dětství
+FA: Prestarium Neo 5 mg 1-0-0, Gliclazid 60 mg 1-0-0, Lantus 14 j. s.c. ve 22h
+Abusus: bývalý kuřák, alkohol neguje
+PSA: pracuje jako technik, žije s rodinou
+FF: hmotnost stabilní, chuť k jídlu dobrá
+PL: MUDr.
+Alergie: Algifen
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(9) Výst.(27) Min.(10) Max.(149); Leu : Vst.(7,9) Výst.(6,4) Min.(4,5) Max.(14,1); HGB : Vst.(144) Výst.(115) Min.(103) Max.(145); Kreat : Vst.(91) Výst.(91) Min.(73) Max.(95); Bi-cel : Vst.(13) Výst.(22) Min.(4) Max.(66); AMS : Vst.(1,2) Výst.(0,9) Min.(0,4) Max.(2,4); Na : Vst.(135) Výst.(145) Min.(135) Max.(145); K : Vst.(4,2) Výst.(4,7) Min.(3,6) Max.(5,4); Urea : Vst.(4,5) Výst.(3,6) Min.(3,2) Max.(7,4); ALT : Vst.(1,2) Výst.(0,8) Min.(0,2) Max.(1,0); GGT : Vst.(4,2) Výst.(1,5) Min.(1,0) Max.(11,3); Albumin : Vst.(39,6) Výst.(29,8) Min.(29,6) Max.(40,6); PLT : Vst.(299) Výst.(291) Min.(124) Max.(448); INR : Vst.(1,0) Výst.(1,1) Min.(1,0) Max.(1,2); Glukóza : Vst.(7,9) Výst.(6,4) Min.(4,4) Max.(9,2)
+
+Dne: D+14 9:20
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

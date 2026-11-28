@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:00:00" op_end="D+0 12:40:00" window_start="D-2 08:00:00" window_end="D+30 12:40:00" DTPrijeti="D-2 08:00:00" DTPropusteni="D+13 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="08:00" op_date_end="D+0" op_time_end="12:40" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+13 07:08:00" DateEnd="D+13 12:00:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+13 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0117 ([muž, 67 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-2  do: D+13
+
+Operační výkon: ANO
+
+DG: C250 adenoCa hlavy pankreatu
+                  Arteriální hypertenze
+                  Diabetes mellitus 2. typu na inzulinu
+                  Hyperlipoproteinémie
+                  Depresivní porucha
+
+PRŮBĚH HOSPITALIZACE:
+ Pacient přijat plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Pooperačně: D+2 hypokalémie, substituce iontů. Následně stav stabilizován, rána se hojí, dieta tolerována, mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+26, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící, častěji menší porce
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: sestra hypertenze, matka DM 2. typu
+OA: adenoCa hlavy pankreatu
+    Arteriální hypertenze
+    Diabetes mellitus 2. typu na inzulinu
+    Hyperlipoproteinémie
+    Depresivní porucha
+Operace: 0
+Úrazy: 0
+FA: Tritace 2,5 mg 1-0-0, Humalog dle glykemií, Rosuvastatin 10 mg 0-0-1, Sertralin 50 mg 1-0-0
+Abusus: nekouří, alkohol příležitostně
+PSA: SD, dříve úřednice, žije s manželkou
+FF: hmotnost stabilní, chuť k jídlu dobrá
+PL: MUDr.
+Alergie: PNC - exantém
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(12) Výst.(59) Min.(1) Max.(154); Leu : Vst.(5,4) Výst.(7,2) Min.(4,8) Max.(14,5); HGB : Vst.(144) Výst.(109) Min.(99) Max.(147); Kreat : Vst.(70) Výst.(90) Min.(65) Max.(102); Bi-cel : Vst.(24) Výst.(10) Min.(9) Max.(40); AMS : Vst.(0,3) Výst.(0,8) Min.(0,4) Max.(1,4); Na : Vst.(138) Výst.(138) Min.(130) Max.(141); K : Vst.(4,0) Výst.(4,1) Min.(3,2) Max.(4,9); Urea : Vst.(4,7) Výst.(3,2) Min.(2,7) Max.(10,5); ALT : Vst.(0,3) Výst.(0,4) Min.(0,3) Max.(1,3); GGT : Vst.(9,6) Výst.(1,6) Min.(1,0) Max.(3,6); Albumin : Vst.(40,4) Výst.(28,5) Min.(30,0) Max.(40,9); PLT : Vst.(267) Výst.(316) Min.(113) Max.(446); INR : Vst.(1,0) Výst.(1,0) Min.(0,9) Max.(1,3); Glukóza : Vst.(6,9) Výst.(8,2) Min.(5,2) Max.(13,3)
+
+Dne: D+13 11:29
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

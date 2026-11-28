@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:15:00" op_end="D+0 13:50:00" window_start="D-2 08:00:00" window_end="D+30 13:50:00" DTPrijeti="D-2 08:00:00" DTPropusteni="D+13 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="08:15" op_date_end="D+0" op_time_end="13:50" />
+    <Document TypDokumentu="AMB.Zaznam" Reason="date in window" DateStart="D-31 14:40:00" DateEnd="D-31 14:30:00">
+      <Metadata>
+        <Item Key="DGH">C250</Item>
+        <Item Key="DGHText">ZN - hlava slinivky břišní [caput pancreatis]</Item>
+        <Item Key="DateTimeofDocument">D-31 14:30:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Zápis z multioborové komise D-31
+Pacient 63 let, adenoCa hlavy pankreatu. 
+CT: ložisko 19 mm, kontakt s VMS do 90°, resekabilní, drobné uzliny v okolí, nespecifické.
+CA 19-9: 225 kU/l
+Závěr komise: indikována pylorus šetřící pankreatoduodenektomie, operabilita dle anesteziologa.
+Přítomni: chirurgie MUDr., onkologie MUDr., radiologie MUDr., gastroenterologie MUDr.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

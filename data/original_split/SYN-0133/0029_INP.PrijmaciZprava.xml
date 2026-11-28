@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:15:00" op_end="D+0 13:50:00" window_start="D-1 08:00:00" window_end="D+33 13:50:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+9 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="08:15" op_date_end="D+0" op_time_end="13:50" />
+    <Document TypDokumentu="INP.PrijmaciZprava" Reason="same CisloPripadu" DateStart="D+9 14:20:00" DateEnd="D+9 14:20:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+9 14:20:00</Item>
+        <Item Key="Diastolicky">68</Item>
+        <Item Key="MimeType">text/plain</Item>
+        <Item Key="Systolicky">123</Item>
+        <Item Key="Tep">132</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Příjem na ORIM D+9: Masivní krvácení z drénů, hemoragický šok, TK 94/50, Hb 80 g/l. Masivní transfuzní protokol, angiografie s embolizací a následně relaparotomie, překlad na ORIM.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:30:00" op_end="D+0 13:45:00" window_start="D-4 08:00:00" window_end="D+30 13:45:00" DTPrijeti="D-4 08:00:00" DTPropusteni="D+2 12:00:00">
+    <REDCap dg="C259" op_date_start="D+0" op_time_start="08:30" op_date_end="D+0" op_time_end="13:45" />
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+16 07:44:00" DateEnd="D+16 07:44:00">
+      <Metadata>
+        <Item Key="DG">C259</Item>
+        <Item Key="DateTimeofDocument">D+16 07:44:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+16
+Zákl. dg:C259  ZN - slinivka břišní [pancreas] NS
+
+Dg. souhrn:
+Arteriální hypertenze
+
+Epikríza:
+Subj. bolesti v ráně tlumené analgetiky. Obj.: afebrilní, oběhově stabilní, dýchání čisté bilat., břicho mírně meteoristické, peristaltika přítomna, rána klidná.
+BT 2374/1102, diuréza 993 ml.
+Lab.: CRP 67, leu 12,5, Hb 112, vnitřní prostředí kompenzované.
+Pacient udává nauzeu, bez zvracení, bez nutnosti terapie.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro tumor pankreatu. Pobyt: standardní oddělení. Plán: nadále sledování, RHB.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

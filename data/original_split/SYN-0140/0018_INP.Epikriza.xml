@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:00:00" op_end="D+0 13:15:00" window_start="D-3 08:00:00" window_end="D+30 13:15:00" DTPrijeti="D-3 08:00:00" DTPropusteni="D+0 12:00:00">
+    <REDCap dg="C241" op_date_start="D+0" op_time_start="08:00" op_date_end="D+0" op_time_end="13:15" />
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+1 06:09:00" DateEnd="D+1 06:09:00">
+      <Metadata>
+        <Item Key="DG">C241</Item>
+        <Item Key="DateTimeofDocument">D+1 06:09:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+1
+Zákl. dg:C241  ZN - Vaterská ampula
+
+Dg. souhrn:
+Diabetes mellitus 2. typu na PAD
+Hyperlipoproteinémie
+St.p. COVID-19 bez nutnosti hospitalizace
+
+Epikríza:
+Subj. bez obtíží. Obj.: afebrilní, na monitoraci, dýchání čisté bilat., břicho mírně meteoristické, rána bez sekrece.
+BT 3408/938, diuréza 1079 ml, z drénů 100 a 107 ml serózní sekrece, z NGS 256 ml.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro karcinom Vaterské papily. Pobyt: ORIM. Plán: zahájení EV cestou NJS 10 ml/h, vertikalizace, dechová RHB.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 07:45:00" op_end="D+0 12:25:00" window_start="D-4 08:00:00" window_end="D+30 12:25:00" DTPrijeti="D-4 08:00:00" DTPropusteni="D+15 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="07:45" op_date_end="D+0" op_time_end="12:25" />
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+6 07:22:00" DateEnd="D+6 07:22:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+6 07:22:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+6
+Zákl. dg:C250  ZN - hlava slinivky břišní [caput pancreatis]
+
+Dg. souhrn:
+Arteriální hypertenze
+Hyperlipoproteinémie
+ICHS, st.p. PCI
+Depresivní porucha
+St.p. operaci varixů DKK
+St.p. strumektomii
+
+Epikríza:
+Subj. udává bolesti břicha. Obj.: afebrilní, oběhově stabilní, dýchání čisté bilat., břicho mírně meteoristické, peristaltika přítomna, rána bez sekrece.
+BT 2857/2728, diuréza 2051 ml, z drénů 136 a 39 ml serózní sekrece.
+Na ATB afebrilní, kašel ustupuje, CRP 288, dechová RHB, SpO2 90 % na 2 l O2.
+Z NGS klesající odpady (80 ml), nauzea ustupuje, antiemetika dle potřeby.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro adenoCa hlavy pankreatu. Pobyt: standardní oddělení. Plán: pokračovat v nastavené terapii.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

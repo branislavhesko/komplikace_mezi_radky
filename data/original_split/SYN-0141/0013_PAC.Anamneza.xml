@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:00:00" op_end="D+0 11:30:00" window_start="D-1 08:00:00" window_end="D+30 11:30:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+10 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="08:00" op_date_end="D+0" op_time_end="11:30" />
+    <Document TypDokumentu="PAC.Anamneza" Reason="date in window" DateStart="D-1 09:56:00" DateEnd="D-1 09:56:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-1 09:56:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>RA: matka zemřela v 73 letech na CMP, otec zemřel na IM v 69 letech
+OA: adenoCa hlavy pankreatu
+    Diabetes mellitus 2. typu na PAD
+    Hypotyreóza
+Operace: st.p. LCHCE, st.p. TURP
+Úrazy: bez závažnějších
+FA: Metformin 850 mg 1-0-1, Euthyrox 75 µg 1-0-0
+Abusus: bývalý kuřák, alkohol neguje
+PSA: SD, dříve zdravotní laborantka, žije s rodinou
+FF: nechutenství, úbytek hmotnosti 4 kg
+PL: MUDr.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

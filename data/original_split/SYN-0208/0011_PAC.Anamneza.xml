@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:00:00" op_end="D+0 12:05:00" window_start="D-1 08:00:00" window_end="D+30 12:05:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+13 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="08:00" op_date_end="D+0" op_time_end="12:05" />
+    <Document TypDokumentu="PAC.Anamneza" Reason="child of hospitalisation" DateStart="D-1 09:56:00" DateEnd="D-1 09:56:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-1 09:56:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Základní anamnéza:
+RA: otec měl ca plic, matka DM 2. typu
+OA: adenoCa hlavy pankreatu
+    Arteriální hypertenze
+    Diabetes mellitus 2. typu na PAD
+    Diabetes mellitus 2. typu na inzulinu
+    Hyperlipoproteinémie
+    Gastroezofageální reflux
+Operace: st.p. TEP kyčle vlevo
+Úrazy: bez závažnějších
+FA: Concor 5 mg 1-0-0, Gliclazid 60 mg 1-0-0, Lantus 14 j. s.c. ve 22h, Atorvastatin 20 mg 0-0-1, Controloc 20 mg 1-0-0
+Abusus: bývalý kuřák, alkohol neguje
+PSA: SD, dříve dělník ve strojírenství, žije s rodinou
+FF: hmotnost stabilní, chuť k jídlu dobrá
+PL: MUDr.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

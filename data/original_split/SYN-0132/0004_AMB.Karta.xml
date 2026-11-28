@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 10:45:00" op_end="D+0 16:15:00" window_start="D-2 08:00:00" window_end="D+30 16:15:00" DTPrijeti="D-2 08:00:00" DTPropusteni="D+14 12:00:00">
+    <REDCap dg="K831" op_date_start="D+0" op_time_start="10:45" op_date_end="D+0" op_time_end="16:15" />
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-161 11:45:00" DateEnd="D-161 11:45:00">
+      <Metadata>
+        <Item Key="DTPosledni">D+1 23:00:00</Item>
+        <Item Key="DTPrvni">D-161 13:49:00</Item>
+        <Item Key="DateTimeofDocument" />
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content />
+    </Document>
+    </Operation>
+</PatientDocuments>

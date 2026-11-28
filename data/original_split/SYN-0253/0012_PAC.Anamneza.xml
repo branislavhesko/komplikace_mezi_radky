@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:00:00" op_end="D+0 13:25:00" window_start="D-4 08:00:00" window_end="D+30 13:25:00" DTPrijeti="D-4 08:00:00" DTPropusteni="D+0 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="08:00" op_date_end="D+0" op_time_end="13:25" />
+    <Document TypDokumentu="PAC.Anamneza" Reason="child of hospitalisation" DateStart="D-4 09:56:00" DateEnd="D-4 09:56:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-4 09:56:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Základní anamnéza:
+RA: rodiče bez závažných onemocnění, otec měl ca plic
+OA: adenoCa hlavy pankreatu
+    Arteriální hypertenze
+    Diabetes mellitus 2. typu na PAD
+    Obezita
+Operace: st.p. hysterektomii
+Úrazy: 0
+FA: Prestarium Neo 5 mg 1-0-0, Gliclazid 60 mg 1-0-0
+Abusus: nekouří, alkohol neguje
+PSA: SD, dříve zdravotní laborantka, žije s manželkou
+FF: stolice světlejší, moč tmavá, úbytek 10 kg
+PL: MUDr.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

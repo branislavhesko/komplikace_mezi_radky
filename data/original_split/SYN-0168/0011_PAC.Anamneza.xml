@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 09:30:00" op_end="D+0 15:20:00" window_start="D-6 08:00:00" window_end="D+30 15:20:00" DTPrijeti="D-6 08:00:00" DTPropusteni="D+9 12:00:00">
+    <REDCap dg="C259" op_date_start="D+0" op_time_start="09:30" op_date_end="D+0" op_time_end="15:20" />
+    <Document TypDokumentu="PAC.Anamneza" Reason="date in window" DateStart="D-6 09:56:00" DateEnd="D-6 09:56:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-6 09:56:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>RA: matka zemřela na ca prsu v 78 letech
+OA: tumor pankreatu
+    Hyperlipoproteinémie
+Operace: 0
+Úrazy: 0
+FA: Atorvastatin 20 mg 0-0-1
+Abusus: bývalý kuřák, alkohol příležitostně
+PSA: SD, dříve zemědělec, žije s rodinou
+FF: nechutenství, úbytek hmotnosti 2 kg
+PL: MUDr.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

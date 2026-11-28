@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 10:45:00" op_end="D+0 16:30:00" window_start="D-4 08:00:00" window_end="D+30 16:30:00" DTPrijeti="D-4 08:00:00" DTPropusteni="D+13 12:00:00">
+    <REDCap dg="K861" op_date_start="D+0" op_time_start="10:45" op_date_end="D+0" op_time_end="16:30" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+13 08:17:00" DateEnd="D+13 12:00:00">
+      <Metadata>
+        <Item Key="DG">K861</Item>
+        <Item Key="DateTimeofDocument">D+13 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0210 ([žena, 79 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-4  do: D+13
+
+Operační výkon: ANO
+
+DG: K861 chronická pankreatitida s pseudotumorem hlavy
+                  Arteriální hypertenze
+                  Hyperlipoproteinémie
+
+PRŮBĚH HOSPITALIZACE:
+ Pacientka přijata plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Pooperačně: D+3 pneumonie vpravo bazálně, ATB (amoxicilin/klavulanát) s efektem. D+4 prolongovaný paralytický ileus, konzervativně, prokinetika. Následně stav stabilizován, rána klidná, dieta tolerována, mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+23.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící, častěji menší porce
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: otec měl ca plic, bratr ca tlustého střeva
+OA: chronická pankreatitida s pseudotumorem hlavy
+    Arteriální hypertenze
+    Hyperlipoproteinémie
+Operace: st.p. LCHCE
+Úrazy: bez závažnějších
+FA: Amlodipin 5 mg 1-0-0, Atorvastatin 20 mg 0-0-1
+Abusus: nekouří, alkohol příležitostně
+PSA: pracuje v kanceláři, žije s rodinou
+FF: váhový úbytek 6 kg za 2 měsíce
+PL: MUDr.
+Alergie: jód - kopřivka
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(9) Výst.(25) Min.(1) Max.(259); Leu : Vst.(7,3) Výst.(7,0) Min.(6,4) Max.(23,7); HGB : Vst.(124) Výst.(109) Min.(108) Max.(140); Kreat : Vst.(90) Výst.(75) Min.(63) Max.(77); Bi-cel : Vst.(52) Výst.(11) Min.(8) Max.(47); AMS : Vst.(0,5) Výst.(0,5) Min.(0,5) Max.(2,6); Na : Vst.(138) Výst.(137) Min.(136) Max.(142); K : Vst.(4,3) Výst.(4,5) Min.(3,8) Max.(5,3); Urea : Vst.(5,2) Výst.(7,6) Min.(2,9) Max.(9,0); ALT : Vst.(0,3) Výst.(0,4) Min.(0,2) Max.(1,5); GGT : Vst.(10,6) Výst.(3,9) Min.(0,9) Max.(12,7); Albumin : Vst.(39,0) Výst.(30,1) Min.(28,5) Max.(45,9); PLT : Vst.(295) Výst.(448) Min.(111) Max.(321); INR : Vst.(1,0) Výst.(1,2) Min.(1,0) Max.(1,3); Glukóza : Vst.(5,1) Výst.(5,8) Min.(4,1) Max.(14,7)
+
+Dne: D+13 12:33
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

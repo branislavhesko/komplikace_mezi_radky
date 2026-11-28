@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 10:45:00" op_end="D+0 16:15:00" window_start="D-2 08:00:00" window_end="D+30 16:15:00" DTPrijeti="D-2 08:00:00" DTPropusteni="D+14 12:00:00">
+    <REDCap dg="K831" op_date_start="D+0" op_time_start="10:45" op_date_end="D+0" op_time_end="16:15" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+14 09:32:00" DateEnd="D+14 12:00:00">
+      <Metadata>
+        <Item Key="DG">K831</Item>
+        <Item Key="DateTimeofDocument">D+14 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0132 ([muž, 73 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-2  do: D+14
+
+Operační výkon: ANO
+
+DG: K831 stenóza distálního choledochu nejasné etiologie
+                  Arteriální hypertenze
+                  St.p. COVID-19 bez nutnosti hospitalizace
+
+PRŮBĚH HOSPITALIZACE:
+ Pacient přijat plánovaně k operačnímu řešení. Dne D+0 provedena pankreatoduodenektomie dle Whipplea, peroperačně bez komplikací. Pooperační průběh nekomplikovaný. Pasáž GIT obnovena 4. pooperační den, drény extrahovány, rána klidná, zatížen dietou s uspokojivou tolerancí, plně mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia (Whipple)
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+30.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící, častěji menší porce
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: matka DM 2. typu, otec zemřel na IM v 68 letech
+OA: stenóza distálního choledochu nejasné etiologie
+    Arteriální hypertenze
+    St.p. COVID-19 bez nutnosti hospitalizace
+Operace: 0
+Úrazy: bez závažnějších
+FA: Concor 5 mg 1-0-0
+Abusus: nekouří, alkohol příležitostně
+PSA: SD, dříve dělník ve strojírenství, žije s manželkou
+FF: váhový úbytek 9 kg za 2 měsíce
+PL: MUDr.
+Alergie: neguje
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(1) Výst.(15) Min.(2) Max.(121); Leu : Vst.(5,9) Výst.(6,8) Min.(5,3) Max.(14,1); HGB : Vst.(142) Výst.(122) Min.(114) Max.(135); Kreat : Vst.(83) Výst.(60) Min.(77) Max.(108); Bi-cel : Vst.(8) Výst.(23) Min.(6) Max.(42); AMS : Vst.(0,8) Výst.(1,0) Min.(0,3) Max.(3,0); Na : Vst.(142) Výst.(144) Min.(131) Max.(147); K : Vst.(4,4) Výst.(3,6) Min.(3,7) Max.(5,3); Urea : Vst.(3,2) Výst.(3,3) Min.(2,7) Max.(7,1); ALT : Vst.(1,1) Výst.(0,9) Min.(0,3) Max.(2,6); GGT : Vst.(4,7) Výst.(1,8) Min.(0,5) Max.(5,7); Albumin : Vst.(34,1) Výst.(26,3) Min.(29,5) Max.(41,6); PLT : Vst.(345) Výst.(245) Min.(132) Max.(342); INR : Vst.(1,0) Výst.(1,1) Min.(1,0) Max.(1,3); Glukóza : Vst.(5,4) Výst.(6,3) Min.(4,6) Max.(15,3)
+
+Dne: D+14 11:56
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

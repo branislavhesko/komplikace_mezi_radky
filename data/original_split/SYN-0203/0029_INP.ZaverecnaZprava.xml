@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:00:00" op_end="D+0 12:20:00" window_start="D-1 08:00:00" window_end="D+30 12:20:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+8 12:00:00">
+    <REDCap dg="K861" op_date_start="D+0" op_time_start="08:00" op_date_end="D+0" op_time_end="12:20" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+8 08:41:00" DateEnd="D+8 12:00:00">
+      <Metadata>
+        <Item Key="DG">K861</Item>
+        <Item Key="DateTimeofDocument">D+8 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0203 ([muž, 60 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-1  do: D+8
+
+Operační výkon: ANO
+
+DG: K861 chronická pankreatitida s pseudotumorem hlavy
+                  Arteriální hypertenze
+                  Hyperlipoproteinémie
+                  Hypotyreóza
+                  Benigní hyperplazie prostaty
+
+PRŮBĚH HOSPITALIZACE:
+ Pacient přijat plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Pooperační průběh nekomplikovaný. Pasáž GIT obnovena 4. pooperační den, drény extrahovány, rána klidná, zatížen dietou s uspokojivou tolerancí, plně mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+22.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: rodiče bez závažných onemocnění, sestra hypertenze
+OA: chronická pankreatitida s pseudotumorem hlavy
+    Arteriální hypertenze
+    Hyperlipoproteinémie
+    Hypotyreóza
+    Benigní hyperplazie prostaty
+    Gastroezofageální reflux
+Operace: st.p. LCHCE, st.p. operaci menisku
+Úrazy: fr. předloktí v dětství
+FA: Concor 5 mg 1-0-0, Atorvastatin 20 mg 0-0-1, Euthyrox 75 µg 1-0-0, Tamsulosin 0,4 mg 0-0-1, Controloc 20 mg 1-0-0
+Abusus: nekouří, alkohol příležitostně
+PSA: SD, dříve úřednice, žije sám
+FF: váhový úbytek 4 kg za 6 měsíce
+PL: MUDr.
+Alergie: neguje
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(6) Výst.(23) Min.(8) Max.(137); Leu : Vst.(7,8) Výst.(6,4) Min.(6,8) Max.(13,9); HGB : Vst.(144) Výst.(110) Min.(108) Max.(132); Kreat : Vst.(62) Výst.(64) Min.(69) Max.(113); Bi-cel : Vst.(11) Výst.(6) Min.(5) Max.(55); AMS : Vst.(0,9) Výst.(0,6) Min.(0,5) Max.(3,3); Na : Vst.(139) Výst.(146) Min.(135) Max.(143); K : Vst.(4,8) Výst.(4,2) Min.(3,4) Max.(5,0); Urea : Vst.(7,4) Výst.(5,1) Min.(3,7) Max.(10,8); ALT : Vst.(1,1) Výst.(0,2) Min.(0,3) Max.(2,9); GGT : Vst.(11,9) Výst.(3,2) Min.(0,7) Max.(6,9); Albumin : Vst.(37,5) Výst.(30,7) Min.(28,0) Max.(38,3); PLT : Vst.(271) Výst.(218) Min.(122) Max.(463); INR : Vst.(1,0) Výst.(1,1) Min.(0,9) Max.(1,4); Glukóza : Vst.(6,1) Výst.(7,3) Min.(5,3) Max.(9,3)
+
+Dne: D+8 8:24
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

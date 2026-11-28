@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:00:00" op_end="D+0 12:50:00" window_start="D-2 08:00:00" window_end="D+30 12:50:00" DTPrijeti="D-2 08:00:00" DTPropusteni="D+12 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="08:00" op_date_end="D+0" op_time_end="12:50" />
+    <Document TypDokumentu="PAC.Anamneza" Reason="child of hospitalisation" DateStart="D-2 09:56:00" DateEnd="D-2 09:56:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-2 09:56:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Základní anamnéza:
+RA: matka zemřela na ca prsu v 73 letech, otec zemřel v 69 letech, příčinu neví
+OA: adenoCa hlavy pankreatu
+    Arteriální hypertenze
+    Diabetes mellitus 2. typu na PAD
+    ICHS, st.p. PCI
+    Gastroezofageální reflux
+Operace: st.p. strumektomii
+Úrazy: 0
+FA: Concor 5 mg 1-0-0, Gliclazid 60 mg 1-0-0, ASA 100 mg 1-0-0, Controloc 20 mg 1-0-0
+Abusus: nekouří, alkohol neguje
+PSA: SD, dříve prodavačka, žije s manželkou
+FF: hmotnost stabilní, chuť k jídlu dobrá
+PL: MUDr.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

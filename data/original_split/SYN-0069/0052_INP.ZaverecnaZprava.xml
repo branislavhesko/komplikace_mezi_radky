@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:00:00" op_end="D+0 12:40:00" window_start="D-1 08:00:00" window_end="D+33 12:40:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+9 12:00:00">
+    <REDCap dg="C241" op_date_start="D+0" op_time_start="08:00" op_date_end="D+0" op_time_end="12:40" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="same CisloPripadu" DateStart="D+33 07:26:00" DateEnd="D+33 12:00:00">
+      <Metadata>
+        <Item Key="DG">C241</Item>
+        <Item Key="DateTimeofDocument">D+33 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0069 ([žena, 58 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-1  do: D+33
+
+Operační výkon: ANO
+
+DG: C241 karcinom Vaterské papily
+                  Arteriální hypertenze
+
+PRŮBĚH HOSPITALIZACE:
+ Pacientka přijata plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Pooperačně: D+4 nauzea a zvracení, opakované zavedení NGS, antiemetika. D+9 masivní krvácení, hemoragický šok, embolizace a relaparotomie, ORIM - UPV, CVVHDF, stabilizace. Následně stav stabilizován, rána se hojí, dieta tolerována, mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+49, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící, častěji menší porce
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: bratr ca tlustého střeva, matka zemřela v 61 letech na CMP
+OA: karcinom Vaterské papily
+    Arteriální hypertenze
+Operace: 0
+Úrazy: 0
+FA: Concor 5 mg 1-0-0
+Abusus: bývalý kuřák, alkohol pivo denně
+PSA: SD, dříve zemědělec, žije sama
+FF: stolice světlejší, moč tmavá, úbytek 8 kg
+PL: MUDr.
+Alergie: PNC - exantém
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(7) Výst.(57) Min.(7) Max.(237); Leu : Vst.(6,6) Výst.(7,1) Min.(6,9) Max.(16,5); HGB : Vst.(122) Výst.(87) Min.(75) Max.(148); Kreat : Vst.(91) Výst.(87) Min.(69) Max.(399); Bi-cel : Vst.(15) Výst.(22) Min.(4) Max.(60); AMS : Vst.(1,1) Výst.(0,6) Min.(0,5) Max.(3,7); Na : Vst.(136) Výst.(138) Min.(131) Max.(141); K : Vst.(4,2) Výst.(3,9) Min.(3,8) Max.(5,0); Urea : Vst.(6,9) Výst.(8,8) Min.(3,3) Max.(9,8); ALT : Vst.(1,6) Výst.(1,0) Min.(0,3) Max.(0,8); GGT : Vst.(7,3) Výst.(2,6) Min.(0,6) Max.(6,3); Albumin : Vst.(37,7) Výst.(35,4) Min.(24,9) Max.(40,2); PLT : Vst.(340) Výst.(391) Min.(78) Max.(409); INR : Vst.(1,1) Výst.(1,0) Min.(0,9) Max.(1,3); Glukóza : Vst.(6,2) Výst.(6,2) Min.(5,4) Max.(11,0)
+
+Dne: D+33 9:59
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

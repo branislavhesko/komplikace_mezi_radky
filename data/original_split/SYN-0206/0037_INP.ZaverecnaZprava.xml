@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:00:00" op_end="D+0 12:10:00" window_start="D-3 08:00:00" window_end="D+30 12:10:00" DTPrijeti="D-3 08:00:00" DTPropusteni="D+13 12:00:00">
+    <REDCap dg="C240" op_date_start="D+0" op_time_start="08:00" op_date_end="D+0" op_time_end="12:10" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+13 11:43:00" DateEnd="D+13 12:00:00">
+      <Metadata>
+        <Item Key="DG">C240</Item>
+        <Item Key="DateTimeofDocument">D+13 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0206 ([muž, 76 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-3  do: D+13
+
+Operační výkon: ANO
+
+DG: C240 karcinom distálního choledochu
+                  Hyperlipoproteinémie
+                  Obezita
+
+PRŮBĚH HOSPITALIZACE:
+ Pacient přijat plánovaně k operačnímu řešení. Dne D+0 provedena pankreatoduodenektomie dle Whipplea, peroperačně bez komplikací. Pooperační průběh nekomplikovaný. Pasáž GIT obnovena 3. pooperační den, drény extrahovány, rána klidná, zatížen dietou s uspokojivou tolerancí, plně mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia (Whipple)
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+24, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící, častěji menší porce
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: matka DM 2. typu, sestra hypertenze
+OA: karcinom distálního choledochu
+    Hyperlipoproteinémie
+    Obezita
+Operace: st.p. operaci menisku
+Úrazy: fr. předloktí v dětství
+FA: Atorvastatin 20 mg 0-0-1
+Abusus: nekouří, alkohol příležitostně
+PSA: pracuje v kanceláři, žije sám
+FF: hmotnost stabilní, chuť k jídlu dobrá
+PL: MUDr.
+Alergie: PNC - exantém
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(11) Výst.(19) Min.(5) Max.(130); Leu : Vst.(5,9) Výst.(6,6) Min.(4,6) Max.(13,0); HGB : Vst.(118) Výst.(98) Min.(97) Max.(129); Kreat : Vst.(69) Výst.(92) Min.(69) Max.(107); Bi-cel : Vst.(10) Výst.(8) Min.(9) Max.(25); AMS : Vst.(1,0) Výst.(0,7) Min.(0,4) Max.(1,7); Na : Vst.(141) Výst.(141) Min.(130) Max.(149); K : Vst.(4,2) Výst.(4,0) Min.(3,6) Max.(5,3); Urea : Vst.(6,3) Výst.(5,4) Min.(3,2) Max.(9,3); ALT : Vst.(2,3) Výst.(1,5) Min.(0,3) Max.(3,9); GGT : Vst.(1,3) Výst.(4,0) Min.(0,8) Max.(11,3); Albumin : Vst.(35,4) Výst.(28,4) Min.(29,0) Max.(39,8); PLT : Vst.(285) Výst.(198) Min.(135) Max.(389); INR : Vst.(1,0) Výst.(1,0) Min.(0,9) Max.(1,4); Glukóza : Vst.(8,2) Výst.(5,1) Min.(5,3) Max.(12,7)
+
+Dne: D+13 13:51
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

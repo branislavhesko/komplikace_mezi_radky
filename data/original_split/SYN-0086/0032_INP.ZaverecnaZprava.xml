@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 09:30:00" op_end="D+0 12:50:00" window_start="D-6 08:00:00" window_end="D+30 12:50:00" DTPrijeti="D-6 08:00:00" DTPropusteni="D+13 12:00:00">
+    <REDCap dg="C240" op_date_start="D+0" op_time_start="09:30" op_date_end="D+0" op_time_end="12:50" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+13 09:42:00" DateEnd="D+13 12:00:00">
+      <Metadata>
+        <Item Key="DG">C240</Item>
+        <Item Key="DateTimeofDocument">D+13 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0086 ([muž, 73 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-6  do: D+13
+
+Operační výkon: ANO
+
+DG: C240 karcinom distálního choledochu
+                  Arteriální hypertenze
+                  ICHS, st.p. PCI
+
+PRŮBĚH HOSPITALIZACE:
+ Pacient přijat plánovaně k operačnímu řešení. Dne D+0 provedena pankreatoduodenektomie dle Whipplea, peroperačně bez komplikací. Pooperační průběh klidný, bez komplikací. Pasáž GIT obnovena 5. pooperační den, drény extrahovány, rána klidná, zatížen dietou s uspokojivou tolerancí, plně mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia (Whipple)
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+28, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící, častěji menší porce
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: otec zemřel na IM v 69 letech
+OA: karcinom distálního choledochu
+    Arteriální hypertenze
+    ICHS, st.p. PCI
+Operace: st.p. operaci varixů DKK
+Úrazy: fr. předloktí v dětství
+FA: Prestarium Neo 5 mg 1-0-0, Atoris 40 mg 0-0-1
+Abusus: bývalý kuřák, alkohol příležitostně
+PSA: SD, dříve dělník ve strojírenství, žije s rodinou
+FF: hmotnost stabilní, chuť k jídlu dobrá
+PL: MUDr.
+Alergie: neguje
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(4) Výst.(60) Min.(6) Max.(120); Leu : Vst.(5,0) Výst.(6,2) Min.(5,4) Max.(13,9); HGB : Vst.(130) Výst.(122) Min.(113) Max.(132); Kreat : Vst.(78) Výst.(98) Min.(65) Max.(107); Bi-cel : Vst.(42) Výst.(10) Min.(4) Max.(64); AMS : Vst.(0,5) Výst.(0,3) Min.(0,2) Max.(2,8); Na : Vst.(135) Výst.(134) Min.(133) Max.(144); K : Vst.(4,0) Výst.(4,5) Min.(3,5) Max.(5,2); Urea : Vst.(5,5) Výst.(8,7) Min.(2,8) Max.(9,2); ALT : Vst.(0,4) Výst.(1,1) Min.(0,3) Max.(2,4); GGT : Vst.(3,6) Výst.(1,5) Min.(0,7) Max.(7,2); Albumin : Vst.(37,6) Výst.(27,7) Min.(27,6) Max.(40,4); PLT : Vst.(213) Výst.(220) Min.(117) Max.(423); INR : Vst.(1,1) Výst.(1,1) Min.(1,0) Max.(1,4); Glukóza : Vst.(8,9) Výst.(5,5) Min.(5,2) Max.(11,0)
+
+Dne: D+13 8:08
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

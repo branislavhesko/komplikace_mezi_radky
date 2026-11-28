@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:00:00" op_end="D+0 13:45:00" window_start="D-3 08:00:00" window_end="D+30 13:45:00" DTPrijeti="D-3 08:00:00" DTPropusteni="D+9 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="08:00" op_date_end="D+0" op_time_end="13:45" />
+    <Document TypDokumentu="PAC.Anamneza" Reason="date in window" DateStart="D-3 09:56:00" DateEnd="D-3 09:56:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-3 09:56:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>RA: matka zemřela na ca prsu v 74 letech, otec zemřel v 71 letech, příčinu neví
+OA: adenoCa hlavy pankreatu po neoadjuvantní CHT (FOLFIRINOX)
+    Arteriální hypertenze
+    Diabetes mellitus 2. typu na inzulinu
+    Depresivní porucha
+    Obezita
+Operace: st.p. strumektomii, st.p. TEP kyčle vlevo
+Úrazy: fr. předloktí v dětství
+FA: Prestarium Neo 5 mg 1-0-0, Lantus 14 j. s.c. ve 22h, Sertralin 50 mg 1-0-0
+Abusus: kouří 10 cig./den, alkohol neguje
+PSA: SD, dříve prodavačka, žije sám
+FF: stolice světlejší, moč tmavá, úbytek 5 kg
+PL: MUDr.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

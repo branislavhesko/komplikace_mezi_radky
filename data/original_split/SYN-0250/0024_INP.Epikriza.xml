@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 09:30:00" op_end="D+0 14:05:00" window_start="D-6 08:00:00" window_end="D+30 14:05:00" DTPrijeti="D-6 08:00:00" DTPropusteni="D+0 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="09:30" op_date_end="D+0" op_time_end="14:05" />
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+4 06:04:00" DateEnd="D+4 06:04:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+4 06:04:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+4
+Zákl. dg:C250  ZN - hlava slinivky břišní [caput pancreatis]
+
+Dg. souhrn:
+Arteriální hypertenze
+St.p. hysterektomii
+
+Epikríza:
+Subj. bez větších změn. Obj.: subfebrilní, oběhově stabilní, dýchání čisté bilat., břicho měkké, citlivé v okolí rány, peristaltika přítomna, rána klidná.
+BT 3224/2958, diuréza 1947 ml, z drénů 22 a 120 ml serózní sekrece.
+Febrilie 38,6 °C, vlhký kašel, dýchání vpravo bazálně oslabené s chrůpky. RTG S+P: infiltrace v pravém dolním poli. CRP 182, leu 20,9. Zahájena ATB (Augmentin 1,2 g i.v. á 8 h), odběr sputa.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro adenoCa hlavy pankreatu. Pobyt: standardní oddělení. Plán: pokračovat v nastavené terapii.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

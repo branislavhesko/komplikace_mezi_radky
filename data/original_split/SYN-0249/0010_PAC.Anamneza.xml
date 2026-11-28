@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:30:00" op_end="D+0 11:45:00" window_start="D-2 08:00:00" window_end="D+30 11:45:00" DTPrijeti="D-2 08:00:00" DTPropusteni="D+13 12:00:00">
+    <REDCap dg="C252" op_date_start="D+0" op_time_start="08:30" op_date_end="D+0" op_time_end="11:45" />
+    <Document TypDokumentu="PAC.Anamneza" Reason="child of hospitalisation" DateStart="D-2 09:56:00" DateEnd="D-2 09:56:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-2 09:56:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Základní anamnéza:
+RA: matka DM 2. typu, otec měl ca plic
+OA: adenoCa kaudy pankreatu
+    Arteriální hypertenze
+    ICHS, st.p. PCI
+    Dna
+    Obezita
+Operace: 0
+Úrazy: fr. předloktí v dětství
+FA: Amlodipin 5 mg 1-0-0, ASA 100 mg 1-0-0, Milurit 100 mg 1-0-0
+Abusus: kouří 10 cig./den, alkohol pivo denně
+PSA: pracuje jako učitel, žije s manželkou
+FF: nechutenství, úbytek hmotnosti 2 kg
+PL: MUDr.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

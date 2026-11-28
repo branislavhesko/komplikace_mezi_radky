@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:30:00" op_end="D+0 12:10:00" window_start="D-6 08:00:00" window_end="D+30 12:10:00" DTPrijeti="D-6 08:00:00" DTPropusteni="D+14 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="08:30" op_date_end="D+0" op_time_end="12:10" />
+    <Document TypDokumentu="PAC.Anamneza" Reason="date in window" DateStart="D-6 09:56:00" DateEnd="D-6 09:56:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-6 09:56:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>RA: otec měl ca plic, bratr ca tlustého střeva
+OA: adenoCa hlavy pankreatu po neoadjuvantní CHT (FOLFIRINOX)
+    Hyperlipoproteinémie
+    ICHS, st.p. PCI
+Operace: st.p. hernioplastice tříselné kýly vpravo
+Úrazy: bez závažnějších
+FA: Atorvastatin 20 mg 0-0-1, ASA 100 mg 1-0-0
+Abusus: kouří 10 cig./den, alkohol příležitostně
+PSA: SD, dříve zemědělec, žije s rodinou
+FF: stolice světlejší, moč tmavá, úbytek 6 kg
+PL: MUDr.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

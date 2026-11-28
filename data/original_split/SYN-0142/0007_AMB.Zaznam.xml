@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:30:00" op_end="D+0 11:55:00" window_start="D-6 08:00:00" window_end="D+30 11:55:00" DTPrijeti="D-6 08:00:00" DTPropusteni="D+0 12:00:00">
+    <REDCap dg="C241" op_date_start="D+0" op_time_start="08:30" op_date_end="D+0" op_time_end="11:55" />
+    <Document TypDokumentu="AMB.Zaznam" Reason="date in window" DateStart="D-12 14:45:00" DateEnd="D-12 14:30:00">
+      <Metadata>
+        <Item Key="DGH">C241</Item>
+        <Item Key="DGHText">ZN - Vaterská ampula</Item>
+        <Item Key="DateTimeofDocument">D-12 14:30:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Zápis z multioborové komise D-12
+Pacientka 79 let, karcinom Vaterské papily. Pro obstrukční ikterus zaveden biliární stent (ERCP), ikterus regreduje. 
+CT: ložisko 44 mm, kontakt s VMS do 90°, resekabilní, drobné uzliny v okolí, nespecifické.
+CA 19-9: 189 kU/l
+Závěr komise: indikována pylorus šetřící pankreatoduodenektomie, operabilita dle anesteziologa.
+Přítomni: chirurgie MUDr., onkologie MUDr., radiologie MUDr., gastroenterologie MUDr.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:30:00" op_end="D+0 11:50:00" window_start="D-1 08:00:00" window_end="D+30 11:50:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+0 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="08:30" op_date_end="D+0" op_time_end="11:50" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="same CisloPripadu" DateStart="D+13 07:19:00" DateEnd="D+13 12:00:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+13 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0005 ([muž, 75 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-1  do: D+13
+
+Operační výkon: ANO
+
+DG: C250 adenoCa hlavy pankreatu
+                  Arteriální hypertenze
+
+PRŮBĚH HOSPITALIZACE:
+ Pacient přijat plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Časné pooperační období na ORIM k monitoraci, bez komplikací, D+2 zpět na JIP. Pooperační průběh nekomplikovaný. Pasáž GIT obnovena 4. pooperační den, drény extrahovány, rána klidná, zatížen dietou s uspokojivou tolerancí, plně mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+26, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící, častěji menší porce
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: matka zemřela v 62 letech na CMP, otec zemřel na IM v 82 letech
+OA: adenoCa hlavy pankreatu
+    Arteriální hypertenze
+Operace: st.p. APPE v mládí
+Úrazy: bez závažnějších
+FA: Concor 5 mg 1-0-0
+Abusus: nekouří, alkohol pivo denně
+PSA: SD, dříve prodavačka, žije s rodinou
+FF: hmotnost stabilní, chuť k jídlu dobrá
+PL: MUDr.
+Alergie: neguje
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(3) Výst.(32) Min.(7) Max.(125); Leu : Vst.(6,1) Výst.(7,6) Min.(5,2) Max.(13,1); HGB : Vst.(133) Výst.(118) Min.(107) Max.(134); Kreat : Vst.(94) Výst.(93) Min.(61) Max.(85); Bi-cel : Vst.(19) Výst.(13) Min.(4) Max.(62); AMS : Vst.(1,0) Výst.(0,7) Min.(0,3) Max.(3,8); Na : Vst.(137) Výst.(146) Min.(130) Max.(143); K : Vst.(4,3) Výst.(4,3) Min.(3,7) Max.(5,0); Urea : Vst.(3,7) Výst.(3,5) Min.(3,8) Max.(8,8); ALT : Vst.(1,8) Výst.(0,9) Min.(0,2) Max.(3,7); GGT : Vst.(9,6) Výst.(3,6) Min.(0,5) Max.(8,8); Albumin : Vst.(34,5) Výst.(31,7) Min.(26,8) Max.(38,5); PLT : Vst.(266) Výst.(398) Min.(170) Max.(470); INR : Vst.(1,0) Výst.(1,0) Min.(1,0) Max.(1,2); Glukóza : Vst.(7,0) Výst.(6,3) Min.(4,5) Max.(11,1)
+
+Dne: D+13 8:47
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

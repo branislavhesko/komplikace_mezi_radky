@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 10:45:00" op_end="D+0 17:00:00" window_start="D-1 08:00:00" window_end="D+30 17:00:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+15 12:00:00">
+    <REDCap dg="D136" op_date_start="D+0" op_time_start="10:45" op_date_end="D+0" op_time_end="17:00" />
+    <Document TypDokumentu="INP.HospZprava" Reason="hospitalisation" DateStart="D-1 08:10:00" DateEnd="D-1 08:10:00">
+      <Metadata>
+        <Item Key="DGH">D136</Item>
+        <Item Key="DGOperace">D136</Item>
+        <Item Key="DGPrijeti">D136</Item>
+        <Item Key="DGZakladni">D136</Item>
+        <Item Key="DTOperace">D+0 09:45:00</Item>
+        <Item Key="DTPrijeti">D-1 08:20:00</Item>
+        <Item Key="DTPropusteni">D+15 12:00:00</Item>
+        <Item Key="DateTimeofDocument">D-1 08:10:00</Item>
+        <Item Key="DoporuceniHospitalizace">2</Item>
+        <Item Key="DruhOperace">2</Item>
+        <Item Key="DuvodPrijeti">4</Item>
+        <Item Key="MimeType">text/plain</Item>
+        <Item Key="OpakovanaHospitalizace">0</Item>
+        <Item Key="PrvniHospitalizaceProDG">0</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content />
+    </Document>
+    </Operation>
+</PatientDocuments>

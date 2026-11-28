@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:30:00" op_end="D+0 12:25:00" window_start="D-1 08:00:00" window_end="D+30 12:25:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+16 12:00:00">
+    <REDCap dg="C252" op_date_start="D+0" op_time_start="08:30" op_date_end="D+0" op_time_end="12:25" />
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+6 06:22:00" DateEnd="D+6 06:22:00">
+      <Metadata>
+        <Item Key="DG">C252</Item>
+        <Item Key="DateTimeofDocument">D+6 06:22:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+6
+Zákl. dg:C252  ZN - ocas slinivky břišní [cauda pancreatis]
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na inzulinu
+Hyperlipoproteinémie
+Gastroezofageální reflux
+Obezita
+
+Epikríza:
+Subj. cítí se slabší. Obj.: febrilní, oběhově stabilní, dýchání sklípkové čisté, břicho mírně meteoristické, peristaltika přítomna, rána hojí se.
+BT 2789/1701, diuréza 2369 ml, z drénů 129 a 66 ml serózní sekrece.
+Na ATB afebrilní, kašel ustupuje, CRP 129, dechová RHB, SpO2 92 % na 2 l O2.
+Peristaltika obnovena, odchod plynů i stolice, postupná perorální zátěž.
+Pacienta udává nauzeu, bez zvracení, bez nutnosti terapie.
+
+EPIKRÍZA: D+0 distální pankreatektomie se splenektomií pro adenoCa kaudy pankreatu. Pobyt: standardní oddělení. Plán: nadále sledování, RHB.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

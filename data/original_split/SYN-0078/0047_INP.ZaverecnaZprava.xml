@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 07:30:00" op_end="D+0 12:10:00" window_start="D-2 08:00:00" window_end="D+30 12:10:00" DTPrijeti="D-2 08:00:00" DTPropusteni="D+18 12:00:00">
+    <REDCap dg="C240" op_date_start="D+0" op_time_start="07:30" op_date_end="D+0" op_time_end="12:10" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+18 12:06:00" DateEnd="D+18 12:00:00">
+      <Metadata>
+        <Item Key="DG">C240</Item>
+        <Item Key="DateTimeofDocument">D+18 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0078 ([muž, 61 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-2  do: D+18
+
+Operační výkon: ANO
+
+DG: C240 karcinom distálního choledochu
+                  Benigní hyperplazie prostaty
+
+PRŮBĚH HOSPITALIZACE:
+ Pacient přijat plánovaně k operačnímu řešení. Dne D+0 provedena pankreatoduodenektomie dle Whipplea, peroperačně bez komplikací. Pooperačně: D+7 dehiscence laparotomie, resutura v CA. Následně stav stabilizován, rána klidná, dieta tolerována, mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia (Whipple)
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+34, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící, častěji menší porce
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: sestra hypertenze
+OA: karcinom distálního choledochu po neoadjuvantní CHT (FOLFIRINOX)
+    Benigní hyperplazie prostaty
+Operace: 0
+Úrazy: 0
+FA: Tamsulosin 0,4 mg 0-0-1
+Abusus: bývalý kuřák, alkohol pivo denně
+PSA: pracuje v kanceláři, žije sám
+FF: váhový úbytek 5 kg za 4 měsíce
+PL: MUDr.
+Alergie: Algifen
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(12) Výst.(55) Min.(3) Max.(273); Leu : Vst.(6,2) Výst.(6,1) Min.(6,5) Max.(26,5); HGB : Vst.(144) Výst.(107) Min.(95) Max.(131); Kreat : Vst.(84) Výst.(97) Min.(74) Max.(77); Bi-cel : Vst.(8) Výst.(23) Min.(7) Max.(64); AMS : Vst.(0,6) Výst.(0,3) Min.(0,4) Max.(2,2); Na : Vst.(139) Výst.(136) Min.(135) Max.(146); K : Vst.(4,2) Výst.(4,8) Min.(3,7) Max.(5,5); Urea : Vst.(6,4) Výst.(3,5) Min.(3,6) Max.(7,6); ALT : Vst.(0,6) Výst.(1,2) Min.(0,2) Max.(3,5); GGT : Vst.(5,5) Výst.(2,5) Min.(0,6) Max.(13,2); Albumin : Vst.(35,4) Výst.(34,8) Min.(23,5) Max.(44,4); PLT : Vst.(303) Výst.(282) Min.(121) Max.(440); INR : Vst.(1,1) Výst.(1,0) Min.(1,0) Max.(1,5); Glukóza : Vst.(8,5) Výst.(6,8) Min.(4,6) Max.(13,9)
+
+Dne: D+18 8:11
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+  </Operation>
+</PatientDocuments>

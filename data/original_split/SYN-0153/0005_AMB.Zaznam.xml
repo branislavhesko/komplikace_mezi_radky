@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 07:45:00" op_end="D+0 10:40:00" window_start="D-1 08:00:00" window_end="D+30 10:40:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+13 12:00:00">
+    <REDCap dg="C251" op_date_start="D+0" op_time_start="07:45" op_date_end="D+0" op_time_end="10:40" />
+    <Document TypDokumentu="AMB.Zaznam" Reason="date in window" DateStart="D-31 14:02:00" DateEnd="D-31 14:30:00">
+      <Metadata>
+        <Item Key="DGH">C251</Item>
+        <Item Key="DGHText">ZN - tělo slinivky břišní [corpus pancreatis]</Item>
+        <Item Key="DateTimeofDocument">D-31 14:30:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Zápis z multioborové komise D-31
+Pacient 73 let, adenoCa těla pankreatu. 
+CT: ložisko 20 mm, bez vzdálených metastáz, bez ascitu.
+CA 19-9: 336 kU/l
+Závěr komise: indikována distální pankreatektomie se splenektomií, operabilita dle anesteziologa.
+Přítomni: chirurgie MUDr., onkologie MUDr., radiologie MUDr., gastroenterologie MUDr.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

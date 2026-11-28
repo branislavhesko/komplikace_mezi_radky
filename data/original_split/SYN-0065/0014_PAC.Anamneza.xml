@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 10:45:00" op_end="D+0 14:15:00" window_start="D-4 08:00:00" window_end="D+30 14:15:00" DTPrijeti="D-4 08:00:00" DTPropusteni="D+15 12:00:00">
+    <REDCap dg="C251" op_date_start="D+0" op_time_start="10:45" op_date_end="D+0" op_time_end="14:15" />
+    <Document TypDokumentu="PAC.Anamneza" Reason="date in window" DateStart="D-4 09:56:00" DateEnd="D-4 09:56:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-4 09:56:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>RA: matka zemřela v 74 letech na CMP, matka zemřela na ca prsu v 68 letech
+OA: adenoCa těla pankreatu
+    Hyperlipoproteinémie
+    Gastroezofageální reflux
+Operace: st.p. operaci menisku
+Úrazy: 0
+FA: Rosuvastatin 10 mg 0-0-1, Controloc 20 mg 1-0-0
+Abusus: nekouří, alkohol příležitostně
+PSA: OSVČ, stavebnictví, žije s rodinou
+FF: stolice světlejší, moč tmavá, úbytek 12 kg
+PL: MUDr.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:15:00" op_end="D+0 13:40:00" window_start="D-3 08:00:00" window_end="D+30 13:40:00" DTPrijeti="D-3 08:00:00" DTPropusteni="D+10 12:00:00">
+    <REDCap dg="C240" op_date_start="D+0" op_time_start="08:15" op_date_end="D+0" op_time_end="13:40" />
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+4 06:42:00" DateEnd="D+4 06:42:00">
+      <Metadata>
+        <Item Key="DG">C240</Item>
+        <Item Key="DateTimeofDocument">D+4 06:42:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+4
+Zákl. dg:C240  ZN - extrahepatální žlučovod
+
+Dg. souhrn:
+St.p. COVID-19 bez nutnosti hospitalizace
+St.p. LCHCE
+
+Epikríza:
+Subj. zcela bez potíží. Obj.: afebrilní, oběhově stabilní, dýchání bazálně oslabené, břicho měkké, klidné, peristaltika přítomna, rána hojí se.
+BT 2050/2585, diuréza 1826 ml, z drénů 138 a 107 ml serózní sekrece.
+Lab.: CRP 68, leu 7,2, Hb 111, vnitřní prostředí kompenzované.
+
+EPIKRÍZA: D+0 pankreatoduodenektomie dle Whipplea pro karcinom distálního choledochu. Pobyt: standardní oddělení. Plán: pasáž GIT obnovena, tekutá dieta, extrakce epidurálního katetru.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

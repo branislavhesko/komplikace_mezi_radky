@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:15:00" op_end="D+0 14:15:00" window_start="D-2 08:00:00" window_end="D+30 14:15:00" DTPrijeti="D-2 08:00:00" DTPropusteni="D+24 12:00:00">
+    <REDCap dg="K861" op_date_start="D+0" op_time_start="08:15" op_date_end="D+0" op_time_end="14:15" />
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+23 07:38:00" DateEnd="D+23 07:38:00">
+      <Metadata>
+        <Item Key="DG">K861</Item>
+        <Item Key="DateTimeofDocument">D+23 07:38:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+23
+Zákl. dg:K861  Jiná chronická pankreatitida
+
+Dg. souhrn:
+Arteriální hypertenze
+St.p. LCHCE
+
+Epikríza:
+Subj. cítí se dobře, bolesti mírné. Obj.: afebrilní, oběhově stabilní, dýchání bazálně oslabené, břicho měkké, citlivé v okolí rány, peristaltika přítomna, rána hojí se.
+BT 2404/2995, diuréza 1286 ml.
+Lab.: CRP 16, leu 8,3, Hb 113, vnitřní prostředí kompenzované.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro chronická pankreatitida s pseudotumorem hlavy. Pobyt: standardní oddělení. Plán: terapie beze změn.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

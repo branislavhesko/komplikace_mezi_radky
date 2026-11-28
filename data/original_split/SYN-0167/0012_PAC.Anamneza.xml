@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:30:00" op_end="D+0 12:25:00" window_start="D-2 08:00:00" window_end="D+30 12:25:00" DTPrijeti="D-2 08:00:00" DTPropusteni="D+10 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="08:30" op_date_end="D+0" op_time_end="12:25" />
+    <Document TypDokumentu="PAC.Anamneza" Reason="child of hospitalisation" DateStart="D-2 09:56:00" DateEnd="D-2 09:56:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-2 09:56:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Základní anamnéza:
+RA: sestra hypertenze, bratr ca tlustého střeva
+OA: adenoCa hlavy pankreatu po neoadjuvantní CHT (FOLFIRINOX)
+    Arteriální hypertenze
+    Hyperlipoproteinémie
+Operace: st.p. hernioplastice tříselné kýly vpravo, st.p. operaci varixů DKK
+Úrazy: fr. předloktí v dětství
+FA: Concor 5 mg 1-0-0, Atorvastatin 20 mg 0-0-1
+Abusus: nekouří, alkohol příležitostně
+PSA: SD, dříve dělník ve strojírenství, žije sám
+FF: váhový úbytek 6 kg za 3 měsíce
+PL: MUDr.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

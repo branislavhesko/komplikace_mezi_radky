@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:00:00" op_end="D+0 11:25:00" window_start="D-1 08:00:00" window_end="D+30 11:25:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+12 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="08:00" op_date_end="D+0" op_time_end="11:25" />
+    <Document TypDokumentu="PAC.Anamneza" Reason="child of hospitalisation" DateStart="D-1 09:56:00" DateEnd="D-1 09:56:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-1 09:56:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Základní anamnéza:
+RA: otec zemřel v 58 letech, příčinu neví
+OA: adenoCa hlavy pankreatu
+    Diabetes mellitus 2. typu na PAD
+    St.p. COVID-19 bez nutnosti hospitalizace
+Operace: 0
+Úrazy: bez závažnějších
+FA: Gliclazid 60 mg 1-0-0
+Abusus: nekouří, alkohol neguje
+PSA: pracuje jako technik, žije s rodinou
+FF: nechutenství, úbytek hmotnosti 6 kg
+PL: MUDr.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

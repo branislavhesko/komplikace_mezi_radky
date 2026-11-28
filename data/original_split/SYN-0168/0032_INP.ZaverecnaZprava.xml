@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 09:30:00" op_end="D+0 15:20:00" window_start="D-6 08:00:00" window_end="D+30 15:20:00" DTPrijeti="D-6 08:00:00" DTPropusteni="D+9 12:00:00">
+    <REDCap dg="C259" op_date_start="D+0" op_time_start="09:30" op_date_end="D+0" op_time_end="15:20" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+9 11:50:00" DateEnd="D+9 12:00:00">
+      <Metadata>
+        <Item Key="DG">C259</Item>
+        <Item Key="DateTimeofDocument">D+9 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0168 ([muž, 67 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-6  do: D+9
+
+Operační výkon: ANO
+
+DG: C259 tumor pankreatu
+                  Hyperlipoproteinémie
+
+PRŮBĚH HOSPITALIZACE:
+ Pacient přijat plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Pooperační průběh klidný, bez komplikací. Pasáž GIT obnovena 3. pooperační den, drény extrahovány, rána klidná, zatížen dietou s uspokojivou tolerancí, plně mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+19, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící, častěji menší porce
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: matka zemřela na ca prsu v 78 letech
+OA: tumor pankreatu
+    Hyperlipoproteinémie
+Operace: 0
+Úrazy: 0
+FA: Atorvastatin 20 mg 0-0-1
+Abusus: bývalý kuřák, alkohol příležitostně
+PSA: SD, dříve zemědělec, žije sám
+FF: nechutenství, úbytek hmotnosti 3 kg
+PL: MUDr.
+Alergie: jód - kopřivka
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(1) Výst.(11) Min.(10) Max.(147); Leu : Vst.(6,8) Výst.(7,1) Min.(6,5) Max.(12,2); HGB : Vst.(145) Výst.(99) Min.(95) Max.(142); Kreat : Vst.(78) Výst.(70) Min.(69) Max.(101); Bi-cel : Vst.(18) Výst.(8) Min.(8) Max.(22); AMS : Vst.(0,9) Výst.(0,3) Min.(0,5) Max.(2,7); Na : Vst.(138) Výst.(145) Min.(133) Max.(142); K : Vst.(4,4) Výst.(4,6) Min.(3,5) Max.(5,1); Urea : Vst.(7,0) Výst.(5,5) Min.(2,6) Max.(7,4); ALT : Vst.(0,3) Výst.(1,0) Min.(0,2) Max.(1,1); GGT : Vst.(5,6) Výst.(1,8) Min.(0,8) Max.(9,5); Albumin : Vst.(42,8) Výst.(32,0) Min.(29,9) Max.(41,0); PLT : Vst.(218) Výst.(283) Min.(128) Max.(447); INR : Vst.(1,0) Výst.(1,1) Min.(1,0) Max.(1,2); Glukóza : Vst.(8,4) Výst.(7,2) Min.(4,4) Max.(11,2)
+
+Dne: D+9 9:34
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

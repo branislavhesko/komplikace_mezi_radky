@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 10:45:00" op_end="D+0 16:45:00" window_start="D-4 08:00:00" window_end="D+30 16:45:00" DTPrijeti="D-4 08:00:00" DTPropusteni="D+14 12:00:00">
+    <REDCap dg="C240" op_date_start="D+0" op_time_start="10:45" op_date_end="D+0" op_time_end="16:45" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+14 10:00:00" DateEnd="D+14 12:00:00">
+      <Metadata>
+        <Item Key="DG">C240</Item>
+        <Item Key="DateTimeofDocument">D+14 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0087 ([muž, 82 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-4  do: D+14
+
+Operační výkon: ANO
+
+DG: C240 karcinom distálního choledochu
+                  Arteriální hypertenze
+                  Diabetes mellitus 2. typu na PAD
+                  Hypotyreóza
+                  Benigní hyperplazie prostaty
+
+PRŮBĚH HOSPITALIZACE:
+ Pacient přijat plánovaně k operačnímu řešení. Dne D+0 provedena pankreatoduodenektomie dle Whipplea, peroperačně bez komplikací. Pooperační průběh bez závažnějších komplikací. Pasáž GIT obnovena 5. pooperační den, drény extrahovány, rána klidná, zatížen dietou s uspokojivou tolerancí, plně mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia (Whipple)
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+27, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: diabetická
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: matka DM 2. typu, otec zemřel na IM v 63 letech
+OA: karcinom distálního choledochu
+    Arteriální hypertenze
+    Diabetes mellitus 2. typu na PAD
+    Hypotyreóza
+    Benigní hyperplazie prostaty
+Operace: st.p. TEP kyčle vlevo
+Úrazy: bez závažnějších
+FA: Prestarium Neo 5 mg 1-0-0, Metformin 850 mg 1-0-1, Euthyrox 75 µg 1-0-0, Tamsulosin 0,4 mg 0-0-1
+Abusus: nekouří, alkohol neguje
+PSA: SD, dříve zdravotní laborantka, žije s manželkou
+FF: hmotnost stabilní, chuť k jídlu dobrá
+PL: MUDr.
+Alergie: neguje
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(1) Výst.(17) Min.(10) Max.(109); Leu : Vst.(7,4) Výst.(6,3) Min.(5,0) Max.(11,7); HGB : Vst.(127) Výst.(128) Min.(115) Max.(139); Kreat : Vst.(65) Výst.(60) Min.(60) Max.(99); Bi-cel : Vst.(31) Výst.(10) Min.(9) Max.(67); AMS : Vst.(0,4) Výst.(0,4) Min.(0,4) Max.(2,2); Na : Vst.(138) Výst.(145) Min.(133) Max.(144); K : Vst.(4,6) Výst.(3,7) Min.(3,5) Max.(5,5); Urea : Vst.(4,3) Výst.(5,3) Min.(4,0) Max.(9,4); ALT : Vst.(1,4) Výst.(1,4) Min.(0,2) Max.(0,9); GGT : Vst.(7,5) Výst.(2,2) Min.(0,9) Max.(13,9); Albumin : Vst.(37,6) Výst.(31,1) Min.(29,4) Max.(39,5); PLT : Vst.(226) Výst.(436) Min.(111) Max.(489); INR : Vst.(1,1) Výst.(1,2) Min.(0,9) Max.(1,4); Glukóza : Vst.(5,8) Výst.(6,8) Min.(5,0) Max.(12,6)
+
+Dne: D+14 10:38
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

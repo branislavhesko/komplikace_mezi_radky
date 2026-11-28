@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:30:00" op_end="D+0 13:35:00" window_start="D-3 08:00:00" window_end="D+30 13:35:00" DTPrijeti="D-3 08:00:00" DTPropusteni="D+17 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="08:30" op_date_end="D+0" op_time_end="13:35" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+17 07:52:00" DateEnd="D+17 12:00:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+17 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0061 ([muž, 62 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-3  do: D+17
+
+Operační výkon: ANO
+
+DG: C250 adenoCa hlavy pankreatu
+
+PRŮBĚH HOSPITALIZACE:
+ Pacient přijat plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Pooperačně: D+7 dehiscence laparotomie, resutura v CA. D+8 uroinfekce E. coli, ATB dle citlivosti. Následně stav stabilizován, rána se hojí, dieta tolerována, mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+27, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: bratr ca tlustého střeva
+OA: adenoCa hlavy pankreatu
+Operace: st.p. hernioplastice tříselné kýly vpravo
+Úrazy: 0
+FA: bez pravidelné medikace
+Abusus: nekouří, alkohol neguje
+PSA: SD, dříve úřednice, žije sám
+FF: hmotnost stabilní, chuť k jídlu dobrá
+PL: MUDr.
+Alergie: PNC - exantém
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(5) Výst.(39) Min.(3) Max.(356); Leu : Vst.(8,5) Výst.(6,6) Min.(5,4) Max.(23,0); HGB : Vst.(126) Výst.(110) Min.(95) Max.(130); Kreat : Vst.(89) Výst.(93) Min.(59) Max.(112); Bi-cel : Vst.(37) Výst.(23) Min.(7) Max.(38); AMS : Vst.(0,6) Výst.(0,2) Min.(0,3) Max.(1,6); Na : Vst.(135) Výst.(134) Min.(133) Max.(145); K : Vst.(4,5) Výst.(4,3) Min.(3,7) Max.(4,7); Urea : Vst.(4,5) Výst.(3,7) Min.(2,8) Max.(7,5); ALT : Vst.(0,7) Výst.(0,8) Min.(0,2) Max.(1,2); GGT : Vst.(7,1) Výst.(0,9) Min.(1,0) Max.(3,9); Albumin : Vst.(43,7) Výst.(33,2) Min.(22,2) Max.(42,7); PLT : Vst.(235) Výst.(279) Min.(115) Max.(364); INR : Vst.(1,1) Výst.(1,1) Min.(1,0) Max.(1,4); Glukóza : Vst.(7,7) Výst.(6,5) Min.(4,7) Max.(14,9)
+
+Dne: D+17 8:54
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+  </Operation>
+</PatientDocuments>

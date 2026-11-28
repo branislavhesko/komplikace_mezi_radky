@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 07:30:00" op_end="D+0 10:20:00" window_start="D-1 08:00:00" window_end="D+30 10:20:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+14 12:00:00">
+    <REDCap dg="C252" op_date_start="D+0" op_time_start="07:30" op_date_end="D+0" op_time_end="10:20" />
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-16 13:08:00" DateEnd="D-16 13:08:00">
+      <Metadata>
+        <Item Key="DTPosledni">D+18 23:00:00</Item>
+        <Item Key="DTPrvni">D-16 11:23:00</Item>
+        <Item Key="DateTimeofDocument" />
+      </Metadata>
+      <Note>retrieve failed: no DocumentAttachment in response</Note>
+      <Content />
+    </Document>
+    </Operation>
+</PatientDocuments>

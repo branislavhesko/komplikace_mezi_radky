@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:00:00" op_end="D+0 12:40:00" window_start="D-1 08:00:00" window_end="D+33 12:40:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+9 12:00:00">
+    <REDCap dg="C241" op_date_start="D+0" op_time_start="08:00" op_date_end="D+0" op_time_end="12:40" />
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+15 05:11:00" DateEnd="D+15 05:11:00">
+      <Metadata>
+        <Item Key="DG">C241</Item>
+        <Item Key="DateTimeofDocument">D+15 05:11:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+15
+Zákl. dg:C241  ZN - Vaterská ampula
+
+Dg. souhrn:
+Arteriální hypertenze
+
+Epikríza:
+Subj. udává bolesti břicha. Obj.: afebrilní, na monitoraci, dýchání čisté bilat., břicho mírně meteoristické, peristaltika přítomna, rána bez sekrece.
+BT 3258/1025, diuréza 1712 ml.
+ORIM: na UPV, noradrenalin, CVVHDF pro AKI, DIC korigována, Hb 84 g/l.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro karcinom Vaterské papily. Pobyt: ORIM. Plán: terapie beze změn.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

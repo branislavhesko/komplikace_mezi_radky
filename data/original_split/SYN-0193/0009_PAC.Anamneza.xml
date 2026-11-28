@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:30:00" op_end="D+0 12:55:00" window_start="D-2 08:00:00" window_end="D+30 12:55:00" DTPrijeti="D-2 08:00:00" DTPropusteni="D+15 12:00:00">
+    <REDCap dg="C240" op_date_start="D+0" op_time_start="08:30" op_date_end="D+0" op_time_end="12:55" />
+    <Document TypDokumentu="PAC.Anamneza" Reason="date in window" DateStart="D-2 09:56:00" DateEnd="D-2 09:56:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-2 09:56:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>RA: otec zemřel v 81 letech, příčinu neví, rodiče bez závažných onemocnění
+OA: karcinom distálního choledochu
+    Arteriální hypertenze
+    Diabetes mellitus 2. typu na inzulinu
+    Hyperlipoproteinémie
+Operace: st.p. LCHCE
+Úrazy: bez závažnějších
+FA: Amlodipin 5 mg 1-0-0, Humalog dle glykemií, Atorvastatin 20 mg 0-0-1
+Abusus: bývalý kuřák, alkohol neguje
+PSA: SD, dříve zemědělec, žije s manželem
+FF: váhový úbytek 10 kg za 5 měsíce
+PL: MUDr.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

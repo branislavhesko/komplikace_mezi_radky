@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 09:00:00" op_end="D+0 14:15:00" window_start="D-3 08:00:00" window_end="D+30 14:15:00" DTPrijeti="D-3 08:00:00" DTPropusteni="D+4 12:00:00">
+    <REDCap dg="C241" op_date_start="D+0" op_time_start="09:00" op_date_end="D+0" op_time_end="14:15" />
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+8 07:09:00" DateEnd="D+8 07:09:00">
+      <Metadata>
+        <Item Key="DG">C241</Item>
+        <Item Key="DateTimeofDocument">D+8 07:09:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+8
+Zákl. dg:C241  ZN - Vaterská ampula
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+Depresivní porucha
+St.p. TEP kyčle vlevo
+
+Epikríza:
+Subj. cítí se slabší. Obj.: febrilní, na monitoraci, dýchání bazálně oslabené, břicho měkké, citlivé v okolí rány, peristaltika přítomna, rána klidná.
+BT 3093/1500, diuréza 1281 ml, z drénů 59 a 113 ml serózní sekrece.
+ORIM: na UPV, FiO2 0,4, oběhově stabilní bez vazopresorů, diuréza zachovaná. ATB dle kultivace.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro karcinom Vaterské papily. Pobyt: ORIM. Plán: mobilizace, RHB, postupná perorální zátěž.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

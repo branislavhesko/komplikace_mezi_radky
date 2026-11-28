@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:00:00" op_end="D+0 11:50:00" window_start="D-4 08:00:00" window_end="D+30 11:50:00" DTPrijeti="D-4 08:00:00" DTPropusteni="D+14 12:00:00">
+    <REDCap dg="C252" op_date_start="D+0" op_time_start="08:00" op_date_end="D+0" op_time_end="11:50" />
+    <Document TypDokumentu="AMB.Zaznam" Reason="date in window" DateStart="D+25 08:41:00" DateEnd="D+25 08:59:00">
+      <Metadata>
+        <Item Key="DGH">C252</Item>
+        <Item Key="DGHText">ZN - ocas slinivky břišní [cauda pancreatis]</Item>
+        <Item Key="DateTimeofDocument">D+25 08:59:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Počátek vyšetření: D+25 08:45
+Kontrola po distální pankreatektomie se splenektomií D+0.
+subj.: cítí se dobře
+obj.: břicho klidné, rána zhojená, stehy extrahovány.
+Histologie: adenokarcinom pT3 pN1, R0.
+Dop.: onkologické konzilium, další kontrola za měsíc.</Content>
+    </Document>
+  </Operation>
+</PatientDocuments>

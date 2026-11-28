@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 09:00:00" op_end="D+0 14:55:00" window_start="D-2 08:00:00" window_end="D+30 14:55:00" DTPrijeti="D-2 08:00:00" DTPropusteni="D+8 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="09:00" op_date_end="D+0" op_time_end="14:55" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+8 08:18:00" DateEnd="D+8 12:00:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+8 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0201 ([muž, 72 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-2  do: D+8
+
+Operační výkon: ANO
+
+DG: C250 adenoCa hlavy pankreatu
+                  Arteriální hypertenze
+                  Diabetes mellitus 2. typu na inzulinu
+                  Fibrilace síní permanentní
+
+PRŮBĚH HOSPITALIZACE:
+ Pacient přijat plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Pooperační průběh klidný, bez komplikací. Pasáž GIT obnovena 4. pooperační den, drény extrahovány, rána klidná, zatížen dietou s uspokojivou tolerancí, plně mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+23, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící, častěji menší porce
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: bratr ca tlustého střeva, sestra hypertenze
+OA: adenoCa hlavy pankreatu
+    Arteriální hypertenze
+    Diabetes mellitus 2. typu na inzulinu
+    Fibrilace síní permanentní
+Operace: st.p. operaci menisku, st.p. hernioplastice tříselné kýly vpravo
+Úrazy: 0
+FA: Amlodipin 5 mg 1-0-0, Humalog dle glykemií, Digoxin 0,125 mg 1-0-0
+Abusus: nekouří, alkohol pivo denně
+PSA: SD, bývalý řidič, žije s manželkou
+FF: hmotnost stabilní, chuť k jídlu dobrá
+PL: MUDr.
+Alergie: PNC - exantém
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(11) Výst.(15) Min.(2) Max.(116); Leu : Vst.(6,4) Výst.(6,8) Min.(6,5) Max.(11,2); HGB : Vst.(139) Výst.(107) Min.(104) Max.(133); Kreat : Vst.(94) Výst.(70) Min.(78) Max.(113); Bi-cel : Vst.(10) Výst.(15) Min.(8) Max.(65); AMS : Vst.(0,7) Výst.(0,8) Min.(0,3) Max.(3,8); Na : Vst.(142) Výst.(134) Min.(135) Max.(145); K : Vst.(4,6) Výst.(4,9) Min.(3,9) Max.(5,3); Urea : Vst.(4,6) Výst.(5,7) Min.(3,8) Max.(9,7); ALT : Vst.(2,4) Výst.(1,1) Min.(0,3) Max.(3,7); GGT : Vst.(3,6) Výst.(3,4) Min.(0,9) Max.(3,2); Albumin : Vst.(42,2) Výst.(30,4) Min.(26,2) Max.(41,5); PLT : Vst.(234) Výst.(368) Min.(137) Max.(413); INR : Vst.(1,0) Výst.(1,2) Min.(1,0) Max.(1,3); Glukóza : Vst.(5,3) Výst.(5,6) Min.(4,1) Max.(10,4)
+
+Dne: D+8 13:47
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

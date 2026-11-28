@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:00:00" op_end="D+0 13:15:00" window_start="D-2 08:00:00" window_end="D+30 13:15:00" DTPrijeti="D-2 08:00:00" DTPropusteni="D+19 12:00:00">
+    <REDCap dg="K831" op_date_start="D+0" op_time_start="08:00" op_date_end="D+0" op_time_end="13:15" />
+    <Document TypDokumentu="OPE.Protokol" Reason="child of hospitalisation" DateStart="D+8 12:41:00" DateEnd="D+8 14:30:00">
+      <Metadata>
+        <Item Key="DGOperacni">K831</Item>
+        <Item Key="DTOperace">D+8 12:00:00</Item>
+        <Item Key="DTOperaceKonec">D+8 14:30:00</Item>
+        <Item Key="DateTimeofDocument">D+8 14:30:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="NeutrEl">pravá noha</Item>
+        <Item Key="OperaceDruh">aseptická</Item>
+        <Item Key="OperaceNazev">Relaparotomia, haemostasis, lavage, drainage</Item>
+        <Item Key="OperaceTyp">akutní</Item>
+        <Item Key="OperacniNalez">Relaparotomie původním řezem v CA. V dutině břišní cca 800 ml krve a koagul. Zdrojem krvácení z větve a. mesenterica sup., ošetřeno opichem. Ostatní anastomózy těsné. Laváž, nové drény do subhepatia a k anastomózám.</Item>
+        <Item Key="PolohaPacienta">na zádech</Item>
+        <Item Key="ZaludecniSonda">Ano</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                       O P E R A Č N Í   P R O T O K O L
+
+Příjmení a jméno pacienta      : SYN-0088 [ID]
+   Operatér    : MUDr.
+1. asistent    : MUDr.
+
+Anesteziolog   : MUDr.
+
+Operační diagnóza : K831  st.p. HPDE D+0
+
+Název operace :
+Relaparotomia, haemostasis, lavage, drainage
+
+Druh operace: aseptická
+Typ operace : akutní
+_________________________________________________________________________
+Operační nález:
+Relaparotomie původním řezem v CA. V dutině břišní cca 800 ml krve a koagul. Zdrojem krvácení z větve a. mesenterica sup., ošetřeno opichem. Ostatní anastomózy těsné. Laváž, nové drény do subhepatia a k anastomózám.
+</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

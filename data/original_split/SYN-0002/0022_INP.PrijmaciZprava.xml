@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 09:30:00" op_end="D+0 15:00:00" window_start="D-2 08:00:00" window_end="D+30 15:00:00" DTPrijeti="D-2 08:00:00" DTPropusteni="D+6 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="09:30" op_date_end="D+0" op_time_end="15:00" />
+    <Document TypDokumentu="INP.PrijmaciZprava" Reason="same CisloPripadu" DateStart="D+6 14:20:00" DateEnd="D+6 14:20:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+6 14:20:00</Item>
+        <Item Key="Diastolicky">78</Item>
+        <Item Key="MimeType">text/plain</Item>
+        <Item Key="Systolicky">136</Item>
+        <Item Key="Tep">124</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Příjem na ORIM D+6: Oligurie, kreatinin 281 µmol/l, K 3,1 mmol/l, bez odpovědi na volumoterapii a diuretika. Překlad na ORIM, zahájena CVVHDF.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

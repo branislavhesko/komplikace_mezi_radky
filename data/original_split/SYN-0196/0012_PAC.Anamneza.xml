@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 07:45:00" op_end="D+0 14:05:00" window_start="D-2 08:00:00" window_end="D+30 14:05:00" DTPrijeti="D-2 08:00:00" DTPropusteni="D+26 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="07:45" op_date_end="D+0" op_time_end="14:05" />
+    <Document TypDokumentu="PAC.Anamneza" Reason="date in window" DateStart="D-2 09:56:00" DateEnd="D-2 09:56:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-2 09:56:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>RA: matka zemřela na ca prsu v 59 letech, bratr ca tlustého střeva
+OA: adenoCa hlavy pankreatu
+    Arteriální hypertenze
+    Hyperlipoproteinémie
+    Benigní hyperplazie prostaty
+    Obezita
+    St.p. COVID-19 bez nutnosti hospitalizace
+Operace: st.p. LCHCE
+Úrazy: 0
+FA: Lozap 50 mg 1-0-0, Rosuvastatin 10 mg 0-0-1, Tamsulosin 0,4 mg 0-0-1
+Abusus: nekouří, alkohol pivo denně
+PSA: SD, dříve prodavačka, žije sám
+FF: hmotnost stabilní, chuť k jídlu dobrá
+PL: MUDr.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

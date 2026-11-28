@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 07:30:00" op_end="D+0 12:10:00" window_start="D-2 08:00:00" window_end="D+30 12:10:00" DTPrijeti="D-2 08:00:00" DTPropusteni="D+18 12:00:00">
+    <REDCap dg="C240" op_date_start="D+0" op_time_start="07:30" op_date_end="D+0" op_time_end="12:10" />
+    <Document TypDokumentu="OPE.Protokol" Reason="child of hospitalisation" DateStart="D+7 10:20:00" DateEnd="D+7 12:30:00">
+      <Metadata>
+        <Item Key="DGOperacni">C240</Item>
+        <Item Key="DTOperace">D+7 10:00:00</Item>
+        <Item Key="DTOperaceKonec">D+7 12:30:00</Item>
+        <Item Key="DateTimeofDocument">D+7 12:30:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="NeutrEl">pravá noha</Item>
+        <Item Key="OperaceDruh">aseptická</Item>
+        <Item Key="OperaceNazev">Resutura laparotomiae</Item>
+        <Item Key="OperaceTyp">akutní</Item>
+        <Item Key="OperacniNalez">V CA revize rány: dehiscence fascie v délce 14 cm, kličky střevní v ráně bez známek ischemie. Laváž, resutura stěny břišní pokračujícím stehem, podkožní drén.</Item>
+        <Item Key="PolohaPacienta">na zádech</Item>
+        <Item Key="ZaludecniSonda">Ano</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                       O P E R A Č N Í   P R O T O K O L
+
+Příjmení a jméno pacienta      : SYN-0078 [ID]
+   Operatér    : MUDr.
+1. asistent    : MUDr.
+
+Anesteziolog   : MUDr.
+
+Operační diagnóza : C240  st.p. HPDE D+0
+
+Název operace :
+Resutura laparotomiae
+
+Druh operace: aseptická
+Typ operace : akutní
+_________________________________________________________________________
+Operační nález:
+V CA revize rány: dehiscence fascie v délce 14 cm, kličky střevní v ráně bez známek ischemie. Laváž, resutura stěny břišní pokračujícím stehem, podkožní drén.
+</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

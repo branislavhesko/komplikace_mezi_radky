@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:30:00" op_end="D+0 14:05:00" window_start="D-3 08:00:00" window_end="D+30 14:05:00" DTPrijeti="D-3 08:00:00" DTPropusteni="D+15 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="08:30" op_date_end="D+0" op_time_end="14:05" />
+    <Document TypDokumentu="PAC.Anamneza" Reason="child of hospitalisation" DateStart="D-3 09:56:00" DateEnd="D-3 09:56:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-3 09:56:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Základní anamnéza:
+RA: matka DM 2. typu
+OA: adenoCa hlavy pankreatu
+    Hyperlipoproteinémie
+    Dna
+Operace: st.p. hysterektomii
+Úrazy: bez závažnějších
+FA: Rosuvastatin 10 mg 0-0-1, Milurit 100 mg 1-0-0
+Abusus: bývalý kuřák, alkohol pivo denně
+PSA: SD, dříve zemědělec, žije s manželem
+FF: stolice světlejší, moč tmavá, úbytek 7 kg
+PL: MUDr.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

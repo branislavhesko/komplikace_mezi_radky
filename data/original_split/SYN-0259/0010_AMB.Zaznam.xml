@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 10:45:00" op_end="D+0 14:05:00" window_start="D-1 08:00:00" window_end="D+30 14:05:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+0 12:00:00">
+    <REDCap dg="C240" op_date_start="D+0" op_time_start="10:45" op_date_end="D+0" op_time_end="14:05" />
+    <Document TypDokumentu="AMB.Zaznam" Reason="date in window" DateStart="D-1 09:47:00" DateEnd="D-1 09:50:00">
+      <Metadata>
+        <Item Key="DGH">C240</Item>
+        <Item Key="DGHText">ZN - extrahepatální žlučovod</Item>
+        <Item Key="DateTimeofDocument">D-1 09:50:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Počátek vyšetření: D-1 09:58
+Pacientka s karcinom distálního choledochu přichází plánovaně k pankreatoduodenektomie dle Whipplea.
+Biliární stent in situ, ikterus regredoval. Dle CT resekabilní nález.
+OA: Arteriální hypertenze, Gastroezofageální reflux
+Bez známek akutní infekce. Poukaz na bandáže vydán. Přijata na lůžkové oddělení.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

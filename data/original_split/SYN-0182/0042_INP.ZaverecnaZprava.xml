@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 09:00:00" op_end="D+0 14:40:00" window_start="D-6 08:00:00" window_end="D+30 14:40:00" DTPrijeti="D-6 08:00:00" DTPropusteni="D+0 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="09:00" op_date_end="D+0" op_time_end="14:40" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="same CisloPripadu" DateStart="D+14 10:38:00" DateEnd="D+14 12:00:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+14 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0182 ([muž, 80 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-6  do: D+14
+
+Operační výkon: ANO
+
+DG: C250 adenoCa hlavy pankreatu
+                  Arteriální hypertenze
+                  Hyperlipoproteinémie
+                  Depresivní porucha
+                  Gastroezofageální reflux
+
+PRŮBĚH HOSPITALIZACE:
+ Pacient přijat plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Časné pooperační období na ORIM k monitoraci, bez komplikací, D+2 zpět na JIP. Pooperační průběh klidný, bez komplikací. Pasáž GIT obnovena 4. pooperační den, drény extrahovány, rána klidná, zatížen dietou s uspokojivou tolerancí, plně mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+24, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící, častěji menší porce
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: bratr ca tlustého střeva, otec zemřel v 77 letech, příčinu neví
+OA: adenoCa hlavy pankreatu
+    Arteriální hypertenze
+    Hyperlipoproteinémie
+    Depresivní porucha
+    Gastroezofageální reflux
+Operace: st.p. strumektomii
+Úrazy: fr. předloktí v dětství
+FA: Lozap 50 mg 1-0-0, Rosuvastatin 10 mg 0-0-1, Sertralin 50 mg 1-0-0, Controloc 20 mg 1-0-0
+Abusus: bývalý kuřák, alkohol příležitostně
+PSA: SD, dříve zemědělec, žije s rodinou
+FF: stolice světlejší, moč tmavá, úbytek 2 kg
+PL: MUDr.
+Alergie: neguje
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(5) Výst.(38) Min.(6) Max.(166); Leu : Vst.(7,7) Výst.(10,0) Min.(6,8) Max.(14,4); HGB : Vst.(133) Výst.(116) Min.(113) Max.(130); Kreat : Vst.(65) Výst.(86) Min.(78) Max.(105); Bi-cel : Vst.(19) Výst.(13) Min.(9) Max.(45); AMS : Vst.(0,9) Výst.(0,8) Min.(0,4) Max.(3,5); Na : Vst.(140) Výst.(144) Min.(134) Max.(144); K : Vst.(3,8) Výst.(4,9) Min.(3,8) Max.(5,3); Urea : Vst.(5,3) Výst.(3,1) Min.(3,4) Max.(7,3); ALT : Vst.(0,8) Výst.(0,7) Min.(0,2) Max.(4,0); GGT : Vst.(7,4) Výst.(2,6) Min.(0,7) Max.(6,3); Albumin : Vst.(43,8) Výst.(35,4) Min.(30,0) Max.(45,1); PLT : Vst.(379) Výst.(290) Min.(160) Max.(509); INR : Vst.(1,0) Výst.(1,2) Min.(0,9) Max.(1,4); Glukóza : Vst.(7,5) Výst.(7,2) Min.(4,7) Max.(9,5)
+
+Dne: D+14 13:59
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

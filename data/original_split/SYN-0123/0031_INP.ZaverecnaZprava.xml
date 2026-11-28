@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:30:00" op_end="D+0 14:30:00" window_start="D-1 08:00:00" window_end="D+30 14:30:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+10 12:00:00">
+    <REDCap dg="C241" op_date_start="D+0" op_time_start="08:30" op_date_end="D+0" op_time_end="14:30" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+10 08:45:00" DateEnd="D+10 12:00:00">
+      <Metadata>
+        <Item Key="DG">C241</Item>
+        <Item Key="DateTimeofDocument">D+10 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0123 ([muž, 78 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-1  do: D+10
+
+Operační výkon: ANO
+
+DG: C241 karcinom Vaterské papily
+                  Hyperlipoproteinémie
+                  Fibrilace síní permanentní
+                  Hypotyreóza
+                  Obezita
+
+PRŮBĚH HOSPITALIZACE:
+ Pacient přijat plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Pooperační průběh klidný, bez komplikací. Pasáž GIT obnovena 5. pooperační den, drény extrahovány, rána klidná, zatížen dietou s uspokojivou tolerancí, plně mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+20, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: bratr ca tlustého střeva, otec zemřel na IM v 63 letech
+OA: karcinom Vaterské papily
+    Hyperlipoproteinémie
+    Fibrilace síní permanentní
+    Hypotyreóza
+    Obezita
+    St.p. COVID-19 bez nutnosti hospitalizace
+Operace: st.p. hysterektomii, st.p. LCHCE
+Úrazy: fr. předloktí v dětství
+FA: Rosuvastatin 10 mg 0-0-1, Eliquis 5 mg 1-0-1 (vysazeno před výkonem), Euthyrox 75 µg 1-0-0
+Abusus: nekouří, alkohol příležitostně
+PSA: pracuje jako učitel, žije sám
+FF: hmotnost stabilní, chuť k jídlu dobrá
+PL: MUDr.
+Alergie: neguje
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(2) Výst.(26) Min.(1) Max.(178); Leu : Vst.(7,1) Výst.(9,9) Min.(4,6) Max.(14,0); HGB : Vst.(121) Výst.(113) Min.(105) Max.(127); Kreat : Vst.(63) Výst.(72) Min.(78) Max.(93); Bi-cel : Vst.(54) Výst.(22) Min.(9) Max.(33); AMS : Vst.(1,2) Výst.(0,8) Min.(0,4) Max.(1,9); Na : Vst.(135) Výst.(141) Min.(132) Max.(148); K : Vst.(4,1) Výst.(4,0) Min.(3,8) Max.(4,8); Urea : Vst.(3,8) Výst.(4,4) Min.(3,9) Max.(8,3); ALT : Vst.(1,7) Výst.(0,8) Min.(0,2) Max.(1,0); GGT : Vst.(6,1) Výst.(1,8) Min.(0,6) Max.(4,1); Albumin : Vst.(41,7) Výst.(30,1) Min.(29,2) Max.(46,0); PLT : Vst.(219) Výst.(333) Min.(165) Max.(504); INR : Vst.(1,1) Výst.(1,1) Min.(1,0) Max.(1,4); Glukóza : Vst.(7,5) Výst.(5,2) Min.(4,8) Max.(14,7)
+
+Dne: D+10 8:26
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

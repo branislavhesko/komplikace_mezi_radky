@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:00:00" op_end="D+0 12:15:00" window_start="D-2 08:00:00" window_end="D+35 12:15:00" DTPrijeti="D-2 08:00:00" DTPropusteni="D+7 12:00:00">
+    <REDCap dg="C252" op_date_start="D+0" op_time_start="08:00" op_date_end="D+0" op_time_end="12:15" />
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+13 06:00:00" DateEnd="D+13 06:00:00">
+      <Metadata>
+        <Item Key="DG">C252</Item>
+        <Item Key="DateTimeofDocument">D+13 06:00:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+13
+Zákl. dg:C252  ZN - ocas slinivky břišní [cauda pancreatis]
+
+Dg. souhrn:
+Hyperlipoproteinémie
+Hypotyreóza
+St.p. COVID-19 bez nutnosti hospitalizace
+
+Epikríza:
+Subj. udává bolesti břicha. Obj.: afebrilní, na monitoraci, dýchání sklípkové čisté, břicho mírně meteoristické, peristaltika přítomna, rána bez sekrece.
+BT 1908/2875, diuréza 2215 ml.
+ORIM: na UPV, noradrenalin 0,6 µg/kg/min, CVVHDF pro anurii, ATB (Meronem, Vancomycin, Fluconazol), opakované revize dle CT. CRP 155.
+
+EPIKRÍZA: D+0 distální pankreatektomie se splenektomií pro adenoCa kaudy pankreatu. Pobyt: ORIM. Plán: terapie beze změn.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

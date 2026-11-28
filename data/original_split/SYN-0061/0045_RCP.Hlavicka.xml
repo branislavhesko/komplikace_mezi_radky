@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:30:00" op_end="D+0 13:35:00" window_start="D-3 08:00:00" window_end="D+30 13:35:00" DTPrijeti="D-3 08:00:00" DTPropusteni="D+17 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="08:30" op_date_end="D+0" op_time_end="13:35" />
+    <Document TypDokumentu="RCP.Hlavicka" Reason="date in window" DateStart="D+17 07:29:00" DateEnd="D+17 07:29:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+17 07:29:00</Item>
+        <Item Key="Typ">1</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content />
+    </Document>
+    </Operation>
+</PatientDocuments>

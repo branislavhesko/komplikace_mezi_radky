@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 09:30:00" op_end="D+0 15:05:00" window_start="D-1 08:00:00" window_end="D+30 15:05:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+10 12:00:00">
+    <REDCap dg="C241" op_date_start="D+0" op_time_start="09:30" op_date_end="D+0" op_time_end="15:05" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+10 07:15:00" DateEnd="D+10 12:00:00">
+      <Metadata>
+        <Item Key="DG">C241</Item>
+        <Item Key="DateTimeofDocument">D+10 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0096 ([žena, 63 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-1  do: D+10
+
+Operační výkon: ANO
+
+DG: C241 karcinom Vaterské papily
+                  Hyperlipoproteinémie
+                  Dna
+
+PRŮBĚH HOSPITALIZACE:
+ Pacientka přijata plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Pooperační průběh nekomplikovaný. Pasáž GIT obnovena 3. pooperační den, drény extrahovány, rána klidná, zatížena dietou s uspokojivou tolerancí, plně mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+25, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: matka zemřela na ca prsu v 75 letech, bratr ca tlustého střeva
+OA: karcinom Vaterské papily
+    Hyperlipoproteinémie
+    Dna
+Operace: st.p. hysterektomii, st.p. APPE v mládí
+Úrazy: bez závažnějších
+FA: Atorvastatin 20 mg 0-0-1, Milurit 100 mg 1-0-0
+Abusus: nekouří, alkohol neguje
+PSA: pracuje v kanceláři, žije sama
+FF: váhový úbytek 10 kg za 3 měsíce
+PL: MUDr.
+Alergie: Algifen
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(5) Výst.(57) Min.(9) Max.(167); Leu : Vst.(6,6) Výst.(7,1) Min.(5,6) Max.(13,8); HGB : Vst.(122) Výst.(129) Min.(114) Max.(132); Kreat : Vst.(99) Výst.(98) Min.(74) Max.(86); Bi-cel : Vst.(13) Výst.(23) Min.(9) Max.(32); AMS : Vst.(1,0) Výst.(0,2) Min.(0,2) Max.(1,1); Na : Vst.(141) Výst.(142) Min.(135) Max.(146); K : Vst.(4,6) Výst.(4,3) Min.(3,9) Max.(4,8); Urea : Vst.(3,6) Výst.(7,3) Min.(3,7) Max.(9,7); ALT : Vst.(0,4) Výst.(1,4) Min.(0,3) Max.(3,2); GGT : Vst.(7,8) Výst.(1,9) Min.(0,6) Max.(10,1); Albumin : Vst.(37,8) Výst.(32,7) Min.(27,8) Max.(38,3); PLT : Vst.(352) Výst.(385) Min.(168) Max.(324); INR : Vst.(1,1) Výst.(1,1) Min.(0,9) Max.(1,3); Glukóza : Vst.(8,4) Výst.(7,2) Min.(5,4) Max.(15,8)
+
+Dne: D+10 9:27
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 10:45:00" op_end="D+0 14:15:00" window_start="D-4 08:00:00" window_end="D+30 14:15:00" DTPrijeti="D-4 08:00:00" DTPropusteni="D+15 12:00:00">
+    <REDCap dg="C251" op_date_start="D+0" op_time_start="10:45" op_date_end="D+0" op_time_end="14:15" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+15 10:38:00" DateEnd="D+15 12:00:00">
+      <Metadata>
+        <Item Key="DG">C251</Item>
+        <Item Key="DateTimeofDocument">D+15 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0065 ([muž, 88 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-4  do: D+15
+
+Operační výkon: ANO
+
+DG: C251 adenoCa těla pankreatu
+                  Hyperlipoproteinémie
+                  Gastroezofageální reflux
+
+PRŮBĚH HOSPITALIZACE:
+ Pacient přijat plánovaně k operačnímu řešení. Dne D+0 provedena distální pankreatektomie se splenektomií, peroperačně bez komplikací. Pooperační průběh bez chirurgických komplikací, D+3 biochemický únik z drénu bez klinického dopadu, drén ponechán do D+8. D+5 povrchová infekce rány, rozpuštění rány, ATB dle kultivace. Následně stav stabilizován, rána klidná, dieta tolerována, mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatectomia distalis cum splenectomia
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+31, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: matka zemřela v 74 letech na CMP, matka zemřela na ca prsu v 68 letech
+OA: adenoCa těla pankreatu
+    Hyperlipoproteinémie
+    Gastroezofageální reflux
+Operace: st.p. operaci menisku
+Úrazy: 0
+FA: Rosuvastatin 10 mg 0-0-1, Controloc 20 mg 1-0-0
+Abusus: nekouří, alkohol příležitostně
+PSA: OSVČ, stavebnictví, žije s manželkou
+FF: stolice světlejší, moč tmavá, úbytek 5 kg
+PL: MUDr.
+Alergie: neguje
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(2) Výst.(60) Min.(12) Max.(236); Leu : Vst.(7,1) Výst.(6,5) Min.(6,1) Max.(24,4); HGB : Vst.(133) Výst.(115) Min.(105) Max.(127); Kreat : Vst.(86) Výst.(81) Min.(60) Max.(104); Bi-cel : Vst.(9) Výst.(9) Min.(10) Max.(29); AMS : Vst.(0,6) Výst.(0,7) Min.(0,2) Max.(2,8); Na : Vst.(138) Výst.(141) Min.(130) Max.(140); K : Vst.(4,2) Výst.(3,8) Min.(3,6) Max.(5,1); Urea : Vst.(6,3) Výst.(6,5) Min.(4,0) Max.(9,7); ALT : Vst.(2,4) Výst.(1,2) Min.(0,3) Max.(1,9); GGT : Vst.(9,5) Výst.(3,0) Min.(0,6) Max.(12,8); Albumin : Vst.(34,5) Výst.(29,1) Min.(26,0) Max.(41,3); PLT : Vst.(308) Výst.(342) Min.(169) Max.(303); INR : Vst.(1,1) Výst.(1,1) Min.(0,9) Max.(1,3); Glukóza : Vst.(6,4) Výst.(6,8) Min.(5,5) Max.(11,3)
+
+Dne: D+15 11:45
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

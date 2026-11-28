@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 10:45:00" op_end="D+0 14:15:00" window_start="D-2 08:00:00" window_end="D+30 14:15:00" DTPrijeti="D-2 08:00:00" DTPropusteni="D+4 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="10:45" op_date_end="D+0" op_time_end="14:15" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="same CisloPripadu" DateStart="D+13 11:51:00" DateEnd="D+13 12:00:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+13 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0137 ([muž, 71 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-2  do: D+13
+
+Operační výkon: ANO
+
+DG: C250 adenoCa hlavy pankreatu
+                  Hyperlipoproteinémie
+                  St.p. COVID-19 bez nutnosti hospitalizace
+
+PRŮBĚH HOSPITALIZACE:
+ Pacient přijat plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Pooperační průběh komplikován: D+4 pankreatická píštěl grade C, septický šok, relaparotomie, ORIM, progrese MODS. 
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+Dne D+13 přes maximální intenzivní terapii exitus letalis.
+Bezprostřední příčina smrti: septický šok s MODS.
+Pitva: neindikována.
+
+Nemocný ZEMŘEL
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: rodiče bez závažných onemocnění, otec měl ca plic
+OA: adenoCa hlavy pankreatu
+    Hyperlipoproteinémie
+    St.p. COVID-19 bez nutnosti hospitalizace
+Operace: st.p. TURP
+Úrazy: 0
+FA: Rosuvastatin 10 mg 0-0-1
+Abusus: nekouří, alkohol neguje
+PSA: SD, dříve úřednice, žije sám
+FF: hmotnost stabilní, chuť k jídlu dobrá
+PL: MUDr.
+Alergie: neguje
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(3) Výst.(280) Min.(5) Max.(280); Leu : Vst.(6,2) Výst.(6,7) Min.(5,8) Max.(22,3); HGB : Vst.(133) Výst.(104) Min.(99) Max.(130); Kreat : Vst.(69) Výst.(447) Min.(58) Max.(447); Bi-cel : Vst.(42) Výst.(15) Min.(7) Max.(36); AMS : Vst.(1,0) Výst.(0,5) Min.(0,3) Max.(2,1); Na : Vst.(141) Výst.(137) Min.(133) Max.(148); K : Vst.(4,0) Výst.(3,7) Min.(3,9) Max.(4,5); Urea : Vst.(3,2) Výst.(3,5) Min.(3,6) Max.(24,2); ALT : Vst.(1,9) Výst.(1,1) Min.(0,2) Max.(4,0); GGT : Vst.(7,6) Výst.(3,9) Min.(1,0) Max.(3,5); Albumin : Vst.(35,2) Výst.(35,0) Min.(22,2) Max.(41,9); PLT : Vst.(296) Výst.(287) Min.(85) Max.(514); INR : Vst.(1,1) Výst.(1,1) Min.(0,9) Max.(1,7); Glukóza : Vst.(5,7) Výst.(7,0) Min.(4,0) Max.(10,5)
+
+Dne: D+13 9:17
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+  </Operation>
+</PatientDocuments>

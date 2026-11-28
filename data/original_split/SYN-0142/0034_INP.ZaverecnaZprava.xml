@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:30:00" op_end="D+0 11:55:00" window_start="D-6 08:00:00" window_end="D+30 11:55:00" DTPrijeti="D-6 08:00:00" DTPropusteni="D+0 12:00:00">
+    <REDCap dg="C241" op_date_start="D+0" op_time_start="08:30" op_date_end="D+0" op_time_end="11:55" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="same CisloPripadu" DateStart="D+14 12:34:00" DateEnd="D+14 12:00:00">
+      <Metadata>
+        <Item Key="DG">C241</Item>
+        <Item Key="DateTimeofDocument">D+14 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0142 ([žena, 79 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-6  do: D+14
+
+Operační výkon: ANO
+
+DG: C241 karcinom Vaterské papily
+                  Hyperlipoproteinémie
+                  Fibrilace síní permanentní
+
+PRŮBĚH HOSPITALIZACE:
+ Pacientka přijata plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Časné pooperační období na ORIM k monitoraci, bez komplikací, D+2 zpět na JIP. Pooperační průběh klidný, bez komplikací. Pasáž GIT obnovena 3. pooperační den, drény extrahovány, rána klidná, zatížena dietou s uspokojivou tolerancí, plně mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+24, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící, častěji menší porce
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: matka zemřela v 81 letech na CMP, rodiče bez závažných onemocnění
+OA: karcinom Vaterské papily
+    Hyperlipoproteinémie
+    Fibrilace síní permanentní
+Operace: st.p. APPE v mládí
+Úrazy: 0
+FA: Atorvastatin 20 mg 0-0-1, Eliquis 5 mg 1-0-1 (vysazeno před výkonem)
+Abusus: nekouří, alkohol příležitostně
+PSA: pracuje v kanceláři, žije s manželem
+FF: hmotnost stabilní, chuť k jídlu dobrá
+PL: MUDr.
+Alergie: neguje
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(11) Výst.(33) Min.(2) Max.(162); Leu : Vst.(7,0) Výst.(9,2) Min.(6,6) Max.(12,1); HGB : Vst.(133) Výst.(129) Min.(114) Max.(142); Kreat : Vst.(69) Výst.(102) Min.(76) Max.(94); Bi-cel : Vst.(12) Výst.(7) Min.(8) Max.(32); AMS : Vst.(0,7) Výst.(0,9) Min.(0,3) Max.(3,4); Na : Vst.(141) Výst.(142) Min.(136) Max.(147); K : Vst.(4,4) Výst.(4,0) Min.(3,9) Max.(5,5); Urea : Vst.(7,5) Výst.(3,0) Min.(3,8) Max.(9,5); ALT : Vst.(1,6) Výst.(0,5) Min.(0,3) Max.(2,0); GGT : Vst.(3,4) Výst.(0,8) Min.(0,7) Max.(8,8); Albumin : Vst.(38,2) Výst.(33,0) Min.(27,9) Max.(40,7); PLT : Vst.(369) Výst.(247) Min.(158) Max.(497); INR : Vst.(1,1) Výst.(1,1) Min.(0,9) Max.(1,4); Glukóza : Vst.(7,4) Výst.(6,4) Min.(4,2) Max.(15,6)
+
+Dne: D+14 13:16
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

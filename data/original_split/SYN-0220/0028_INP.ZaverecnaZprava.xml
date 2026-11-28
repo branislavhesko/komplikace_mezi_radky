@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:15:00" op_end="D+0 12:10:00" window_start="D-3 08:00:00" window_end="D+30 12:10:00" DTPrijeti="D-3 08:00:00" DTPropusteni="D+0 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="08:15" op_date_end="D+0" op_time_end="12:10" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="same CisloPripadu" DateStart="D+11 08:12:00" DateEnd="D+11 12:00:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+11 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0220 ([muž, 67 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-3  do: D+11
+
+Operační výkon: ANO
+
+DG: C250 adenoCa hlavy pankreatu
+                  Arteriální hypertenze
+                  Hyperlipoproteinémie
+
+PRŮBĚH HOSPITALIZACE:
+ Pacient přijat plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Časné pooperační období na ORIM k monitoraci, bez komplikací, D+2 zpět na JIP. Pooperační průběh nekomplikovaný. Pasáž GIT obnovena 5. pooperační den, drény extrahovány, rána klidná, zatížen dietou s uspokojivou tolerancí, plně mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+27, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: otec zemřel v 86 letech, příčinu neví
+OA: adenoCa hlavy pankreatu po neoadjuvantní CHT (FOLFIRINOX)
+    Arteriální hypertenze
+    Hyperlipoproteinémie
+Operace: 0
+Úrazy: bez závažnějších
+FA: Concor 5 mg 1-0-0, Atorvastatin 20 mg 0-0-1
+Abusus: bývalý kuřák, alkohol neguje
+PSA: SD, dříve zdravotní laborantka, žije s rodinou
+FF: hmotnost stabilní, chuť k jídlu dobrá
+PL: MUDr.
+Alergie: neguje
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(11) Výst.(44) Min.(11) Max.(112); Leu : Vst.(8,5) Výst.(6,9) Min.(6,4) Max.(12,4); HGB : Vst.(142) Výst.(96) Min.(95) Max.(142); Kreat : Vst.(83) Výst.(61) Min.(68) Max.(75); Bi-cel : Vst.(23) Výst.(12) Min.(9) Max.(34); AMS : Vst.(0,7) Výst.(0,4) Min.(0,2) Max.(1,0); Na : Vst.(136) Výst.(141) Min.(132) Max.(146); K : Vst.(3,9) Výst.(4,5) Min.(3,4) Max.(5,0); Urea : Vst.(7,8) Výst.(3,0) Min.(3,1) Max.(7,5); ALT : Vst.(1,2) Výst.(0,8) Min.(0,3) Max.(3,8); GGT : Vst.(2,9) Výst.(2,0) Min.(0,9) Max.(3,4); Albumin : Vst.(43,1) Výst.(32,9) Min.(27,4) Max.(39,8); PLT : Vst.(326) Výst.(435) Min.(145) Max.(304); INR : Vst.(1,1) Výst.(1,1) Min.(0,9) Max.(1,3); Glukóza : Vst.(8,3) Výst.(6,1) Min.(4,7) Max.(10,5)
+
+Dne: D+11 8:21
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 07:45:00" op_end="D+0 12:25:00" window_start="D-4 08:00:00" window_end="D+30 12:25:00" DTPrijeti="D-4 08:00:00" DTPropusteni="D+15 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="07:45" op_date_end="D+0" op_time_end="12:25" />
+    <Document TypDokumentu="PAC.Anamneza" Reason="date in window" DateStart="D-4 09:56:00" DateEnd="D-4 09:56:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-4 09:56:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>RA: otec měl ca plic
+OA: adenoCa hlavy pankreatu
+    Arteriální hypertenze
+    Hyperlipoproteinémie
+    ICHS, st.p. PCI
+    Depresivní porucha
+Operace: st.p. operaci varixů DKK, st.p. strumektomii
+Úrazy: bez závažnějších
+FA: Lozap 50 mg 1-0-0, Atorvastatin 20 mg 0-0-1, ASA 100 mg 1-0-0, Sertralin 50 mg 1-0-0
+Abusus: bývalý kuřák, alkohol příležitostně
+PSA: pracuje jako učitel, žije s rodinou
+FF: nechutenství, úbytek hmotnosti 12 kg
+PL: MUDr.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

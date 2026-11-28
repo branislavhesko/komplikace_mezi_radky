@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 09:00:00" op_end="D+0 14:35:00" window_start="D-1 08:00:00" window_end="D+30 14:35:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+9 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="09:00" op_date_end="D+0" op_time_end="14:35" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+9 12:38:00" DateEnd="D+9 12:00:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+9 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0143 ([muž, 61 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-1  do: D+9
+
+Operační výkon: ANO
+
+DG: C250 adenoCa hlavy pankreatu
+                  Arteriální hypertenze
+
+PRŮBĚH HOSPITALIZACE:
+ Pacient přijat plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Pooperační průběh bez závažnějších komplikací. Pasáž GIT obnovena 3. pooperační den, drény extrahovány, rána klidná, zatížen dietou s uspokojivou tolerancí, plně mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+21, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: otec zemřel v 64 letech, příčinu neví, matka DM 2. typu
+OA: adenoCa hlavy pankreatu
+    Arteriální hypertenze
+Operace: st.p. operaci varixů DKK
+Úrazy: bez závažnějších
+FA: Concor 5 mg 1-0-0
+Abusus: nekouří, alkohol neguje
+PSA: SD, dříve zdravotní laborantka, žije s rodinou
+FF: hmotnost stabilní, chuť k jídlu dobrá
+PL: MUDr.
+Alergie: jód - kopřivka
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(8) Výst.(45) Min.(4) Max.(163); Leu : Vst.(6,9) Výst.(9,7) Min.(5,6) Max.(12,9); HGB : Vst.(145) Výst.(107) Min.(95) Max.(127); Kreat : Vst.(71) Výst.(65) Min.(75) Max.(108); Bi-cel : Vst.(7) Výst.(17) Min.(9) Max.(49); AMS : Vst.(1,0) Výst.(1,0) Min.(0,4) Max.(3,3); Na : Vst.(140) Výst.(142) Min.(132) Max.(144); K : Vst.(4,3) Výst.(4,1) Min.(3,6) Max.(5,4); Urea : Vst.(5,5) Výst.(6,6) Min.(3,7) Max.(7,5); ALT : Vst.(1,1) Výst.(1,1) Min.(0,2) Max.(3,9); GGT : Vst.(7,1) Výst.(3,1) Min.(0,7) Max.(5,9); Albumin : Vst.(36,8) Výst.(32,6) Min.(27,0) Max.(43,5); PLT : Vst.(352) Výst.(220) Min.(115) Max.(308); INR : Vst.(1,0) Výst.(1,0) Min.(1,0) Max.(1,4); Glukóza : Vst.(7,2) Výst.(6,3) Min.(4,0) Max.(15,4)
+
+Dne: D+9 13:12
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

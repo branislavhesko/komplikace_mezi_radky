@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 09:30:00" op_end="D+0 12:00:00" window_start="D-1 08:00:00" window_end="D+30 12:00:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+13 12:00:00">
+    <REDCap dg="C252" op_date_start="D+0" op_time_start="09:30" op_date_end="D+0" op_time_end="12:00" />
+    <Document TypDokumentu="PAC.Anamneza" Reason="date in window" DateStart="D-1 09:56:00" DateEnd="D-1 09:56:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-1 09:56:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>RA: rodiče bez závažných onemocnění
+OA: adenoCa kaudy pankreatu
+    Diabetes mellitus 2. typu na PAD
+    Hyperlipoproteinémie
+    Benigní hyperplazie prostaty
+Operace: st.p. hernioplastice tříselné kýly vpravo
+Úrazy: bez závažnějších
+FA: Gliclazid 60 mg 1-0-0, Atorvastatin 20 mg 0-0-1, Tamsulosin 0,4 mg 0-0-1
+Abusus: kouří 10 cig./den, alkohol neguje
+PSA: OSVČ, stavebnictví, žije s manželkou
+FF: hmotnost stabilní, chuť k jídlu dobrá
+PL: MUDr.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

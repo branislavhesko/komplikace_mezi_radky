@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:15:00" op_end="D+0 13:50:00" window_start="D-1 08:00:00" window_end="D+30 13:50:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+9 12:00:00">
+    <REDCap dg="C241" op_date_start="D+0" op_time_start="08:15" op_date_end="D+0" op_time_end="13:50" />
+    <Document TypDokumentu="PAC.Anamneza" Reason="date in window" DateStart="D-1 09:56:00" DateEnd="D-1 09:56:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-1 09:56:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>RA: otec zemřel v 68 letech, příčinu neví, matka zemřela v 88 letech na CMP
+OA: karcinom Vaterské papily
+    Arteriální hypertenze
+    ICHS, st.p. PCI
+    Fibrilace síní permanentní
+Operace: 0
+Úrazy: 0
+FA: Prestarium Neo 5 mg 1-0-0, Atoris 40 mg 0-0-1, Digoxin 0,125 mg 1-0-0
+Abusus: nekouří, alkohol neguje
+PSA: pracuje v kanceláři, žije s rodinou
+FF: hmotnost stabilní, chuť k jídlu dobrá
+PL: MUDr.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

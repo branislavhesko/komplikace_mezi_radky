@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:30:00" op_end="D+0 11:35:00" window_start="D-1 08:00:00" window_end="D+30 11:35:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+13 12:00:00">
+    <REDCap dg="C251" op_date_start="D+0" op_time_start="08:30" op_date_end="D+0" op_time_end="11:35" />
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+1 05:40:00" DateEnd="D+1 05:40:00">
+      <Metadata>
+        <Item Key="DG">C251</Item>
+        <Item Key="DateTimeofDocument">D+1 05:40:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+1
+Zákl. dg:C251  ZN - tělo slinivky břišní [corpus pancreatis]
+
+Dg. souhrn:
+Arteriální hypertenze
+Fibrilace síní permanentní
+Gastroezofageální reflux
+Obezita
+St.p. TEP kyčle vlevo
+St.p. hysterektomii
+
+Epikríza:
+Subj. bolesti v ráně tlumené analgetiky. Obj.: afebrilní, oběhově stabilní, dýchání čisté bilat., břicho měkké, klidné, rána bez sekrece.
+BT 1996/2702, diuréza 1435 ml, z drénů 143 a 91 ml serózní sekrece, z NGS 242 ml.
+Lab.: CRP 125, leu 8,9, Hb 112, vnitřní prostředí kompenzované.
+Amyláza v drénu 2,0 µkat/l, méně než trojnásobek sérové hodnoty - bez známek píštěle.
+
+EPIKRÍZA: D+0 distální pankreatektomie se splenektomií pro adenoCa těla pankreatu. Pobyt: JIP. Plán: zahájení EV cestou NJS 10 ml/h, vertikalizace, dechová RHB.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

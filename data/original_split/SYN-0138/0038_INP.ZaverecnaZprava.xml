@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:00:00" op_end="D+0 14:30:00" window_start="D-1 08:00:00" window_end="D+30 14:30:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+12 12:00:00">
+    <REDCap dg="C240" op_date_start="D+0" op_time_start="08:00" op_date_end="D+0" op_time_end="14:30" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+12 09:20:00" DateEnd="D+12 12:00:00">
+      <Metadata>
+        <Item Key="DG">C240</Item>
+        <Item Key="DateTimeofDocument">D+12 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0138 ([muž, 75 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-1  do: D+12
+
+Operační výkon: ANO
+
+DG: C240 karcinom distálního choledochu
+                  Arteriální hypertenze
+                  Hyperlipoproteinémie
+                  ICHS, st.p. PCI
+                  Obezita
+
+PRŮBĚH HOSPITALIZACE:
+ Pacient přijat plánovaně k operačnímu řešení. Dne D+0 provedena pankreatoduodenektomie dle Whipplea, peroperačně bez komplikací. Pooperační průběh celkově příznivý, D+2 přechodné subfebrilie bez průkazu infekčního fokusu. Následně stav stabilizován, rána se hojí, dieta tolerována, mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia (Whipple)
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+26, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící, častěji menší porce
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: matka zemřela na ca prsu v 62 letech
+OA: karcinom distálního choledochu
+    Arteriální hypertenze
+    Hyperlipoproteinémie
+    ICHS, st.p. PCI
+    Obezita
+Operace: st.p. APPE v mládí
+Úrazy: bez závažnějších
+FA: Lozap 50 mg 1-0-0, Atorvastatin 20 mg 0-0-1, Atoris 40 mg 0-0-1
+Abusus: nekouří, alkohol neguje
+PSA: OSVČ, stavebnictví, žije s manželkou
+FF: stolice světlejší, moč tmavá, úbytek 4 kg
+PL: MUDr.
+Alergie: neguje
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(1) Výst.(26) Min.(9) Max.(112); Leu : Vst.(7,5) Výst.(6,8) Min.(5,5) Max.(12,5); HGB : Vst.(133) Výst.(114) Min.(111) Max.(131); Kreat : Vst.(79) Výst.(85) Min.(62) Max.(97); Bi-cel : Vst.(11) Výst.(14) Min.(9) Max.(53); AMS : Vst.(1,0) Výst.(0,9) Min.(0,4) Max.(1,5); Na : Vst.(140) Výst.(140) Min.(131) Max.(141); K : Vst.(4,0) Výst.(3,8) Min.(3,8) Max.(5,3); Urea : Vst.(7,6) Výst.(6,8) Min.(2,6) Max.(9,4); ALT : Vst.(2,3) Výst.(0,9) Min.(0,2) Max.(3,9); GGT : Vst.(6,8) Výst.(3,2) Min.(0,8) Max.(2,4); Albumin : Vst.(34,5) Výst.(33,5) Min.(29,6) Max.(45,4); PLT : Vst.(299) Výst.(339) Min.(151) Max.(478); INR : Vst.(1,0) Výst.(1,1) Min.(0,9) Max.(1,4); Glukóza : Vst.(8,3) Výst.(5,7) Min.(5,1) Max.(13,1)
+
+Dne: D+12 13:29
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

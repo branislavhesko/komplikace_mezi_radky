@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:30:00" op_end="D+0 14:45:00" window_start="D-6 08:00:00" window_end="D+30 14:45:00" DTPrijeti="D-6 08:00:00" DTPropusteni="D+11 12:00:00">
+    <REDCap dg="D136" op_date_start="D+0" op_time_start="08:30" op_date_end="D+0" op_time_end="14:45" />
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+4 07:35:00" DateEnd="D+4 07:35:00">
+      <Metadata>
+        <Item Key="DG">D136</Item>
+        <Item Key="DateTimeofDocument">D+4 07:35:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+4
+Zákl. dg:D136  Nezhoubný novotvar - slinivka břišní
+
+Dg. souhrn:
+Arteriální hypertenze
+CHOPN
+St.p. hysterektomii
+St.p. TURP
+
+Epikríza:
+Subj. bez obtíží. Obj.: afebrilní, oběhově stabilní, dýchání čisté bilat., břicho měkké, citlivé v okolí rány, peristaltika přítomna, rána hojí se.
+BT 2331/2325, diuréza 2051 ml, z drénů 117 a 68 ml serózní sekrece.
+Lab.: CRP 49, leu 8,1, Hb 120, vnitřní prostředí kompenzované.
+Amyláza v drénu 1,6 µkat/l, méně než trojnásobek sérové hodnoty - bez známek píštěle.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro IPMN hlavy pankreatu. Pobyt: standardní oddělení. Plán: pasáž GIT obnovena, tekutá dieta, extrakce epidurálního katetru.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

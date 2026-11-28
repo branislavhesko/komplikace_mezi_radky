@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 10:45:00" op_end="D+0 17:10:00" window_start="D-2 08:00:00" window_end="D+30 17:10:00" DTPrijeti="D-2 08:00:00" DTPropusteni="D+11 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="10:45" op_date_end="D+0" op_time_end="17:10" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+11 08:23:00" DateEnd="D+11 12:00:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+11 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0238 ([žena, 63 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-2  do: D+11
+
+Operační výkon: ANO
+
+DG: C250 adenoCa hlavy pankreatu
+                  Arteriální hypertenze
+                  ICHS, st.p. PCI
+                  Hypotyreóza
+
+PRŮBĚH HOSPITALIZACE:
+ Pacientka přijata plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Pooperační průběh bez komplikací, zpočátku bolesti zvládnuté standardní analgezií. Pasáž GIT obnovena 3. pooperační den, drény extrahovány, rána klidná, zatížena dietou s uspokojivou tolerancí, plně mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+27, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící, častěji menší porce
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: sestra hypertenze, rodiče bez závažných onemocnění
+OA: adenoCa hlavy pankreatu po neoadjuvantní CHT (FOLFIRINOX)
+    Arteriální hypertenze
+    ICHS, st.p. PCI
+    Hypotyreóza
+Operace: 0
+Úrazy: fr. předloktí v dětství
+FA: Prestarium Neo 5 mg 1-0-0, Atoris 40 mg 0-0-1, Euthyrox 75 µg 1-0-0
+Abusus: nekouří, alkohol příležitostně
+PSA: SD, dříve zdravotní laborantka, žije s manželem
+FF: stolice světlejší, moč tmavá, úbytek 11 kg
+PL: MUDr.
+Alergie: jód - kopřivka
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(1) Výst.(16) Min.(1) Max.(96); Leu : Vst.(6,5) Výst.(8,4) Min.(5,6) Max.(12,2); HGB : Vst.(123) Výst.(102) Min.(99) Max.(144); Kreat : Vst.(75) Výst.(88) Min.(56) Max.(104); Bi-cel : Vst.(16) Výst.(21) Min.(4) Max.(52); AMS : Vst.(1,0) Výst.(0,6) Min.(0,4) Max.(4,0); Na : Vst.(136) Výst.(137) Min.(135) Max.(149); K : Vst.(4,6) Výst.(3,6) Min.(3,5) Max.(4,5); Urea : Vst.(4,6) Výst.(5,4) Min.(3,9) Max.(7,7); ALT : Vst.(1,2) Výst.(1,0) Min.(0,3) Max.(1,2); GGT : Vst.(3,9) Výst.(3,1) Min.(0,5) Max.(8,4); Albumin : Vst.(38,8) Výst.(29,8) Min.(28,0) Max.(38,1); PLT : Vst.(352) Výst.(351) Min.(166) Max.(377); INR : Vst.(1,0) Výst.(1,1) Min.(0,9) Max.(1,3); Glukóza : Vst.(5,8) Výst.(5,6) Min.(4,3) Max.(11,6)
+
+Dne: D+11 13:06
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

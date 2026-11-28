@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:00:00" op_end="D+0 12:50:00" window_start="D-6 08:00:00" window_end="D+30 12:50:00" DTPrijeti="D-6 08:00:00" DTPropusteni="D+10 12:00:00">
+    <REDCap dg="D377" op_date_start="D+0" op_time_start="08:00" op_date_end="D+0" op_time_end="12:50" />
+    <Document TypDokumentu="AMB.Zaznam" Reason="date in window" DateStart="D-30 14:42:00" DateEnd="D-30 14:30:00">
+      <Metadata>
+        <Item Key="DGH">D377</Item>
+        <Item Key="DGHText">Novotvar nejistého chování - jiné trávicí orgány</Item>
+        <Item Key="DateTimeofDocument">D-30 14:30:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Zápis z multioborové komise D-30
+Pacient 71 let, NET pankreatu. 
+CT: ložisko 27 mm, bez kontaktu s VMS/VP, bez ascitu.
+CA 19-9: 23 kU/l
+Závěr komise: indikována pylorus šetřící pankreatoduodenektomie, operabilita dle anesteziologa.
+Přítomni: chirurgie MUDr., onkologie MUDr., radiologie MUDr., gastroenterologie MUDr.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

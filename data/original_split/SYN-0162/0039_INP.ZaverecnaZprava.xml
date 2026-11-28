@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:15:00" op_end="D+0 13:35:00" window_start="D-4 08:00:00" window_end="D+30 13:35:00" DTPrijeti="D-4 08:00:00" DTPropusteni="D+13 12:00:00">
+    <REDCap dg="K861" op_date_start="D+0" op_time_start="08:15" op_date_end="D+0" op_time_end="13:35" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+13 09:24:00" DateEnd="D+13 12:00:00">
+      <Metadata>
+        <Item Key="DG">K861</Item>
+        <Item Key="DateTimeofDocument">D+13 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0162 ([žena, 69 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-4  do: D+13
+
+Operační výkon: ANO
+
+DG: K861 chronická pankreatitida s pseudotumorem hlavy
+                  St.p. COVID-19 bez nutnosti hospitalizace
+
+PRŮBĚH HOSPITALIZACE:
+ Pacientka přijata plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Pooperační průběh nekomplikovaný. Pasáž GIT obnovena 4. pooperační den, drény extrahovány, rána klidná, zatížena dietou s uspokojivou tolerancí, plně mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+24.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící, častěji menší porce
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: rodiče bez závažných onemocnění, matka zemřela na ca prsu v 59 letech
+OA: chronická pankreatitida s pseudotumorem hlavy
+    St.p. COVID-19 bez nutnosti hospitalizace
+Operace: st.p. strumektomii
+Úrazy: 0
+FA: bez pravidelné medikace
+Abusus: nekouří, alkohol příležitostně
+PSA: SD, dříve úřednice, žije sama
+FF: váhový úbytek 3 kg za 4 měsíce
+PL: MUDr.
+Alergie: neguje
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(11) Výst.(17) Min.(8) Max.(166); Leu : Vst.(7,5) Výst.(7,9) Min.(5,8) Max.(14,9); HGB : Vst.(139) Výst.(124) Min.(114) Max.(125); Kreat : Vst.(80) Výst.(62) Min.(64) Max.(72); Bi-cel : Vst.(23) Výst.(7) Min.(7) Max.(37); AMS : Vst.(0,8) Výst.(0,7) Min.(0,3) Max.(3,2); Na : Vst.(136) Výst.(138) Min.(135) Max.(144); K : Vst.(4,0) Výst.(4,6) Min.(3,8) Max.(4,9); Urea : Vst.(4,9) Výst.(6,2) Min.(3,4) Max.(8,3); ALT : Vst.(0,7) Výst.(0,2) Min.(0,3) Max.(2,0); GGT : Vst.(3,9) Výst.(2,0) Min.(1,0) Max.(6,1); Albumin : Vst.(39,2) Výst.(29,9) Min.(27,4) Max.(38,3); PLT : Vst.(248) Výst.(296) Min.(129) Max.(504); INR : Vst.(1,0) Výst.(1,1) Min.(0,9) Max.(1,4); Glukóza : Vst.(8,6) Výst.(8,3) Min.(4,2) Max.(14,4)
+
+Dne: D+13 11:50
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

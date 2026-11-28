@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 10:45:00" op_end="D+0 16:45:00" window_start="D-1 08:00:00" window_end="D+30 16:45:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+21 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="10:45" op_date_end="D+0" op_time_end="16:45" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+21 12:22:00" DateEnd="D+21 12:00:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+21 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0083 ([žena, 64 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-1  do: D+21
+
+Operační výkon: ANO
+
+DG: C250 adenoCa hlavy pankreatu
+                  Arteriální hypertenze
+                  Diabetes mellitus 2. typu na PAD
+
+PRŮBĚH HOSPITALIZACE:
+ Pacientka přijata plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Pooperační průběh celkově příznivý, D+4 pankreatická píštěl grade B, terapeutický somatostatin, ATB, prolongovaná drenáž, kombinovaná výživa. Následně stav stabilizován, rána klidná, dieta tolerována, mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+36, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: diabetická
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: matka DM 2. typu, otec měl ca plic
+OA: adenoCa hlavy pankreatu po neoadjuvantní CHT (FOLFIRINOX)
+    Arteriální hypertenze
+    Diabetes mellitus 2. typu na PAD
+Operace: st.p. LCHCE
+Úrazy: 0
+FA: Lozap 50 mg 1-0-0, Metformin 850 mg 1-0-1
+Abusus: nekouří, alkohol příležitostně
+PSA: pracuje jako učitel, žije sama
+FF: nechutenství, úbytek hmotnosti 11 kg
+PL: MUDr.
+Alergie: neguje
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(7) Výst.(47) Min.(7) Max.(249); Leu : Vst.(5,5) Výst.(8,0) Min.(4,8) Max.(27,7); HGB : Vst.(139) Výst.(118) Min.(103) Max.(127); Kreat : Vst.(60) Výst.(92) Min.(63) Max.(86); Bi-cel : Vst.(10) Výst.(15) Min.(9) Max.(62); AMS : Vst.(1,1) Výst.(0,4) Min.(0,2) Max.(1,2); Na : Vst.(136) Výst.(134) Min.(131) Max.(146); K : Vst.(4,5) Výst.(4,2) Min.(3,4) Max.(5,1); Urea : Vst.(7,8) Výst.(7,7) Min.(2,8) Max.(10,2); ALT : Vst.(1,3) Výst.(0,8) Min.(0,2) Max.(3,3); GGT : Vst.(4,3) Výst.(0,7) Min.(0,5) Max.(10,3); Albumin : Vst.(35,1) Výst.(31,3) Min.(27,4) Max.(44,8); PLT : Vst.(306) Výst.(276) Min.(147) Max.(497); INR : Vst.(1,0) Výst.(1,1) Min.(0,9) Max.(1,4); Glukóza : Vst.(5,1) Výst.(5,2) Min.(4,7) Max.(11,1)
+
+Dne: D+21 12:47
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+  </Operation>
+</PatientDocuments>

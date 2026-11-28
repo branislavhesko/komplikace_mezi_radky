@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 09:30:00" op_end="D+0 15:00:00" window_start="D-2 08:00:00" window_end="D+30 15:00:00" DTPrijeti="D-2 08:00:00" DTPropusteni="D+6 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="09:30" op_date_end="D+0" op_time_end="15:00" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="same CisloPripadu" DateStart="D+22 11:17:00" DateEnd="D+22 12:00:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+22 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0002 ([žena, 60 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-2  do: D+22
+
+Operační výkon: ANO
+
+DG: C250 adenoCa hlavy pankreatu
+
+PRŮBĚH HOSPITALIZACE:
+ Pacientka přijata plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. V pooperačním průběhu: D+6 akutní renální selhání, překlad na ORIM, CVVHDF, obnova renálních funkcí. Následně stav stabilizován, rána klidná, dieta tolerována, mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+38, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící, častěji menší porce
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: otec zemřel na IM v 66 letech, otec zemřel v 62 letech, příčinu neví
+OA: adenoCa hlavy pankreatu
+Operace: 0
+Úrazy: 0
+FA: bez pravidelné medikace
+Abusus: bývalý kuřák, alkohol příležitostně
+PSA: pracuje v kanceláři, žije s rodinou
+FF: váhový úbytek 6 kg za 3 měsíce
+PL: MUDr.
+Alergie: neguje
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(10) Výst.(26) Min.(1) Max.(221); Leu : Vst.(7,2) Výst.(7,8) Min.(6,3) Max.(19,9); HGB : Vst.(121) Výst.(101) Min.(94) Max.(148); Kreat : Vst.(75) Výst.(97) Min.(70) Max.(280); Bi-cel : Vst.(50) Výst.(12) Min.(8) Max.(62); AMS : Vst.(1,1) Výst.(0,8) Min.(0,4) Max.(3,7); Na : Vst.(139) Výst.(137) Min.(131) Max.(145); K : Vst.(4,2) Výst.(4,0) Min.(3,9) Max.(5,2); Urea : Vst.(6,6) Výst.(4,0) Min.(2,7) Max.(10,1); ALT : Vst.(1,2) Výst.(1,4) Min.(0,2) Max.(3,1); GGT : Vst.(4,3) Výst.(1,1) Min.(0,5) Max.(6,0); Albumin : Vst.(42,4) Výst.(33,1) Min.(22,6) Max.(44,9); PLT : Vst.(184) Výst.(331) Min.(62) Max.(404); INR : Vst.(1,1) Výst.(1,0) Min.(1,0) Max.(1,2); Glukóza : Vst.(6,5) Výst.(8,8) Min.(4,7) Max.(10,7)
+
+Dne: D+22 10:15
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+  </Operation>
+</PatientDocuments>

@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:15:00" op_end="D+0 14:40:00" window_start="D-2 08:00:00" window_end="D+30 14:40:00" DTPrijeti="D-2 08:00:00" DTPropusteni="D+12 12:00:00">
+    <REDCap dg="K861" op_date_start="D+0" op_time_start="08:15" op_date_end="D+0" op_time_end="14:40" />
+    <Document TypDokumentu="AMB.Zaznam" Reason="date in window" DateStart="D-29 14:21:00" DateEnd="D-29 14:30:00">
+      <Metadata>
+        <Item Key="DGH">K861</Item>
+        <Item Key="DGHText">Jiná chronická pankreatitida</Item>
+        <Item Key="DateTimeofDocument">D-29 14:30:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Zápis z multioborové komise D-29
+Pacientka 67 let, chronická pankreatitida s pseudotumorem hlavy. Pro obstrukční ikterus zaveden biliární stent (ERCP), ikterus regreduje. 
+CT: ložisko 24 mm, bez kontaktu s VMS/VP, bez ascitu.
+CA 19-9: 37 kU/l
+Závěr komise: indikována pylorus šetřící pankreatoduodenektomie, operabilita dle anesteziologa.
+Přítomni: chirurgie MUDr., onkologie MUDr., radiologie MUDr., gastroenterologie MUDr.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

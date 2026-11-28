@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:00:00" op_end="D+0 12:35:00" window_start="D-6 08:00:00" window_end="D+30 12:35:00" DTPrijeti="D-6 08:00:00" DTPropusteni="D+11 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="08:00" op_date_end="D+0" op_time_end="12:35" />
+    <Document TypDokumentu="PAC.Anamneza" Reason="date in window" DateStart="D-6 09:56:00" DateEnd="D-6 09:56:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-6 09:56:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>RA: rodiče bez závažných onemocnění
+OA: adenoCa hlavy pankreatu
+    Hyperlipoproteinémie
+    CHOPN
+    Gastroezofageální reflux
+    Obezita
+Operace: st.p. APPE v mládí, st.p. LCHCE
+Úrazy: bez závažnějších
+FA: Rosuvastatin 10 mg 0-0-1, Spiolto Respimat 2 vdechy ráno, Controloc 20 mg 1-0-0
+Abusus: bývalý kuřák, alkohol neguje
+PSA: SD, dříve zemědělec, žije s rodinou
+FF: hmotnost stabilní, chuť k jídlu dobrá
+PL: MUDr.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

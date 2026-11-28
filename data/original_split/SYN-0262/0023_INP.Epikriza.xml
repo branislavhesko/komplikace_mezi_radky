@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 09:30:00" op_end="D+0 13:00:00" window_start="D-3 08:00:00" window_end="D+30 13:00:00" DTPrijeti="D-3 08:00:00" DTPropusteni="D+19 12:00:00">
+    <REDCap dg="K861" op_date_start="D+0" op_time_start="09:30" op_date_end="D+0" op_time_end="13:00" />
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+3 07:11:00" DateEnd="D+3 07:11:00">
+      <Metadata>
+        <Item Key="DG">K861</Item>
+        <Item Key="DateTimeofDocument">D+3 07:11:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+3
+Zákl. dg:K861  Jiná chronická pankreatitida
+
+Dg. souhrn:
+Arteriální hypertenze
+Hyperlipoproteinémie
+ICHS, st.p. PCI
+Dna
+Depresivní porucha
+St.p. hernioplastice tříselné kýly vpravo
+
+Epikríza:
+Subj. cítí se slabší. Obj.: subfebrilní, oběhově stabilní, dýchání sklípkové čisté, břicho měkké, klidné, peristaltika přítomna, rána bez sekrece.
+BT 2182/2597, diuréza 1995 ml, z drénů 141 a 24 ml serózní sekrece.
+Od noci nauzea, 2x zvracel, opětovně zavedena NGS, odvedeno 600 ml stagnační sekrece, antiemetika (Degan, Torecan).
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro chronická pankreatitida s pseudotumorem hlavy. Pobyt: standardní oddělení. Plán: mobilizace, RHB, postupná perorální zátěž.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

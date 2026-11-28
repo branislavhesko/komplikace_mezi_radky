@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 09:30:00" op_end="D+0 15:30:00" window_start="D-1 08:00:00" window_end="D+30 15:30:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+27 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="09:30" op_date_end="D+0" op_time_end="15:30" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+27 11:36:00" DateEnd="D+27 12:00:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+27 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0230 ([muž, 61 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-1  do: D+27
+
+Operační výkon: ANO
+
+DG: C250 adenoCa hlavy pankreatu
+                  Hyperlipoproteinémie
+
+PRŮBĚH HOSPITALIZACE:
+ Pacient přijat plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Pooperační průběh komplikován: D+7 insuficience pankreatické anastomózy, relaparotomie v CA, resutura a drenáž, ATB, PN. Následně stav stabilizován, rána klidná, dieta tolerována, mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+37, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící, častěji menší porce
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: bratr ca tlustého střeva, matka zemřela na ca prsu v 72 letech
+OA: adenoCa hlavy pankreatu
+    Hyperlipoproteinémie
+Operace: st.p. hysterektomii
+Úrazy: bez závažnějších
+FA: Atorvastatin 20 mg 0-0-1
+Abusus: nekouří, alkohol neguje
+PSA: pracuje v kanceláři, žije sám
+FF: nechutenství, úbytek hmotnosti 7 kg
+PL: MUDr.
+Alergie: Algifen
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(4) Výst.(60) Min.(12) Max.(247); Leu : Vst.(8,9) Výst.(7,9) Min.(6,3) Max.(23,9); HGB : Vst.(126) Výst.(102) Min.(91) Max.(140); Kreat : Vst.(98) Výst.(83) Min.(73) Max.(78); Bi-cel : Vst.(30) Výst.(6) Min.(4) Max.(31); AMS : Vst.(0,6) Výst.(0,9) Min.(0,2) Max.(1,8); Na : Vst.(135) Výst.(146) Min.(136) Max.(144); K : Vst.(3,9) Výst.(4,8) Min.(3,5) Max.(4,9); Urea : Vst.(3,5) Výst.(5,0) Min.(3,9) Max.(7,9); ALT : Vst.(0,5) Výst.(1,4) Min.(0,3) Max.(1,4); GGT : Vst.(4,0) Výst.(1,6) Min.(0,4) Max.(8,0); Albumin : Vst.(40,9) Výst.(33,8) Min.(23,7) Max.(41,1); PLT : Vst.(345) Výst.(284) Min.(110) Max.(401); INR : Vst.(1,0) Výst.(1,1) Min.(1,0) Max.(1,2); Glukóza : Vst.(5,7) Výst.(8,5) Min.(4,6) Max.(13,2)
+
+Dne: D+27 10:41
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+  </Operation>
+</PatientDocuments>

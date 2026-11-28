@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 09:30:00" op_end="D+0 13:10:00" window_start="D-4 08:00:00" window_end="D+30 13:10:00" DTPrijeti="D-4 08:00:00" DTPropusteni="D+22 12:00:00">
+    <REDCap dg="D136" op_date_start="D+0" op_time_start="09:30" op_date_end="D+0" op_time_end="13:10" />
+    <Document TypDokumentu="AMB.Zaznam" Reason="date in window" DateStart="D-4 12:29:00" DateEnd="D-4 12:50:00">
+      <Metadata>
+        <Item Key="DGH">D136</Item>
+        <Item Key="DGHText">Nezhoubný novotvar - slinivka břišní</Item>
+        <Item Key="DateTimeofDocument">D-4 12:50:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Počátek vyšetření: D-4 14:58
+Předoperační anesteziologické vyšetření před plánovanou pylorus šetřící pankreatoduodenektomie.
+OA: Arteriální hypertenze, Hypotyreóza, Gastroezofageální reflux
+FA: Tritace 2,5 mg 1-0-0, Euthyrox 75 µg 1-0-0, Controloc 20 mg 1-0-0
+Alergie: Algifen
+Váha: 84 kg  Výška: 178 cm  BMI: 26,5
+Lab.: KO v normě, koagulace v normě, bilirubin 9 µmol/l, kreatinin 104 µmol/l
+EKG: SR, bez ischemie
+ASA: 3   Mallampati: 2
+Plán: CA + epidurální katetr Th8-9, CVK, invazivní monitorace TK.
+Pacient poučen, informovaný souhlas podepsán.
+Premedikace: chron. medikace, večer před výkonem LMWH, ráno bandáže DKK.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

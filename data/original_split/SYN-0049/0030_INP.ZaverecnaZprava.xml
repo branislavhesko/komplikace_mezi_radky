@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 07:45:00" op_end="D+0 11:10:00" window_start="D-4 08:00:00" window_end="D+30 11:10:00" DTPrijeti="D-4 08:00:00" DTPropusteni="D+11 12:00:00">
+    <REDCap dg="C251" op_date_start="D+0" op_time_start="07:45" op_date_end="D+0" op_time_end="11:10" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+11 12:45:00" DateEnd="D+11 12:00:00">
+      <Metadata>
+        <Item Key="DG">C251</Item>
+        <Item Key="DateTimeofDocument">D+11 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0049 ([muž, 72 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-4  do: D+11
+
+Operační výkon: ANO
+
+DG: C251 adenoCa těla pankreatu
+                  Fibrilace síní permanentní
+                  Dna
+                  Obezita
+
+PRŮBĚH HOSPITALIZACE:
+ Pacient přijat plánovaně k operačnímu řešení. Dne D+0 provedena distální pankreatektomie se splenektomií, peroperačně bez komplikací. Pooperační průběh bez komplikací. Pasáž GIT obnovena 3. pooperační den, drény extrahovány, rána klidná, zatížen dietou s uspokojivou tolerancí, plně mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatectomia distalis cum splenectomia
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+26, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: bratr ca tlustého střeva, sestra hypertenze
+OA: adenoCa těla pankreatu po neoadjuvantní CHT (FOLFIRINOX)
+    Fibrilace síní permanentní
+    Dna
+    Obezita
+Operace: st.p. hysterektomii, st.p. hernioplastice tříselné kýly vpravo
+Úrazy: 0
+FA: Digoxin 0,125 mg 1-0-0, Milurit 100 mg 1-0-0
+Abusus: nekouří, alkohol neguje
+PSA: pracuje jako učitel, žije s rodinou
+FF: hmotnost stabilní, chuť k jídlu dobrá
+PL: MUDr.
+Alergie: jód - kopřivka
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(1) Výst.(40) Min.(12) Max.(155); Leu : Vst.(7,0) Výst.(8,1) Min.(6,0) Max.(12,0); HGB : Vst.(138) Výst.(114) Min.(111) Max.(132); Kreat : Vst.(67) Výst.(106) Min.(60) Max.(82); Bi-cel : Vst.(6) Výst.(12) Min.(5) Max.(33); AMS : Vst.(1,0) Výst.(0,8) Min.(0,4) Max.(1,6); Na : Vst.(140) Výst.(134) Min.(135) Max.(140); K : Vst.(3,9) Výst.(4,5) Min.(3,9) Max.(5,3); Urea : Vst.(4,8) Výst.(3,8) Min.(2,6) Max.(7,9); ALT : Vst.(2,5) Výst.(1,3) Min.(0,3) Max.(2,1); GGT : Vst.(8,7) Výst.(1,5) Min.(0,4) Max.(10,4); Albumin : Vst.(34,9) Výst.(31,5) Min.(29,3) Max.(42,0); PLT : Vst.(201) Výst.(428) Min.(170) Max.(490); INR : Vst.(1,0) Výst.(1,2) Min.(1,0) Max.(1,4); Glukóza : Vst.(8,3) Výst.(6,7) Min.(5,1) Max.(12,8)
+
+Dne: D+11 13:40
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

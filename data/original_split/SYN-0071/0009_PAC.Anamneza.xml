@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 09:30:00" op_end="D+0 13:25:00" window_start="D-2 08:00:00" window_end="D+30 13:25:00" DTPrijeti="D-2 08:00:00" DTPropusteni="D+12 12:00:00">
+    <REDCap dg="K861" op_date_start="D+0" op_time_start="09:30" op_date_end="D+0" op_time_end="13:25" />
+    <Document TypDokumentu="PAC.Anamneza" Reason="date in window" DateStart="D-2 09:56:00" DateEnd="D-2 09:56:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-2 09:56:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>RA: rodiče bez závažných onemocnění
+OA: chronická pankreatitida s pseudotumorem hlavy
+    Arteriální hypertenze
+    Diabetes mellitus 2. typu na PAD
+    Obezita
+Operace: st.p. hernioplastice tříselné kýly vpravo
+Úrazy: fr. předloktí v dětství
+FA: Lozap 50 mg 1-0-0, Metformin 850 mg 1-0-1
+Abusus: nekouří, alkohol neguje
+PSA: SD, bývalý řidič, žije s rodinou
+FF: váhový úbytek 7 kg za 3 měsíce
+PL: MUDr.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 07:30:00" op_end="D+0 11:10:00" window_start="D-2 08:00:00" window_end="D+30 11:10:00" DTPrijeti="D-2 08:00:00" DTPropusteni="D+5 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="07:30" op_date_end="D+0" op_time_end="11:10" />
+    <Document TypDokumentu="INP.PrijmaciZprava" Reason="same CisloPripadu" DateStart="D+5 14:20:00" DateEnd="D+5 14:20:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+5 14:20:00</Item>
+        <Item Key="Diastolicky">64</Item>
+        <Item Key="MimeType">text/plain</Item>
+        <Item Key="Systolicky">90</Item>
+        <Item Key="Tep">124</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Příjem na ORIM D+5: Progrese dušnosti, SpO2 90 % i přes HFNO, RTG oboustranné infiltráty. Překlad na ORIM, intubace a UPV, ATB eskalace (Meronem + Vancomycin).</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

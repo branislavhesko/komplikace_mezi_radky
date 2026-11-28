@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:15:00" op_end="D+0 13:50:00" window_start="D-1 08:00:00" window_end="D+30 13:50:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+9 12:00:00">
+    <REDCap dg="C241" op_date_start="D+0" op_time_start="08:15" op_date_end="D+0" op_time_end="13:50" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+9 09:56:00" DateEnd="D+9 12:00:00">
+      <Metadata>
+        <Item Key="DG">C241</Item>
+        <Item Key="DateTimeofDocument">D+9 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0173 ([muž, 66 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-1  do: D+9
+
+Operační výkon: ANO
+
+DG: C241 karcinom Vaterské papily
+                  Arteriální hypertenze
+                  ICHS, st.p. PCI
+                  Fibrilace síní permanentní
+
+PRŮBĚH HOSPITALIZACE:
+ Pacient přijat plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Pooperační průběh bez závažnějších komplikací. Pasáž GIT obnovena 3. pooperační den, drény extrahovány, rána klidná, zatížen dietou s uspokojivou tolerancí, plně mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+19, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: otec zemřel v 68 letech, příčinu neví, matka zemřela v 88 letech na CMP
+OA: karcinom Vaterské papily
+    Arteriální hypertenze
+    ICHS, st.p. PCI
+    Fibrilace síní permanentní
+Operace: 0
+Úrazy: fr. předloktí v dětství
+FA: Prestarium Neo 5 mg 1-0-0, Atoris 40 mg 0-0-1, Digoxin 0,125 mg 1-0-0
+Abusus: nekouří, alkohol neguje
+PSA: pracuje v kanceláři, žije s rodinou
+FF: hmotnost stabilní, chuť k jídlu dobrá
+PL: MUDr.
+Alergie: PNC - exantém
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(2) Výst.(44) Min.(11) Max.(93); Leu : Vst.(5,4) Výst.(6,1) Min.(5,9) Max.(11,6); HGB : Vst.(145) Výst.(111) Min.(100) Max.(132); Kreat : Vst.(69) Výst.(106) Min.(55) Max.(115); Bi-cel : Vst.(30) Výst.(9) Min.(10) Max.(32); AMS : Vst.(0,9) Výst.(0,9) Min.(0,4) Max.(1,8); Na : Vst.(135) Výst.(139) Min.(132) Max.(147); K : Vst.(4,6) Výst.(4,1) Min.(3,5) Max.(4,6); Urea : Vst.(3,9) Výst.(4,6) Min.(2,8) Max.(7,6); ALT : Vst.(2,4) Výst.(1,4) Min.(0,2) Max.(1,7); GGT : Vst.(6,5) Výst.(1,1) Min.(1,0) Max.(10,5); Albumin : Vst.(35,4) Výst.(32,1) Min.(27,0) Max.(39,8); PLT : Vst.(239) Výst.(266) Min.(165) Max.(350); INR : Vst.(1,0) Výst.(1,2) Min.(0,9) Max.(1,3); Glukóza : Vst.(5,3) Výst.(9,0) Min.(5,5) Max.(9,5)
+
+Dne: D+9 8:31
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

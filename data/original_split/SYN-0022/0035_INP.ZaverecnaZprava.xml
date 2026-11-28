@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 07:30:00" op_end="D+0 10:20:00" window_start="D-1 08:00:00" window_end="D+30 10:20:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+14 12:00:00">
+    <REDCap dg="C252" op_date_start="D+0" op_time_start="07:30" op_date_end="D+0" op_time_end="10:20" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+14 10:55:00" DateEnd="D+14 12:00:00">
+      <Metadata>
+        <Item Key="DG">C252</Item>
+        <Item Key="DateTimeofDocument">D+14 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0022 ([muž, 83 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-1  do: D+14
+
+Operační výkon: ANO
+
+DG: C252 adenoCa kaudy pankreatu
+                  Arteriální hypertenze
+                  Benigní hyperplazie prostaty
+
+PRŮBĚH HOSPITALIZACE:
+ Pacient přijat plánovaně k operačnímu řešení. Dne D+0 provedena distální pankreatektomie se splenektomií, peroperačně bez komplikací. Pooperační průběh bez komplikací, zpočátku bolesti zvládnuté standardní analgezií. Pasáž GIT obnovena 3. pooperační den, drény extrahovány, rána klidná, zatížen dietou s uspokojivou tolerancí, plně mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatectomia distalis cum splenectomia
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+24, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: matka zemřela na ca prsu v 70 letech, matka zemřela v 68 letech na CMP
+OA: adenoCa kaudy pankreatu po neoadjuvantní CHT (FOLFIRINOX)
+    Arteriální hypertenze
+    Benigní hyperplazie prostaty
+Operace: st.p. operaci menisku
+Úrazy: bez závažnějších
+FA: Prestarium Neo 5 mg 1-0-0, Tamsulosin 0,4 mg 0-0-1
+Abusus: kouří 10 cig./den, alkohol pivo denně
+PSA: OSVČ, stavebnictví, žije sám
+FF: nechutenství, úbytek hmotnosti 6 kg
+PL: MUDr.
+Alergie: jód - kopřivka
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(1) Výst.(32) Min.(6) Max.(115); Leu : Vst.(5,6) Výst.(10,0) Min.(7,0) Max.(14,9); HGB : Vst.(129) Výst.(107) Min.(107) Max.(142); Kreat : Vst.(71) Výst.(110) Min.(79) Max.(89); Bi-cel : Vst.(18) Výst.(5) Min.(7) Max.(62); AMS : Vst.(0,9) Výst.(0,3) Min.(0,4) Max.(2,1); Na : Vst.(142) Výst.(135) Min.(132) Max.(140); K : Vst.(3,9) Výst.(4,4) Min.(3,6) Max.(5,6); Urea : Vst.(5,9) Výst.(3,3) Min.(3,8) Max.(8,6); ALT : Vst.(1,1) Výst.(1,0) Min.(0,2) Max.(1,5); GGT : Vst.(2,6) Výst.(1,6) Min.(0,7) Max.(4,2); Albumin : Vst.(43,2) Výst.(35,7) Min.(28,3) Max.(43,5); PLT : Vst.(336) Výst.(268) Min.(170) Max.(328); INR : Vst.(1,1) Výst.(1,0) Min.(1,0) Max.(1,3); Glukóza : Vst.(8,9) Výst.(5,5) Min.(4,3) Max.(14,3)
+
+Dne: D+14 13:48
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+  </Operation>
+</PatientDocuments>

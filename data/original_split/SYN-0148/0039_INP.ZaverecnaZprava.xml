@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:15:00" op_end="D+0 13:40:00" window_start="D-4 08:00:00" window_end="D+30 13:40:00" DTPrijeti="D-4 08:00:00" DTPropusteni="D+13 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="08:15" op_date_end="D+0" op_time_end="13:40" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+13 08:28:00" DateEnd="D+13 12:00:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+13 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0148 ([muž, 66 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-4  do: D+13
+
+Operační výkon: ANO
+
+DG: C250 adenoCa hlavy pankreatu
+                  Arteriální hypertenze
+                  St.p. COVID-19 bez nutnosti hospitalizace
+
+PRŮBĚH HOSPITALIZACE:
+ Pacient přijat plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Pooperační průběh celkově příznivý, D+4 hypokalémie, substituce iontů. Následně stav stabilizován, rána se hojí, dieta tolerována, mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+29, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: otec zemřel v 58 letech, příčinu neví, otec zemřel na IM v 76 letech
+OA: adenoCa hlavy pankreatu
+    Arteriální hypertenze
+    St.p. COVID-19 bez nutnosti hospitalizace
+Operace: st.p. hernioplastice tříselné kýly vpravo, st.p. TEP kyčle vlevo
+Úrazy: bez závažnějších
+FA: Amlodipin 5 mg 1-0-0
+Abusus: nekouří, alkohol příležitostně
+PSA: SD, dříve prodavačka, žije sám
+FF: nechutenství, úbytek hmotnosti 11 kg
+PL: MUDr.
+Alergie: neguje
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(6) Výst.(37) Min.(10) Max.(136); Leu : Vst.(5,7) Výst.(6,5) Min.(6,6) Max.(14,5); HGB : Vst.(126) Výst.(108) Min.(96) Max.(147); Kreat : Vst.(66) Výst.(67) Min.(74) Max.(78); Bi-cel : Vst.(40) Výst.(25) Min.(9) Max.(65); AMS : Vst.(0,7) Výst.(0,7) Min.(0,4) Max.(1,6); Na : Vst.(137) Výst.(139) Min.(132) Max.(144); K : Vst.(4,5) Výst.(4,7) Min.(3,3) Max.(5,3); Urea : Vst.(4,6) Výst.(3,6) Min.(2,9) Max.(10,7); ALT : Vst.(0,4) Výst.(0,7) Min.(0,3) Max.(3,5); GGT : Vst.(2,4) Výst.(2,4) Min.(0,6) Max.(11,0); Albumin : Vst.(42,6) Výst.(32,2) Min.(29,1) Max.(43,1); PLT : Vst.(355) Výst.(397) Min.(166) Max.(496); INR : Vst.(1,0) Výst.(1,1) Min.(0,9) Max.(1,3); Glukóza : Vst.(7,7) Výst.(7,7) Min.(5,5) Max.(14,2)
+
+Dne: D+13 8:34
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

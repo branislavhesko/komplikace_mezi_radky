@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 07:30:00" op_end="D+0 11:40:00" window_start="D-1 08:00:00" window_end="D+30 11:40:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+12 12:00:00">
+    <REDCap dg="C240" op_date_start="D+0" op_time_start="07:30" op_date_end="D+0" op_time_end="11:40" />
+    <Document TypDokumentu="PAC.Anamneza" Reason="date in window" DateStart="D-1 09:56:00" DateEnd="D-1 09:56:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-1 09:56:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>RA: otec zemřel v 84 letech, příčinu neví
+OA: karcinom distálního choledochu po neoadjuvantní CHT (FOLFIRINOX)
+    Arteriální hypertenze
+    Benigní hyperplazie prostaty
+Operace: 0
+Úrazy: 0
+FA: Tritace 2,5 mg 1-0-0, Tamsulosin 0,4 mg 0-0-1
+Abusus: bývalý kuřák, alkohol příležitostně
+PSA: SD, dříve úřednice, žije sám
+FF: hmotnost stabilní, chuť k jídlu dobrá
+PL: MUDr.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

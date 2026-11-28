@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:00:00" op_end="D+0 14:20:00" window_start="D-6 08:00:00" window_end="D+30 14:20:00" DTPrijeti="D-6 08:00:00" DTPropusteni="D+12 12:00:00">
+    <REDCap dg="C240" op_date_start="D+0" op_time_start="08:00" op_date_end="D+0" op_time_end="14:20" />
+    <Document TypDokumentu="PAC.Anamneza" Reason="date in window" DateStart="D-6 09:56:00" DateEnd="D-6 09:56:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-6 09:56:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>RA: otec zemřel v 73 letech, příčinu neví, rodiče bez závažných onemocnění
+OA: karcinom distálního choledochu
+    St.p. COVID-19 bez nutnosti hospitalizace
+Operace: st.p. strumektomii
+Úrazy: bez závažnějších
+FA: bez pravidelné medikace
+Abusus: kouří 10 cig./den, alkohol neguje
+PSA: SD, dříve úřednice, žije s rodinou
+FF: nechutenství, úbytek hmotnosti 3 kg
+PL: MUDr.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

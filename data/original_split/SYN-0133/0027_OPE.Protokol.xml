@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:15:00" op_end="D+0 13:50:00" window_start="D-1 08:00:00" window_end="D+33 13:50:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+9 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="08:15" op_date_end="D+0" op_time_end="13:50" />
+    <Document TypDokumentu="OPE.Protokol" Reason="child of hospitalisation" DateStart="D+9 13:28:00" DateEnd="D+9 15:30:00">
+      <Metadata>
+        <Item Key="DGOperacni">C250</Item>
+        <Item Key="DTOperace">D+9 13:00:00</Item>
+        <Item Key="DTOperaceKonec">D+9 15:30:00</Item>
+        <Item Key="DateTimeofDocument">D+9 15:30:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="NeutrEl">pravá noha</Item>
+        <Item Key="OperaceDruh">aseptická</Item>
+        <Item Key="OperaceNazev">Relaparotomia, haemostasis, packing</Item>
+        <Item Key="OperaceTyp">akutní</Item>
+        <Item Key="OperacniNalez">Relaparotomie v CA při hemoragickém šoku. Masivní hemoperitoneum cca 800 ml, arozní krvácení z oblasti pahýlu a. gastroduodenalis, ošetřeno opichem, tamponáda. Pacient předán na ORIM.</Item>
+        <Item Key="PolohaPacienta">na zádech</Item>
+        <Item Key="ZaludecniSonda">Ano</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                       O P E R A Č N Í   P R O T O K O L
+
+Příjmení a jméno pacienta      : SYN-0133 [ID]
+   Operatér    : MUDr.
+1. asistent    : MUDr.
+
+Anesteziolog   : MUDr.
+
+Operační diagnóza : C250  st.p. PPPD D+0
+
+Název operace :
+Relaparotomia, haemostasis, packing
+
+Druh operace: aseptická
+Typ operace : akutní
+_________________________________________________________________________
+Operační nález:
+Relaparotomie v CA při hemoragickém šoku. Masivní hemoperitoneum cca 800 ml, arozní krvácení z oblasti pahýlu a. gastroduodenalis, ošetřeno opichem, tamponáda. Pacient předán na ORIM.
+</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

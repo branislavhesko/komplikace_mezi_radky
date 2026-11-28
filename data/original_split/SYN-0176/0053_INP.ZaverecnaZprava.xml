@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 10:45:00" op_end="D+0 14:20:00" window_start="D-1 08:00:00" window_end="D+30 14:20:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+6 12:00:00">
+    <REDCap dg="C241" op_date_start="D+0" op_time_start="10:45" op_date_end="D+0" op_time_end="14:20" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="same CisloPripadu" DateStart="D+25 10:55:00" DateEnd="D+25 12:00:00">
+      <Metadata>
+        <Item Key="DG">C241</Item>
+        <Item Key="DateTimeofDocument">D+25 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0176 ([muž, 69 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-1  do: D+25
+
+Operační výkon: ANO
+
+DG: C241 karcinom Vaterské papily
+                  Arteriální hypertenze
+
+PRŮBĚH HOSPITALIZACE:
+ Pacient přijat plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Pooperačně: D+5 prolongovaný paralytický ileus, konzervativně, prokinetika. D+6 respirační selhání při pneumonii, překlad na ORIM, UPV 8 dní, extubace, zpět na chirurgii. Následně stav stabilizován, rána klidná, dieta tolerována, mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+40, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící, častěji menší porce
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: otec měl ca plic, matka zemřela na ca prsu v 60 letech
+OA: karcinom Vaterské papily
+    Arteriální hypertenze
+Operace: st.p. TEP kyčle vlevo
+Úrazy: fr. předloktí v dětství
+FA: Prestarium Neo 5 mg 1-0-0
+Abusus: nekouří, alkohol neguje
+PSA: pracuje jako technik, žije s rodinou
+FF: váhový úbytek 4 kg za 3 měsíce
+PL: MUDr.
+Alergie: jód - kopřivka
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(10) Výst.(58) Min.(3) Max.(300); Leu : Vst.(5,8) Výst.(8,6) Min.(6,7) Max.(23,5); HGB : Vst.(121) Výst.(108) Min.(102) Max.(143); Kreat : Vst.(87) Výst.(86) Min.(60) Max.(78); Bi-cel : Vst.(17) Výst.(15) Min.(9) Max.(40); AMS : Vst.(0,7) Výst.(0,4) Min.(0,5) Max.(2,4); Na : Vst.(139) Výst.(134) Min.(134) Max.(149); K : Vst.(4,4) Výst.(4,8) Min.(3,7) Max.(5,6); Urea : Vst.(5,3) Výst.(8,1) Min.(3,8) Max.(20,6); ALT : Vst.(1,0) Výst.(0,4) Min.(0,3) Max.(3,4); GGT : Vst.(7,4) Výst.(1,8) Min.(0,5) Max.(5,8); Albumin : Vst.(42,1) Výst.(26,9) Min.(25,6) Max.(40,6); PLT : Vst.(310) Výst.(377) Min.(83) Max.(458); INR : Vst.(1,0) Výst.(1,0) Min.(0,9) Max.(1,4); Glukóza : Vst.(5,5) Výst.(5,5) Min.(4,6) Max.(11,0)
+
+Dne: D+25 13:43
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+  </Operation>
+</PatientDocuments>

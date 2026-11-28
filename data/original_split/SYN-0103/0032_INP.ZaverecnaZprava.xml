@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:00:00" op_end="D+0 14:05:00" window_start="D-3 08:00:00" window_end="D+30 14:05:00" DTPrijeti="D-3 08:00:00" DTPropusteni="D+11 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="08:00" op_date_end="D+0" op_time_end="14:05" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+11 11:15:00" DateEnd="D+11 12:00:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+11 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0103 ([žena, 51 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-3  do: D+11
+
+Operační výkon: ANO
+
+DG: C250 adenoCa hlavy pankreatu
+                  Arteriální hypertenze
+                  Diabetes mellitus 2. typu na PAD
+
+PRŮBĚH HOSPITALIZACE:
+ Pacientka přijata plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Pooperační průběh bez komplikací, zpočátku bolesti zvládnuté standardní analgezií. Pasáž GIT obnovena 3. pooperační den, drény extrahovány, rána klidná, zatížena dietou s uspokojivou tolerancí, plně mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+22, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící, častěji menší porce
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: sestra hypertenze, rodiče bez závažných onemocnění
+OA: adenoCa hlavy pankreatu
+    Arteriální hypertenze
+    Diabetes mellitus 2. typu na PAD
+Operace: st.p. hernioplastice tříselné kýly vpravo
+Úrazy: bez závažnějších
+FA: Concor 5 mg 1-0-0, Metformin 850 mg 1-0-1
+Abusus: kouří 10 cig./den, alkohol pivo denně
+PSA: SD, dříve dělník ve strojírenství, žije s rodinou
+FF: hmotnost stabilní, chuť k jídlu dobrá
+PL: MUDr.
+Alergie: neguje
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(5) Výst.(20) Min.(1) Max.(125); Leu : Vst.(5,3) Výst.(8,0) Min.(6,5) Max.(12,7); HGB : Vst.(144) Výst.(101) Min.(98) Max.(128); Kreat : Vst.(78) Výst.(65) Min.(59) Max.(70); Bi-cel : Vst.(58) Výst.(16) Min.(4) Max.(49); AMS : Vst.(0,7) Výst.(0,6) Min.(0,3) Max.(3,6); Na : Vst.(135) Výst.(135) Min.(135) Max.(141); K : Vst.(3,9) Výst.(4,0) Min.(3,7) Max.(5,0); Urea : Vst.(3,7) Výst.(4,1) Min.(3,3) Max.(7,6); ALT : Vst.(1,9) Výst.(0,6) Min.(0,4) Max.(3,1); GGT : Vst.(1,9) Výst.(3,2) Min.(0,8) Max.(9,1); Albumin : Vst.(40,2) Výst.(34,0) Min.(26,6) Max.(39,5); PLT : Vst.(189) Výst.(415) Min.(159) Max.(517); INR : Vst.(1,0) Výst.(1,0) Min.(1,0) Max.(1,4); Glukóza : Vst.(7,6) Výst.(5,9) Min.(5,4) Max.(15,8)
+
+Dne: D+11 9:57
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

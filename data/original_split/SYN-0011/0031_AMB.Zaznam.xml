@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 09:30:00" op_end="D+0 13:15:00" window_start="D-2 08:00:00" window_end="D+30 13:15:00" DTPrijeti="D-2 08:00:00" DTPropusteni="D+9 12:00:00">
+    <REDCap dg="C240" op_date_start="D+0" op_time_start="09:30" op_date_end="D+0" op_time_end="13:15" />
+    <Document TypDokumentu="AMB.Zaznam" Reason="date in window" DateStart="D+20 08:24:00" DateEnd="D+20 08:59:00">
+      <Metadata>
+        <Item Key="DGH">C240</Item>
+        <Item Key="DGHText">ZN - extrahepatální žlučovod</Item>
+        <Item Key="DateTimeofDocument">D+20 08:59:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Počátek vyšetření: D+20 08:42
+Kontrola po pankreatoduodenektomie dle Whipplea D+0.
+subj.: únava, chuť k jídlu se lepší
+obj.: břicho klidné, rána zhojená.
+Histologie: adenokarcinom pT2 pN2, R0.
+Dop.: onkologické konzilium, další kontrola za měsíc.</Content>
+    </Document>
+  </Operation>
+</PatientDocuments>

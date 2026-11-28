@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 07:30:00" op_end="D+0 12:00:00" window_start="D-2 08:00:00" window_end="D+30 12:00:00" DTPrijeti="D-2 08:00:00" DTPropusteni="D+10 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="07:30" op_date_end="D+0" op_time_end="12:00" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+10 09:13:00" DateEnd="D+10 12:00:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+10 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0085 ([muž, 50 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-2  do: D+10
+
+Operační výkon: ANO
+
+DG: C250 adenoCa hlavy pankreatu
+                  Obezita
+
+PRŮBĚH HOSPITALIZACE:
+ Pacient přijat plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Pooperační průběh klidný, bez komplikací. Pasáž GIT obnovena 4. pooperační den, drény extrahovány, rána klidná, zatížen dietou s uspokojivou tolerancí, plně mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+23, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: matka DM 2. typu
+OA: adenoCa hlavy pankreatu
+    Obezita
+Operace: st.p. strumektomii
+Úrazy: bez závažnějších
+FA: bez pravidelné medikace
+Abusus: kouří 10 cig./den, alkohol pivo denně
+PSA: pracuje jako technik, žije s rodinou
+FF: hmotnost stabilní, chuť k jídlu dobrá
+PL: MUDr.
+Alergie: neguje
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(12) Výst.(17) Min.(12) Max.(111); Leu : Vst.(8,2) Výst.(8,1) Min.(4,5) Max.(11,1); HGB : Vst.(133) Výst.(115) Min.(103) Max.(145); Kreat : Vst.(98) Výst.(110) Min.(70) Max.(100); Bi-cel : Vst.(55) Výst.(17) Min.(7) Max.(26); AMS : Vst.(0,8) Výst.(0,9) Min.(0,4) Max.(2,5); Na : Vst.(141) Výst.(143) Min.(135) Max.(143); K : Vst.(4,0) Výst.(4,6) Min.(3,7) Max.(5,3); Urea : Vst.(6,7) Výst.(7,9) Min.(3,0) Max.(7,6); ALT : Vst.(2,0) Výst.(0,9) Min.(0,3) Max.(2,6); GGT : Vst.(3,2) Výst.(1,9) Min.(0,5) Max.(8,2); Albumin : Vst.(38,7) Výst.(27,7) Min.(28,0) Max.(41,1); PLT : Vst.(300) Výst.(443) Min.(157) Max.(357); INR : Vst.(1,0) Výst.(1,1) Min.(1,0) Max.(1,3); Glukóza : Vst.(7,2) Výst.(5,3) Min.(5,4) Max.(13,7)
+
+Dne: D+10 10:27
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>
