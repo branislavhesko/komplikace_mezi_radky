@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 09:00:00" op_end="D+0 12:45:00" window_start="D-2 08:00:00" window_end="D+30 12:45:00" DTPrijeti="D-2 08:00:00" DTPropusteni="D+4 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="09:00" op_date_end="D+0" op_time_end="12:45" />
+    <Document TypDokumentu="OPE.Protokol" Reason="child of hospitalisation" DateStart="D+4 09:27:00" DateEnd="D+4 11:30:00">
+      <Metadata>
+        <Item Key="DGOperacni">C250</Item>
+        <Item Key="DTOperace">D+4 09:00:00</Item>
+        <Item Key="DTOperaceKonec">D+4 11:30:00</Item>
+        <Item Key="DateTimeofDocument">D+4 11:30:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="NeutrEl">pravá noha</Item>
+        <Item Key="OperaceDruh">septická</Item>
+        <Item Key="OperaceNazev">Relaparotomia, lavage, drainage</Item>
+        <Item Key="OperaceTyp">akutní</Item>
+        <Item Key="OperacniNalez">Relaparotomie v CA. Purulentní peritonitida, insuficience pankreatické anastomózy, nekróza peripankreatické tukové tkáně. Laváž, drenáž. Prognóza nejistá.</Item>
+        <Item Key="PolohaPacienta">na zádech</Item>
+        <Item Key="ZaludecniSonda">Ano</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                       O P E R A Č N Í   P R O T O K O L
+
+Příjmení a jméno pacienta      : SYN-0008 [ID]
+   Operatér    : MUDr.
+1. asistent    : MUDr.
+
+Anesteziolog   : MUDr.
+
+Operační diagnóza : C250  st.p. PPPD D+0
+
+Název operace :
+Relaparotomia, lavage, drainage
+
+Druh operace: septická
+Typ operace : akutní
+_________________________________________________________________________
+Operační nález:
+Relaparotomie v CA. Purulentní peritonitida, insuficience pankreatické anastomózy, nekróza peripankreatické tukové tkáně. Laváž, drenáž. Prognóza nejistá.
+</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

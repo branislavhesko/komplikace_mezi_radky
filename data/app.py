@@ -14,6 +14,7 @@ if __package__:
         PatientBundle,
         highlight_annotated_text,
         parse_patient_parquet,
+        parse_patient_xml,
     )
 else:
     from patient_records import (
@@ -22,6 +23,7 @@ else:
         PatientBundle,
         highlight_annotated_text,
         parse_patient_parquet,
+        parse_patient_xml,
     )
 
 DOC_ICONS: dict[str, str] = {
@@ -42,51 +44,6 @@ DOC_ICONS: dict[str, str] = {
     "RCP.Lek": "💊",
     "RCP.Hlavicka": "💊",
 }
-
-
-def parse_patient_xml(xml_bytes: bytes, source_name: str) -> PatientBundle:
-    """Načíta a rozparsuje XML pacienta do štruktúry PatientBundle."""
-    root = ET.fromstring(xml_bytes)
-    operation = root.find("Operation")
-    op_attrs = dict(operation.attrib) if operation is not None else {}
-    redcap = operation.find("REDCap") if operation is not None else root.find("REDCap")
-    redcap_attrs = dict(redcap.attrib) if redcap is not None else {}
-
-    doc_elements = operation.findall("Document") if operation is not None else root.findall(".//Document")
-    documents: list[DocumentRecord] = []
-    for idx, elem in enumerate(doc_elements, start=1):
-        metadata: dict[str, str] = {}
-        meta_el = elem.find("Metadata")
-        if meta_el is not None:
-            for item in meta_el.findall("Item"):
-                key = item.attrib.get("Key", "")
-                if key:
-                    metadata[key] = (item.text or "").strip()
-
-        note = (elem.findtext("Note") or "").strip()
-        content = (elem.findtext("Content") or "").strip("\n")
-        raw_xml = ET.tostring(elem, encoding="unicode")
-        documents.append(
-            DocumentRecord(
-                index=idx,
-                doc_type=elem.attrib.get("TypDokumentu", "Neznámy"),
-                reason=elem.attrib.get("Reason", ""),
-                date_start=elem.attrib.get("DateStart", ""),
-                date_end=elem.attrib.get("DateEnd", ""),
-                note=note,
-                content=content,
-                metadata=metadata,
-                raw_xml=raw_xml,
-            )
-        )
-
-    return PatientBundle(
-        source_name=source_name,
-        rc=root.attrib.get("rc", ""),
-        operation_attrs=op_attrs,
-        redcap_attrs=redcap_attrs,
-        documents=documents,
-    )
 
 
 def parse_source_file(data: bytes, source_name: str) -> PatientBundle:

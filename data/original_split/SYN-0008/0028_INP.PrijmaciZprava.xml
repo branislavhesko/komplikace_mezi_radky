@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 09:00:00" op_end="D+0 12:45:00" window_start="D-2 08:00:00" window_end="D+30 12:45:00" DTPrijeti="D-2 08:00:00" DTPropusteni="D+4 12:00:00">
+    <REDCap dg="C250" op_date_start="D+0" op_time_start="09:00" op_date_end="D+0" op_time_end="12:45" />
+    <Document TypDokumentu="INP.PrijmaciZprava" Reason="same CisloPripadu" DateStart="D+4 14:20:00" DateEnd="D+4 14:20:00">
+      <Metadata>
+        <Item Key="DG">C250</Item>
+        <Item Key="DateTimeofDocument">D+4 14:20:00</Item>
+        <Item Key="Diastolicky">68</Item>
+        <Item Key="MimeType">text/plain</Item>
+        <Item Key="Systolicky">108</Item>
+        <Item Key="Tep">89</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Příjem na ORIM D+4: Febrilie 38,5 °C, hypotenze 82/53, laktát 8,6, z drénů kalná sekrece, CRP 137. Septický šok, překlad na ORIM, relaparotomie.</Content>
+    </Document>
+    </Operation>
+</PatientDocuments>

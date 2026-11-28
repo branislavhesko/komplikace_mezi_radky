@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 09:30:00" op_end="D+0 13:10:00" window_start="D-4 08:00:00" window_end="D+30 13:10:00" DTPrijeti="D-4 08:00:00" DTPropusteni="D+22 12:00:00">
+    <REDCap dg="D136" op_date_start="D+0" op_time_start="09:30" op_date_end="D+0" op_time_end="13:10" />
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+22 11:32:00" DateEnd="D+22 12:00:00">
+      <Metadata>
+        <Item Key="DG">D136</Item>
+        <Item Key="DateTimeofDocument">D+22 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0010 ([muž, 61 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-4  do: D+22
+
+Operační výkon: ANO
+
+DG: D136 IPMN hlavy pankreatu
+                  Arteriální hypertenze
+                  Hypotyreóza
+                  Gastroezofageální reflux
+
+PRŮBĚH HOSPITALIZACE:
+ Pacient přijat plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Pooperačně: D+2 paroxysmus FiS, kardioverze amiodaronem. D+6 insuficience pankreatické anastomózy, relaparotomie v CA, resutura a drenáž, ATB, PN. Následně stav stabilizován, rána se hojí, dieta tolerována, mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+33.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: bratr ca tlustého střeva
+OA: IPMN hlavy pankreatu
+    Arteriální hypertenze
+    Hypotyreóza
+    Gastroezofageální reflux
+Operace: st.p. TURP
+Úrazy: fr. předloktí v dětství
+FA: Tritace 2,5 mg 1-0-0, Euthyrox 75 µg 1-0-0, Controloc 20 mg 1-0-0
+Abusus: nekouří, alkohol neguje
+PSA: SD, bývalý řidič, žije sám
+FF: stolice světlejší, moč tmavá, úbytek 7 kg
+PL: MUDr.
+Alergie: Algifen
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(10) Výst.(12) Min.(6) Max.(236); Leu : Vst.(8,5) Výst.(6,4) Min.(5,9) Max.(23,9); HGB : Vst.(123) Výst.(118) Min.(108) Max.(131); Kreat : Vst.(77) Výst.(84) Min.(71) Max.(99); Bi-cel : Vst.(7) Výst.(5) Min.(8) Max.(38); AMS : Vst.(0,4) Výst.(0,3) Min.(0,4) Max.(1,5); Na : Vst.(142) Výst.(144) Min.(136) Max.(141); K : Vst.(4,7) Výst.(3,9) Min.(3,5) Max.(5,2); Urea : Vst.(3,9) Výst.(3,8) Min.(3,0) Max.(9,5); ALT : Vst.(0,4) Výst.(1,1) Min.(0,2) Max.(2,9); GGT : Vst.(1,3) Výst.(3,2) Min.(0,9) Max.(8,1); Albumin : Vst.(43,1) Výst.(33,4) Min.(23,8) Max.(40,0); PLT : Vst.(223) Výst.(337) Min.(148) Max.(513); INR : Vst.(1,1) Výst.(1,0) Min.(0,9) Max.(1,5); Glukóza : Vst.(8,2) Výst.(5,7) Min.(5,5) Max.(14,0)
+
+Dne: D+22 8:42
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+  </Operation>
+</PatientDocuments>
