@@ -1,0 +1,127 @@
+from __future__ import annotations
+
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+from transformers import AutoModel
+
+
+LABELS = [
+    "IMPORTANT",
+]
+
+
+class SpanNER(nn.Module):
+    """Factored span detector compatible with long (up to 6K-8K token) EmbeddingGemma-2 inputs.
+
+    Projects start, end, and width representations into `span_hidden` *before* expanding to
+    all `N * K` candidate spans, avoiding the `[B, N * K, 2.25 * D]` concatenation bottleneck
+    while staying mathematically equivalent to a linear layer over `[start_i, end_j, width_k]`.
+    """
+
+    def __init__(
+        self,
+        encoder: nn.Module,
+        hidden: int,
+        num_labels: int = len(LABELS),
+        max_width: int = 18,
+        span_hidden: int = 256,
+        dropout: float = 0.1,
+    ) -> None:
+        super().__init__()
+        self.enc = encoder
+        self.K = max_width
+
+        def make_endpoint_mlp() -> nn.Sequential:
+            return nn.Sequential(
+                nn.Linear(hidden, hidden),
+                nn.GELU(),
+                nn.Dropout(dropout),
+                nn.Linear(hidden, span_hidden, bias=False),
+            )
+
+        self.start = make_endpoint_mlp()
+        self.end = make_endpoint_mlp()
+        self.width = nn.Embedding(max_width, span_hidden)
+        self.span_bias = nn.Parameter(torch.zeros(span_hidden))
+        self.span_drop = nn.Dropout(dropout)
+        self.out = nn.Linear(span_hidden, num_labels)
+        nn.init.constant_(self.out.bias, -4.6)  # prior p≈0.01, as in RetinaNet
+        # self._freeze_encoder()
+
+    def _freeze_encoder(self) -> None:
+        for param in self.enc.parameters():
+            param.requires_grad = False
+
+    def forward(
+        self,
+        input_ids: torch.Tensor,
+        attention_mask: torch.Tensor,
+        word_pos: torch.Tensor,
+        word_mask: torch.Tensor,
+    ) -> tuple[torch.Tensor, torch.Tensor]:
+        # word_pos: [B, N] index of first subword of each word; word_mask: [B, N] bool
+        h = self.enc(input_ids=input_ids, attention_mask=attention_mask).last_hidden_state
+        h = h.gather(1, word_pos[..., None].expand(-1, -1, h.size(-1)))  # [B, N, D]
+
+        B, N, _ = h.shape
+        K = self.K
+        device = h.device
+
+        # Project at word level [B, N, H] before expanding to [B, N * K, H]
+        hs = self.start(h)  # [B, N, H]
+        he = self.end(h)  # [B, N, H]
+        hw = self.width.weight  # [K, H]
+
+        i = torch.arange(N, device=device).repeat_interleave(K)  # [N * K] starts
+        k = torch.arange(K, device=device).repeat(N)  # [N * K] widths - 1
+        j = i + k  # [N * K] ends
+        n_words = word_mask.sum(1, keepdim=True)  # [B, 1]
+        valid = j[None] < n_words  # [B, N * K]
+        jc = j.clamp(max=N - 1)
+
+        s = F.gelu(hs[:, i] + he[:, jc] + hw[k][None] + self.span_bias)  # [B, N * K, H]
+        logits = self.out(self.span_drop(s))  # [B, N * K, C]
+        return logits, valid
+
+
+def get_embedding_gemma2_spanner(
+    model_path: str = "google/embeddinggemma-2",
+    hidden: int | None = None,
+    num_labels: int = len(LABELS),
+    max_width: int = 18,
+    span_hidden: int = 256,
+    dropout: float = 0.1,
+    attn_implementation: str = "sdpa",
+    gradient_checkpointing: bool = True,
+    freeze_encoder: bool = False,
+) -> SpanNER:
+    """Load EmbeddingGemma-2 text encoder wrapped in the low-memory `SpanNER` head."""
+    enc = AutoModel.from_pretrained(model_path, attn_implementation=attn_implementation)
+    if gradient_checkpointing and hasattr(enc, "gradient_checkpointing_enable"):
+        if hasattr(enc.config, "use_cache"):
+            enc.config.use_cache = False
+        enc.gradient_checkpointing_enable()
+
+    resolved_hidden = hidden if hidden is not None else int(getattr(enc.config, "hidden_size", 768))
+    model = SpanNER(
+        enc,
+        hidden=resolved_hidden,
+        num_labels=num_labels,
+        max_width=max_width,
+        span_hidden=span_hidden,
+        dropout=dropout,
+    )
+    if freeze_encoder:
+        model._freeze_encoder()
+    return model
+
+
+if __name__ == "__main__":
+    from src.datasets.dataset import get_dataloader
+    
+    model = get_embedding_gemma2_spanner(attn_implementation="eager")
+    max_pos = getattr(model.enc.config, "max_position_embeddings", None)
+    hidden_sz = getattr(model.enc.config, "hidden_size", None)
+    print(f"Loaded {model.enc.config._name_or_path} | hidden={hidden_sz} | max_position_embeddings={max_pos}")
+    print(model)
