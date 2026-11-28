@@ -9,6 +9,7 @@ authors = [
     { name = "Branislav Hesko", email = "branislav@hesko.ai" },
 ]
 dependencies = [
+    "fastapi>=0.165.0",
     "google-genai>=1.0.0",
     "pyarrow",
     "rich>=15.0.0",
@@ -16,4 +17,5 @@ dependencies = [
     "torch>=2.15.0",
     "torchvision>=0.29.2",
     "transformers>=5.24.1",
+    "uvicorn>=0.54.0",
 ]

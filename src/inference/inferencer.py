@@ -21,7 +21,6 @@ Quick CLI check:
 
 from __future__ import annotations
 
-import dataclasses
 from pathlib import Path
 import threading
 from typing import Any, Sequence
@@ -32,30 +31,11 @@ import torch.nn.functional as F
 from src.datasets.dataset import (
     CLASSES, ID2CLASS, ID2IMPROVEMENT, IMPROVEMENT, LABELS, SpanCollator, _build_windows_for_patient,
 )
+from src.inference.schema import InferenceResult, Span
 from src.modeling.detector_gemma2 import get_embedding_gemma2_spanner, load_spanner_state_dict
 from src.training.trainer import decode, dedup_char_spans, resolve_device, resolve_dtype
 
-
-@dataclasses.dataclass(frozen=True)
-class Span:
-    start: int
-    end: int
-    text: str
-    label: str
-    score: float
-
-
-@dataclasses.dataclass(frozen=True)
-class InferenceResult:
-    spans: list[Span]
-    class_probs: dict[str, float]
-    predicted_class: str | None
-    confidence: float
-    n_windows: int
-    predicted_improvement: str | None = None
-
-    def to_dict(self) -> dict[str, Any]:
-        return dataclasses.asdict(self)
+__all__ = ["Inferencer", "InferenceResult", "Span"]
 
 
 class Inferencer:
