@@ -5,7 +5,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 from transformers import AutoConfig, AutoModel
 
-from src.datasets.dataset import CLASSES, LABELS
+from src.datasets.dataset import CLASSES, LABELS, IMPROVEMENT
 
 
 class SpanNER(nn.Module):
@@ -14,7 +14,9 @@ class SpanNER(nn.Module):
     Projects start, end, and width representations into `span_hidden` *before* expanding to
     all `N * K` candidate spans, avoiding the `[B, N * K, 2.25 * D]` concatenation bottleneck
     while staying mathematically equivalent to a linear layer over `[start_i, end_j, width_k]`.
-    Also predicts document-level classification logits via masked mean pooling over token states.
+    Also predicts document-level Clavien-Dindo classification logits and improvement
+    (`IMPROVEMENT`: no improvement / better / worse at the latest visible day) logits via
+    masked mean pooling over token states.
     """
 
     def __init__(
@@ -52,6 +54,12 @@ class SpanNER(nn.Module):
             nn.Dropout(dropout),
             nn.Linear(hidden, num_classes),
         )
+        self.improvement_classification = nn.Sequential(
+            nn.Linear(hidden, hidden),
+            nn.GELU(),
+            nn.Dropout(dropout),
+            nn.Linear(hidden, len(IMPROVEMENT)),
+        )
         nn.init.constant_(self.out.bias, -4.6)  # prior p≈0.01, as in RetinaNet
         # self._freeze_encoder()
 
@@ -65,7 +73,7 @@ class SpanNER(nn.Module):
         attention_mask: torch.Tensor,
         word_pos: torch.Tensor,
         word_mask: torch.Tensor,
-    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
         # word_pos: [B, N] index of first subword of each word; word_mask: [B, N] bool
         token_h = self.enc(input_ids=input_ids, attention_mask=attention_mask).last_hidden_state  # [B, L, D]
 
@@ -76,6 +84,7 @@ class SpanNER(nn.Module):
         ).clamp(min=1.0)
         head_dtype = self.out.weight.dtype
         class_logits = self.classification(pooled.to(head_dtype))  # [B, num_classes]
+        improvement_logits = self.improvement_classification(pooled.to(head_dtype))  # [B, len(IMPROVEMENT)]
 
         h = token_h.gather(1, word_pos[..., None].expand(-1, -1, token_h.size(-1))).to(head_dtype)  # [B, N, D]
 
@@ -97,7 +106,25 @@ class SpanNER(nn.Module):
 
         s = F.gelu(hs[:, i] + he[:, jc] + hw[k][None] + self.span_bias)  # [B, N * K, H]
         logits = self.out(self.span_drop(s))  # [B, N * K, C]
-        return logits, valid, class_logits
+        return logits, valid, class_logits, improvement_logits
+
+
+# Heads added after some checkpoints were trained; allowed to be missing (left randomly initialised) on load.
+OPTIONAL_HEAD_PREFIXES = ("improvement_classification.",)
+
+
+def load_spanner_state_dict(model: nn.Module, state_dict: dict[str, torch.Tensor]) -> list[str]:
+    """Load a `SpanNER` checkpoint, tolerating only missing optional heads (e.g. pre-improvement checkpoints).
+
+    Returns the list of missing optional keys; raises on any other missing or unexpected key.
+    """
+    missing, unexpected = model.load_state_dict(state_dict, strict=False)
+    hard_missing = [k for k in missing if not k.startswith(OPTIONAL_HEAD_PREFIXES)]
+    if hard_missing or unexpected:
+        raise RuntimeError(
+            f"Error loading SpanNER state_dict: missing={hard_missing}, unexpected={list(unexpected)}"
+        )
+    return [k for k in missing if k.startswith(OPTIONAL_HEAD_PREFIXES)]
 
 
 def get_embedding_gemma2_spanner(

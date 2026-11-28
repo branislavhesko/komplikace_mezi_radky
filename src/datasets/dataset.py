@@ -11,7 +11,8 @@ For each patient Parquet file:
    removing the final report ("ZÁVĚREČNÁ ZPRÁVA") and up to 30% of the newest `D+X` documents.
 5. When a HuggingFace tokenizer is provided, tokenizes into sliding windows producing
    `input_ids`, `attention_mask`, `word_pos`, `word_mask`, `word_chars`, dense span `targets`
-   of shape `[B, N * K, C]`, and classification `class_labels` of shape `[B]` for cross-entropy.
+   of shape `[B, N * K, C]`, and classification `class_labels` / `improvement_labels` of shape `[B]`
+   for cross-entropy. `improvement_labels` is the `change` value of the latest-day document.
 
 Test with any Parquet file:
     uv run python -m src.datasets.dataset data/parquet/SYN-0001.parquet
@@ -61,6 +62,15 @@ CLASSES = {
     "IVb": 6,
     "V": 7,
 }
+
+IMPROVEMENT: dict[str, int] = {
+    "no improvement": 0,
+    "better": 1,
+    "worse": 2,
+}
+ID2IMPROVEMENT: dict[int, str] = {idx: name for name, idx in IMPROVEMENT.items()}
+
+
 ID2CLASS: dict[int, str] = {idx: name for name, idx in CLASSES.items()}
 CLASS_IGNORE_INDEX = -100
 
@@ -92,6 +102,33 @@ def resolve_class_label(
 
     return ignore_index
 
+def resolve_improvement_label(change: object, *, ignore_index: int = CLASS_IGNORE_INDEX) -> int:
+    """Map a `change` value ("no improvement" / "better" / "worse") to a class index for CrossEntropyLoss."""
+    if change is None or (isinstance(change, float) and pd.isna(change)):
+        return ignore_index
+    key = str(change).strip().lower().replace("_", " ")
+    return IMPROVEMENT.get(key, ignore_index)
+
+
+def improvement_label_from_docs(
+    docs: Sequence[dict[str, Any]],
+    *,
+    ignore_index: int = CLASS_IGNORE_INDEX,
+) -> int:
+    """Improvement class of the latest (maximum `day`) document that has a valid `change` value.
+
+    Ties on the same day are resolved by the last document in chronological (`doc_index`) order.
+    """
+    best_day: int | None = None
+    best_label = ignore_index
+    for doc in docs:
+        day = doc.get("day")
+        label = resolve_improvement_label(doc.get("change"), ignore_index=ignore_index)
+        if day is None or label == ignore_index:
+            continue
+        if best_day is None or day >= best_day:
+            best_day, best_label = day, label
+    return best_label
 
 
 def parse_day_offset(dx: object) -> int | None:
@@ -324,6 +361,7 @@ def load_patient_parquet(
                 "doc_type": doc_type,
                 "text": clean_text,
                 "spans": local_spans,
+                "change": row.get("change"),
             }
         )
 
@@ -337,6 +375,7 @@ def load_patient_parquet(
         "grade": grade,
         "dindo_clavien": dindo_clavien,
         "class_label": class_label,
+        "improvement_label": improvement_label_from_docs(docs),
         "docs": docs,
     }
 
@@ -397,6 +436,17 @@ def _tokenize_words(words: list[str], tokenizer: Any) -> list[list[int]]:
     return per_word
 
 
+def _record_improvement_label(record: dict[str, Any]) -> int:
+    """Improvement class of a record: explicit `improvement_label`, else derived from its `docs`."""
+    raw = record.get("improvement_label")
+    if raw is not None and not (isinstance(raw, float) and pd.isna(raw)):
+        return int(raw)
+    docs = record.get("docs")
+    if isinstance(docs, list):
+        return improvement_label_from_docs(docs)
+    return resolve_improvement_label(record.get("change"))
+
+
 def _build_windows_for_patient(
     doc_idx: int,
     record: dict[str, Any],
@@ -421,6 +471,7 @@ def _build_windows_for_patient(
         if raw_class_label is not None and not (isinstance(raw_class_label, float) and pd.isna(raw_class_label))
         else resolve_class_label(record.get("grade"), record.get("dindo_clavien"))
     )
+    improvement_label = _record_improvement_label(record)
 
     bos_id = tokenizer.bos_token_id
     eos_id = tokenizer.eos_token_id
@@ -470,6 +521,7 @@ def _build_windows_for_patient(
                 "grade": record.get("grade", ""),
                 "dindo_clavien": record.get("dindo_clavien"),
                 "class_label": class_label,
+                "improvement_label": improvement_label,
             }
         )
 
@@ -542,6 +594,7 @@ class Dataset(data.Dataset):
                         rec["class_label"] = resolve_class_label(rec.get("grade"), rec.get("dindo_clavien"))
                     else:
                         rec["class_label"] = int(raw_cl)
+                    rec["improvement_label"] = _record_improvement_label(rec)
             else:
                 raise ValueError("DataFrame input must contain 'text' and 'entities' columns.")
         else:
@@ -593,6 +646,7 @@ class Dataset(data.Dataset):
             "grade": rec.get("grade", ""),
             "dindo_clavien": rec.get("dindo_clavien"),
             "class_label": rec["class_label"],
+            "improvement_label": _record_improvement_label(rec),
         }
 
     def _augmented_record(self, rec: dict[str, Any]) -> dict[str, Any]:
@@ -602,7 +656,14 @@ class Dataset(data.Dataset):
             max_drop_newest_frac=self.max_drop_newest_frac,
         )
         text, entities = merge_documents(docs)
-        return {**rec, "text": text, "entities": entities, "docs": docs}
+        # Improvement is re-derived from the latest day still visible after augmentation.
+        return {
+            **rec,
+            "text": text,
+            "entities": entities,
+            "docs": docs,
+            "improvement_label": improvement_label_from_docs(docs),
+        }
 
     def __len__(self) -> int:
         return len(self.items)
@@ -642,6 +703,8 @@ class SpanCollator:
         - `word_mask`: `[B, N]` bool
         - `targets`: `[B, N * K, C]` float (`1.0` at `s * K + (e - s)` for each gold span `(s, e, label_id)`)
         - `class_labels`: `[B]` long (class index in `0..len(CLASSES)-1`, or `-100` if unknown, for `CrossEntropyLoss`)
+        - `improvement_labels`: `[B]` long (index into `IMPROVEMENT` of the `change` value at the latest
+          visible day, or `-100` if unknown, for `CrossEntropyLoss`)
         - `word_chars`: list of `[N_i, 2]` character-offset tensors
         - `spans`: list of per-item `(start_word, end_word, label_id)` position lists
         - `doc_ids`: list of patient IDs
@@ -692,6 +755,10 @@ class SpanCollator:
             ],
             dtype=torch.long,
         )
+        improvement_labels = torch.tensor(
+            [_record_improvement_label(item) for item in batch],
+            dtype=torch.long,
+        )
 
         return {
             "input_ids": input_ids,
@@ -700,6 +767,7 @@ class SpanCollator:
             "word_mask": word_mask,
             "targets": targets,
             "class_labels": class_labels,
+            "improvement_labels": improvement_labels,
             "word_chars": [item["word_chars"] for item in batch],
             "spans": [item["spans"] for item in batch],
             "doc_ids": [item["doc_id"] for item in batch],
@@ -827,9 +895,11 @@ if __name__ == "__main__":
 
         cls_id = item["class_label"]
         cls_name = ID2CLASS.get(cls_id, "IGNORE")
+        imp_id = item["improvement_label"]
+        imp_name = ID2IMPROVEMENT.get(imp_id, "IGNORE")
         print(
             f"\n=== {item['doc_id']} | grade={item['grade']} (dc={item['dindo_clavien']}, "
-            f"class={cls_id}:{cls_name}) | "
+            f"class={cls_id}:{cls_name}, improvement={imp_id}:{imp_name}) | "
             f"chars={len(text):,} | words={len(words):,} | dates={len(dates)} | spans={len(spans)} ==="
         )
         print(f"Date markers: {' '.join(dates)}")
@@ -887,5 +957,6 @@ if __name__ == "__main__":
             f"word_mask={tuple(batch['word_mask'].shape)}, "
             f"targets={tuple(batch['targets'].shape)}, "
             f"positive_targets={int(batch['targets'].sum().item())}, "
-            f"class_labels={tuple(batch['class_labels'].shape)} {batch['class_labels'].tolist()}"
+            f"class_labels={tuple(batch['class_labels'].shape)} {batch['class_labels'].tolist()}, "
+            f"improvement_labels={tuple(batch['improvement_labels'].shape)} {batch['improvement_labels'].tolist()}"
         )

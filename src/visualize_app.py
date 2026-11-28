@@ -25,7 +25,7 @@ if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
 from src.datasets.dataset import CLASSES, ID2CLASS, LABELS, Dataset, SpanCollator  # noqa: E402
-from src.modeling.detector_gemma2 import get_embedding_gemma2_spanner  # noqa: E402
+from src.modeling.detector_gemma2 import get_embedding_gemma2_spanner, load_spanner_state_dict  # noqa: E402
 from src.training.trainer import (  # noqa: E402
     decode,
     dedup_char_spans,
@@ -69,7 +69,7 @@ def load_model(ckpt_path: str, device_name: str) -> tuple[Any, Any, dict[str, An
         dropout=0.0,
         gradient_checkpointing=False,
     )
-    model.load_state_dict(ckpt["model_state_dict"])
+    load_spanner_state_dict(model, ckpt["model_state_dict"])
     model.to(device).eval()
     tokenizer = AutoTokenizer.from_pretrained(cfg["model_path"])
     info = {
@@ -109,7 +109,7 @@ def run_model(
         batch = collate([item])
         args = [batch[k].to(device) for k in ("input_ids", "attention_mask", "word_pos", "word_mask")]
         with torch.autocast(device_type=device.type, dtype=amp_dtype, enabled=use_amp):
-            span_logits, valid, cls_logits = model(*args)
+            span_logits, valid, cls_logits, _ = model(*args)
         chars = item["word_chars"]
         n_words = int(chars.shape[0])
         first_win = int(item.get("word_offset", 0)) == 0

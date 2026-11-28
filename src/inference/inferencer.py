@@ -29,7 +29,7 @@ import torch
 import torch.nn.functional as F
 
 from src.datasets.dataset import CLASSES, ID2CLASS, LABELS, SpanCollator, _build_windows_for_patient
-from src.modeling.detector_gemma2 import get_embedding_gemma2_spanner
+from src.modeling.detector_gemma2 import get_embedding_gemma2_spanner, load_spanner_state_dict
 from src.training.trainer import decode, dedup_char_spans, resolve_device, resolve_dtype
 
 
@@ -122,7 +122,7 @@ class Inferencer:
             gradient_checkpointing=False,
             pretrained=False,
         )
-        model.load_state_dict(ckpt["model_state_dict"])
+        load_spanner_state_dict(model, ckpt["model_state_dict"])
         tokenizer = AutoTokenizer.from_pretrained(base)
 
         dev = resolve_device(device)
@@ -173,7 +173,7 @@ class Inferencer:
             with self._lock, torch.autocast(
                 device_type=self.device.type, dtype=self.amp_dtype, enabled=self.use_amp
             ):
-                span_logits, valid, cls_logits = self.model(*inputs)
+                span_logits, valid, cls_logits, _ = self.model(*inputs)
             span_logits, valid, cls_logits = span_logits.float().cpu(), valid.cpu(), cls_logits.float().cpu()
 
             for j, spans in enumerate(decode(span_logits, valid, self.K, thr)):

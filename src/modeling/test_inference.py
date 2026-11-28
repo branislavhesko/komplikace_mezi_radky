@@ -239,8 +239,8 @@ def run_inference(cfg: InferenceConfig) -> None:
         else:
             model_out = model(input_ids, attention_mask, word_pos, word_mask)
 
-        if len(model_out) == 3:
-            logits, valid, class_logits = model_out
+        if len(model_out) >= 3:
+            logits, valid, class_logits = model_out[:3]
             class_logits = class_logits.float().cpu()
         else:
             logits, valid = model_out

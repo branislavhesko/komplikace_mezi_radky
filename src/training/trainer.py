@@ -41,6 +41,8 @@ from src.datasets.dataset import (
     CLASSES,
     CLASS_IGNORE_INDEX,
     ID2CLASS,
+    ID2IMPROVEMENT,
+    IMPROVEMENT,
     LABELS,
     Dataset,
     SpanCollator,
@@ -88,8 +90,8 @@ class TrainingConfig:
     postop_only: bool = False
     # Train-only augmentation: drop final report ("ZÁVĚREČNÁ ZPRÁVA") / up to N% newest D+X docs.
     augment: bool = True
-    final_report_drop_prob: float = 0.5
-    max_drop_newest_frac: float = 0.5
+    final_report_drop_prob: float = 0.75
+    max_drop_newest_frac: float = 0.9
     # 22 covers all gold spans in data/parquet except one 26-word span (18 dropped 35 spans / 0.8%).
     max_width: int = 22
     span_hidden: int = 256
@@ -114,6 +116,8 @@ class TrainingConfig:
     # Loss weights
     span_loss_weight: float = 1.0
     cls_loss_weight: float = 1.0
+    # Improvement head ("no improvement" / "better" / "worse" at the latest visible day); 0 disables it.
+    imp_loss_weight: float = 1.0
     focal_alpha: float = 0.25
     focal_gamma: float = 2.0
     use_class_weights: bool = False
@@ -375,6 +379,7 @@ def classification_metrics(
     y_true: Sequence[int],
     y_pred: Sequence[int],
     num_classes: int = len(CLASSES),
+    names: dict[int, str] = ID2CLASS,
 ) -> dict[str, Any]:
     """Compute multi-class accuracy, macro/weighted F1, per-class metrics, confusion matrix, binary F1, and grade MAE."""
     pairs = [(int(t), int(p)) for t, p in zip(y_true, y_pred) if 0 <= int(t) < num_classes]
@@ -402,7 +407,7 @@ def classification_metrics(
         r = tp / max(support, 1)
         f1 = 2 * p * r / max(p + r, 1e-9)
         per_class[c] = {
-            "name": ID2CLASS.get(c, str(c)),
+            "name": names.get(c, str(c)),
             "support": support,
             "pred": pred_cnt,
             "tp": tp,
@@ -546,6 +551,12 @@ class SpanNERTrainer:
                 self.train_dataset.data["class_label"].tolist(),
                 num_classes=len(CLASSES),
             ).to(self.device)
+        self.imp_weights: torch.Tensor | None = None
+        if config.use_class_weights:
+            self.imp_weights = compute_class_weights(
+                self.train_dataset.data["improvement_label"].tolist(),
+                num_classes=len(IMPROVEMENT),
+            ).to(self.device)
 
         enc_params = [p for p in self.model.enc.parameters() if p.requires_grad]
         enc_ids = {id(p) for p in enc_params}
@@ -573,31 +584,26 @@ class SpanNERTrainer:
             for k, v in batch.items()
         }
 
-    def forward(self, batch: dict[str, Any]) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
-        if self.use_amp:
-            with torch.autocast(device_type=self.device.type, dtype=self.amp_dtype):
-                span_logits, valid, class_logits = self.model(
-                    batch["input_ids"],
-                    batch["attention_mask"],
-                    batch["word_pos"],
-                    batch["word_mask"],
-                )
-        else:
-            span_logits, valid, class_logits = self.model(
+    def forward(
+        self, batch: dict[str, Any]
+    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
+        with torch.autocast(device_type=self.device.type, dtype=self.amp_dtype, enabled=self.use_amp):
+            span_logits, valid, class_logits, imp_logits = self.model(
                 batch["input_ids"],
                 batch["attention_mask"],
                 batch["word_pos"],
                 batch["word_mask"],
             )
-        return span_logits.float(), valid, class_logits.float()
+        return span_logits.float(), valid, class_logits.float(), imp_logits.float()
 
     def compute_losses(
         self,
         span_logits: torch.Tensor,
         valid: torch.Tensor,
         class_logits: torch.Tensor,
+        imp_logits: torch.Tensor,
         batch: dict[str, Any],
-    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
         loss_span = focal_loss(
             span_logits,
             batch["targets"],
@@ -615,11 +621,22 @@ class SpanNERTrainer:
             )
         else:
             loss_cls = class_logits.sum() * 0.0
+        imp_labels = batch["improvement_labels"]
+        if self.config.imp_loss_weight > 0 and (imp_labels != CLASS_IGNORE_INDEX).any():
+            loss_imp = F.cross_entropy(
+                imp_logits,
+                imp_labels,
+                weight=self.imp_weights,
+                ignore_index=CLASS_IGNORE_INDEX,
+            )
+        else:
+            loss_imp = imp_logits.sum() * 0.0
         total_loss = (
             self.config.span_loss_weight * loss_span
             + self.config.cls_loss_weight * loss_cls
+            + self.config.imp_loss_weight * loss_imp
         )
-        return total_loss, loss_span, loss_cls
+        return total_loss, loss_span, loss_cls, loss_imp
 
     def save_checkpoint(self, epoch: int, metrics: dict[str, Any]) -> None:
         save_file = Path(self.config.save_path)
@@ -634,6 +651,7 @@ class SpanNERTrainer:
                 "metrics": metrics,
                 "labels": LABELS,
                 "classes": CLASSES,
+                "improvement": IMPROVEMENT,
             },
             save_file,
         )
@@ -676,16 +694,19 @@ class SpanNERTrainer:
             running_total = 0.0
             running_span = 0.0
             running_cls = 0.0
+            running_imp = 0.0
             cls_correct = 0
             cls_seen = 0
+            imp_correct = 0
+            imp_seen = 0
             n_batches = 0
 
             bar = tqdm(self.train_loader, desc=f"Epoch {epoch}/{num_epochs}")
             for step, batch in enumerate(bar, start=1):
                 batch = self.to_device(batch)
-                span_logits, valid, class_logits = self.forward(batch)
-                total_loss, loss_span, loss_cls = self.compute_losses(
-                    span_logits, valid, class_logits, batch
+                span_logits, valid, class_logits, imp_logits = self.forward(batch)
+                total_loss, loss_span, loss_cls, loss_imp = self.compute_losses(
+                    span_logits, valid, class_logits, imp_logits, batch
                 )
 
                 (total_loss / grad_accum).backward()
@@ -702,6 +723,7 @@ class SpanNERTrainer:
                 running_total += float(total_loss.detach().item())
                 running_span += float(loss_span.detach().item())
                 running_cls += float(loss_cls.detach().item())
+                running_imp += float(loss_imp.detach().item())
                 n_batches += 1
 
                 labels = batch["class_labels"]
@@ -710,6 +732,12 @@ class SpanNERTrainer:
                     preds = class_logits.detach().argmax(dim=-1)
                     cls_correct += int((preds[valid_cls] == labels[valid_cls]).sum().item())
                     cls_seen += int(valid_cls.sum().item())
+                imp_labels = batch["improvement_labels"]
+                valid_imp = imp_labels != CLASS_IGNORE_INDEX
+                if valid_imp.any():
+                    imp_preds = imp_logits.detach().argmax(dim=-1)
+                    imp_correct += int((imp_preds[valid_imp] == imp_labels[valid_imp]).sum().item())
+                    imp_seen += int(valid_imp.sum().item())
 
                 bar.set_postfix(
                     {
@@ -717,6 +745,8 @@ class SpanNERTrainer:
                         "span": f"{running_span / n_batches:.4f}",
                         "cls": f"{running_cls / n_batches:.4f}",
                         "acc": f"{cls_correct / max(cls_seen, 1):.3f}",
+                        "imp": f"{running_imp / n_batches:.4f}",
+                        "imp_acc": f"{imp_correct / max(imp_seen, 1):.3f}",
                         "lr": f"{self.optimizer.param_groups[0]['lr']:.2e}",
                     }
                 )
@@ -726,12 +756,15 @@ class SpanNERTrainer:
                 "train_span_loss": running_span / max(n_batches, 1),
                 "train_cls_loss": running_cls / max(n_batches, 1),
                 "train_cls_acc": cls_correct / max(cls_seen, 1),
+                "train_imp_loss": running_imp / max(n_batches, 1),
+                "train_imp_acc": imp_correct / max(imp_seen, 1),
             }
             self.console.print(
                 f"[bold]Epoch {epoch}/{num_epochs} Train[/bold] | "
                 f"loss={train_stats['train_loss']:.4f} "
-                f"(span={train_stats['train_span_loss']:.4f}, cls={train_stats['train_cls_loss']:.4f}) | "
-                f"win_acc={train_stats['train_cls_acc']:.3f}"
+                f"(span={train_stats['train_span_loss']:.4f}, cls={train_stats['train_cls_loss']:.4f}, "
+                f"imp={train_stats['train_imp_loss']:.4f}) | "
+                f"win_acc={train_stats['train_cls_acc']:.3f} | imp_win_acc={train_stats['train_imp_acc']:.3f}"
             )
 
             eval_metrics = self.evaluate(
@@ -743,11 +776,15 @@ class SpanNERTrainer:
             epoch_record = {"epoch": epoch, **train_stats, **eval_metrics}
             history.append(epoch_record)
 
-            # Select on span F1 at the best swept threshold (stored as metrics["best_threshold"]).
-            combined = 0.5 * (
-                eval_metrics["classification"]["macro_f1"]
-                + eval_metrics["best_span_exact_f1"]
-            )
+            # Select on class macro F1, span F1 at the best swept threshold (metrics["best_threshold"])
+            # and, when the improvement head is trained, improvement macro F1.
+            scores = [
+                eval_metrics["classification"]["macro_f1"],
+                eval_metrics["best_span_exact_f1"],
+            ]
+            if self.config.imp_loss_weight > 0:
+                scores.append(eval_metrics["improvement"]["macro_f1"])
+            combined = sum(scores) / len(scores)
             if combined > self.best_score:
                 self.best_score = combined
                 self.save_checkpoint(epoch, epoch_record)
@@ -780,27 +817,31 @@ class SpanNERTrainer:
         # (char_start, char_end, label, score, clipped)
         found_spans: list[list[tuple[int, int, str, float, bool]]] = [[] for _ in range(n_docs)]
         doc_class_logits: list[list[torch.Tensor]] = [[] for _ in range(n_docs)]
+        doc_imp_logits: list[list[torch.Tensor]] = [[] for _ in range(n_docs)]
 
         val_total_loss = 0.0
         val_span_loss = 0.0
         val_cls_loss = 0.0
+        val_imp_loss = 0.0
         n_batches = 0
 
         for b0 in range(0, len(dataset), bs):
             items = dataset.items[b0 : b0 + bs]
             batch = self.to_device(self.collate(items))
-            span_logits, valid, class_logits = self.forward(batch)
-            total_loss, loss_span, loss_cls = self.compute_losses(
-                span_logits, valid, class_logits, batch
+            span_logits, valid, class_logits, imp_logits = self.forward(batch)
+            total_loss, loss_span, loss_cls, loss_imp = self.compute_losses(
+                span_logits, valid, class_logits, imp_logits, batch
             )
             val_total_loss += float(total_loss.item())
             val_span_loss += float(loss_span.item())
             val_cls_loss += float(loss_cls.item())
+            val_imp_loss += float(loss_imp.item())
             n_batches += 1
 
             span_logits_cpu = span_logits.cpu()
             valid_cpu = valid.cpu()
             class_logits_cpu = class_logits.cpu()
+            imp_logits_cpu = imp_logits.cpu()
 
             for j, spans in enumerate(decode(span_logits_cpu, valid_cpu, K, decode_thr)):
                 item_i = b0 + j
@@ -816,6 +857,7 @@ class SpanNERTrainer:
                         (int(chars[s, 0].item()), int(chars[e, 1].item()), label, score, clipped)
                     )
                 doc_class_logits[doc_i].append(class_logits_cpu[j])
+                doc_imp_logits[doc_i].append(imp_logits_cpu[j])
 
         spans_by_thr = {
             t: [dedup_char_spans([sp for sp in doc if sp[3] > t]) for doc in found_spans]
@@ -840,15 +882,34 @@ class SpanNERTrainer:
                 pred_probs.append([0.0] * len(CLASSES))
                 pred_confs.append(0.0)
 
+        imp_preds: list[int] = []
+        imp_probs: list[list[float]] = []
+        imp_confs: list[float] = []
+        for logits_list in doc_imp_logits:
+            if logits_list:
+                probs = F.softmax(torch.stack(logits_list, dim=0).mean(dim=0), dim=-1)
+                imp_id = int(probs.argmax().item())
+                imp_preds.append(imp_id)
+                imp_probs.append([float(x) for x in probs.tolist()])
+                imp_confs.append(float(probs[imp_id].item()))
+            else:
+                imp_preds.append(0)
+                imp_probs.append([0.0] * len(IMPROVEMENT))
+                imp_confs.append(0.0)
+
         return {
             "spans": pred_spans,
             "spans_by_thr": spans_by_thr,
             "class_preds": pred_classes,
             "class_probs": pred_probs,
             "class_confs": pred_confs,
+            "imp_preds": imp_preds,
+            "imp_probs": imp_probs,
+            "imp_confs": imp_confs,
             "val_loss": val_total_loss / max(n_batches, 1),
             "val_span_loss": val_span_loss / max(n_batches, 1),
             "val_cls_loss": val_cls_loss / max(n_batches, 1),
+            "val_imp_loss": val_imp_loss / max(n_batches, 1),
         }
 
     @torch.no_grad()
@@ -893,6 +954,12 @@ class SpanNERTrainer:
 
         gold_entities = eval_ds.data["entities"].tolist()
         gold_classes = eval_ds.data["class_label"].tolist()
+        gold_imps = (
+            eval_ds.data["improvement_label"].tolist()
+            if "improvement_label" in eval_ds.data.columns
+            else [CLASS_IGNORE_INDEX] * len(eval_ds.data)
+        )
+        pred_imps = outputs["imp_preds"]
         # Score spans against the gold the model can actually produce (width <= K), as in training.
         gold_reachable, n_gold_skipped = filter_gold_by_width(
             gold_entities, eval_ds.data["text"].tolist(), self.model.K
@@ -908,6 +975,9 @@ class SpanNERTrainer:
         best_thr = max(span_sweep, key=lambda t: (span_sweep[t]["exact_f1"], -abs(t - threshold)))
         best_s = span_sweep[best_thr]
         c_metrics = classification_metrics(gold_classes, pred_classes, num_classes=len(CLASSES))
+        i_metrics = classification_metrics(
+            gold_imps, pred_imps, num_classes=len(IMPROVEMENT), names=ID2IMPROVEMENT
+        )
 
         header = f"Validation (epoch {epoch}, thr={threshold})" if epoch is not None else f"Validation (thr={threshold})"
         self.console.rule(f"[bold magenta]{header}[/bold magenta]")
@@ -917,8 +987,9 @@ class SpanNERTrainer:
         summary.add_column("Metric", style="bold")
         summary.add_column("Value", justify="right")
         summary.add_row(
-            "Val Loss (total / span / cls)",
-            f"{outputs['val_loss']:.4f} / {outputs['val_span_loss']:.4f} / {outputs['val_cls_loss']:.4f}",
+            "Val Loss (total / span / cls / imp)",
+            f"{outputs['val_loss']:.4f} / {outputs['val_span_loss']:.4f} / {outputs['val_cls_loss']:.4f} / "
+            f"{outputs['val_imp_loss']:.4f}",
         )
         summary.add_row(
             "Classification Accuracy",
@@ -935,6 +1006,14 @@ class SpanNERTrainer:
         summary.add_row(
             "Ordinal Grade MAE (0-7)",
             f"{c_metrics['grade_mae']:.3f}",
+        )
+        summary.add_row(
+            "Improvement Accuracy",
+            f"{i_metrics['accuracy']:.3f} ({i_metrics['correct']}/{i_metrics['total']})",
+        )
+        summary.add_row(
+            "Improvement Macro / Weighted F1",
+            f"{i_metrics['macro_f1']:.3f} / {i_metrics['weighted_f1']:.3f}",
         )
         summary.add_row(
             "Span Exact P / R / F1",
@@ -1014,6 +1093,36 @@ class SpanNERTrainer:
             cm_table.add_row(*cells)
         self.console.print(cm_table)
 
+        # 3b. Improvement per-class metrics + confusion matrix
+        imp_table = Table(title="Improvement (latest visible day) Metrics", show_lines=False)
+        imp_table.add_column("Class", style="bold")
+        for col in ("Support", "Pred", "Precision", "Recall", "F1"):
+            imp_table.add_column(col, justify="right")
+        imp_cm = i_metrics["confusion_matrix"]
+        for c in range(len(IMPROVEMENT)):
+            imp_table.add_column(f"→{ID2IMPROVEMENT[c]}", justify="right")
+        for c in range(len(IMPROVEMENT)):
+            m = i_metrics["per_class"][c]
+            cm_cells = []
+            for p in range(len(IMPROVEMENT)):
+                v = imp_cm[c][p]
+                if v == 0:
+                    cm_cells.append("[dim]0[/dim]")
+                elif p == c:
+                    cm_cells.append(f"[bold green]{v}[/bold green]")
+                else:
+                    cm_cells.append(f"[bold red]{v}[/bold red]")
+            imp_table.add_row(
+                f"{c}: {m['name']}",
+                str(m["support"]),
+                str(m["pred"]),
+                f"{m['precision']:.3f}",
+                f"{m['recall']:.3f}",
+                f"{m['f1']:.3f}",
+                *cm_cells,
+            )
+        self.console.print(imp_table)
+
         # 4. Sample patient predictions
         if preview_n > 0:
             sample_table = Table(title=f"Sample Validation Predictions (first {min(preview_n, len(eval_ds.data))})", show_lines=False)
@@ -1021,6 +1130,7 @@ class SpanNERTrainer:
             sample_table.add_column("Gold Class")
             sample_table.add_column("Pred Class")
             sample_table.add_column("Conf", justify="right")
+            sample_table.add_column("Improvement (gold → pred)")
             sample_table.add_column("Spans (pred/gold)", justify="right")
             sample_table.add_column("Top Predicted Spans")
 
@@ -1036,6 +1146,14 @@ class SpanNERTrainer:
                 g_name = ID2CLASS.get(g_cls, "IGNORE")
                 p_name = ID2CLASS.get(p_cls, str(p_cls))
                 p_style = "bold green" if g_cls == p_cls else "bold red"
+                g_imp = int(gold_imps[doc_i])
+                p_imp = int(pred_imps[doc_i])
+                imp_style = "bold green" if g_imp == p_imp else "bold red"
+                imp_cell = (
+                    f"{ID2IMPROVEMENT.get(g_imp, 'IGNORE')} → "
+                    f"[{imp_style}]{ID2IMPROVEMENT.get(p_imp, str(p_imp))}[/{imp_style}] "
+                    f"({float(outputs['imp_confs'][doc_i]):.2f})"
+                )
 
                 top_snippets = ", ".join(
                     f"{text[s:e]!r} ({score:.2f})"
@@ -1047,6 +1165,7 @@ class SpanNERTrainer:
                     g_name,
                     f"[{p_style}]{p_name}[/{p_style}]",
                     f"{conf:.2f}",
+                    imp_cell,
                     f"{len(p_spans)} / {len(g_ents)}",
                     top_snippets,
                 )
@@ -1073,6 +1192,8 @@ class SpanNERTrainer:
             "best_threshold": best_thr,
             "best_span_exact_f1": best_s["exact_f1"],
             "classification": c_metrics,
+            "val_imp_loss": outputs["val_imp_loss"],
+            "improvement": i_metrics,
         }
 
 
@@ -1102,6 +1223,12 @@ def _parse_cli_args(argv: list[str] | None = None) -> TrainingConfig:
     parser.add_argument("--min-lr-ratio", type=float, default=defaults.min_lr_ratio)
     parser.add_argument("--span-loss-weight", type=float, default=defaults.span_loss_weight)
     parser.add_argument("--cls-loss-weight", type=float, default=defaults.cls_loss_weight)
+    parser.add_argument(
+        "--imp-loss-weight",
+        type=float,
+        default=defaults.imp_loss_weight,
+        help="Weight of the improvement (no improvement/better/worse) CE loss; 0 disables it.",
+    )
     parser.add_argument("--use-class-weights", action="store_true", default=defaults.use_class_weights)
     parser.add_argument("--freeze-encoder", action="store_true", default=defaults.freeze_encoder)
     parser.add_argument("--attn-implementation", type=str, default=defaults.attn_implementation)
@@ -1139,6 +1266,7 @@ def _parse_cli_args(argv: list[str] | None = None) -> TrainingConfig:
         min_lr_ratio=args.min_lr_ratio,
         span_loss_weight=args.span_loss_weight,
         cls_loss_weight=args.cls_loss_weight,
+        imp_loss_weight=args.imp_loss_weight,
         use_class_weights=args.use_class_weights,
         freeze_encoder=args.freeze_encoder,
         attn_implementation=args.attn_implementation,
