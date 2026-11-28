@@ -1134,6 +1134,54 @@ def home() -> None:
         timeline_panel.set_visibility(step == "workspace")
         update_chrome()
 
+    async def predict_daily_improvement(
+        patient: TimelinePatient,
+        predicted: list[TimelineDocument],
+        latest_report: TimelineDocument,
+        case_result: "InferenceResult",
+        model: "Inferencer",
+    ) -> None:
+        """Set each post-op report's improvement from the patient history up to the end of its day.
+
+        The model was trained on the merged history up to the latest visible day (the improvement label
+        is the change at that day), so a lone report is out of distribution and has nothing to compare
+        against. All reports of one day share one prediction; the latest day reuses the whole-case result.
+        """
+        index_of = {id(entry): i for i, entry in enumerate(patient.documents)}
+        groups: dict[object, list[TimelineDocument]] = {}
+        for entry in predicted:
+            day = _parse_day_and_time(entry.record.date_start)[0]
+            groups.setdefault(day if day != "unknown" else id(entry), []).append(entry)
+
+        latest_idx = index_of[id(latest_report)]
+        prefix_end = {key: max(index_of[id(e)] for e in members) for key, members in groups.items()}
+        prefix_keys = [key for key, end in prefix_end.items() if end < latest_idx]
+        prefix_texts = [
+            merge_document_text(
+                (entry.record.date_start, entry.record.content)
+                for entry in patient.documents[: prefix_end[key] + 1]
+            )[0]
+            for key in prefix_keys
+        ]
+
+        improvement_by_key: dict[object, str | None] = {}
+        if prefix_texts:
+            batch_stage.set_text("Výpočet vývoje stavu pro jednotlivé dny…")
+            try:
+                prefix_results = await run.io_bound(model.predict_batch, prefix_texts)
+            except Exception:
+                LOGGER.exception("Daily improvement inference failed for case %s", patient.case_id)
+                prefix_results = [None] * len(prefix_keys)
+            for key, prefix_result in zip(prefix_keys, prefix_results, strict=True):
+                improvement_by_key[key] = prefix_result.predicted_improvement if prefix_result else None
+
+        for key, members in groups.items():
+            improvement = (
+                improvement_by_key.get(key) if prefix_end[key] < latest_idx else case_result.predicted_improvement
+            )
+            for entry in members:
+                entry.predicted_improvement = improvement
+
     async def run_batch_inference(patient: TimelinePatient) -> None:
         """Predict the whole case and each post-operative report with text (D-X reports are skipped)."""
         non_empty = [entry for entry in patient.documents if entry.record.content.strip()]
@@ -1165,6 +1213,7 @@ def home() -> None:
         if not predicted:
             return
         latest_report = predicted[-1]
+        # Kept even if per-report inference below fails; `predict_daily_improvement` fills the other days.
         latest_report.predicted_improvement = result.predicted_improvement
 
         if len(non_empty) == 1:
@@ -1183,8 +1232,8 @@ def home() -> None:
                 DINDO_MODEL_CLASSES.index(report_result.predicted_class)
                 if report_result.predicted_class is not None else None
             )
-            if entry is not latest_report:
-                entry.predicted_improvement = report_result.predicted_improvement
+
+        await predict_daily_improvement(patient, predicted, latest_report, result, model)
 
         # Reports from the last hospital day show the whole-case (final) prediction.
         last_day = _parse_day_and_time(latest_report.record.date_start)[0]
