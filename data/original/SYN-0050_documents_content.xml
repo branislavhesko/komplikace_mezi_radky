@@ -1,0 +1,1112 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:00:00" op_end="D+0 12:15:00" window_start="D-2 08:00:00" window_end="D+35 12:15:00" DTPrijeti="D-2 08:00:00" DTPropusteni="D+7 12:00:00">
+    <REDCap dg="C252" op_date_start="D+0" op_time_start="08:00" op_date_end="D+0" op_time_end="12:15"/>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-109 06:55:00" DateEnd="D-109 06:55:00">
+      <Metadata>
+        <Item Key="DTPosledni">D+23 23:00:00</Item>
+        <Item Key="DTPrvni">D-109 07:08:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-101 08:14:00" DateEnd="D-101 08:14:00">
+      <Metadata>
+        <Item Key="DTPosledni">D-1 23:00:00</Item>
+        <Item Key="DTPrvni">D-101 12:38:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Zaznam" Reason="date in window" DateStart="D-13 14:09:00" DateEnd="D-13 14:30:00">
+      <Metadata>
+        <Item Key="DGH">C252</Item>
+        <Item Key="DGHText">ZN - ocas slinivky břišní [cauda pancreatis]</Item>
+        <Item Key="DateTimeofDocument">D-13 14:30:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Zápis z multioborové komise D-13
+Pacient 66 let, adenoCa kaudy pankreatu. 
+CT: ložisko 33 mm, kontakt s VMS do 90°, resekabilní, lymfatické uzliny nezvětšeny.
+CA 19-9: 155 kU/l
+Závěr komise: indikována distální pankreatektomie se splenektomií, operabilita dle anesteziologa.
+Přítomni: chirurgie MUDr., onkologie MUDr., radiologie MUDr., gastroenterologie MUDr.</Content>
+    </Document>
+    <Document TypDokumentu="INP.HospZprava" Reason="hospitalisation" DateStart="D-2 08:10:00" DateEnd="D-2 08:10:00">
+      <Metadata>
+        <Item Key="DGH">C252</Item>
+        <Item Key="DGOperace">C252</Item>
+        <Item Key="DGPrijeti">C252</Item>
+        <Item Key="DGZakladni">C252</Item>
+        <Item Key="DTOperace">D+0 07:00:00</Item>
+        <Item Key="DTPrijeti">D-2 08:22:00</Item>
+        <Item Key="DTPropusteni">D+7 09:00:00</Item>
+        <Item Key="DateTimeofDocument">D-2 08:10:00</Item>
+        <Item Key="DoporuceniHospitalizace">2</Item>
+        <Item Key="DruhOperace">2</Item>
+        <Item Key="DuvodPrijeti">4</Item>
+        <Item Key="MimeType">text/plain</Item>
+        <Item Key="OpakovanaHospitalizace">0</Item>
+        <Item Key="PrvniHospitalizaceProDG">1</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Zaznam" Reason="date in window" DateStart="D-2 09:45:00" DateEnd="D-2 09:50:00">
+      <Metadata>
+        <Item Key="DGH">C252</Item>
+        <Item Key="DGHText">ZN - ocas slinivky břišní [cauda pancreatis]</Item>
+        <Item Key="DateTimeofDocument">D-2 09:50:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Počátek vyšetření: D-2 09:48
+Pacient s adenoCa kaudy pankreatu přichází plánovaně k distální pankreatektomie se splenektomií.
+Dle CT resekabilní nález.
+OA: Hyperlipoproteinémie, Hypotyreóza, St.p. COVID-19 bez nutnosti hospitalizace
+Bez známek akutní infekce. Poukaz na bandáže vydán. Přijat na lůžkové oddělení.</Content>
+    </Document>
+    <Document TypDokumentu="PAC.Alergie" Reason="date in window" DateStart="D-2 09:55:00" DateEnd="D-2 09:55:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-2 09:55:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Algifen</Content>
+    </Document>
+    <Document TypDokumentu="PAC.Anamneza" Reason="child of hospitalisation" DateStart="D-2 09:56:00" DateEnd="D-2 09:56:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-2 09:56:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Základní anamnéza:
+RA: bratr ca tlustého střeva, sestra hypertenze
+OA: adenoCa kaudy pankreatu
+    Hyperlipoproteinémie
+    Hypotyreóza
+    St.p. COVID-19 bez nutnosti hospitalizace
+Operace: 0
+Úrazy: 0
+FA: Rosuvastatin 10 mg 0-0-1, Euthyrox 75 µg 1-0-0
+Abusus: nekouří, alkohol pivo denně
+PSA: OSVČ, stavebnictví, žije s manželkou
+FF: váhový úbytek 7 kg za 3 měsíce
+PL: MUDr.</Content>
+    </Document>
+    <Document TypDokumentu="PAC.Anamneza" Reason="date in window" DateStart="D-2 09:56:00" DateEnd="D-2 09:56:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-2 09:56:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>RA: bratr ca tlustého střeva, sestra hypertenze
+OA: adenoCa kaudy pankreatu
+    Hyperlipoproteinémie
+    Hypotyreóza
+    St.p. COVID-19 bez nutnosti hospitalizace
+Operace: 0
+Úrazy: 0
+FA: Rosuvastatin 10 mg 0-0-1, Euthyrox 75 µg 1-0-0
+Abusus: nekouří, alkohol pivo denně
+PSA: OSVČ, stavebnictví, žije s manželkou
+FF: váhový úbytek 7 kg za 3 měsíce
+PL: MUDr.</Content>
+    </Document>
+    <Document TypDokumentu="INP.PrijmaciZprava" Reason="child of hospitalisation" DateStart="D-2 09:58:00" DateEnd="D-2 09:58:00">
+      <Metadata>
+        <Item Key="DG">C252</Item>
+        <Item Key="DateTimeofDocument">D-2 09:58:00</Item>
+        <Item Key="Dechu">17</Item>
+        <Item Key="Diastolicky">89</Item>
+        <Item Key="MimeType">text/plain</Item>
+        <Item Key="Systolicky">151</Item>
+        <Item Key="Tep">80</Item>
+        <Item Key="Teplota">36.2</Item>
+        <Item Key="Vaha">77.000</Item>
+        <Item Key="Vyska">180.0</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Váha: 77 kg   TK: 151/89 mmHg   Tep: 80/min   Teplota: 36,2 °C
+Výška: 180 cm   BMI: 23,8   Poč. dechů: 17 za min.
+
+Při vědomí, orientován, spolupracuje, kůže bez ikteru, bez cyanózy, eupnoický.
+Hlava a krk: zornice izokorické, jazyk vlhký, štítná žláza nezvětšena, uzliny nehmatné.
+Hrudník: dýchání sklípkové bilat. čisté, AS pravidelná, ozvy ohraničené.
+Břicho: měkké, prohmatné, nebolestivé, játra v oblouku, peristaltika přítomna.
+DKK: bez otoků, bez známek TEN, pulzace hmatné.
+
+MUDr.</Content>
+    </Document>
+    <Document TypDokumentu="AMB.Zaznam" Reason="date in window" DateStart="D-2 12:49:00" DateEnd="D-2 12:50:00">
+      <Metadata>
+        <Item Key="DGH">C252</Item>
+        <Item Key="DGHText">ZN - ocas slinivky břišní [cauda pancreatis]</Item>
+        <Item Key="DateTimeofDocument">D-2 12:50:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Počátek vyšetření: D-2 11:22
+Předoperační anesteziologické vyšetření před plánovanou distální pankreatektomie se splenektomií.
+OA: Hyperlipoproteinémie, Hypotyreóza, St.p. COVID-19 bez nutnosti hospitalizace
+FA: Rosuvastatin 10 mg 0-0-1, Euthyrox 75 µg 1-0-0
+Alergie: Algifen
+Váha: 77 kg  Výška: 180 cm  BMI: 23,8
+Lab.: KO lehká anemie, koagulace v normě, bilirubin 22 µmol/l, kreatinin 118 µmol/l
+EKG: SR 70/min, BLRTW
+ASA: 3   Mallampati: 1
+Plán: CA + epidurální katetr Th8-10, CVK, invazivní monitorace TK.
+Pacient poučen, informovaný souhlas podepsán.
+Premedikace: chron. medikace, večer před výkonem LMWH, ráno bandáže DKK.</Content>
+    </Document>
+    <Document TypDokumentu="RIS.Zadanka" Reason="date in window" DateStart="D-1 10:10:00" DateEnd="D-1 10:10:00">
+      <Metadata>
+        <Item Key="CisloZadanky">[ID]</Item>
+        <Item Key="DateTimeofDocument">D-1 10:10:00</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="RIS.Vysetreni" Reason="date in window" DateStart="D-1 10:10:00" DateEnd="D-1 10:10:00">
+      <Metadata>
+        <Item Key="CisloZadanky">[ID]</Item>
+        <Item Key="DateTimeofDocument">D-1 10:10:00</Item>
+        <Item Key="KodVysetreni">Vygenerováno</Item>
+        <Item Key="NazevVysetreni">Vygenerováno</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="RIS.Nalez" Reason="date in window" DateStart="D-1 10:10:00" DateEnd="D-1 10:10:00">
+      <Metadata>
+        <Item Key="CisloNalezu">[ID]</Item>
+        <Item Key="CisloZadanky">[ID]</Item>
+        <Item Key="DateTimeofDocument">D-1 10:10:00</Item>
+        <Item Key="DatumNalezu">D-1 10:10:00</Item>
+        <Item Key="DatumVysetreni">D-1 10:10:00</Item>
+        <Item Key="LekarJmeno">MUDr.</Item>
+        <Item Key="MessageType">ORU^R01</Item>
+        <Item Key="MimeType">text/plain</Item>
+        <Item Key="ProvadejiciPracoviste">RDG-RTG</Item>
+        <Item Key="StavVysledku">F</Item>
+        <Item Key="Text">RTG plic vleže AP~~RTG hrudníku vleže. CVK zprava cestou VJI, konec v oblasti VCS. Bez PNO. Plicní parenchym bez infiltrace. Srdeční stín nerozšířen.~~Závěr: CVK v adekvátní poloze, bez PNO.</Item>
+        <Item Key="ZadajiciPracoviste">KARIM</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>RTG plic vleže AP
+
+RTG hrudníku vleže. CVK zprava cestou VJI, konec v oblasti VCS. Bez PNO. Plicní parenchym bez infiltrace. Srdeční stín nerozšířen.
+
+Závěr: CVK v adekvátní poloze, bez PNO.
+
+MUDr.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+0 06:07:00" DateEnd="D+0 06:07:00">
+      <Metadata>
+        <Item Key="DG">C252</Item>
+        <Item Key="DateTimeofDocument">D+0 06:07:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+0
+Zákl. dg:C252  ZN - ocas slinivky břišní [cauda pancreatis]
+
+Dg. souhrn:
+Hyperlipoproteinémie
+Hypotyreóza
+St.p. COVID-19 bez nutnosti hospitalizace
+
+Epikríza:
+Přivezen z COS po distální pankreatektomie se splenektomií pro adenoCa kaudy pankreatu, peroperačně bez komplikací, krevní ztráta 500 ml. Vzbuzen, spontánně ventiluje, oběhově stabilní, z drénů minimální odpady, NGS in situ, diuréza přiměřená.
+
+EPIKRÍZA: D+0 distální pankreatektomie se splenektomií pro adenoCa kaudy pankreatu. Pobyt: JIP. Plán: Analgezie epidurálním katetrem, LMWH, preventivní dávka somatostatinu.</Content>
+    </Document>
+    <Document TypDokumentu="OPE.Protokol" Reason="child of hospitalisation" DateStart="D+0 07:00:00" DateEnd="D+0 11:15:00">
+      <Metadata>
+        <Item Key="DGOperacni">C252</Item>
+        <Item Key="DTOperace">D+0 07:00:00</Item>
+        <Item Key="DTOperaceKonec">D+0 11:15:00</Item>
+        <Item Key="DateTimeofDocument">D+0 11:15:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="NeutrEl">pravá noha</Item>
+        <Item Key="OperaceDruh">aseptická</Item>
+        <Item Key="OperaceNazev">Pancreatectomia distalis cum splenectomia</Item>
+        <Item Key="OperaceTyp">plánovaná</Item>
+        <Item Key="OperacniNalez">V celkové anestezii bisubkostální laparotomie. Dutina břišní bez ascitu, bez známek generalizace. Ve shodě s předoperačním CT nalezena rezistence v těle/kaudě pankreatu.
+
+Velikost tumoru (mm): 33x32x25
+Infiltrace duodena (A/N): N
+Infiltrace VMS/VP (A/N): N
+Infiltrace AMS (A/N): N
+Vzdálené meta (A/N): N
+Charakter pankreatu: tuhý
+Průměr Wirsungu (mm): 7
+
+Resekční fáze:
+Mobilizace sleziny a kaudy pankreatu, podvaz a. a v. lienalis. Transekce pankreatu v oblasti těla staplerem, pahýl pankreatu přešit. Lymfadenektomie podél a. hepatica comm. a truncus coeliacus.
+
+Rekonstrukční fáze:
+Bez rekonstrukce GIT. Kontrola hemostázy, drén k pahýlu pankreatu a do levého subfrenia.
+ATB profylaxe: cefazolin 2 g i.v. při úvodu, opakováno po 4 h.
+Operační materiál souhlasí. Sutura laparotomie po vrstvách, kůže stehy.
+
+Histologie: 1 - resekát, 2 - resekční linie pankreatu, 3 - uzliny</Item>
+        <Item Key="PolohaPacienta">na zádech</Item>
+        <Item Key="ZaludecniSonda">Ano</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                       O P E R A Č N Í   P R O T O K O L
+
+Příjmení a jméno pacienta      : SYN-0050 [ID]
+              Rodné číslo      : [muž, 66 let]
+              Číslo chorobopisu: [ID]
+
+   Operatér    : MUDr.
+1. asistent    : MUDr.
+2. asistent    : MUDr.
+
+Sestra 1       :
+Sestra 2       :
+
+Anesteziolog   : MUDr.
+Anest. sestra  :
+
+Operační diagnóza : C252  adenoCa kaudy pankreatu
+
+Název operace :
+Pancreatectomia distalis cum splenectomia
+
+Druh operace: aseptická
+Typ operace : plánovaná
+Poloha pac. : na zádech
+Krev. ztráta: 500 ml
+_________________________________________________________________________
+Operační nález:
+V celkové anestezii bisubkostální laparotomie. Dutina břišní bez ascitu, bez známek generalizace. Ve shodě s předoperačním CT nalezena rezistence v těle/kaudě pankreatu.
+
+Velikost tumoru (mm): 33x32x25
+Infiltrace duodena (A/N): N
+Infiltrace VMS/VP (A/N): N
+Infiltrace AMS (A/N): N
+Vzdálené meta (A/N): N
+Charakter pankreatu: tuhý
+Průměr Wirsungu (mm): 7
+
+Resekční fáze:
+Mobilizace sleziny a kaudy pankreatu, podvaz a. a v. lienalis. Transekce pankreatu v oblasti těla staplerem, pahýl pankreatu přešit. Lymfadenektomie podél a. hepatica comm. a truncus coeliacus.
+
+Rekonstrukční fáze:
+Bez rekonstrukce GIT. Kontrola hemostázy, drén k pahýlu pankreatu a do levého subfrenia.
+ATB profylaxe: cefazolin 2 g i.v. při úvodu, opakováno po 4 h.
+Operační materiál souhlasí. Sutura laparotomie po vrstvách, kůže stehy.
+
+Histologie: 1 - resekát, 2 - resekční linie pankreatu, 3 - uzliny
+
+Celková délka operace   :  257 min.
+_________________________________________________________________________
+Výkony a léčiva:
+0  51737     LEVOSTRANNÁ PANKREATEKTOMIE SE SPLENEKTOMIÍ         1.00
+</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+1 05:43:00" DateEnd="D+1 05:43:00">
+      <Metadata>
+        <Item Key="DG">C252</Item>
+        <Item Key="DateTimeofDocument">D+1 05:43:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+1
+Zákl. dg:C252  ZN - ocas slinivky břišní [cauda pancreatis]
+
+Dg. souhrn:
+Hyperlipoproteinémie
+Hypotyreóza
+St.p. COVID-19 bez nutnosti hospitalizace
+
+Epikríza:
+Subj. bez obtíží. Obj.: afebrilní, oběhově stabilní, dýchání sklípkové čisté, břicho měkké, klidné, rána klidná.
+BT 2641/1507, diuréza 1350 ml, z drénů 20 a 106 ml serózní sekrece, z NGS 70 ml.
+
+EPIKRÍZA: D+0 distální pankreatektomie se splenektomií pro adenoCa kaudy pankreatu. Pobyt: JIP. Plán: zahájení EV cestou NJS 10 ml/h, vertikalizace, dechová RHB.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+2 06:58:00" DateEnd="D+2 06:58:00">
+      <Metadata>
+        <Item Key="DG">C252</Item>
+        <Item Key="DateTimeofDocument">D+2 06:58:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+2
+Zákl. dg:C252  ZN - ocas slinivky břišní [cauda pancreatis]
+
+Dg. souhrn:
+Hyperlipoproteinémie
+Hypotyreóza
+St.p. COVID-19 bez nutnosti hospitalizace
+
+Epikríza:
+Subj. zcela bez potíží. Obj.: afebrilní, oběhově stabilní, dýchání bazálně oslabené, břicho měkké, citlivé v okolí rány, peristaltika přítomna, rána bez sekrece.
+BT 2571/1167, diuréza 1843 ml, z drénů 133 a 87 ml serózní sekrece, z NGS 240 ml.
+Lab.: CRP 156, leu 9,8, Hb 130, vnitřní prostředí kompenzované.
+
+EPIKRÍZA: D+0 distální pankreatektomie se splenektomií pro adenoCa kaudy pankreatu. Pobyt: standardní oddělení. Plán: překlad na standardní oddělení.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+3 07:51:00" DateEnd="D+3 07:51:00">
+      <Metadata>
+        <Item Key="DG">C252</Item>
+        <Item Key="DateTimeofDocument">D+3 07:51:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+3
+Zákl. dg:C252  ZN - ocas slinivky břišní [cauda pancreatis]
+
+Dg. souhrn:
+Hyperlipoproteinémie
+Hypotyreóza
+St.p. COVID-19 bez nutnosti hospitalizace
+
+Epikríza:
+Subj. zcela bez potíží. Obj.: afebrilní, oběhově stabilní, dýchání sklípkové čisté, břicho měkké, citlivé v okolí rány, peristaltika přítomna, rána hojí se.
+BT 3268/2198, diuréza 2269 ml, z drénů 44 a 91 ml serózní sekrece, amyláza z drénu negativní, z NGS 296 ml.
+Doplňková PN (SmofKabiven) do plného zatížení enterální výživou.
+
+EPIKRÍZA: D+0 distální pankreatektomie se splenektomií pro adenoCa kaudy pankreatu. Pobyt: standardní oddělení. Plán: pokračovat v nastavené terapii.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+4 05:02:00" DateEnd="D+4 05:02:00">
+      <Metadata>
+        <Item Key="DG">C252</Item>
+        <Item Key="DateTimeofDocument">D+4 05:02:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+4
+Zákl. dg:C252  ZN - ocas slinivky břišní [cauda pancreatis]
+
+Dg. souhrn:
+Hyperlipoproteinémie
+Hypotyreóza
+St.p. COVID-19 bez nutnosti hospitalizace
+
+Epikríza:
+Subj. bez obtíží. Obj.: afebrilní, oběhově stabilní, dýchání bazálně oslabené, břicho měkké, citlivé v okolí rány, peristaltika přítomna, rána klidná.
+BT 3101/1069, diuréza 1988 ml, z drénů 136 a 56 ml serózní sekrece.
+Lab.: CRP 53, leu 9,3, Hb 113, vnitřní prostředí kompenzované.
+
+EPIKRÍZA: D+0 distální pankreatektomie se splenektomií pro adenoCa kaudy pankreatu. Pobyt: standardní oddělení. Plán: extrakce NGS, čaj po lžičkách; pasáž GIT obnovena, tekutá dieta, extrakce epidurálního katetru.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+5 07:39:00" DateEnd="D+5 07:39:00">
+      <Metadata>
+        <Item Key="DG">C252</Item>
+        <Item Key="DateTimeofDocument">D+5 07:39:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+5
+Zákl. dg:C252  ZN - ocas slinivky břišní [cauda pancreatis]
+
+Dg. souhrn:
+Hyperlipoproteinémie
+Hypotyreóza
+St.p. COVID-19 bez nutnosti hospitalizace
+
+Epikríza:
+Subj. bolesti v ráně tlumené analgetiky. Obj.: afebrilní, oběhově stabilní, dýchání čisté bilat., břicho mírně meteoristické, peristaltika přítomna, rána klidná.
+BT 3493/1523, diuréza 1808 ml, z drénů 69 a 98 ml serózní sekrece.
+
+EPIKRÍZA: D+0 distální pankreatektomie se splenektomií pro adenoCa kaudy pankreatu. Pobyt: standardní oddělení. Plán: terapie beze změn.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+6 07:02:00" DateEnd="D+6 07:02:00">
+      <Metadata>
+        <Item Key="DG">C252</Item>
+        <Item Key="DateTimeofDocument">D+6 07:02:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+6
+Zákl. dg:C252  ZN - ocas slinivky břišní [cauda pancreatis]
+
+Dg. souhrn:
+Hyperlipoproteinémie
+Hypotyreóza
+St.p. COVID-19 bez nutnosti hospitalizace
+
+Epikríza:
+Subj. cítí se dobře, bolesti mírné. Obj.: afebrilní, oběhově stabilní, dýchání bazálně oslabené, břicho měkké, klidné, peristaltika přítomna, rána hojí se.
+BT 3401/1807, diuréza 1531 ml.
+Lab.: CRP 49, leu 10,4, Hb 112, vnitřní prostředí kompenzované.
+
+EPIKRÍZA: D+0 distální pankreatektomie se splenektomií pro adenoCa kaudy pankreatu. Pobyt: standardní oddělení. Plán: extrakce drénů; kašovitá dieta, kontrola glykemií.</Content>
+    </Document>
+    <Document TypDokumentu="OPE.Protokol" Reason="child of hospitalisation" DateStart="D+7 09:46:00" DateEnd="D+7 11:30:00">
+      <Metadata>
+        <Item Key="DGOperacni">C252</Item>
+        <Item Key="DTOperace">D+7 09:00:00</Item>
+        <Item Key="DTOperaceKonec">D+7 11:30:00</Item>
+        <Item Key="DateTimeofDocument">D+7 11:30:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="NeutrEl">pravá noha</Item>
+        <Item Key="OperaceDruh">septická</Item>
+        <Item Key="OperaceNazev">Relaparotomia, lavage, drainage, necrectomia</Item>
+        <Item Key="OperaceTyp">akutní</Item>
+        <Item Key="OperacniNalez">Relaparotomie v CA. Difuzní purulentní peritonitida, rozpad pankreatické anastomózy s peripankreatickou nekrózou. Nekrektomie, laváž, zevní drenáž pankreatického vývodu, mnohočetná drenáž. Pacient předán na ORIM na UPV.</Item>
+        <Item Key="PolohaPacienta">na zádech</Item>
+        <Item Key="ZaludecniSonda">Ano</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                       O P E R A Č N Í   P R O T O K O L
+
+Příjmení a jméno pacienta      : SYN-0050 [ID]
+   Operatér    : MUDr.
+1. asistent    : MUDr.
+
+Anesteziolog   : MUDr.
+
+Operační diagnóza : C252  st.p. DP D+0
+
+Název operace :
+Relaparotomia, lavage, drainage, necrectomia
+
+Druh operace: septická
+Typ operace : akutní
+_________________________________________________________________________
+Operační nález:
+Relaparotomie v CA. Difuzní purulentní peritonitida, rozpad pankreatické anastomózy s peripankreatickou nekrózou. Nekrektomie, laváž, zevní drenáž pankreatického vývodu, mnohočetná drenáž. Pacient předán na ORIM na UPV.
+</Content>
+    </Document>
+    <Document TypDokumentu="RIS.Zadanka" Reason="date in window" DateStart="D+7 12:30:00" DateEnd="D+7 12:30:00">
+      <Metadata>
+        <Item Key="CisloZadanky">[ID]</Item>
+        <Item Key="DateTimeofDocument">D+7 12:30:00</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="RIS.Vysetreni" Reason="date in window" DateStart="D+7 12:30:00" DateEnd="D+7 12:30:00">
+      <Metadata>
+        <Item Key="CisloZadanky">[ID]</Item>
+        <Item Key="DateTimeofDocument">D+7 12:30:00</Item>
+        <Item Key="KodVysetreni">Vygenerováno</Item>
+        <Item Key="NazevVysetreni">Vygenerováno</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="RIS.Nalez" Reason="date in window" DateStart="D+7 12:30:00" DateEnd="D+7 12:30:00">
+      <Metadata>
+        <Item Key="CisloNalezu">[ID]</Item>
+        <Item Key="CisloZadanky">[ID]</Item>
+        <Item Key="DateTimeofDocument">D+7 12:30:00</Item>
+        <Item Key="DatumNalezu">D+7 12:30:00</Item>
+        <Item Key="DatumVysetreni">D+7 12:30:00</Item>
+        <Item Key="LekarJmeno">MUDr.</Item>
+        <Item Key="MessageType">ORU^R01</Item>
+        <Item Key="MimeType">text/plain</Item>
+        <Item Key="ProvadejiciPracoviste">RDG-CT</Item>
+        <Item Key="StavVysledku">F</Item>
+        <Item Key="Text">CT břicha s k.l.~~Kolekce tekutiny v okolí pankreatické anastomózy s bublinami plynu, volná tekutina v DB, zesílené peritoneum.~~Závěr: susp. insuficience anastomózy.</Item>
+        <Item Key="ZadajiciPracoviste">ORIM</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>CT břicha s k.l.
+
+Kolekce tekutiny v okolí pankreatické anastomózy s bublinami plynu, volná tekutina v DB, zesílené peritoneum.
+
+Závěr: susp. insuficience anastomózy.
+
+MUDr.</Content>
+    </Document>
+    <Document TypDokumentu="INP.HospZprava" Reason="same CisloPripadu" DateStart="D+7 14:00:00" DateEnd="D+7 14:00:00">
+      <Metadata>
+        <Item Key="DGH">C252</Item>
+        <Item Key="DGOperace">C252</Item>
+        <Item Key="DGPrijeti">C252</Item>
+        <Item Key="DGZakladni">C252</Item>
+        <Item Key="DTOperace">D+0 07:00:00</Item>
+        <Item Key="DTPrijeti">D+7 14:00:00</Item>
+        <Item Key="DTPropusteni">D+21 11:00:00</Item>
+        <Item Key="DateTimeofDocument">D+7 14:00:00</Item>
+        <Item Key="DoporuceniHospitalizace">2</Item>
+        <Item Key="DruhOperace">2</Item>
+        <Item Key="DuvodPrijeti">4</Item>
+        <Item Key="MimeType">text/plain</Item>
+        <Item Key="OpakovanaHospitalizace">0</Item>
+        <Item Key="PrvniHospitalizaceProDG">1</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="INP.PrijmaciZprava" Reason="same CisloPripadu" DateStart="D+7 14:20:00" DateEnd="D+7 14:20:00">
+      <Metadata>
+        <Item Key="DG">C252</Item>
+        <Item Key="DateTimeofDocument">D+7 14:20:00</Item>
+        <Item Key="Diastolicky">68</Item>
+        <Item Key="MimeType">text/plain</Item>
+        <Item Key="Systolicky">145</Item>
+        <Item Key="Tep">110</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Příjem na ORIM D+7: Febrilie 39,0 °C, tachykardie 116/min, hypotenze 88/53, z drénů kalná sekrece s amylázou 5, CRP 210, PCT 29,2. Septický šok, noradrenalin, překlad na ORIM, akutní relaparotomie.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+8 05:21:00" DateEnd="D+8 05:21:00">
+      <Metadata>
+        <Item Key="DG">C252</Item>
+        <Item Key="DateTimeofDocument">D+8 05:21:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+8
+Zákl. dg:C252  ZN - ocas slinivky břišní [cauda pancreatis]
+
+Dg. souhrn:
+Hyperlipoproteinémie
+Hypotyreóza
+St.p. COVID-19 bez nutnosti hospitalizace
+
+Epikríza:
+Subj. bez větších změn. Obj.: afebrilní, na monitoraci, dýchání sklípkové čisté, břicho měkké, klidné, peristaltika přítomna, rána klidná.
+BT 3342/1772, diuréza 1742 ml.
+ORIM: na UPV, noradrenalin 0,2 µg/kg/min, CVVHDF pro anurii, ATB (Meronem, Vancomycin, Fluconazol), opakované revize dle CT. CRP 234.
+
+EPIKRÍZA: D+0 distální pankreatektomie se splenektomií pro adenoCa kaudy pankreatu. Pobyt: ORIM. Plán: terapie beze změn.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+9 06:25:00" DateEnd="D+9 06:25:00">
+      <Metadata>
+        <Item Key="DG">C252</Item>
+        <Item Key="DateTimeofDocument">D+9 06:25:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+9
+Zákl. dg:C252  ZN - ocas slinivky břišní [cauda pancreatis]
+
+Dg. souhrn:
+Hyperlipoproteinémie
+Hypotyreóza
+St.p. COVID-19 bez nutnosti hospitalizace
+
+Epikríza:
+Subj. bez větších změn. Obj.: febrilní, na monitoraci, dýchání sklípkové čisté, břicho měkké, klidné, peristaltika přítomna, rána klidná.
+BT 3373/2650, diuréza 1603 ml.
+ORIM: na UPV, noradrenalin 0,3 µg/kg/min, CVVHDF pro anurii, ATB (Meronem, Vancomycin, Fluconazol), opakované revize dle CT. CRP 191.
+
+EPIKRÍZA: D+0 distální pankreatektomie se splenektomií pro adenoCa kaudy pankreatu. Pobyt: ORIM. Plán: pokračovat v nastavené terapii.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+10 07:00:00" DateEnd="D+10 07:00:00">
+      <Metadata>
+        <Item Key="DG">C252</Item>
+        <Item Key="DateTimeofDocument">D+10 07:00:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+10
+Zákl. dg:C252  ZN - ocas slinivky břišní [cauda pancreatis]
+
+Dg. souhrn:
+Hyperlipoproteinémie
+Hypotyreóza
+St.p. COVID-19 bez nutnosti hospitalizace
+
+Epikríza:
+Subj. cítí se slabší. Obj.: febrilní, na monitoraci, dýchání bazálně oslabené, břicho mírně meteoristické, peristaltika přítomna, rána klidná.
+BT 1916/1776, diuréza 1423 ml.
+ORIM: na UPV, noradrenalin 0,3 µg/kg/min, CVVHDF pro anurii, ATB (Meronem, Vancomycin, Fluconazol), opakované revize dle CT. CRP 211.
+
+EPIKRÍZA: D+0 distální pankreatektomie se splenektomií pro adenoCa kaudy pankreatu. Pobyt: ORIM. Plán: pokračovat v nastavené terapii.</Content>
+    </Document>
+    <Document TypDokumentu="LAB.Zadanka" Reason="date in window" DateStart="D+10T10:29:00" DateEnd="D+10T10:29:00">
+      <Metadata>
+        <Item Key="CisloZadanky">[ID]</Item>
+        <Item Key="DGH">C252</Item>
+        <Item Key="DTOdberu">D+7T09:53:00</Item>
+        <Item Key="DateTimeofDocument">D+10T10:29:00</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="LAB.Metoda" Reason="date in window" DateStart="D+10T10:29:00" DateEnd="D+10T10:29:00">
+      <Metadata>
+        <Item Key="CisloZadanky">[ID]</Item>
+        <Item Key="DateTimeofDocument">D+10T10:29:00</Item>
+        <Item Key="MetodaKod">[ID]</Item>
+        <Item Key="MimeType">text/plain; charset=UTF-8</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Odebráno: D+7-09:28
+Materiál: moč
+Kultivace: Escherichia coli 10^5 CFU/ml
+--------------------------------------------------------------------------</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+13 06:00:00" DateEnd="D+13 06:00:00">
+      <Metadata>
+        <Item Key="DG">C252</Item>
+        <Item Key="DateTimeofDocument">D+13 06:00:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+13
+Zákl. dg:C252  ZN - ocas slinivky břišní [cauda pancreatis]
+
+Dg. souhrn:
+Hyperlipoproteinémie
+Hypotyreóza
+St.p. COVID-19 bez nutnosti hospitalizace
+
+Epikríza:
+Subj. udává bolesti břicha. Obj.: afebrilní, na monitoraci, dýchání sklípkové čisté, břicho mírně meteoristické, peristaltika přítomna, rána bez sekrece.
+BT 1908/2875, diuréza 2215 ml.
+ORIM: na UPV, noradrenalin 0,6 µg/kg/min, CVVHDF pro anurii, ATB (Meronem, Vancomycin, Fluconazol), opakované revize dle CT. CRP 155.
+
+EPIKRÍZA: D+0 distální pankreatektomie se splenektomií pro adenoCa kaudy pankreatu. Pobyt: ORIM. Plán: terapie beze změn.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+14 07:04:00" DateEnd="D+14 07:04:00">
+      <Metadata>
+        <Item Key="DG">C252</Item>
+        <Item Key="DateTimeofDocument">D+14 07:04:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+14
+Zákl. dg:C252  ZN - ocas slinivky břišní [cauda pancreatis]
+
+Dg. souhrn:
+Hyperlipoproteinémie
+Hypotyreóza
+St.p. COVID-19 bez nutnosti hospitalizace
+
+Epikríza:
+Subj. bez větších změn. Obj.: subfebrilní, na monitoraci, dýchání bazálně oslabené, břicho mírně meteoristické, peristaltika přítomna, rána hojí se.
+BT 2077/1971, diuréza 1510 ml.
+ORIM: na UPV, noradrenalin 0,2 µg/kg/min, CVVHDF pro anurii, ATB (Meronem, Vancomycin, Fluconazol), opakované revize dle CT. CRP 216.
+
+EPIKRÍZA: D+0 distální pankreatektomie se splenektomií pro adenoCa kaudy pankreatu. Pobyt: ORIM. Plán: mobilizace, RHB, postupná perorální zátěž.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+21 07:14:00" DateEnd="D+21 07:14:00">
+      <Metadata>
+        <Item Key="DG">C252</Item>
+        <Item Key="DateTimeofDocument">D+21 07:14:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+21
+Zákl. dg:C252  ZN - ocas slinivky břišní [cauda pancreatis]
+
+Dg. souhrn:
+Hyperlipoproteinémie
+Hypotyreóza
+St.p. COVID-19 bez nutnosti hospitalizace
+
+Epikríza:
+Subj. bez větších změn. Obj.: subfebrilní, oběhově stabilní, dýchání bazálně oslabené, břicho mírně meteoristické, peristaltika přítomna, rána klidná.
+BT 1994/1504, diuréza 2360 ml.
+ORIM: na UPV, noradrenalin 0,6 µg/kg/min, CVVHDF pro anurii, ATB (Meronem, Vancomycin, Fluconazol), opakované revize dle CT. CRP 238.
+NGS ponechána dle zvyklostí pracoviště, odpady minimální.
+
+EPIKRÍZA: D+0 distální pankreatektomie se splenektomií pro adenoCa kaudy pankreatu. Pobyt: JIP. Plán: pokračovat v nastavené terapii.</Content>
+    </Document>
+    <Document TypDokumentu="INP.HospZprava" Reason="same CisloPripadu" DateStart="D+21 11:30:00" DateEnd="D+21 11:30:00">
+      <Metadata>
+        <Item Key="DGH">C252</Item>
+        <Item Key="DGOperace">C252</Item>
+        <Item Key="DGPrijeti">C252</Item>
+        <Item Key="DGZakladni">C252</Item>
+        <Item Key="DTOperace">D+0 07:00:00</Item>
+        <Item Key="DTPrijeti">D+21 11:30:00</Item>
+        <Item Key="DTPropusteni">D+35 11:00:00</Item>
+        <Item Key="DateTimeofDocument">D+21 11:30:00</Item>
+        <Item Key="DoporuceniHospitalizace">2</Item>
+        <Item Key="DruhOperace">2</Item>
+        <Item Key="DuvodPrijeti">4</Item>
+        <Item Key="MimeType">text/plain</Item>
+        <Item Key="OpakovanaHospitalizace">0</Item>
+        <Item Key="PrvniHospitalizaceProDG">1</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+22 06:38:00" DateEnd="D+22 06:38:00">
+      <Metadata>
+        <Item Key="DG">C252</Item>
+        <Item Key="DateTimeofDocument">D+22 06:38:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+22
+Zákl. dg:C252  ZN - ocas slinivky břišní [cauda pancreatis]
+
+Dg. souhrn:
+Hyperlipoproteinémie
+Hypotyreóza
+St.p. COVID-19 bez nutnosti hospitalizace
+
+Epikríza:
+Subj. bez obtíží. Obj.: afebrilní, oběhově stabilní, dýchání čisté bilat., břicho měkké, klidné, peristaltika přítomna, rána bez sekrece.
+BT 2423/1371, diuréza 1553 ml.
+Vysazeny vazopresory, extubace, CVVHDF ukončena, zpětný překlad na JIP chirurgie.
+
+EPIKRÍZA: D+0 distální pankreatektomie se splenektomií pro adenoCa kaudy pankreatu. Pobyt: standardní oddělení. Plán: nadále sledování, RHB.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+23 06:17:00" DateEnd="D+23 06:17:00">
+      <Metadata>
+        <Item Key="DG">C252</Item>
+        <Item Key="DateTimeofDocument">D+23 06:17:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+23
+Zákl. dg:C252  ZN - ocas slinivky břišní [cauda pancreatis]
+
+Dg. souhrn:
+Hyperlipoproteinémie
+Hypotyreóza
+St.p. COVID-19 bez nutnosti hospitalizace
+
+Epikríza:
+Subj. zcela bez potíží. Obj.: afebrilní, oběhově stabilní, dýchání čisté bilat., břicho měkké, klidné, peristaltika přítomna, rána klidná.
+BT 2933/2045, diuréza 1576 ml.
+Lab.: CRP 56, leu 12,1, Hb 117, vnitřní prostředí kompenzované.
+
+EPIKRÍZA: D+0 distální pankreatektomie se splenektomií pro adenoCa kaudy pankreatu. Pobyt: standardní oddělení. Plán: terapie beze změn.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+24 06:16:00" DateEnd="D+24 06:16:00">
+      <Metadata>
+        <Item Key="DG">C252</Item>
+        <Item Key="DateTimeofDocument">D+24 06:16:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+24
+Zákl. dg:C252  ZN - ocas slinivky břišní [cauda pancreatis]
+
+Dg. souhrn:
+Hyperlipoproteinémie
+Hypotyreóza
+St.p. COVID-19 bez nutnosti hospitalizace
+
+Epikríza:
+Subj. bez obtíží. Obj.: afebrilní, oběhově stabilní, dýchání čisté bilat., břicho měkké, citlivé v okolí rány, peristaltika přítomna, rána hojí se.
+BT 2728/2313, diuréza 989 ml.
+
+EPIKRÍZA: D+0 distální pankreatektomie se splenektomií pro adenoCa kaudy pankreatu. Pobyt: standardní oddělení. Plán: nadále sledování, RHB.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+25 06:44:00" DateEnd="D+25 06:44:00">
+      <Metadata>
+        <Item Key="DG">C252</Item>
+        <Item Key="DateTimeofDocument">D+25 06:44:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+25
+Zákl. dg:C252  ZN - ocas slinivky břišní [cauda pancreatis]
+
+Dg. souhrn:
+Hyperlipoproteinémie
+Hypotyreóza
+St.p. COVID-19 bez nutnosti hospitalizace
+
+Epikríza:
+Subj. bez obtíží. Obj.: afebrilní, oběhově stabilní, dýchání čisté bilat., břicho měkké, citlivé v okolí rány, peristaltika přítomna, rána klidná.
+BT 1907/2162, diuréza 1023 ml.
+Lab.: CRP 36, leu 7,4, Hb 102, vnitřní prostředí kompenzované.
+
+EPIKRÍZA: D+0 distální pankreatektomie se splenektomií pro adenoCa kaudy pankreatu. Pobyt: standardní oddělení. Plán: nadále sledování, RHB.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+26 06:06:00" DateEnd="D+26 06:06:00">
+      <Metadata>
+        <Item Key="DG">C252</Item>
+        <Item Key="DateTimeofDocument">D+26 06:06:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+26
+Zákl. dg:C252  ZN - ocas slinivky břišní [cauda pancreatis]
+
+Dg. souhrn:
+Hyperlipoproteinémie
+Hypotyreóza
+St.p. COVID-19 bez nutnosti hospitalizace
+
+Epikríza:
+Subj. zcela bez potíží. Obj.: afebrilní, oběhově stabilní, dýchání čisté bilat., břicho mírně meteoristické, peristaltika přítomna, rána bez sekrece.
+BT 2697/2295, diuréza 2070 ml.
+Lab.: CRP 44, leu 10,1, Hb 103, vnitřní prostředí kompenzované.
+
+EPIKRÍZA: D+0 distální pankreatektomie se splenektomií pro adenoCa kaudy pankreatu. Pobyt: standardní oddělení. Plán: mobilizace, RHB, postupná perorální zátěž.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+27 05:57:00" DateEnd="D+27 05:57:00">
+      <Metadata>
+        <Item Key="DG">C252</Item>
+        <Item Key="DateTimeofDocument">D+27 05:57:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+27
+Zákl. dg:C252  ZN - ocas slinivky břišní [cauda pancreatis]
+
+Dg. souhrn:
+Hyperlipoproteinémie
+Hypotyreóza
+St.p. COVID-19 bez nutnosti hospitalizace
+
+Epikríza:
+Subj. bolesti v ráně tlumené analgetiky. Obj.: afebrilní, oběhově stabilní, dýchání sklípkové čisté, břicho měkké, klidné, peristaltika přítomna, rána hojí se.
+BT 3499/2987, diuréza 2250 ml.
+Lab.: CRP 10, leu 11,0, Hb 116, vnitřní prostředí kompenzované.
+
+EPIKRÍZA: D+0 distální pankreatektomie se splenektomií pro adenoCa kaudy pankreatu. Pobyt: standardní oddělení. Plán: terapie beze změn.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+28 07:52:00" DateEnd="D+28 07:52:00">
+      <Metadata>
+        <Item Key="DG">C252</Item>
+        <Item Key="DateTimeofDocument">D+28 07:52:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+28
+Zákl. dg:C252  ZN - ocas slinivky břišní [cauda pancreatis]
+
+Dg. souhrn:
+Hyperlipoproteinémie
+Hypotyreóza
+St.p. COVID-19 bez nutnosti hospitalizace
+
+Epikríza:
+Subj. cítí se dobře, bolesti mírné. Obj.: afebrilní, oběhově stabilní, dýchání čisté bilat., břicho měkké, klidné, peristaltika přítomna, rána hojí se.
+BT 2063/2011, diuréza 1604 ml.
+
+EPIKRÍZA: D+0 distální pankreatektomie se splenektomií pro adenoCa kaudy pankreatu. Pobyt: standardní oddělení. Plán: pokračovat v nastavené terapii.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+29 05:34:00" DateEnd="D+29 05:34:00">
+      <Metadata>
+        <Item Key="DG">C252</Item>
+        <Item Key="DateTimeofDocument">D+29 05:34:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+29
+Zákl. dg:C252  ZN - ocas slinivky břišní [cauda pancreatis]
+
+Dg. souhrn:
+Hyperlipoproteinémie
+Hypotyreóza
+St.p. COVID-19 bez nutnosti hospitalizace
+
+Epikríza:
+Subj. zcela bez potíží. Obj.: afebrilní, oběhově stabilní, dýchání čisté bilat., břicho měkké, klidné, peristaltika přítomna, rána bez sekrece.
+BT 2488/2450, diuréza 2150 ml.
+Lab.: CRP 61, leu 8,6, Hb 105, vnitřní prostředí kompenzované.
+
+EPIKRÍZA: D+0 distální pankreatektomie se splenektomií pro adenoCa kaudy pankreatu. Pobyt: standardní oddělení. Plán: terapie beze změn.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+30 06:24:00" DateEnd="D+30 06:24:00">
+      <Metadata>
+        <Item Key="DG">C252</Item>
+        <Item Key="DateTimeofDocument">D+30 06:24:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+30
+Zákl. dg:C252  ZN - ocas slinivky břišní [cauda pancreatis]
+
+Dg. souhrn:
+Hyperlipoproteinémie
+Hypotyreóza
+St.p. COVID-19 bez nutnosti hospitalizace
+
+Epikríza:
+Subj. bez obtíží. Obj.: afebrilní, oběhově stabilní, dýchání čisté bilat., břicho měkké, citlivé v okolí rány, peristaltika přítomna, rána hojí se.
+BT 2445/1702, diuréza 1871 ml.
+Lab.: CRP 14, leu 13,0, Hb 121, vnitřní prostředí kompenzované.
+
+EPIKRÍZA: D+0 distální pankreatektomie se splenektomií pro adenoCa kaudy pankreatu. Pobyt: standardní oddělení. Plán: terapie beze změn.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+31 05:33:00" DateEnd="D+31 05:33:00">
+      <Metadata>
+        <Item Key="DG">C252</Item>
+        <Item Key="DateTimeofDocument">D+31 05:33:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+31
+Zákl. dg:C252  ZN - ocas slinivky břišní [cauda pancreatis]
+
+Dg. souhrn:
+Hyperlipoproteinémie
+Hypotyreóza
+St.p. COVID-19 bez nutnosti hospitalizace
+
+Epikríza:
+Subj. bolesti v ráně tlumené analgetiky. Obj.: afebrilní, oběhově stabilní, dýchání bazálně oslabené, břicho měkké, klidné, peristaltika přítomna, rána klidná.
+BT 2648/1632, diuréza 900 ml.
+
+EPIKRÍZA: D+0 distální pankreatektomie se splenektomií pro adenoCa kaudy pankreatu. Pobyt: standardní oddělení. Plán: pokračovat v nastavené terapii.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+32 06:13:00" DateEnd="D+32 06:13:00">
+      <Metadata>
+        <Item Key="DG">C252</Item>
+        <Item Key="DateTimeofDocument">D+32 06:13:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+32
+Zákl. dg:C252  ZN - ocas slinivky břišní [cauda pancreatis]
+
+Dg. souhrn:
+Hyperlipoproteinémie
+Hypotyreóza
+St.p. COVID-19 bez nutnosti hospitalizace
+
+Epikríza:
+Subj. bez obtíží. Obj.: afebrilní, oběhově stabilní, dýchání čisté bilat., břicho měkké, citlivé v okolí rány, peristaltika přítomna, rána hojí se.
+BT 2193/2180, diuréza 1131 ml.
+ATB profylaxe ukončena, bez známek infekce.
+
+EPIKRÍZA: D+0 distální pankreatektomie se splenektomií pro adenoCa kaudy pankreatu. Pobyt: standardní oddělení. Plán: terapie beze změn.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+33 07:33:00" DateEnd="D+33 07:33:00">
+      <Metadata>
+        <Item Key="DG">C252</Item>
+        <Item Key="DateTimeofDocument">D+33 07:33:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+33
+Zákl. dg:C252  ZN - ocas slinivky břišní [cauda pancreatis]
+
+Dg. souhrn:
+Hyperlipoproteinémie
+Hypotyreóza
+St.p. COVID-19 bez nutnosti hospitalizace
+
+Epikríza:
+Subj. bolesti v ráně tlumené analgetiky. Obj.: afebrilní, oběhově stabilní, dýchání sklípkové čisté, břicho měkké, klidné, peristaltika přítomna, rána klidná.
+BT 2604/1528, diuréza 2397 ml.
+Lab.: CRP 29, leu 7,8, Hb 114, vnitřní prostředí kompenzované.
+
+EPIKRÍZA: D+0 distální pankreatektomie se splenektomií pro adenoCa kaudy pankreatu. Pobyt: standardní oddělení. Plán: mobilizace, RHB, postupná perorální zátěž.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="same CisloPripadu" DateStart="D+34 05:43:00" DateEnd="D+34 05:43:00">
+      <Metadata>
+        <Item Key="DG">C252</Item>
+        <Item Key="DateTimeofDocument">D+34 05:43:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+34
+Zákl. dg:C252  ZN - ocas slinivky břišní [cauda pancreatis]
+
+Dg. souhrn:
+Hyperlipoproteinémie
+Hypotyreóza
+St.p. COVID-19 bez nutnosti hospitalizace
+
+Epikríza:
+Subj. bez obtíží. Obj.: afebrilní, oběhově stabilní, dýchání sklípkové čisté, břicho měkké, citlivé v okolí rány, peristaltika přítomna, rána bez sekrece.
+BT 1977/2173, diuréza 1299 ml.
+Lab.: CRP 69, leu 9,4, Hb 126, vnitřní prostředí kompenzované.
+
+EPIKRÍZA: D+0 distální pankreatektomie se splenektomií pro adenoCa kaudy pankreatu. Pobyt: standardní oddělení. Plán: mobilizace, RHB, postupná perorální zátěž.</Content>
+    </Document>
+    <Document TypDokumentu="RCP.Hlavicka" Reason="date in window" DateStart="D+35 07:17:00" DateEnd="D+35 07:17:00">
+      <Metadata>
+        <Item Key="DG">C252</Item>
+        <Item Key="DateTimeofDocument">D+35 07:17:00</Item>
+        <Item Key="Typ">1</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="RCP.Lek" Reason="date in window" DateStart="D+35 07:17:00" DateEnd="D+35 07:17:00">
+      <Metadata>
+        <Item Key="ATC">B01AB06</Item>
+        <Item Key="DG">C252</Item>
+        <Item Key="DateTimeofDocument">D+35 07:17:00</Item>
+        <Item Key="Davkovani">0-0-1 s.c.</Item>
+        <Item Key="LekKod">[ID]</Item>
+        <Item Key="LekNazev">FRAXIPARINE</Item>
+        <Item Key="PocetBaleni">1.000</Item>
+        <Item Key="Uhrada">C</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="RCP.Lek" Reason="date in window" DateStart="D+35 07:17:00" DateEnd="D+35 07:17:00">
+      <Metadata>
+        <Item Key="ATC">A09AA02</Item>
+        <Item Key="DG">C252</Item>
+        <Item Key="DateTimeofDocument">D+35 07:17:00</Item>
+        <Item Key="Davkovani">1-1-1</Item>
+        <Item Key="LekKod">[ID]</Item>
+        <Item Key="LekNazev">PANCREOLAN</Item>
+        <Item Key="PocetBaleni">1.000</Item>
+        <Item Key="Uhrada">C</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="same CisloPripadu" DateStart="D+35 12:36:00" DateEnd="D+35 12:00:00">
+      <Metadata>
+        <Item Key="DG">C252</Item>
+        <Item Key="DateTimeofDocument">D+35 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0050 ([muž, 66 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-2  do: D+35
+
+Operační výkon: ANO
+
+DG: C252 adenoCa kaudy pankreatu
+                  Hyperlipoproteinémie
+                  Hypotyreóza
+                  St.p. COVID-19 bez nutnosti hospitalizace
+
+PRŮBĚH HOSPITALIZACE:
+ Pacient přijat plánovaně k operačnímu řešení. Dne D+0 provedena distální pankreatektomie se splenektomií, peroperačně bez komplikací. Pooperačně: D+7 pankreatická píštěl grade C se septickým šokem a MODS (oběh, plíce, ledviny), relaparotomie, ORIM - UPV, vazopresory, CVVHDF; postupná stabilizace. Následně stav stabilizován, rána se hojí, dieta tolerována, mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatectomia distalis cum splenectomia
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+45, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: bratr ca tlustého střeva, sestra hypertenze
+OA: adenoCa kaudy pankreatu
+    Hyperlipoproteinémie
+    Hypotyreóza
+    St.p. COVID-19 bez nutnosti hospitalizace
+Operace: 0
+Úrazy: fr. předloktí v dětství
+FA: Rosuvastatin 10 mg 0-0-1, Euthyrox 75 µg 1-0-0
+Abusus: nekouří, alkohol pivo denně
+PSA: OSVČ, stavebnictví, žije s rodinou
+FF: stolice světlejší, moč tmavá, úbytek 10 kg
+PL: MUDr.
+Alergie: Algifen
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(5) Výst.(28) Min.(12) Max.(279); Leu : Vst.(8,9) Výst.(6,2) Min.(5,7) Max.(26,7); HGB : Vst.(141) Výst.(105) Min.(94) Max.(135); Kreat : Vst.(72) Výst.(91) Min.(68) Max.(328); Bi-cel : Vst.(19) Výst.(11) Min.(8) Max.(39); AMS : Vst.(0,7) Výst.(1,0) Min.(0,2) Max.(1,1); Na : Vst.(139) Výst.(138) Min.(135) Max.(149); K : Vst.(4,8) Výst.(4,4) Min.(3,9) Max.(5,3); Urea : Vst.(7,1) Výst.(3,2) Min.(3,2) Max.(19,6); ALT : Vst.(2,2) Výst.(0,8) Min.(0,3) Max.(1,7); GGT : Vst.(10,5) Výst.(3,7) Min.(0,9) Max.(5,7); Albumin : Vst.(34,9) Výst.(33,4) Min.(24,4) Max.(38,9); PLT : Vst.(378) Výst.(275) Min.(65) Max.(410); INR : Vst.(1,1) Výst.(1,1) Min.(1,0) Max.(1,6); Glukóza : Vst.(8,7) Výst.(5,2) Min.(4,1) Max.(12,6)
+
+Dne: D+35 13:24
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+  </Operation>
+</PatientDocuments>

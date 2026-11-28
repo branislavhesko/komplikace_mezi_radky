@@ -1,0 +1,669 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 10:45:00" op_end="D+0 15:20:00" window_start="D-1 08:00:00" window_end="D+30 15:20:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+11 12:00:00">
+    <REDCap dg="K861" op_date_start="D+0" op_time_start="10:45" op_date_end="D+0" op_time_end="15:20"/>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-230 11:24:00" DateEnd="D-230 11:24:00">
+      <Metadata>
+        <Item Key="DTPosledni">D+30 23:00:00</Item>
+        <Item Key="DTPrvni">D-230 08:59:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-213 10:59:00" DateEnd="D-213 10:59:00">
+      <Metadata>
+        <Item Key="DTPosledni">D+12 23:00:00</Item>
+        <Item Key="DTPrvni">D-213 13:22:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-139 09:17:00" DateEnd="D-139 09:17:00">
+      <Metadata>
+        <Item Key="DTPosledni">D-2 23:00:00</Item>
+        <Item Key="DTPrvni">D-139 09:42:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-84 14:57:00" DateEnd="D-84 14:57:00">
+      <Metadata>
+        <Item Key="DTPosledni">D+26 23:00:00</Item>
+        <Item Key="DTPrvni">D-84 14:52:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-64 14:23:00" DateEnd="D-64 14:23:00">
+      <Metadata>
+        <Item Key="DTPosledni">D+29 23:00:00</Item>
+        <Item Key="DTPrvni">D-64 06:48:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>retrieve failed: no DocumentAttachment in response</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-59 12:27:00" DateEnd="D-59 12:27:00">
+      <Metadata>
+        <Item Key="DTPosledni">D+26 23:00:00</Item>
+        <Item Key="DTPrvni">D-59 14:00:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-28 09:15:00" DateEnd="D-28 09:15:00">
+      <Metadata>
+        <Item Key="DTPosledni">D+10 23:00:00</Item>
+        <Item Key="DTPrvni">D-28 12:23:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Zaznam" Reason="date in window" DateStart="D-24 14:39:00" DateEnd="D-24 14:30:00">
+      <Metadata>
+        <Item Key="DGH">K861</Item>
+        <Item Key="DGHText">Jiná chronická pankreatitida</Item>
+        <Item Key="DateTimeofDocument">D-24 14:30:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Zápis z multioborové komise D-24
+Pacientka 54 let, chronická pankreatitida s pseudotumorem hlavy. Pro obstrukční ikterus zaveden biliární stent (ERCP), ikterus regreduje. 
+CT: ložisko 27 mm, bez vzdálených metastáz, lymfatické uzliny nezvětšeny.
+CA 19-9: 22 kU/l
+Závěr komise: indikována pylorus šetřící pankreatoduodenektomie, operabilita dle anesteziologa.
+Přítomni: chirurgie MUDr., onkologie MUDr., radiologie MUDr., gastroenterologie MUDr.</Content>
+    </Document>
+    <Document TypDokumentu="INP.HospZprava" Reason="hospitalisation" DateStart="D-1 08:10:00" DateEnd="D-1 08:10:00">
+      <Metadata>
+        <Item Key="DGH">K861</Item>
+        <Item Key="DGOperace">K861</Item>
+        <Item Key="DGPrijeti">K861</Item>
+        <Item Key="DGZakladni">K861</Item>
+        <Item Key="DTOperace">D+0 08:45:00</Item>
+        <Item Key="DTPrijeti">D-1 08:31:00</Item>
+        <Item Key="DTPropusteni">D+11 10:00:00</Item>
+        <Item Key="DateTimeofDocument">D-1 08:10:00</Item>
+        <Item Key="DoporuceniHospitalizace">2</Item>
+        <Item Key="DruhOperace">2</Item>
+        <Item Key="DuvodPrijeti">4</Item>
+        <Item Key="MimeType">text/plain</Item>
+        <Item Key="OpakovanaHospitalizace">0</Item>
+        <Item Key="PrvniHospitalizaceProDG">0</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Zaznam" Reason="date in window" DateStart="D-1 09:38:00" DateEnd="D-1 09:50:00">
+      <Metadata>
+        <Item Key="DGH">K861</Item>
+        <Item Key="DGHText">Jiná chronická pankreatitida</Item>
+        <Item Key="DateTimeofDocument">D-1 09:50:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Počátek vyšetření: D-1 09:57
+Pacientka s chronická pankreatitida s pseudotumorem hlavy přichází plánovaně k pylorus šetřící pankreatoduodenektomie.
+Biliární stent in situ, ikterus regredoval. Dle CT resekabilní nález.
+OA: Arteriální hypertenze, Diabetes mellitus 2. typu na PAD, Diabetes mellitus 2. typu na inzulinu
+Bez známek akutní infekce. Poukaz na bandáže vydán. Přijata na lůžkové oddělení.</Content>
+    </Document>
+    <Document TypDokumentu="PAC.Alergie" Reason="date in window" DateStart="D-1 09:55:00" DateEnd="D-1 09:55:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-1 09:55:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Algifen</Content>
+    </Document>
+    <Document TypDokumentu="PAC.Anamneza" Reason="child of hospitalisation" DateStart="D-1 09:56:00" DateEnd="D-1 09:56:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-1 09:56:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Základní anamnéza:
+RA: bratr ca tlustého střeva, sestra hypertenze
+OA: chronická pankreatitida s pseudotumorem hlavy
+    Arteriální hypertenze
+    Diabetes mellitus 2. typu na PAD
+    Diabetes mellitus 2. typu na inzulinu
+    St.p. COVID-19 bez nutnosti hospitalizace
+Operace: 0
+Úrazy: fr. předloktí v dětství
+FA: Lozap 50 mg 1-0-0, Gliclazid 60 mg 1-0-0, Lantus 14 j. s.c. ve 22h
+Abusus: kouří 10 cig./den, alkohol pivo denně
+PSA: pracuje jako učitel, žije s manželem
+FF: hmotnost stabilní, chuť k jídlu dobrá
+PL: MUDr.</Content>
+    </Document>
+    <Document TypDokumentu="PAC.Anamneza" Reason="date in window" DateStart="D-1 09:56:00" DateEnd="D-1 09:56:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-1 09:56:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>RA: bratr ca tlustého střeva, sestra hypertenze
+OA: chronická pankreatitida s pseudotumorem hlavy
+    Arteriální hypertenze
+    Diabetes mellitus 2. typu na PAD
+    Diabetes mellitus 2. typu na inzulinu
+    St.p. COVID-19 bez nutnosti hospitalizace
+Operace: 0
+Úrazy: fr. předloktí v dětství
+FA: Lozap 50 mg 1-0-0, Gliclazid 60 mg 1-0-0, Lantus 14 j. s.c. ve 22h
+Abusus: kouří 10 cig./den, alkohol pivo denně
+PSA: pracuje jako učitel, žije s manželem
+FF: hmotnost stabilní, chuť k jídlu dobrá
+PL: MUDr.</Content>
+    </Document>
+    <Document TypDokumentu="INP.PrijmaciZprava" Reason="child of hospitalisation" DateStart="D-1 09:58:00" DateEnd="D-1 09:58:00">
+      <Metadata>
+        <Item Key="DG">K861</Item>
+        <Item Key="DateTimeofDocument">D-1 09:58:00</Item>
+        <Item Key="Dechu">16</Item>
+        <Item Key="Diastolicky">85</Item>
+        <Item Key="MimeType">text/plain</Item>
+        <Item Key="Systolicky">164</Item>
+        <Item Key="Tep">73</Item>
+        <Item Key="Teplota">36.8</Item>
+        <Item Key="Vaha">78.000</Item>
+        <Item Key="Vyska">165.0</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Váha: 78 kg   TK: 164/85 mmHg   Tep: 73/min   Teplota: 36,8 °C
+Výška: 165 cm   BMI: 28,7   Poč. dechů: 16 za min.
+
+Při vědomí, orientována, spolupracuje, kůže subikterus sklér, bez cyanózy, eupnoický.
+Hlava a krk: zornice izokorické, jazyk vlhký, štítná žláza nezvětšena, uzliny nehmatné.
+Hrudník: dýchání sklípkové bilat. čisté, AS pravidelná, ozvy ohraničené.
+Břicho: měkké, mírně citlivé v epigastriu, játra nezvětšena, peristaltika přítomna.
+DKK: bez otoků, bez známek TEN, pulzace hmatné.
+
+MUDr.</Content>
+    </Document>
+    <Document TypDokumentu="AMB.Zaznam" Reason="date in window" DateStart="D-1 12:50:00" DateEnd="D-1 12:50:00">
+      <Metadata>
+        <Item Key="DGH">K861</Item>
+        <Item Key="DGHText">Jiná chronická pankreatitida</Item>
+        <Item Key="DateTimeofDocument">D-1 12:50:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Počátek vyšetření: D-1 14:45
+Předoperační anesteziologické vyšetření před plánovanou pylorus šetřící pankreatoduodenektomie.
+OA: Arteriální hypertenze, Diabetes mellitus 2. typu na PAD, Diabetes mellitus 2. typu na inzulinu, St.p. COVID-19 bez nutnosti hospitalizace
+FA: Lozap 50 mg 1-0-0, Gliclazid 60 mg 1-0-0, Lantus 14 j. s.c. ve 22h
+Alergie: Algifen
+Váha: 78 kg  Výška: 165 cm  BMI: 28,7
+Lab.: KO lehká anemie, koagulace v normě, bilirubin 24 µmol/l, kreatinin 85 µmol/l
+EKG: SR, bez akutních změn
+ASA: 3   Mallampati: 3
+Plán: CA + epidurální katetr Th7-9, CVK, invazivní monitorace TK.
+Pacientka poučena, informovaný souhlas podepsán.
+Premedikace: chron. medikace, večer před výkonem LMWH, ráno bandáže DKK.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+0 05:10:00" DateEnd="D+0 05:10:00">
+      <Metadata>
+        <Item Key="DG">K861</Item>
+        <Item Key="DateTimeofDocument">D+0 05:10:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+0
+Zákl. dg:K861  Jiná chronická pankreatitida
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+Diabetes mellitus 2. typu na inzulinu
+St.p. COVID-19 bez nutnosti hospitalizace
+
+Epikríza:
+Přivezena z COS po pylorus šetřící pankreatoduodenektomie pro chronická pankreatitida s pseudotumorem hlavy, peroperačně bez komplikací, krevní ztráta 500 ml. Vzbuzena, spontánně ventiluje, oběhově stabilní, z drénů minimální odpady, NGS in situ, diuréza přiměřená.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro chronická pankreatitida s pseudotumorem hlavy. Pobyt: JIP. Plán: Analgezie epidurálním katetrem, LMWH, preventivní dávka somatostatinu.</Content>
+    </Document>
+    <Document TypDokumentu="OPE.Protokol" Reason="child of hospitalisation" DateStart="D+0 08:45:00" DateEnd="D+0 13:20:00">
+      <Metadata>
+        <Item Key="DGOperacni">K861</Item>
+        <Item Key="DTOperace">D+0 08:45:00</Item>
+        <Item Key="DTOperaceKonec">D+0 13:20:00</Item>
+        <Item Key="DateTimeofDocument">D+0 13:20:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="NeutrEl">pravé stehno</Item>
+        <Item Key="OperaceDruh">aseptická</Item>
+        <Item Key="OperaceNazev">Pancreatoduodenectomia - pylorus preserving</Item>
+        <Item Key="OperaceTyp">plánovaná</Item>
+        <Item Key="OperacniNalez">V celkové anestezii horní střední laparotomie. Dutina břišní bez ascitu, bez známek generalizace. Ve shodě s předoperačním CT nalezena rezistence v hlavě pankreatu.
+
+Velikost tumoru (mm): 27x27x19
+Infiltrace duodena (A/N): N
+Infiltrace VMS/VP (A/N): N
+Infiltrace AMS (A/N): N
+Vzdálené meta (A/N): N
+Charakter pankreatu: měkký
+Průměr Wirsungu (mm): 5
+
+Resekční fáze:
+Kocherův manévr, preparace hepatoduodenálního ligamenta, cholecystektomie. Transekce duodena za pylorem staplerem, transekce pankreatu v oblasti krčku harmonickým skalpelem. Resekční linie pankreatu a choledochu ad kryo - bez malignity. Resekce proc. uncinatus od AMS, lymfadenektomie.
+
+Rekonstrukční fáze:
+Rekonstrukce: pankreatojejunoanastomóza (PJA) duct-to-mucosa, hepatikojejunoanastomóza jednotlivými stehy PDS 5/0, duodenojejunoanastomóza antekolicky. Zavedena NJS k časné enterální výživě. Drény: 2x k anastomózám.
+ATB profylaxe: cefazolin 2 g i.v. při úvodu, opakováno po 4 h.
+Operační materiál souhlasí. Sutura laparotomie po vrstvách, kůže agrafy.
+
+Histologie: 1 - resekát, 2 - resekční linie pankreatu, 3 - uzliny</Item>
+        <Item Key="PolohaPacienta">na zádech</Item>
+        <Item Key="ZaludecniSonda">Ano</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                       O P E R A Č N Í   P R O T O K O L
+
+Příjmení a jméno pacienta      : SYN-0425 [ID]
+              Rodné číslo      : [žena, 54 let]
+              Číslo chorobopisu: [ID]
+
+   Operatér    : MUDr.
+1. asistent    : MUDr.
+2. asistent    : MUDr.
+
+Sestra 1       :
+Sestra 2       :
+
+Anesteziolog   : MUDr.
+Anest. sestra  :
+
+Operační diagnóza : K861  chronická pankreatitida s pseudotumorem hlavy
+
+Název operace :
+Pancreatoduodenectomia - pylorus preserving
+
+Druh operace: aseptická
+Typ operace : plánovaná
+Poloha pac. : na zádech
+Krev. ztráta: 500 ml
+_________________________________________________________________________
+Operační nález:
+V celkové anestezii horní střední laparotomie. Dutina břišní bez ascitu, bez známek generalizace. Ve shodě s předoperačním CT nalezena rezistence v hlavě pankreatu.
+
+Velikost tumoru (mm): 27x27x19
+Infiltrace duodena (A/N): N
+Infiltrace VMS/VP (A/N): N
+Infiltrace AMS (A/N): N
+Vzdálené meta (A/N): N
+Charakter pankreatu: měkký
+Průměr Wirsungu (mm): 5
+
+Resekční fáze:
+Kocherův manévr, preparace hepatoduodenálního ligamenta, cholecystektomie. Transekce duodena za pylorem staplerem, transekce pankreatu v oblasti krčku harmonickým skalpelem. Resekční linie pankreatu a choledochu ad kryo - bez malignity. Resekce proc. uncinatus od AMS, lymfadenektomie.
+
+Rekonstrukční fáze:
+Rekonstrukce: pankreatojejunoanastomóza (PJA) duct-to-mucosa, hepatikojejunoanastomóza jednotlivými stehy PDS 5/0, duodenojejunoanastomóza antekolicky. Zavedena NJS k časné enterální výživě. Drény: 2x k anastomózám.
+ATB profylaxe: cefazolin 2 g i.v. při úvodu, opakováno po 4 h.
+Operační materiál souhlasí. Sutura laparotomie po vrstvách, kůže agrafy.
+
+Histologie: 1 - resekát, 2 - resekční linie pankreatu, 3 - uzliny
+
+Celková délka operace   :  279 min.
+_________________________________________________________________________
+Výkony a léčiva:
+0  51557     HEMIPANKREATODUODENEKTOMIE (WHIPPLE)                1.00
+</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+1 06:16:00" DateEnd="D+1 06:16:00">
+      <Metadata>
+        <Item Key="DG">K861</Item>
+        <Item Key="DateTimeofDocument">D+1 06:16:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+1
+Zákl. dg:K861  Jiná chronická pankreatitida
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+Diabetes mellitus 2. typu na inzulinu
+St.p. COVID-19 bez nutnosti hospitalizace
+
+Epikríza:
+Subj. bolesti v ráně tlumené analgetiky. Obj.: afebrilní, oběhově stabilní, dýchání bazálně oslabené, břicho měkké, citlivé v okolí rány, rána klidná.
+BT 2415/2118, diuréza 1713 ml, z drénů 26 a 38 ml serózní sekrece, z NGS 50 ml.
+Lab.: CRP 59, leu 9,1, Hb 125, vnitřní prostředí kompenzované.
+Bez známek krvácení, drény serózní.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro chronická pankreatitida s pseudotumorem hlavy. Pobyt: standardní oddělení. Plán: zahájení EV cestou NJS 10 ml/h, vertikalizace, dechová RHB; překlad na standardní oddělení.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+2 07:11:00" DateEnd="D+2 07:11:00">
+      <Metadata>
+        <Item Key="DG">K861</Item>
+        <Item Key="DateTimeofDocument">D+2 07:11:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+2
+Zákl. dg:K861  Jiná chronická pankreatitida
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+Diabetes mellitus 2. typu na inzulinu
+St.p. COVID-19 bez nutnosti hospitalizace
+
+Epikríza:
+Subj. bolesti v ráně tlumené analgetiky. Obj.: afebrilní, oběhově stabilní, dýchání bazálně oslabené, břicho měkké, citlivé v okolí rány, peristaltika přítomna, rána klidná.
+BT 1928/1632, diuréza 954 ml, z drénů 128 a 97 ml serózní sekrece, z NGS 113 ml.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro chronická pankreatitida s pseudotumorem hlavy. Pobyt: standardní oddělení. Plán: terapie beze změn.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+3 06:12:00" DateEnd="D+3 06:12:00">
+      <Metadata>
+        <Item Key="DG">K861</Item>
+        <Item Key="DateTimeofDocument">D+3 06:12:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+3
+Zákl. dg:K861  Jiná chronická pankreatitida
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+Diabetes mellitus 2. typu na inzulinu
+St.p. COVID-19 bez nutnosti hospitalizace
+
+Epikríza:
+Subj. zcela bez potíží. Obj.: afebrilní, oběhově stabilní, dýchání sklípkové čisté, břicho měkké, klidné, peristaltika přítomna, rána hojí se.
+BT 3531/2678, diuréza 1749 ml, z drénů 52 a 41 ml serózní sekrece, amyláza z drénu negativní, z NGS 131 ml.
+Lab.: CRP 158, leu 8,9, Hb 125, vnitřní prostředí kompenzované.
+Pacienta udává nauzeu, bez zvracení, bez nutnosti terapie.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro chronická pankreatitida s pseudotumorem hlavy. Pobyt: standardní oddělení. Plán: terapie beze změn.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+4 05:20:00" DateEnd="D+4 05:20:00">
+      <Metadata>
+        <Item Key="DG">K861</Item>
+        <Item Key="DateTimeofDocument">D+4 05:20:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+4
+Zákl. dg:K861  Jiná chronická pankreatitida
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+Diabetes mellitus 2. typu na inzulinu
+St.p. COVID-19 bez nutnosti hospitalizace
+
+Epikríza:
+Subj. cítí se dobře, bolesti mírné. Obj.: afebrilní, oběhově stabilní, dýchání bazálně oslabené, břicho měkké, klidné, peristaltika přítomna, rána hojí se.
+BT 3455/1420, diuréza 1011 ml, z drénů 40 a 89 ml serózní sekrece.
+Přechodně subfebrilie 37,4 °C, bez terapie, odeznívá.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro chronická pankreatitida s pseudotumorem hlavy. Pobyt: standardní oddělení. Plán: extrakce NGS, čaj po lžičkách; pasáž GIT obnovena, tekutá dieta, extrakce epidurálního katetru.</Content>
+    </Document>
+    <Document TypDokumentu="AMB.Zaznam" Reason="date in window" DateStart="D+4 13:58:00" DateEnd="D+4 13:59:00">
+      <Metadata>
+        <Item Key="DGH">K861</Item>
+        <Item Key="DGHText">Jiná chronická pankreatitida</Item>
+        <Item Key="DateTimeofDocument">D+4 13:59:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Klinicko-farmaceutická péče
+Provedena kontrola farmakoterapie.
+Bez lékových interakcí, bez doporučení ke změně.
+S pozdravem
+PharmDr.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+5 06:26:00" DateEnd="D+5 06:26:00">
+      <Metadata>
+        <Item Key="DG">K861</Item>
+        <Item Key="DateTimeofDocument">D+5 06:26:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+5
+Zákl. dg:K861  Jiná chronická pankreatitida
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+Diabetes mellitus 2. typu na inzulinu
+St.p. COVID-19 bez nutnosti hospitalizace
+
+Epikríza:
+Subj. zcela bez potíží. Obj.: afebrilní, oběhově stabilní, dýchání čisté bilat., břicho měkké, citlivé v okolí rány, peristaltika přítomna, rána klidná.
+BT 3245/1682, diuréza 1323 ml, z drénů 25 a 22 ml serózní sekrece.
+Lab.: CRP 77, leu 8,2, Hb 122, vnitřní prostředí kompenzované.
+Pacienta udává nauzeu, bez zvracení, bez nutnosti terapie.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro chronická pankreatitida s pseudotumorem hlavy. Pobyt: standardní oddělení. Plán: mobilizace, RHB, postupná perorální zátěž.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+6 05:50:00" DateEnd="D+6 05:50:00">
+      <Metadata>
+        <Item Key="DG">K861</Item>
+        <Item Key="DateTimeofDocument">D+6 05:50:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+6
+Zákl. dg:K861  Jiná chronická pankreatitida
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+Diabetes mellitus 2. typu na inzulinu
+St.p. COVID-19 bez nutnosti hospitalizace
+
+Epikríza:
+Subj. bolesti v ráně tlumené analgetiky. Obj.: afebrilní, oběhově stabilní, dýchání sklípkové čisté, břicho mírně meteoristické, peristaltika přítomna, rána hojí se.
+BT 3349/2867, diuréza 1298 ml.
+Lab.: CRP 77, leu 9,5, Hb 130, vnitřní prostředí kompenzované.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro chronická pankreatitida s pseudotumorem hlavy. Pobyt: standardní oddělení. Plán: extrakce drénů; kašovitá dieta, kontrola glykemií.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+7 06:57:00" DateEnd="D+7 06:57:00">
+      <Metadata>
+        <Item Key="DG">K861</Item>
+        <Item Key="DateTimeofDocument">D+7 06:57:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+7
+Zákl. dg:K861  Jiná chronická pankreatitida
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+Diabetes mellitus 2. typu na inzulinu
+St.p. COVID-19 bez nutnosti hospitalizace
+
+Epikríza:
+Subj. cítí se dobře, bolesti mírné. Obj.: afebrilní, oběhově stabilní, dýchání čisté bilat., břicho mírně meteoristické, peristaltika přítomna, rána hojí se.
+BT 1867/1129, diuréza 1686 ml.
+Bez známek krvácení, drény serózní.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro chronická pankreatitida s pseudotumorem hlavy. Pobyt: standardní oddělení. Plán: nadále sledování, RHB.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+8 07:56:00" DateEnd="D+8 07:56:00">
+      <Metadata>
+        <Item Key="DG">K861</Item>
+        <Item Key="DateTimeofDocument">D+8 07:56:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+8
+Zákl. dg:K861  Jiná chronická pankreatitida
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+Diabetes mellitus 2. typu na inzulinu
+St.p. COVID-19 bez nutnosti hospitalizace
+
+Epikríza:
+Subj. cítí se dobře, bolesti mírné. Obj.: afebrilní, oběhově stabilní, dýchání sklípkové čisté, břicho měkké, klidné, peristaltika přítomna, rána hojí se.
+BT 2334/2363, diuréza 1462 ml.
+Lab.: CRP 41, leu 8,6, Hb 118, vnitřní prostředí kompenzované.
+Amyláza v drénu 2,0 µkat/l, méně než trojnásobek sérové hodnoty - bez známek píštěle.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro chronická pankreatitida s pseudotumorem hlavy. Pobyt: standardní oddělení. Plán: mobilizace, RHB, postupná perorální zátěž.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+9 06:39:00" DateEnd="D+9 06:39:00">
+      <Metadata>
+        <Item Key="DG">K861</Item>
+        <Item Key="DateTimeofDocument">D+9 06:39:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+9
+Zákl. dg:K861  Jiná chronická pankreatitida
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+Diabetes mellitus 2. typu na inzulinu
+St.p. COVID-19 bez nutnosti hospitalizace
+
+Epikríza:
+Subj. bolesti v ráně tlumené analgetiky. Obj.: afebrilní, oběhově stabilní, dýchání čisté bilat., břicho mírně meteoristické, peristaltika přítomna, rána bez sekrece.
+BT 2574/2244, diuréza 1921 ml.
+Glykemie vyšší, korekce inzulinem dle schématu.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro chronická pankreatitida s pseudotumorem hlavy. Pobyt: standardní oddělení. Plán: terapie beze změn.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+10 07:19:00" DateEnd="D+10 07:19:00">
+      <Metadata>
+        <Item Key="DG">K861</Item>
+        <Item Key="DateTimeofDocument">D+10 07:19:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+10
+Zákl. dg:K861  Jiná chronická pankreatitida
+
+Dg. souhrn:
+Arteriální hypertenze
+Diabetes mellitus 2. typu na PAD
+Diabetes mellitus 2. typu na inzulinu
+St.p. COVID-19 bez nutnosti hospitalizace
+
+Epikríza:
+Subj. zcela bez potíží. Obj.: afebrilní, oběhově stabilní, dýchání sklípkové čisté, břicho měkké, klidné, peristaltika přítomna, rána klidná.
+BT 3255/1973, diuréza 2039 ml.
+Lab.: CRP 40, leu 8,2, Hb 127, vnitřní prostředí kompenzované.
+
+EPIKRÍZA: D+0 pylorus šetřící pankreatoduodenektomie pro chronická pankreatitida s pseudotumorem hlavy. Pobyt: standardní oddělení. Plán: pokračovat v nastavené terapii.</Content>
+    </Document>
+    <Document TypDokumentu="RCP.Hlavicka" Reason="date in window" DateStart="D+11 07:26:00" DateEnd="D+11 07:26:00">
+      <Metadata>
+        <Item Key="DG">K861</Item>
+        <Item Key="DateTimeofDocument">D+11 07:26:00</Item>
+        <Item Key="Typ">1</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="RCP.Lek" Reason="date in window" DateStart="D+11 07:26:00" DateEnd="D+11 07:26:00">
+      <Metadata>
+        <Item Key="ATC">A09AA02</Item>
+        <Item Key="DG">K861</Item>
+        <Item Key="DateTimeofDocument">D+11 07:26:00</Item>
+        <Item Key="Davkovani">1-1-1</Item>
+        <Item Key="LekKod">[ID]</Item>
+        <Item Key="LekNazev">PANCREOLAN</Item>
+        <Item Key="PocetBaleni">1.000</Item>
+        <Item Key="Uhrada">I</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+11 12:44:00" DateEnd="D+11 12:00:00">
+      <Metadata>
+        <Item Key="DG">K861</Item>
+        <Item Key="DateTimeofDocument">D+11 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0425 ([žena, 54 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-1  do: D+11
+
+Operační výkon: ANO
+
+DG: K861 chronická pankreatitida s pseudotumorem hlavy
+                  Arteriální hypertenze
+                  Diabetes mellitus 2. typu na PAD
+                  Diabetes mellitus 2. typu na inzulinu
+                  St.p. COVID-19 bez nutnosti hospitalizace
+
+PRŮBĚH HOSPITALIZACE:
+ Pacientka přijata plánovaně k operačnímu řešení. Dne D+0 provedena pylorus šetřící pankreatoduodenektomie, peroperačně bez komplikací. Pooperační průběh bez komplikací, zpočátku bolesti zvládnuté standardní analgezií. Pasáž GIT obnovena 4. pooperační den, drény extrahovány, rána klidná, zatížena dietou s uspokojivou tolerancí, plně mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia - pylorus preserving
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+21.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící, častěji menší porce
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: bratr ca tlustého střeva, sestra hypertenze
+OA: chronická pankreatitida s pseudotumorem hlavy
+    Arteriální hypertenze
+    Diabetes mellitus 2. typu na PAD
+    Diabetes mellitus 2. typu na inzulinu
+    St.p. COVID-19 bez nutnosti hospitalizace
+Operace: 0
+Úrazy: 0
+FA: Lozap 50 mg 1-0-0, Gliclazid 60 mg 1-0-0, Lantus 14 j. s.c. ve 22h
+Abusus: kouří 10 cig./den, alkohol pivo denně
+PSA: pracuje jako učitel, žije s rodinou
+FF: nechutenství, úbytek hmotnosti 12 kg
+PL: MUDr.
+Alergie: Algifen
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(12) Výst.(59) Min.(7) Max.(131); Leu : Vst.(5,6) Výst.(6,5) Min.(5,7) Max.(14,3); HGB : Vst.(133) Výst.(116) Min.(103) Max.(133); Kreat : Vst.(92) Výst.(105) Min.(68) Max.(90); Bi-cel : Vst.(13) Výst.(10) Min.(7) Max.(38); AMS : Vst.(0,6) Výst.(0,6) Min.(0,3) Max.(2,3); Na : Vst.(140) Výst.(146) Min.(136) Max.(149); K : Vst.(4,7) Výst.(3,9) Min.(3,9) Max.(4,7); Urea : Vst.(5,2) Výst.(4,1) Min.(3,1) Max.(10,9); ALT : Vst.(2,0) Výst.(0,5) Min.(0,2) Max.(3,7); GGT : Vst.(9,2) Výst.(2,9) Min.(0,9) Max.(13,4); Albumin : Vst.(42,0) Výst.(30,6) Min.(27,5) Max.(41,1); PLT : Vst.(259) Výst.(365) Min.(163) Max.(370); INR : Vst.(1,0) Výst.(1,0) Min.(1,0) Max.(1,3); Glukóza : Vst.(7,7) Výst.(7,2) Min.(5,5) Max.(15,9)
+
+Dne: D+11 11:31
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+    <Document TypDokumentu="AMB.Zaznam" Reason="date in window" DateStart="D+26 08:27:00" DateEnd="D+26 08:59:00">
+      <Metadata>
+        <Item Key="DGH">K861</Item>
+        <Item Key="DGHText">Jiná chronická pankreatitida</Item>
+        <Item Key="DateTimeofDocument">D+26 08:59:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Počátek vyšetření: D+26 08:55
+Kontrola po pylorus šetřící pankreatoduodenektomie D+0.
+subj.: únava, chuť k jídlu se lepší
+obj.: břicho klidné, rána hojí se, spodina čistá.
+Histologie benigní.
+Dop.: kontrola za 3 měsíce.</Content>
+    </Document>
+  </Operation>
+</PatientDocuments>

@@ -1,0 +1,806 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PatientDocuments rc="">
+  <Operation op_start="D+0 08:00:00" op_end="D+0 14:10:00" window_start="D-1 08:00:00" window_end="D+30 14:10:00" DTPrijeti="D-1 08:00:00" DTPropusteni="D+14 12:00:00">
+    <REDCap dg="C240" op_date_start="D+0" op_time_start="08:00" op_date_end="D+0" op_time_end="14:10"/>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-220 08:32:00" DateEnd="D-220 08:32:00">
+      <Metadata>
+        <Item Key="DTPosledni">D+24 23:00:00</Item>
+        <Item Key="DTPrvni">D-220 08:37:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-203 11:21:00" DateEnd="D-203 11:21:00">
+      <Metadata>
+        <Item Key="DTPosledni">D+14 23:00:00</Item>
+        <Item Key="DTPrvni">D-203 07:24:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-159 10:21:00" DateEnd="D-159 10:21:00">
+      <Metadata>
+        <Item Key="DTPosledni">D-1 23:00:00</Item>
+        <Item Key="DTPrvni">D-159 09:55:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-140 12:54:00" DateEnd="D-140 12:54:00">
+      <Metadata>
+        <Item Key="DTPosledni">D+4 23:00:00</Item>
+        <Item Key="DTPrvni">D-140 09:03:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-130 06:51:00" DateEnd="D-130 06:51:00">
+      <Metadata>
+        <Item Key="DTPosledni">D+19 23:00:00</Item>
+        <Item Key="DTPrvni">D-130 11:55:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-129 09:01:00" DateEnd="D-129 09:01:00">
+      <Metadata>
+        <Item Key="DTPosledni">D+9 23:00:00</Item>
+        <Item Key="DTPrvni">D-129 13:26:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-59 07:12:00" DateEnd="D-59 07:12:00">
+      <Metadata>
+        <Item Key="DTPosledni">D+18 23:00:00</Item>
+        <Item Key="DTPrvni">D-59 06:12:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-49 09:39:00" DateEnd="D-49 09:39:00">
+      <Metadata>
+        <Item Key="DTPosledni">D+30 23:00:00</Item>
+        <Item Key="DTPrvni">D-49 07:16:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Zaznam" Reason="date in window" DateStart="D-35 14:41:00" DateEnd="D-35 14:30:00">
+      <Metadata>
+        <Item Key="DGH">C240</Item>
+        <Item Key="DGHText">ZN - extrahepatální žlučovod</Item>
+        <Item Key="DateTimeofDocument">D-35 14:30:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Zápis z multioborové komise D-35
+Pacient 72 let, karcinom distálního choledochu. Pro obstrukční ikterus zaveden biliární stent (ERCP), ikterus regreduje. 
+CT: ložisko 42 mm, bez vzdálených metastáz, lymfatické uzliny nezvětšeny.
+CA 19-9: 168 kU/l
+Závěr komise: indikována pankreatoduodenektomie dle Whipplea, operabilita dle anesteziologa.
+Přítomni: chirurgie MUDr., onkologie MUDr., radiologie MUDr., gastroenterologie MUDr.</Content>
+    </Document>
+    <Document TypDokumentu="AMB.Karta" Reason="date in window" DateStart="D-9 08:45:00" DateEnd="D-9 08:45:00">
+      <Metadata>
+        <Item Key="DTPosledni">D+13 23:00:00</Item>
+        <Item Key="DTPrvni">D-9 11:47:00</Item>
+        <Item Key="DateTimeofDocument"></Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="INP.HospZprava" Reason="hospitalisation" DateStart="D-1 08:10:00" DateEnd="D-1 08:10:00">
+      <Metadata>
+        <Item Key="DGH">C240</Item>
+        <Item Key="DGOperace">C240</Item>
+        <Item Key="DGPrijeti">C240</Item>
+        <Item Key="DGZakladni">C240</Item>
+        <Item Key="DTOperace">D+0 06:00:00</Item>
+        <Item Key="DTPrijeti">D-1 08:39:00</Item>
+        <Item Key="DTPropusteni">D+14 09:00:00</Item>
+        <Item Key="DateTimeofDocument">D-1 08:10:00</Item>
+        <Item Key="DoporuceniHospitalizace">2</Item>
+        <Item Key="DruhOperace">2</Item>
+        <Item Key="DuvodPrijeti">4</Item>
+        <Item Key="MimeType">text/plain</Item>
+        <Item Key="OpakovanaHospitalizace">0</Item>
+        <Item Key="PrvniHospitalizaceProDG">1</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="AMB.Zaznam" Reason="date in window" DateStart="D-1 09:27:00" DateEnd="D-1 09:50:00">
+      <Metadata>
+        <Item Key="DGH">C240</Item>
+        <Item Key="DGHText">ZN - extrahepatální žlučovod</Item>
+        <Item Key="DateTimeofDocument">D-1 09:50:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Počátek vyšetření: D-1 09:37
+Pacient s karcinom distálního choledochu přichází plánovaně k pankreatoduodenektomie dle Whipplea.
+Biliární stent in situ, ikterus regredoval. Dle CT resekabilní nález.
+OA: Arteriální hypertenze, Hyperlipoproteinémie, Depresivní porucha
+Bez známek akutní infekce. Poukaz na bandáže vydán. Přijat na lůžkové oddělení.</Content>
+    </Document>
+    <Document TypDokumentu="PAC.Alergie" Reason="date in window" DateStart="D-1 09:55:00" DateEnd="D-1 09:55:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-1 09:55:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>neguje</Content>
+    </Document>
+    <Document TypDokumentu="PAC.Anamneza" Reason="child of hospitalisation" DateStart="D-1 09:56:00" DateEnd="D-1 09:56:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-1 09:56:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Základní anamnéza:
+RA: sestra hypertenze, otec zemřel na IM v 58 letech
+OA: karcinom distálního choledochu
+    Arteriální hypertenze
+    Hyperlipoproteinémie
+    Depresivní porucha
+    Obezita
+Operace: 0
+Úrazy: 0
+FA: Prestarium Neo 5 mg 1-0-0, Rosuvastatin 10 mg 0-0-1, Sertralin 50 mg 1-0-0
+Abusus: bývalý kuřák, alkohol neguje
+PSA: SD, dříve zdravotní laborantka, žije sám
+FF: váhový úbytek 4 kg za 5 měsíce
+PL: MUDr.</Content>
+    </Document>
+    <Document TypDokumentu="PAC.Anamneza" Reason="date in window" DateStart="D-1 09:56:00" DateEnd="D-1 09:56:00">
+      <Metadata>
+        <Item Key="DateTimeofDocument">D-1 09:56:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>RA: sestra hypertenze, otec zemřel na IM v 58 letech
+OA: karcinom distálního choledochu
+    Arteriální hypertenze
+    Hyperlipoproteinémie
+    Depresivní porucha
+    Obezita
+Operace: 0
+Úrazy: 0
+FA: Prestarium Neo 5 mg 1-0-0, Rosuvastatin 10 mg 0-0-1, Sertralin 50 mg 1-0-0
+Abusus: bývalý kuřák, alkohol neguje
+PSA: SD, dříve zdravotní laborantka, žije sám
+FF: váhový úbytek 4 kg za 5 měsíce
+PL: MUDr.</Content>
+    </Document>
+    <Document TypDokumentu="INP.PrijmaciZprava" Reason="child of hospitalisation" DateStart="D-1 09:58:00" DateEnd="D-1 09:58:00">
+      <Metadata>
+        <Item Key="DG">C240</Item>
+        <Item Key="DateTimeofDocument">D-1 09:58:00</Item>
+        <Item Key="Diastolicky">80</Item>
+        <Item Key="MimeType">text/plain</Item>
+        <Item Key="Systolicky">135</Item>
+        <Item Key="Tep">58</Item>
+        <Item Key="Teplota">36.6</Item>
+        <Item Key="Vaha">87.000</Item>
+        <Item Key="Vyska">169.0</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Váha: 87 kg   TK: 135/80 mmHg   Tep: 58/min   Teplota: 36,6 °C
+Výška: 169 cm   BMI: 30,5   Poč. dechů:  za min.
+
+Při vědomí, orientován, spolupracuje, kůže subikterus sklér, bez cyanózy, eupnoický.
+Hlava a krk: zornice izokorické, jazyk vlhký, štítná žláza nezvětšena, uzliny nehmatné.
+Hrudník: dýchání sklípkové bilat. čisté, AS pravidelná, ozvy ohraničené.
+Břicho: měkké, prohmatné, nebolestivé, játra nezvětšena, peristaltika přítomna.
+DKK: bez otoků, bez známek TEN, pulzace hmatné.
+
+MUDr.</Content>
+    </Document>
+    <Document TypDokumentu="AMB.Zaznam" Reason="date in window" DateStart="D-1 12:32:00" DateEnd="D-1 12:50:00">
+      <Metadata>
+        <Item Key="DGH">C240</Item>
+        <Item Key="DGHText">ZN - extrahepatální žlučovod</Item>
+        <Item Key="DateTimeofDocument">D-1 12:50:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Počátek vyšetření: D-1 11:25
+Předoperační anesteziologické vyšetření před plánovanou pankreatoduodenektomie dle Whipplea.
+OA: Arteriální hypertenze, Hyperlipoproteinémie, Depresivní porucha, Obezita
+FA: Prestarium Neo 5 mg 1-0-0, Rosuvastatin 10 mg 0-0-1, Sertralin 50 mg 1-0-0
+Alergie: neguje
+Váha: 87 kg  Výška: 169 cm  BMI: 30,5
+Lab.: KO v normě, koagulace v normě, bilirubin 43 µmol/l, kreatinin 79 µmol/l
+EKG: SR, bez akutních změn
+ASA: 3   Mallampati: 1
+Plán: CA + epidurální katetr Th7-9, CVK, invazivní monitorace TK.
+Pacient poučen, informovaný souhlas podepsán.
+Premedikace: chron. medikace, večer před výkonem LMWH, ráno bandáže DKK.</Content>
+    </Document>
+    <Document TypDokumentu="OPE.Protokol" Reason="child of hospitalisation" DateStart="D+0 06:00:00" DateEnd="D+0 12:10:00">
+      <Metadata>
+        <Item Key="DGOperacni">C240</Item>
+        <Item Key="DTOperace">D+0 06:00:00</Item>
+        <Item Key="DTOperaceKonec">D+0 12:10:00</Item>
+        <Item Key="DateTimeofDocument">D+0 12:10:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="NeutrEl">pravé stehno</Item>
+        <Item Key="OperaceDruh">aseptická</Item>
+        <Item Key="OperaceNazev">Pancreatoduodenectomia (Whipple)</Item>
+        <Item Key="OperaceTyp">plánovaná</Item>
+        <Item Key="OperacniNalez">V celkové anestezii bisubkostální laparotomie. Dutina břišní bez ascitu, bez známek generalizace. Ve shodě s předoperačním CT nalezena rezistence v hlavě pankreatu.
+
+Velikost tumoru (mm): 42x38x36
+Infiltrace duodena (A/N): N
+Infiltrace VMS/VP (A/N): N
+Infiltrace AMS (A/N): N
+Vzdálené meta (A/N): N
+Charakter pankreatu: tuhý
+Průměr Wirsungu (mm): 7
+
+Resekční fáze:
+Kocherův manévr, preparace hepatoduodenálního ligamenta, cholecystektomie. Transekce žaludku staplerem, transekce pankreatu v oblasti krčku harmonickým skalpelem. Resekční linie pankreatu a choledochu ad kryo - bez nádorové infiltrace. Resekce proc. uncinatus od AMS, lymfadenektomie.
+
+Rekonstrukční fáze:
+Rekonstrukce: pankreatojejunoanastomóza (PJA) duct-to-mucosa, hepatikojejunoanastomóza jednotlivými stehy PDS 5/0, gastrojejunoanastomóza antekolicky. Zavedena NJS k časné enterální výživě. Drény: 1x k anastomózám.
+ATB profylaxe: cefazolin 2 g i.v. při úvodu, opakováno po 4 h.
+Operační materiál souhlasí. Sutura laparotomie po vrstvách, kůže stehy.
+
+Histologie: 1 - resekát, 2 - resekční linie pankreatu, 3 - uzliny</Item>
+        <Item Key="PolohaPacienta">na zádech</Item>
+        <Item Key="ZaludecniSonda">Ano</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                       O P E R A Č N Í   P R O T O K O L
+
+Příjmení a jméno pacienta      : SYN-0318 [ID]
+              Rodné číslo      : [muž, 72 let]
+              Číslo chorobopisu: [ID]
+
+   Operatér    : MUDr.
+1. asistent    : MUDr.
+2. asistent    : MUDr.
+
+Sestra 1       :
+Sestra 2       :
+
+Anesteziolog   : MUDr.
+Anest. sestra  :
+
+Operační diagnóza : C240  karcinom distálního choledochu
+
+Název operace :
+Pancreatoduodenectomia (Whipple)
+
+Druh operace: aseptická
+Typ operace : plánovaná
+Poloha pac. : na zádech
+Krev. ztráta: 200 ml
+_________________________________________________________________________
+Operační nález:
+V celkové anestezii bisubkostální laparotomie. Dutina břišní bez ascitu, bez známek generalizace. Ve shodě s předoperačním CT nalezena rezistence v hlavě pankreatu.
+
+Velikost tumoru (mm): 42x38x36
+Infiltrace duodena (A/N): N
+Infiltrace VMS/VP (A/N): N
+Infiltrace AMS (A/N): N
+Vzdálené meta (A/N): N
+Charakter pankreatu: tuhý
+Průměr Wirsungu (mm): 7
+
+Resekční fáze:
+Kocherův manévr, preparace hepatoduodenálního ligamenta, cholecystektomie. Transekce žaludku staplerem, transekce pankreatu v oblasti krčku harmonickým skalpelem. Resekční linie pankreatu a choledochu ad kryo - bez nádorové infiltrace. Resekce proc. uncinatus od AMS, lymfadenektomie.
+
+Rekonstrukční fáze:
+Rekonstrukce: pankreatojejunoanastomóza (PJA) duct-to-mucosa, hepatikojejunoanastomóza jednotlivými stehy PDS 5/0, gastrojejunoanastomóza antekolicky. Zavedena NJS k časné enterální výživě. Drény: 1x k anastomózám.
+ATB profylaxe: cefazolin 2 g i.v. při úvodu, opakováno po 4 h.
+Operační materiál souhlasí. Sutura laparotomie po vrstvách, kůže stehy.
+
+Histologie: 1 - resekát, 2 - resekční linie pankreatu, 3 - uzliny
+
+Celková délka operace   :  373 min.
+_________________________________________________________________________
+Výkony a léčiva:
+0  51061     HEMIPANKREATODUODENEKTOMIE (WHIPPLE)                1.00
+</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+0 06:43:00" DateEnd="D+0 06:43:00">
+      <Metadata>
+        <Item Key="DG">C240</Item>
+        <Item Key="DateTimeofDocument">D+0 06:43:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+0
+Zákl. dg:C240  ZN - extrahepatální žlučovod
+
+Dg. souhrn:
+Arteriální hypertenze
+Hyperlipoproteinémie
+Depresivní porucha
+Obezita
+
+Epikríza:
+Přivezen z COS po pankreatoduodenektomie dle Whipplea pro karcinom distálního choledochu, peroperačně bez komplikací, krevní ztráta 200 ml. Vzbuzen, spontánně ventiluje, oběhově stabilní, z drénů minimální odpady, NGS in situ, diuréza přiměřená.
+
+EPIKRÍZA: D+0 pankreatoduodenektomie dle Whipplea pro karcinom distálního choledochu. Pobyt: JIP. Plán: Analgezie epidurálním katetrem, LMWH, preventivní dávka somatostatinu.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+1 06:29:00" DateEnd="D+1 06:29:00">
+      <Metadata>
+        <Item Key="DG">C240</Item>
+        <Item Key="DateTimeofDocument">D+1 06:29:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+1
+Zákl. dg:C240  ZN - extrahepatální žlučovod
+
+Dg. souhrn:
+Arteriální hypertenze
+Hyperlipoproteinémie
+Depresivní porucha
+Obezita
+
+Epikríza:
+Subj. zcela bez potíží. Obj.: afebrilní, oběhově stabilní, dýchání bazálně oslabené, břicho mírně meteoristické, rána bez sekrece.
+BT 3336/1696, diuréza 985 ml, z drénů 118 a 21 ml serózní sekrece, z NGS 189 ml.
+
+EPIKRÍZA: D+0 pankreatoduodenektomie dle Whipplea pro karcinom distálního choledochu. Pobyt: JIP. Plán: zahájení EV cestou NJS 10 ml/h, vertikalizace, dechová RHB.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+2 05:11:00" DateEnd="D+2 05:11:00">
+      <Metadata>
+        <Item Key="DG">C240</Item>
+        <Item Key="DateTimeofDocument">D+2 05:11:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+2
+Zákl. dg:C240  ZN - extrahepatální žlučovod
+
+Dg. souhrn:
+Arteriální hypertenze
+Hyperlipoproteinémie
+Depresivní porucha
+Obezita
+
+Epikríza:
+Subj. bez obtíží. Obj.: afebrilní, oběhově stabilní, dýchání čisté bilat., břicho měkké, klidné, peristaltika přítomna, rána hojí se.
+BT 2550/1592, diuréza 972 ml, z drénů 71 a 113 ml serózní sekrece.
+Lab.: CRP 78, leu 8,4, Hb 129, vnitřní prostředí kompenzované.
+
+EPIKRÍZA: D+0 pankreatoduodenektomie dle Whipplea pro karcinom distálního choledochu. Pobyt: JIP. Plán: extrakce NGS, čaj po lžičkách.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+3 05:17:00" DateEnd="D+3 05:17:00">
+      <Metadata>
+        <Item Key="DG">C240</Item>
+        <Item Key="DateTimeofDocument">D+3 05:17:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+3
+Zákl. dg:C240  ZN - extrahepatální žlučovod
+
+Dg. souhrn:
+Arteriální hypertenze
+Hyperlipoproteinémie
+Depresivní porucha
+Obezita
+
+Epikríza:
+Subj. bez obtíží. Obj.: afebrilní, oběhově stabilní, dýchání sklípkové čisté, břicho mírně meteoristické, peristaltika přítomna, rána hojí se.
+BT 3000/1121, diuréza 2046 ml, z drénů 137 a 115 ml serózní sekrece, amyláza z drénu negativní.
+Lab.: CRP 113, leu 7,4, Hb 122, vnitřní prostředí kompenzované.
+
+EPIKRÍZA: D+0 pankreatoduodenektomie dle Whipplea pro karcinom distálního choledochu. Pobyt: standardní oddělení. Plán: překlad na standardní oddělení.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+4 05:24:00" DateEnd="D+4 05:24:00">
+      <Metadata>
+        <Item Key="DG">C240</Item>
+        <Item Key="DateTimeofDocument">D+4 05:24:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+4
+Zákl. dg:C240  ZN - extrahepatální žlučovod
+
+Dg. souhrn:
+Arteriální hypertenze
+Hyperlipoproteinémie
+Depresivní porucha
+Obezita
+
+Epikríza:
+Subj. udává bolesti břicha. Obj.: febrilní, oběhově stabilní, dýchání sklípkové čisté, břicho měkké, citlivé v okolí rány, peristaltika přítomna, rána bez sekrece.
+BT 3293/1144, diuréza 2387 ml, z drénů 73 a 97 ml serózní sekrece.
+Břicho meteoristické, peristaltika neslyšná, plyny neodchází. Ponechána NGS, prokinetika, mobilizace.
+
+EPIKRÍZA: D+0 pankreatoduodenektomie dle Whipplea pro karcinom distálního choledochu. Pobyt: standardní oddělení. Plán: terapie beze změn.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+5 05:00:00" DateEnd="D+5 05:00:00">
+      <Metadata>
+        <Item Key="DG">C240</Item>
+        <Item Key="DateTimeofDocument">D+5 05:00:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+5
+Zákl. dg:C240  ZN - extrahepatální žlučovod
+
+Dg. souhrn:
+Arteriální hypertenze
+Hyperlipoproteinémie
+Depresivní porucha
+Obezita
+
+Epikríza:
+Subj. udává bolesti břicha. Obj.: febrilní, oběhově stabilní, dýchání čisté bilat., břicho mírně meteoristické, peristaltika přítomna, rána hojí se.
+BT 2621/911, diuréza 1933 ml, z drénů 23 a 85 ml serózní sekrece.
+Peristaltika obleněná, z NGS 80 ml, pokračují prokinetika a vertikalizace.
+Diuréza nižší, po doplnění tekutin upravena.
+
+EPIKRÍZA: D+0 pankreatoduodenektomie dle Whipplea pro karcinom distálního choledochu. Pobyt: standardní oddělení. Plán: pokračovat v nastavené terapii.</Content>
+    </Document>
+    <Document TypDokumentu="RIS.Zadanka" Reason="date in window" DateStart="D+5 12:17:00" DateEnd="D+5 12:17:00">
+      <Metadata>
+        <Item Key="CisloZadanky">[ID]</Item>
+        <Item Key="DateTimeofDocument">D+5 12:17:00</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="RIS.Vysetreni" Reason="date in window" DateStart="D+5 12:17:00" DateEnd="D+5 12:17:00">
+      <Metadata>
+        <Item Key="CisloZadanky">[ID]</Item>
+        <Item Key="DateTimeofDocument">D+5 12:17:00</Item>
+        <Item Key="KodVysetreni">Vygenerováno</Item>
+        <Item Key="NazevVysetreni">Vygenerováno</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="RIS.Nalez" Reason="date in window" DateStart="D+5 12:17:00" DateEnd="D+5 12:17:00">
+      <Metadata>
+        <Item Key="CisloNalezu">[ID]</Item>
+        <Item Key="CisloZadanky">[ID]</Item>
+        <Item Key="DateTimeofDocument">D+5 12:17:00</Item>
+        <Item Key="DatumNalezu">D+5 12:17:00</Item>
+        <Item Key="DatumVysetreni">D+5 12:17:00</Item>
+        <Item Key="LekarJmeno">MUDr.</Item>
+        <Item Key="MessageType">ORU^R01</Item>
+        <Item Key="MimeType">text/plain</Item>
+        <Item Key="ProvadejiciPracoviste">RDG-RTG</Item>
+        <Item Key="StavVysledku">F</Item>
+        <Item Key="Text">RTG plic vleže AP~~Plíce rozvinuté, bez ložiskových změn, bránice hladká, kostofrenické úhly volné.~~Závěr: přiměřený nález.</Item>
+        <Item Key="ZadajiciPracoviste">CHK-odd.</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>RTG plic vleže AP
+
+Plíce rozvinuté, bez ložiskových změn, bránice hladká, kostofrenické úhly volné.
+
+Závěr: přiměřený nález.
+
+MUDr.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+6 07:35:00" DateEnd="D+6 07:35:00">
+      <Metadata>
+        <Item Key="DG">C240</Item>
+        <Item Key="DateTimeofDocument">D+6 07:35:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+6
+Zákl. dg:C240  ZN - extrahepatální žlučovod
+
+Dg. souhrn:
+Arteriální hypertenze
+Hyperlipoproteinémie
+Depresivní porucha
+Obezita
+
+Epikríza:
+Subj. udává bolesti břicha. Obj.: afebrilní, oběhově stabilní, dýchání sklípkové čisté, břicho měkké, klidné, peristaltika přítomna, rána hojí se.
+BT 3325/953, diuréza 1367 ml, z drénů 91 a 10 ml serózní sekrece.
+Peristaltika obleněná, z NGS 150 ml, pokračují prokinetika a vertikalizace.
+Amyláza v drénu 1,5 µkat/l, méně než trojnásobek sérové hodnoty - bez známek píštěle.
+
+EPIKRÍZA: D+0 pankreatoduodenektomie dle Whipplea pro karcinom distálního choledochu. Pobyt: standardní oddělení. Plán: nadále sledování, RHB.</Content>
+    </Document>
+    <Document TypDokumentu="AMB.Zaznam" Reason="date in window" DateStart="D+6 13:41:00" DateEnd="D+6 13:59:00">
+      <Metadata>
+        <Item Key="DGH">C240</Item>
+        <Item Key="DGHText">ZN - extrahepatální žlučovod</Item>
+        <Item Key="DateTimeofDocument">D+6 13:59:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>Klinicko-farmaceutická péče
+Provedena kontrola farmakoterapie.
+Doporučuji při renální funkci upravit dávku LMWH.
+S pozdravem
+PharmDr.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+7 07:26:00" DateEnd="D+7 07:26:00">
+      <Metadata>
+        <Item Key="DG">C240</Item>
+        <Item Key="DateTimeofDocument">D+7 07:26:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+7
+Zákl. dg:C240  ZN - extrahepatální žlučovod
+
+Dg. souhrn:
+Arteriální hypertenze
+Hyperlipoproteinémie
+Depresivní porucha
+Obezita
+
+Epikríza:
+Subj. udává bolesti břicha. Obj.: subfebrilní, oběhově stabilní, dýchání čisté bilat., břicho měkké, klidné, peristaltika přítomna, rána klidná.
+BT 2195/1814, diuréza 1654 ml, z drénů 69 a 27 ml serózní sekrece.
+Peristaltika obleněná, z NGS 600 ml, pokračují prokinetika a vertikalizace.
+
+EPIKRÍZA: D+0 pankreatoduodenektomie dle Whipplea pro karcinom distálního choledochu. Pobyt: standardní oddělení. Plán: nadále sledování, RHB.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+8 05:53:00" DateEnd="D+8 05:53:00">
+      <Metadata>
+        <Item Key="DG">C240</Item>
+        <Item Key="DateTimeofDocument">D+8 05:53:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+8
+Zákl. dg:C240  ZN - extrahepatální žlučovod
+
+Dg. souhrn:
+Arteriální hypertenze
+Hyperlipoproteinémie
+Depresivní porucha
+Obezita
+
+Epikríza:
+Subj. zcela bez potíží. Obj.: afebrilní, oběhově stabilní, dýchání bazálně oslabené, břicho mírně meteoristické, peristaltika přítomna, rána bez sekrece.
+BT 1950/1077, diuréza 1868 ml.
+Peristaltika obnovena, odchod plynů i stolice, postupná perorální zátěž.
+
+EPIKRÍZA: D+0 pankreatoduodenektomie dle Whipplea pro karcinom distálního choledochu. Pobyt: standardní oddělení. Plán: nadále sledování, RHB.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+9 07:11:00" DateEnd="D+9 07:11:00">
+      <Metadata>
+        <Item Key="DG">C240</Item>
+        <Item Key="DateTimeofDocument">D+9 07:11:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+9
+Zákl. dg:C240  ZN - extrahepatální žlučovod
+
+Dg. souhrn:
+Arteriální hypertenze
+Hyperlipoproteinémie
+Depresivní porucha
+Obezita
+
+Epikríza:
+Subj. bolesti v ráně tlumené analgetiky. Obj.: afebrilní, oběhově stabilní, dýchání bazálně oslabené, břicho měkké, citlivé v okolí rány, peristaltika přítomna, rána klidná.
+BT 1965/2260, diuréza 1083 ml.
+
+EPIKRÍZA: D+0 pankreatoduodenektomie dle Whipplea pro karcinom distálního choledochu. Pobyt: standardní oddělení. Plán: mobilizace, RHB, postupná perorální zátěž.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+10 07:54:00" DateEnd="D+10 07:54:00">
+      <Metadata>
+        <Item Key="DG">C240</Item>
+        <Item Key="DateTimeofDocument">D+10 07:54:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+10
+Zákl. dg:C240  ZN - extrahepatální žlučovod
+
+Dg. souhrn:
+Arteriální hypertenze
+Hyperlipoproteinémie
+Depresivní porucha
+Obezita
+
+Epikríza:
+Subj. bez obtíží. Obj.: afebrilní, oběhově stabilní, dýchání sklípkové čisté, břicho mírně meteoristické, peristaltika přítomna, rána hojí se.
+BT 3097/1100, diuréza 914 ml.
+
+EPIKRÍZA: D+0 pankreatoduodenektomie dle Whipplea pro karcinom distálního choledochu. Pobyt: standardní oddělení. Plán: nadále sledování, RHB.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+11 05:03:00" DateEnd="D+11 05:03:00">
+      <Metadata>
+        <Item Key="DG">C240</Item>
+        <Item Key="DateTimeofDocument">D+11 05:03:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+11
+Zákl. dg:C240  ZN - extrahepatální žlučovod
+
+Dg. souhrn:
+Arteriální hypertenze
+Hyperlipoproteinémie
+Depresivní porucha
+Obezita
+
+Epikríza:
+Subj. zcela bez potíží. Obj.: afebrilní, oběhově stabilní, dýchání bazálně oslabené, břicho měkké, klidné, peristaltika přítomna, rána bez sekrece.
+BT 2446/1617, diuréza 2254 ml.
+Lab.: CRP 20, leu 9,2, Hb 123, vnitřní prostředí kompenzované.
+
+EPIKRÍZA: D+0 pankreatoduodenektomie dle Whipplea pro karcinom distálního choledochu. Pobyt: standardní oddělení. Plán: terapie beze změn.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+12 06:42:00" DateEnd="D+12 06:42:00">
+      <Metadata>
+        <Item Key="DG">C240</Item>
+        <Item Key="DateTimeofDocument">D+12 06:42:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+12
+Zákl. dg:C240  ZN - extrahepatální žlučovod
+
+Dg. souhrn:
+Arteriální hypertenze
+Hyperlipoproteinémie
+Depresivní porucha
+Obezita
+
+Epikríza:
+Subj. cítí se dobře, bolesti mírné. Obj.: afebrilní, oběhově stabilní, dýchání bazálně oslabené, břicho měkké, citlivé v okolí rány, peristaltika přítomna, rána klidná.
+BT 3101/2001, diuréza 1069 ml.
+ATB profylaxe ukončena, bez známek infekce.
+
+EPIKRÍZA: D+0 pankreatoduodenektomie dle Whipplea pro karcinom distálního choledochu. Pobyt: standardní oddělení. Plán: pokračovat v nastavené terapii.</Content>
+    </Document>
+    <Document TypDokumentu="INP.Epikriza" Reason="child of hospitalisation" DateStart="D+13 06:06:00" DateEnd="D+13 06:06:00">
+      <Metadata>
+        <Item Key="DG">C240</Item>
+        <Item Key="DateTimeofDocument">D+13 06:06:00</Item>
+        <Item Key="MimeType">text/plain</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>EPIKRÍZA: D+13
+Zákl. dg:C240  ZN - extrahepatální žlučovod
+
+Dg. souhrn:
+Arteriální hypertenze
+Hyperlipoproteinémie
+Depresivní porucha
+Obezita
+
+Epikríza:
+Subj. zcela bez potíží. Obj.: afebrilní, oběhově stabilní, dýchání sklípkové čisté, břicho měkké, citlivé v okolí rány, peristaltika přítomna, rána hojí se.
+BT 2609/972, diuréza 1497 ml.
+Přechodně subfebrilie 37,7 °C, bez terapie, odeznívá.
+
+EPIKRÍZA: D+0 pankreatoduodenektomie dle Whipplea pro karcinom distálního choledochu. Pobyt: standardní oddělení. Plán: nadále sledování, RHB.</Content>
+    </Document>
+    <Document TypDokumentu="RCP.Hlavicka" Reason="date in window" DateStart="D+14 07:54:00" DateEnd="D+14 07:54:00">
+      <Metadata>
+        <Item Key="DG">C240</Item>
+        <Item Key="DateTimeofDocument">D+14 07:54:00</Item>
+        <Item Key="Typ">1</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="RCP.Lek" Reason="date in window" DateStart="D+14 07:54:00" DateEnd="D+14 07:54:00">
+      <Metadata>
+        <Item Key="ATC">A09AA02</Item>
+        <Item Key="DG">C240</Item>
+        <Item Key="DateTimeofDocument">D+14 07:54:00</Item>
+        <Item Key="Davkovani">1-1-1 k jídlu</Item>
+        <Item Key="LekKod">[ID]</Item>
+        <Item Key="LekNazev">KREON 25000</Item>
+        <Item Key="PocetBaleni">1.000</Item>
+        <Item Key="Uhrada">C</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="RCP.Lek" Reason="date in window" DateStart="D+14 07:54:00" DateEnd="D+14 07:54:00">
+      <Metadata>
+        <Item Key="ATC">B01AB05</Item>
+        <Item Key="DG">C240</Item>
+        <Item Key="DateTimeofDocument">D+14 07:54:00</Item>
+        <Item Key="Davkovani">0-0-1 s.c.</Item>
+        <Item Key="LekKod">[ID]</Item>
+        <Item Key="LekNazev">CLEXANE</Item>
+        <Item Key="PocetBaleni">1.000</Item>
+        <Item Key="Uhrada">C</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="RCP.Lek" Reason="date in window" DateStart="D+14 07:54:00" DateEnd="D+14 07:54:00">
+      <Metadata>
+        <Item Key="ATC">B01AB06</Item>
+        <Item Key="DG">C240</Item>
+        <Item Key="DateTimeofDocument">D+14 07:54:00</Item>
+        <Item Key="Davkovani">0-0-1 s.c.</Item>
+        <Item Key="LekKod">[ID]</Item>
+        <Item Key="LekNazev">FRAXIPARINE</Item>
+        <Item Key="PocetBaleni">1.000</Item>
+        <Item Key="Uhrada">C</Item>
+      </Metadata>
+      <Note>metadata only - no document attachment</Note>
+      <Content></Content>
+    </Document>
+    <Document TypDokumentu="INP.ZaverecnaZprava" Reason="child of hospitalisation" DateStart="D+14 10:00:00" DateEnd="D+14 12:00:00">
+      <Metadata>
+        <Item Key="DG">C240</Item>
+        <Item Key="DateTimeofDocument">D+14 12:00:00</Item>
+        <Item Key="MimeType">text/html</Item>
+        <Item Key="Stav">AR</Item>
+      </Metadata>
+      <Note>decoded utf-8</Note>
+      <Content>                     ZÁVĚREČNÁ ZPRÁVA
+**************** [ Základní údaje o pobytu na útvaru ] ****************
+
+Pacient:  SYN-0318 ([muž, 72 let])  Zdr.poj.: [ANON]
+bytem:   [ADRESA]
+hospitalizován od: D-1  do: D+14
+
+Operační výkon: ANO
+
+DG: C240 karcinom distálního choledochu
+                  Arteriální hypertenze
+                  Hyperlipoproteinémie
+                  Depresivní porucha
+                  Obezita
+
+PRŮBĚH HOSPITALIZACE:
+ Pacient přijat plánovaně k operačnímu řešení. Dne D+0 provedena pankreatoduodenektomie dle Whipplea, peroperačně bez komplikací. Pooperační průběh bez chirurgických komplikací, D+4 prolongovaný paralytický ileus, konzervativně, prokinetika. Následně stav stabilizován, rána se hojí, dieta tolerována, mobilní.
+
+OPERACE:
+  Datum: D+0
+  Název: Pancreatoduodenectomia (Whipple)
+
+DOPORUČENÍ DALŠÍ PÉČE:
+Kontrola u praktického lékaře do 3 dnů. Chirurgická kontrola v ambulanci D+28, kdy výsledek histologie a onkologické konzilium.
+Medikace: LMWH profylaxe do 28 dnů od operace, Kreon k jídlu, PPI.
+Dieta: šetřící
+Rehabilitace: plně
+
+Nemocný PROPUŠTĚN domů
+
+***************** [ Ostatní údaje o pobytu na útvaru ] ****************
+ANAMNÉZA:
+RA: sestra hypertenze, otec zemřel na IM v 58 letech
+OA: karcinom distálního choledochu
+    Arteriální hypertenze
+    Hyperlipoproteinémie
+    Depresivní porucha
+    Obezita
+Operace: 0
+Úrazy: bez závažnějších
+FA: Prestarium Neo 5 mg 1-0-0, Rosuvastatin 10 mg 0-0-1, Sertralin 50 mg 1-0-0
+Abusus: bývalý kuřák, alkohol neguje
+PSA: SD, dříve zdravotní laborantka, žije sám
+FF: stolice světlejší, moč tmavá, úbytek 8 kg
+PL: MUDr.
+Alergie: neguje
+
+VYŠETŘENÍ:
+VÝSLEDKY BIOCHEMIE/HEMATOLOGIE:
+CRP : Vst.(2) Výst.(16) Min.(1) Max.(112); Leu : Vst.(6,9) Výst.(6,4) Min.(6,9) Max.(11,6); HGB : Vst.(126) Výst.(99) Min.(98) Max.(129); Kreat : Vst.(89) Výst.(85) Min.(77) Max.(92); Bi-cel : Vst.(42) Výst.(19) Min.(6) Max.(62); AMS : Vst.(0,9) Výst.(0,8) Min.(0,4) Max.(3,6); Na : Vst.(135) Výst.(146) Min.(133) Max.(141); K : Vst.(3,9) Výst.(3,9) Min.(3,9) Max.(5,5); Urea : Vst.(3,6) Výst.(4,9) Min.(3,7) Max.(10,9); ALT : Vst.(2,1) Výst.(1,5) Min.(0,3) Max.(0,8); GGT : Vst.(2,4) Výst.(0,5) Min.(0,9) Max.(2,3); Albumin : Vst.(41,0) Výst.(27,0) Min.(29,6) Max.(38,2); PLT : Vst.(191) Výst.(295) Min.(149) Max.(428); INR : Vst.(1,1) Výst.(1,0) Min.(0,9) Max.(1,5); Glukóza : Vst.(5,1) Výst.(6,7) Min.(4,9) Max.(14,2)
+
+Dne: D+14 8:22
+MUDr.     MUDr.      MUDr.
+zástupce přednosty    ved. lékař    ošetřující lékař</Content>
+    </Document>
+  </Operation>
+</PatientDocuments>
