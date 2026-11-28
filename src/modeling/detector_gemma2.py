@@ -3,7 +3,7 @@ from __future__ import annotations
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from transformers import AutoModel
+from transformers import AutoConfig, AutoModel
 
 from src.datasets.dataset import CLASSES, LABELS
 
@@ -110,9 +110,13 @@ def get_embedding_gemma2_spanner(
     dropout: float = 0.1,
     gradient_checkpointing: bool = True,
     freeze_encoder: bool = False,
+    pretrained: bool = True,
 ) -> SpanNER:
     """Load EmbeddingGemma-2 text encoder wrapped in the low-memory `SpanNER` head."""
-    enc = AutoModel.from_pretrained(model_path)
+    enc = (
+        AutoModel.from_pretrained(model_path)
+        if pretrained else AutoModel.from_config(AutoConfig.from_pretrained(model_path))
+    )
     text_cfg = getattr(enc.config, "text_config", enc.config)
     if gradient_checkpointing and hasattr(enc, "gradient_checkpointing_enable"):
         for cfg in (enc.config, text_cfg):
