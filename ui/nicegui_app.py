@@ -1109,8 +1109,6 @@ def home() -> None:
             sidebar_source_path.set_text("data / server")
 
         sidebar_sync_time.set_text(datetime.now().strftime("%H:%M"))
-        sidebar_state_badge.set_text("Krok 1" if active_step == "load" else "Krok 2")
-        sidebar_state_badge.style(f"color: {'#4ade80' if has_data else '#fbbf24'}")
 
         # Step 1 button
         s1_active = active_step == "load"
@@ -1425,9 +1423,7 @@ def home() -> None:
             "fnb-box w-full lg:w-56 rounded-xl border border-[#4d617e] bg-[#2a374b] p-3 flex flex-col justify-between gap-4 shrink-0"
         ):
             with ui.column().classes("w-full gap-4"):
-                with ui.row().classes("w-full items-center justify-between px-2 pt-1"):
-                    ui.label("Postup").classes("text-xs font-semibold uppercase tracking-wider text-[#b3c3d9]")
-                    sidebar_state_badge = ui.label("Krok 1").classes("text-xs font-semibold")
+                ui.label("Postup").classes("px-2 pt-1 text-xs font-semibold uppercase tracking-wider text-[#b3c3d9]")
 
                 with ui.column().classes("w-full gap-1.5"):
                     # Step 1
