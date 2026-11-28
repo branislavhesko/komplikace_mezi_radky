@@ -5,18 +5,16 @@ import torch.nn as nn
 import torch.nn.functional as F
 from transformers import AutoModel
 
-
-LABELS = [
-    "IMPORTANT",
-]
+from src.datasets.dataset import CLASSES, LABELS
 
 
 class SpanNER(nn.Module):
-    """Factored span detector compatible with long (up to 6K-8K token) EmbeddingGemma-2 inputs.
+    """Factored span detector and sequence classifier compatible with long (up to 6K-8K token) EmbeddingGemma-2 inputs.
 
     Projects start, end, and width representations into `span_hidden` *before* expanding to
     all `N * K` candidate spans, avoiding the `[B, N * K, 2.25 * D]` concatenation bottleneck
     while staying mathematically equivalent to a linear layer over `[start_i, end_j, width_k]`.
+    Also predicts document-level classification logits via masked mean pooling over token states.
     """
 
     def __init__(
@@ -24,6 +22,7 @@ class SpanNER(nn.Module):
         encoder: nn.Module,
         hidden: int,
         num_labels: int = len(LABELS),
+        num_classes: int = len(CLASSES),
         max_width: int = 18,
         span_hidden: int = 256,
         dropout: float = 0.1,
@@ -31,6 +30,8 @@ class SpanNER(nn.Module):
         super().__init__()
         self.enc = encoder
         self.K = max_width
+        self.num_labels = num_labels
+        self.num_classes = num_classes
 
         def make_endpoint_mlp() -> nn.Sequential:
             return nn.Sequential(
@@ -46,6 +47,12 @@ class SpanNER(nn.Module):
         self.span_bias = nn.Parameter(torch.zeros(span_hidden))
         self.span_drop = nn.Dropout(dropout)
         self.out = nn.Linear(span_hidden, num_labels)
+        self.classification = nn.Sequential(
+            nn.Linear(hidden, hidden),
+            nn.GELU(),
+            nn.Dropout(dropout),
+            nn.Linear(hidden, num_classes),
+        )
         nn.init.constant_(self.out.bias, -4.6)  # prior p≈0.01, as in RetinaNet
         # self._freeze_encoder()
 
@@ -59,10 +66,19 @@ class SpanNER(nn.Module):
         attention_mask: torch.Tensor,
         word_pos: torch.Tensor,
         word_mask: torch.Tensor,
-    ) -> tuple[torch.Tensor, torch.Tensor]:
+    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
         # word_pos: [B, N] index of first subword of each word; word_mask: [B, N] bool
-        h = self.enc(input_ids=input_ids, attention_mask=attention_mask).last_hidden_state
-        h = h.gather(1, word_pos[..., None].expand(-1, -1, h.size(-1)))  # [B, N, D]
+        token_h = self.enc(input_ids=input_ids, attention_mask=attention_mask).last_hidden_state  # [B, L, D]
+
+        # Masked mean pooling over non-padding tokens for sequence-level classification
+        token_mask = attention_mask.unsqueeze(-1).to(token_h.dtype)  # [B, L, 1]
+        pooled = (token_h * token_mask).sum(dim=1, dtype=torch.float32) / token_mask.sum(
+            dim=1, dtype=torch.float32
+        ).clamp(min=1.0)
+        head_dtype = self.out.weight.dtype
+        class_logits = self.classification(pooled.to(head_dtype))  # [B, num_classes]
+
+        h = token_h.gather(1, word_pos[..., None].expand(-1, -1, token_h.size(-1))).to(head_dtype)  # [B, N, D]
 
         B, N, _ = h.shape
         K = self.K
@@ -82,13 +98,14 @@ class SpanNER(nn.Module):
 
         s = F.gelu(hs[:, i] + he[:, jc] + hw[k][None] + self.span_bias)  # [B, N * K, H]
         logits = self.out(self.span_drop(s))  # [B, N * K, C]
-        return logits, valid
+        return logits, valid, class_logits
 
 
 def get_embedding_gemma2_spanner(
     model_path: str = "google/embeddinggemma-2",
     hidden: int | None = None,
     num_labels: int = len(LABELS),
+    num_classes: int = len(CLASSES),
     max_width: int = 18,
     span_hidden: int = 256,
     dropout: float = 0.1,
@@ -98,16 +115,19 @@ def get_embedding_gemma2_spanner(
 ) -> SpanNER:
     """Load EmbeddingGemma-2 text encoder wrapped in the low-memory `SpanNER` head."""
     enc = AutoModel.from_pretrained(model_path, attn_implementation=attn_implementation)
+    text_cfg = getattr(enc.config, "text_config", enc.config)
     if gradient_checkpointing and hasattr(enc, "gradient_checkpointing_enable"):
-        if hasattr(enc.config, "use_cache"):
-            enc.config.use_cache = False
+        for cfg in (enc.config, text_cfg):
+            if hasattr(cfg, "use_cache"):
+                cfg.use_cache = False
         enc.gradient_checkpointing_enable()
 
-    resolved_hidden = hidden if hidden is not None else int(getattr(enc.config, "hidden_size", 768))
+    resolved_hidden = hidden if hidden is not None else int(getattr(text_cfg, "hidden_size", 768))
     model = SpanNER(
         enc,
         hidden=resolved_hidden,
         num_labels=num_labels,
+        num_classes=num_classes,
         max_width=max_width,
         span_hidden=span_hidden,
         dropout=dropout,
@@ -119,9 +139,10 @@ def get_embedding_gemma2_spanner(
 
 if __name__ == "__main__":
     from src.datasets.dataset import get_dataloader
-    
+
     model = get_embedding_gemma2_spanner(attn_implementation="eager")
-    max_pos = getattr(model.enc.config, "max_position_embeddings", None)
-    hidden_sz = getattr(model.enc.config, "hidden_size", None)
+    text_cfg = getattr(model.enc.config, "text_config", model.enc.config)
+    max_pos = getattr(text_cfg, "max_position_embeddings", None)
+    hidden_sz = getattr(text_cfg, "hidden_size", None)
     print(f"Loaded {model.enc.config._name_or_path} | hidden={hidden_sz} | max_position_embeddings={max_pos}")
     print(model)
