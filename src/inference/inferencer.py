@@ -99,12 +99,12 @@ class Inferencer:
     ) -> "Inferencer":
         """Rebuild the model from the config stored in a trainer checkpoint.
 
-        `model_path` overrides the base encoder location (e.g. a local copy of the HF weights);
+        `model_path` overrides the location of the encoder configuration and tokenizer;
         `threshold` defaults to the checkpoint's best swept threshold, then its configured one.
         """
         from transformers import AutoTokenizer
 
-        ckpt = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
+        ckpt = torch.load(checkpoint_path, map_location="cpu", weights_only=True, mmap=True)
         cfg = ckpt["config"]
         if list(ckpt.get("labels", LABELS)) != list(LABELS):
             raise ValueError(f"Checkpoint labels {ckpt.get('labels')} do not match LABELS {LABELS}.")
@@ -120,6 +120,7 @@ class Inferencer:
             span_hidden=cfg["span_hidden"],
             dropout=0.0,
             gradient_checkpointing=False,
+            pretrained=False,
         )
         model.load_state_dict(ckpt["model_state_dict"])
         tokenizer = AutoTokenizer.from_pretrained(base)

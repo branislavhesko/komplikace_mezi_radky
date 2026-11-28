@@ -14,13 +14,13 @@ Depends only on the standard library.
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
 
-# Same patterns as data/xml_to_parquet.py (DAY_TIME_RE) and src/datasets/dataset.py (DAY_RE).
+# Same pattern as data/xml_to_parquet.py (DAY_TIME_RE).
 _DAY_TIME_RE = re.compile(r"^(D[+-]\d+)(?:[T ](\d{2}):(\d{2})(?::(\d{2}))?)?$")
-_DAY_RE = re.compile(r"^D([+-]\d+)")
 _UNKNOWN_DAY = ("unknown", 999_999, (0, 0, 0))
 
 
@@ -42,6 +42,31 @@ def _parse_root(xml: str | bytes | Path) -> ET.Element:
     return ET.parse(xml).getroot()  # str path
 
 
+def merge_document_text(documents: Iterable[tuple[str, str]]) -> tuple[str, list[tuple[int, int]]]:
+    """Join (DateStart, content) pairs in order and return each report's character range."""
+    chunks: list[str] = []
+    offsets: list[tuple[int, int]] = []
+    cursor = 0
+    current_day: str | None = None
+    for date_start, content in documents:
+        if not content.strip():
+            offsets.append((cursor, cursor))
+            continue
+        day, _, _ = _parse_day_and_time(date_start)
+        if chunks:
+            chunks.append("\n\n")
+            cursor += 2
+        if day != current_day:
+            header = f"<date>{day}</date>\n"
+            chunks.append(header)
+            cursor += len(header)
+            current_day = day
+        offsets.append((cursor, cursor + len(content)))
+        chunks.append(content)
+        cursor += len(content)
+    return "".join(chunks), offsets
+
+
 def xml_to_model_text(xml: str | bytes | Path, *, postop_only: bool = False) -> str:
     """Convert a `<PatientDocuments>` XML (file path, XML string, or bytes) to the merged patient text
     the model was trained on.
@@ -57,24 +82,11 @@ def xml_to_model_text(xml: str | bytes | Path, *, postop_only: bool = False) -> 
     docs: list[tuple[int, tuple[int, int, int], int, str, str]] = []
     for raw_idx, el in enumerate(elements):
         content = (el.findtext("Content") or "").strip("\n")
-        day_label, day_num, hms = _parse_day_and_time(el.attrib.get("DateStart", ""))
-        docs.append((day_num, hms, raw_idx, day_label, content))
+        date_start = el.attrib.get("DateStart", "")
+        _, day_num, hms = _parse_day_and_time(date_start)
+        if not postop_only or day_num >= 0:
+            docs.append((day_num, hms, raw_idx, date_start, content))
     docs.sort(key=lambda d: (d[0], d[1], d[2]))
 
-    chunks: list[str] = []
-    current_day: str | None = None
-    for _, _, _, day_label, content in docs:
-        dx = day_label.strip()
-        if postop_only:
-            m = _DAY_RE.match(dx)
-            if m and int(m.group(1)) < 0:
-                continue
-        if not content.strip():
-            continue
-        if chunks:
-            chunks.append("\n\n")
-        if dx != current_day:
-            chunks.append(f"<date>{dx}</date>\n")
-            current_day = dx
-        chunks.append(content)
-    return "".join(chunks)
+    text, _ = merge_document_text((date_start, content) for _, _, _, date_start, content in docs)
+    return text
