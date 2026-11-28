@@ -1,0 +1,11 @@
+# Remote inference server (`uv run python -m src.inference.server --host 0.0.0.0 --port 8000`).
+# If it answers /health, the UI runs full inference on it (whole case, every report, daily changes).
+# If it is unreachable, the UI falls back to the local model and predicts only the last
+# "Závěrečná zpráva" (INP.ZaverecnaZprava), because local whole-case inference is slow.
+host = "127.0.0.1"
+port = 8000
+
+# Seconds to wait for /health before falling back to local inference.
+health_timeout = 2.0
+# Seconds to wait for a prediction request.
+request_timeout = 600.0

@@ -1,7 +1,7 @@
 import json
 import logging
-import os
 import sys
+import tomllib
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -37,8 +37,9 @@ if TYPE_CHECKING:
 DATA_DIR = REPO_ROOT / "data"
 SAVED_REVIEWS_DIR = REPO_ROOT / "outputs" / "saved_reviews"
 CHECKPOINT = REPO_ROOT / "models" / "gemma2_spanner.pth"
-# When set (e.g. http://gpu-box:8000), inference runs on `src.inference.server` instead of in this process.
-INFERENCE_URL = os.environ.get("INFERENCE_URL", "").strip() or None
+# host/port of `src.inference.server`; if it is reachable, all inference runs there.
+INFERENCE_SERVER_CONFIG = Path(__file__).with_name("inference_server.toml")
+FINAL_REPORT_DOCUMENT_TYPE = "INP.ZaverecnaZprava"
 LOGGER = logging.getLogger(__name__)
 MODEL_LOAD_LOCK = Lock()
 DOCUMENT_TEXT_STYLE = "white-space: pre-wrap; overflow-wrap: anywhere"
@@ -417,28 +418,39 @@ class TimelinePoint:
     span_count: ui.label
 
 
-def inference_available() -> bool:
-    """A remote server is configured, or the local checkpoint exists."""
-    return INFERENCE_URL is not None or CHECKPOINT.is_file()
+def get_remote_model() -> "RemoteInferencer | None":
+    """The inference server from `inference_server.toml`, or None if unconfigured or unreachable.
+
+    Checked again for every case, so a server started after the UI is picked up without a restart.
+    """
+    if not INFERENCE_SERVER_CONFIG.is_file():
+        return None
+    from src.inference.remote import RemoteInferencer
+
+    try:
+        config = tomllib.loads(INFERENCE_SERVER_CONFIG.read_text(encoding="utf-8"))
+        host, port = str(config["host"]).strip(), int(config["port"])
+    except (OSError, tomllib.TOMLDecodeError, KeyError, TypeError, ValueError):
+        LOGGER.exception("Invalid inference server config %s", INFERENCE_SERVER_CONFIG)
+        return None
+    url = host if host.startswith(("http://", "https://")) else f"http://{host}:{port}"
+    model = RemoteInferencer(url, timeout=float(config.get("request_timeout", 600.0)))
+    if model.is_available(timeout=float(config.get("health_timeout", 2.0))):
+        return model
+    LOGGER.warning("Inference server %s unavailable; using the local model on the final report only", url)
+    return None
 
 
 @cache
-def load_model() -> "Inferencer | RemoteInferencer":
-    if INFERENCE_URL is not None:
-        from src.inference.remote import RemoteInferencer
-
-        model = RemoteInferencer(INFERENCE_URL)
-        model.health()  # fail fast (and retry on the next case) if the server is unreachable
-        return model
-
+def load_local_model() -> "Inferencer":
     from src.inference.inferencer import Inferencer
 
     return Inferencer.from_checkpoint(CHECKPOINT, device="auto")
 
 
-def get_model() -> "Inferencer | RemoteInferencer":
+def get_local_model() -> "Inferencer":
     with MODEL_LOAD_LOCK:
-        return load_model()
+        return load_local_model()
 
 
 def predict_patient(documents: list[DocumentRecord], model: "Inferencer | RemoteInferencer") -> tuple[
@@ -1215,17 +1227,55 @@ def home() -> None:
                 entry.predicted_improvement = improvement
 
     async def run_batch_inference(patient: TimelinePatient) -> None:
-        """Predict the whole case and each post-operative report with text (D-X reports are skipped)."""
+        """Full inference on the inference server if reachable, else the local model on the final report only."""
         non_empty = [entry for entry in patient.documents if entry.record.content.strip()]
         if not non_empty:
             return
-        if not inference_available():
-            # shortcut: model checkpoint missing locally, allow UI inspection without inference; upgrade when checkpoint is deployed
-            LOGGER.warning("Checkpoint %s not found and INFERENCE_URL unset; skipping batch inference", CHECKPOINT)
+        batch_stage.set_text("Připojování k inferenčnímu serveru…")
+        remote = await run.io_bound(get_remote_model)
+        if remote is not None:
+            await run_full_inference(patient, non_empty, remote)
+        else:
+            await run_final_report_inference(patient, non_empty)
+
+    async def run_final_report_inference(patient: TimelinePatient, non_empty: list[TimelineDocument]) -> None:
+        """Local fallback: whole-case inference is too slow, so predict only the last final report."""
+        final_reports = [
+            entry for entry in non_empty
+            if entry.record.doc_type == FINAL_REPORT_DOCUMENT_TYPE and not is_preoperative(entry.record)
+        ]
+        if not final_reports:
+            LOGGER.info("Case %s has no final report; skipping local inference", patient.case_id)
             return
+        if not CHECKPOINT.is_file():
+            # shortcut: model checkpoint missing locally, allow UI inspection without inference; upgrade when checkpoint is deployed
+            LOGGER.warning("Checkpoint %s not found and inference server unavailable; skipping inference", CHECKPOINT)
+            return
+        final_report = final_reports[-1]
         try:
-            batch_stage.set_text("Načítání AI modelu…")
-            model = await run.io_bound(get_model)
+            batch_stage.set_text("Načítání lokálního AI modelu…")
+            model = await run.io_bound(get_local_model)
+            batch_stage.set_text("Server nedostupný — výpočet AI predikce pouze pro závěrečnou zprávu…")
+            result, (spans,) = await run.io_bound(predict_patient, [final_report.record], model)
+        except Exception:
+            LOGGER.exception("Final report inference failed for case %s", patient.case_id)
+            ui.notify("AI predikce se nezdařila — zprávy byly načteny bez predikce.", type="warning")
+            return
+
+        # The final report summarises the stay, so its prediction also stands in for the whole case.
+        patient.case_class_probs = result.class_probs
+        final_report.predicted_spans = spans
+        final_report.class_probs = result.class_probs
+        final_report.score = (
+            DINDO_MODEL_CLASSES.index(result.predicted_class) if result.predicted_class is not None else None
+        )
+        final_report.predicted_improvement = result.predicted_improvement
+
+    async def run_full_inference(
+        patient: TimelinePatient, non_empty: list[TimelineDocument], model: "RemoteInferencer"
+    ) -> None:
+        """Predict the whole case and each post-operative report with text (D-X reports are skipped)."""
+        try:
             batch_stage.set_text("Výpočet AI predikcí pro celý případ…")
             result, spans_by_doc = await run.io_bound(
                 predict_patient, [entry.record for entry in patient.documents], model
@@ -1585,12 +1635,16 @@ def home() -> None:
 
 async def preload_model() -> None:
     """Load the checkpoint when the server starts so the first case opens without the model-load delay."""
-    if not inference_available():
-        LOGGER.warning("Checkpoint %s not found and INFERENCE_URL unset; skipping model preload", CHECKPOINT)
+    remote = await run.io_bound(get_remote_model)
+    if remote is not None:
+        LOGGER.info("Using inference server %s; local model not loaded", remote.base_url)
+        return
+    if not CHECKPOINT.is_file():
+        LOGGER.warning("Checkpoint %s not found; skipping model preload", CHECKPOINT)
         return
     try:
-        await run.io_bound(get_model)
-        LOGGER.info("Model ready (%s)", INFERENCE_URL or CHECKPOINT)
+        await run.io_bound(get_local_model)
+        LOGGER.info("Local model loaded from %s", CHECKPOINT)
     except Exception:
         LOGGER.exception("Model preload failed; it will be retried when a case is opened")
 

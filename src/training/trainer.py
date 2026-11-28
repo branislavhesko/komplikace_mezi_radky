@@ -70,7 +70,7 @@ def default_train_dirs(data_root: Path = DATA_ROOT, validation_dir: Path = VALID
     return [
         str(d)
         for d in sorted(data_root.glob("parquet*"))
-        if d.is_dir() and d.resolve() not in excluded_dirs and any(d.glob("*.parquet"))
+        if d.is_dir() and any(d.glob("*.parquet"))
     ]
 
 
