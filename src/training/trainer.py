@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter, defaultdict
 import dataclasses
+import math
 from pathlib import Path
 import random
 import sys
@@ -74,11 +75,17 @@ class TrainingConfig:
     # Optimization
     batch_size: int = 2
     grad_accum_steps: int = 4
-    head_lr: float = 1e-4
-    encoder_lr: float = 1e-5
+    head_lr: float = 5e-4
+    encoder_lr: float = 1e-4
     weight_decay: float = 0.01
     max_grad_norm: float = 1.0
     epochs: int = 10
+
+    # LR schedule (stepped per optimizer step, i.e. after grad accumulation)
+    lr_schedule: str = "cosine"  # "cosine", "linear", or "constant" (after warmup)
+    warmup_ratio: float = 0.1  # fraction of total optimizer steps used for linear warmup
+    warmup_steps: int = 0  # if > 0, overrides warmup_ratio
+    min_lr_ratio: float = 0.0  # floor for decay, as a fraction of each group's peak LR
 
     # Loss weights
     span_loss_weight: float = 1.0
@@ -179,6 +186,31 @@ def stratified_split_paths(
     if not val_paths:
         val_paths = [train_paths[-1]]
     return sorted(train_paths), sorted(val_paths)
+
+
+def build_lr_scheduler(
+    optimizer: optim.Optimizer,
+    total_steps: int,
+    warmup_steps: int,
+    schedule: str = "cosine",
+    min_lr_ratio: float = 0.0,
+) -> optim.lr_scheduler.LambdaLR:
+    """Linear warmup from 0 to each param group's peak LR, then cosine/linear decay to `min_lr_ratio`."""
+    if schedule not in ("cosine", "linear", "constant"):
+        raise ValueError(f"Unknown lr_schedule {schedule!r}; expected cosine, linear, or constant.")
+    total_steps = max(1, total_steps)
+    warmup_steps = max(0, min(warmup_steps, total_steps))
+
+    def lr_lambda(step: int) -> float:
+        if step < warmup_steps:
+            return (step + 1) / warmup_steps
+        if schedule == "constant":
+            return 1.0
+        progress = min(1.0, (step - warmup_steps) / max(1, total_steps - warmup_steps))
+        decay = 0.5 * (1.0 + math.cos(math.pi * progress)) if schedule == "cosine" else 1.0 - progress
+        return min_lr_ratio + (1.0 - min_lr_ratio) * decay
+
+    return optim.lr_scheduler.LambdaLR(optimizer, lr_lambda)
 
 
 def compute_class_weights(class_labels: Sequence[int], num_classes: int) -> torch.Tensor:
@@ -499,6 +531,7 @@ class SpanNERTrainer:
             [g for g in groups if g["params"]],
             weight_decay=config.weight_decay,
         )
+        self.scheduler: optim.lr_scheduler.LambdaLR | None = None
         self.best_score = -1.0
 
         self.console.print(
@@ -569,6 +602,7 @@ class SpanNERTrainer:
                 "epoch": epoch,
                 "model_state_dict": self.model.state_dict(),
                 "optimizer_state_dict": self.optimizer.state_dict(),
+                "scheduler_state_dict": self.scheduler.state_dict() if self.scheduler else None,
                 "config": dataclasses.asdict(self.config),
                 "metrics": metrics,
                 "labels": LABELS,
@@ -587,6 +621,26 @@ class SpanNERTrainer:
         num_epochs = self.config.epochs if epochs is None else epochs
         grad_accum = max(1, self.config.grad_accum_steps)
         history: list[dict[str, Any]] = []
+
+        steps_per_epoch = math.ceil(len(self.train_loader) / grad_accum)
+        total_steps = steps_per_epoch * num_epochs
+        warmup_steps = (
+            self.config.warmup_steps
+            if self.config.warmup_steps > 0
+            else round(self.config.warmup_ratio * total_steps)
+        )
+        self.scheduler = build_lr_scheduler(
+            self.optimizer,
+            total_steps=total_steps,
+            warmup_steps=warmup_steps,
+            schedule=self.config.lr_schedule,
+            min_lr_ratio=self.config.min_lr_ratio,
+        )
+        self.console.print(
+            f"[bold cyan]LR schedule:[/bold cyan] {self.config.lr_schedule} | "
+            f"{total_steps} optimizer steps ({steps_per_epoch}/epoch) | warmup {warmup_steps} | "
+            f"min_lr_ratio {self.config.min_lr_ratio}"
+        )
 
         for epoch in range(1, num_epochs + 1):
             self._set_train_mode()
@@ -615,6 +669,7 @@ class SpanNERTrainer:
                         self.config.max_grad_norm,
                     )
                     self.optimizer.step()
+                    self.scheduler.step()
                     self.optimizer.zero_grad(set_to_none=True)
 
                 running_total += float(total_loss.detach().item())
@@ -635,6 +690,7 @@ class SpanNERTrainer:
                         "span": f"{running_span / n_batches:.4f}",
                         "cls": f"{running_cls / n_batches:.4f}",
                         "acc": f"{cls_correct / max(cls_seen, 1):.3f}",
+                        "lr": f"{self.optimizer.param_groups[0]['lr']:.2e}",
                     }
                 )
 
@@ -1010,6 +1066,10 @@ def _parse_cli_args(argv: list[str] | None = None) -> TrainingConfig:
     parser.add_argument("--head-lr", type=float, default=defaults.head_lr)
     parser.add_argument("--encoder-lr", type=float, default=defaults.encoder_lr)
     parser.add_argument("--epochs", type=int, default=defaults.epochs)
+    parser.add_argument("--lr-schedule", choices=["cosine", "linear", "constant"], default=defaults.lr_schedule)
+    parser.add_argument("--warmup-ratio", type=float, default=defaults.warmup_ratio)
+    parser.add_argument("--warmup-steps", type=int, default=defaults.warmup_steps)
+    parser.add_argument("--min-lr-ratio", type=float, default=defaults.min_lr_ratio)
     parser.add_argument("--span-loss-weight", type=float, default=defaults.span_loss_weight)
     parser.add_argument("--cls-loss-weight", type=float, default=defaults.cls_loss_weight)
     parser.add_argument("--use-class-weights", action="store_true", default=defaults.use_class_weights)
@@ -1040,6 +1100,10 @@ def _parse_cli_args(argv: list[str] | None = None) -> TrainingConfig:
         head_lr=args.head_lr,
         encoder_lr=args.encoder_lr,
         epochs=args.epochs,
+        lr_schedule=args.lr_schedule,
+        warmup_ratio=args.warmup_ratio,
+        warmup_steps=args.warmup_steps,
+        min_lr_ratio=args.min_lr_ratio,
         span_loss_weight=args.span_loss_weight,
         cls_loss_weight=args.cls_loss_weight,
         use_class_weights=args.use_class_weights,
