@@ -73,9 +73,10 @@ html {
     scrollbar-gutter: stable;
 }
 
-/* UI fonts one step larger; the report text (inside .document-scroll) keeps its original size. */
-.text-\\[10px\\]:not(.document-scroll *) { font-size: 12px !important; }
-.text-\\[11px\\]:not(.document-scroll *) { font-size: 13px !important; }
+/* UI fonts one step larger; report text uses its standard Tailwind size. */
+body, .q-btn, .q-field, .q-notification { font-size: 0.875rem; }
+.text-\\[10px\\]:not(.document-scroll *) { font-size: 0.75rem !important; }
+.text-\\[11px\\]:not(.document-scroll *) { font-size: 0.8125rem !important; }
 .text-xs:not(.document-scroll *) { font-size: 0.875rem !important; line-height: 1.25rem !important; }
 .text-sm:not(.document-scroll *) { font-size: 1rem !important; line-height: 1.5rem !important; }
 .text-base:not(.document-scroll, .document-scroll *) { font-size: 1.125rem !important; line-height: 1.75rem !important; }
@@ -83,6 +84,11 @@ html {
 .text-xl:not(.document-scroll *) { font-size: 1.4375rem !important; line-height: 2rem !important; }
 .text-2xl:not(.document-scroll *) { font-size: 1.6875rem !important; line-height: 2.25rem !important; }
 .text-3xl:not(.document-scroll *) { font-size: 2.0625rem !important; line-height: 2.5rem !important; }
+
+.font-size-button[aria-disabled="true"] {
+    cursor: default;
+    opacity: 0.45;
+}
 
 .document-panel, .prediction-panel {
     height: clamp(18rem, 55dvh, 30rem);
@@ -108,7 +114,7 @@ html {
     }
 
     .nicegui-content {
-        height: 100dvh;
+        height: max(100dvh, 42.5rem);
         min-height: 0;
     }
 
@@ -215,6 +221,10 @@ html {
     fill: currentColor;
 }
 
+.timeline-chart svg text {
+    font-size: 0.8125rem !important;
+}
+
 .document-highlight--predicted {
     background-color: rgba(251, 191, 36, 0.25);
     --highlight-underline: #f59e0b;
@@ -277,6 +287,7 @@ html {
 
 TIMELINE_PAN_JS = Path(__file__).with_name("timeline_pan.js").read_text(encoding="utf-8")
 DOCUMENT_HIGHLIGHTS_JS = Path(__file__).with_name("document_highlights.js").read_text(encoding="utf-8")
+FONT_SCALE_JS = Path(__file__).with_name("font_scale.js").read_text(encoding="utf-8")
 DOCUMENT_TYPES = {
     OPERATION_DOCUMENT_TYPE: ("healing", "Operace"),
     "INP.ZaverecnaZprava": ("assignment_turned_in", "Závěr. zpráva"),
@@ -1005,6 +1016,7 @@ def render_patient(
                                 "backgroundColor": "#131c2e",
                                 "borderColor": "#68b5f0",
                                 "textStyle": {"color": "#ebf1f9", "fontSize": 14},
+                                "extraCssText": "font-size: 0.875rem; line-height: 1.5;",
                                 ":valueFormatter": DINDO_GRADE_FORMATTER,
                             },
                             "xAxis": {"type": "value", "min": 0, "max": 1, "show": False},
@@ -1033,7 +1045,7 @@ def render_patient(
                                 "lineStyle": {"width": 3, "type": "solid"},
                                 "tooltip": {"show": False},
                             }],
-                        }, renderer="svg").classes(f"w-full {CHART_HEIGHT_CLASSES}")
+                        }, renderer="svg").classes(f"timeline-chart w-full {CHART_HEIGHT_CLASSES}")
                     with ui.element("nav").classes("w-full").props('aria-label="Časová osa dokumentů"') as timeline_nav:
                         with ui.element("div").classes("relative h-[8.25rem] w-full") as timeline:
                             connector = ui.element("div").classes(
@@ -1059,6 +1071,7 @@ def home() -> None:
     ui.add_css(PAGE_CSS)
     ui.add_head_html(f"<script>{TIMELINE_PAN_JS}</script>")
     ui.add_head_html(f"<script>{DOCUMENT_HIGHLIGHTS_JS}</script>")
+    ui.add_head_html(f"<script>{FONT_SCALE_JS}</script>")
 
     cases: list[CaseItem] = discover_cases()
     patients_cache: dict[str, TimelinePatient] = {}
@@ -1071,13 +1084,11 @@ def home() -> None:
         patient_dot.style(f"background-color: {'#4ade80' if has_data else '#fbbf24'}")
         if current_patient is not None:
             patient_pill_text.set_text(f"{current_patient.case_id} · {len(current_patient.documents)} zpráv")
-            patient_pill_text.classes(replace="text-[#ebf1f9] font-medium")
-            patient_pill_tooltip.set_text("Kliknutím se vrátíte na krok 1 pro výběr jiného pacienta.")
+            patient_pill_text.classes(replace="truncate text-[#ebf1f9] font-medium")
             sidebar_source_path.set_text("lokální XML" if current_patient.source_kind == "xml" else "data / server")
         else:
             patient_pill_text.set_text("Pacient nenačten")
-            patient_pill_text.classes(replace="text-[#b3c3d9] font-medium")
-            patient_pill_tooltip.set_text("Vyberte pacienta ze seznamu v kroku 1 nebo nahrajte lokální XML soubory.")
+            patient_pill_text.classes(replace="truncate text-[#b3c3d9] font-medium")
             sidebar_source_path.set_text("data / server")
 
         sidebar_sync_time.set_text(datetime.now().strftime("%H:%M"))
@@ -1360,23 +1371,33 @@ def home() -> None:
     # TOP BAR
     # =========================================================
     with ui.element("header").classes(
-        "w-full h-14 px-4 border-b border-[#4d617e] bg-[#314056] flex items-center justify-between gap-3 shrink-0"
+        "w-full h-14 px-2 sm:px-4 border-b border-[#4d617e] bg-[#314056] flex items-center gap-2 sm:gap-3 shrink-0"
     ):
-        with ui.row(wrap=False).classes("items-center gap-3 min-w-0"):
+        with ui.row(wrap=False).classes("items-center gap-2 sm:gap-3 min-w-0"):
             with ui.element("div").classes(
                 "w-8 h-8 rounded-md bg-[#0b2265] border border-[#68b5f0]/40 flex items-center justify-center shrink-0"
             ):
                 ui.icon("add", size="18px").classes("text-[#68b5f0] font-bold")
             with ui.column().classes("gap-0 leading-tight min-w-0"):
-                ui.label("Komplikace mezi řádky").classes("font-semibold text-sm text-[#ebf1f9] truncate")
-                ui.label("FN Brno · Fakultní nemocnice Brno").classes("text-xs text-[#b3c3d9] truncate")
+                ui.label("Komplikace mezi řádky").classes("max-w-full font-semibold text-sm text-[#ebf1f9] truncate")
+                ui.label("FN Brno · Fakultní nemocnice Brno").classes("max-w-full text-xs text-[#b3c3d9] truncate")
 
-        with ui.button(color=None, on_click=lambda: select_step("load")).props("flat dense no-caps").classes(
-            "fnb-box flex items-center px-3 py-1.5 rounded-full border border-[#4d617e] bg-[#243042] text-xs"
+        with ui.element("div").classes(
+            "fnb-box flex min-w-0 items-center px-3 py-1.5 rounded-full "
+            "border border-[#4d617e] bg-[#243042] text-xs"
         ):
             patient_dot = ui.element("span").classes("mr-2 h-2 w-2 shrink-0 rounded-full")
-            patient_pill_text = ui.label("Pacient nenačten").classes("text-[#b3c3d9] font-medium")
-            patient_pill_tooltip = ui.tooltip().props("delay=350")
+            patient_pill_text = ui.label("Pacient nenačten").classes("truncate text-[#b3c3d9] font-medium")
+
+        with ui.row(wrap=False).classes("ml-auto shrink-0 items-center gap-1").props(
+            'role="group" aria-label="Velikost písma"'
+        ):
+            for symbol, label, step in (("−", "Zmenšit písmo", -10), ("+", "Zvětšit písmo", 10)):
+                ui.button(symbol, color=None).props(
+                    f'flat dense no-caps aria-label="{label}" title="{label}" data-font-step={step}'
+                ).classes(
+                    "font-size-button fnb-box size-8 rounded-md border border-[#4d617e] bg-[#243042] text-lg text-[#ebf1f9]"
+                ).on("click", js_handler="event => globalThis.changeFontSize(event.currentTarget)")
 
     # =========================================================
     # MAIN SHELL: FLOATING ROUNDED SIDEBAR + CONTENT
