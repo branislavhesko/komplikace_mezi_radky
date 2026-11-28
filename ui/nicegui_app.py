@@ -39,9 +39,9 @@ SAVED_REVIEWS_DIR = REPO_ROOT / "outputs" / "saved_reviews"
 CHECKPOINT = REPO_ROOT / "models" / "gemma2_spanner.pth"
 # host/port of `src.inference.server`; if it is reachable, all inference runs there.
 INFERENCE_SERVER_CONFIG = Path(__file__).with_name("inference_server.toml")
-FINAL_REPORT_DOCUMENT_TYPE = "INP.ZaverecnaZprava"
 LOGGER = logging.getLogger(__name__)
 MODEL_LOAD_LOCK = Lock()
+LOCAL_PREDICTION_LOCK = Lock()
 DOCUMENT_TEXT_STYLE = "white-space: pre-wrap; overflow-wrap: anywhere"
 OPERATION_DOCUMENT_TYPE = "OPE.Protokol"
 DAY0_COLOR = "#22d3ee"
@@ -355,6 +355,7 @@ class TimelineDocument:
     manual_spans: list[tuple[int, int]] = field(default_factory=list)
     removed_spans: list[tuple[int, int]] = field(default_factory=list)
     predicted_improvement: str | None = None
+    is_analyzing: bool = False
 
     @property
     def spans(self) -> tuple[tuple[int, int, float | None], ...]:
@@ -396,6 +397,8 @@ class TimelinePatient:
     pending_from: int | None = None
     case_class_probs: dict[str, float] = field(default_factory=dict)
     manual_case_score: int | None = None
+    initial_report_index: int = -1
+    pending_local_reports: list[int] = field(default_factory=list)
 
     @property
     def case_ai_score(self) -> int | None:
@@ -416,6 +419,8 @@ class TimelinePoint:
     tooltip: ui.tooltip
     span_badge: ui.element
     span_count: ui.label
+    improvement: ui.label
+    spinner: ui.spinner
 
 
 def get_remote_model() -> "RemoteInferencer | None":
@@ -437,7 +442,7 @@ def get_remote_model() -> "RemoteInferencer | None":
     model = RemoteInferencer(url, timeout=float(config.get("request_timeout", 600.0)))
     if model.is_available(timeout=float(config.get("health_timeout", 2.0))):
         return model
-    LOGGER.warning("Inference server %s unavailable; using the local model on the final report only", url)
+    LOGGER.warning("Inference server %s unavailable; using progressive local inference", url)
     return None
 
 
@@ -467,6 +472,13 @@ def predict_patient(documents: list[DocumentRecord], model: "Inferencer | Remote
         for start, end in offsets
     ]
     return result, spans_by_document
+
+
+def predict_local_report(documents: list[DocumentRecord]) -> tuple["InferenceResult", tuple[tuple[int, int, float], ...]]:
+    """Run a history prefix locally and retain the spans for its final report."""
+    with LOCAL_PREDICTION_LOCK:
+        result, spans = predict_patient(documents, get_local_model())
+    return result, spans[-1]
 
 
 def is_empty_report(document: DocumentRecord) -> bool:
@@ -653,10 +665,27 @@ def render_prediction_card(
     entry: TimelineDocument,
     patient: TimelinePatient,
     on_manual_case_grade: Callable[[int | None], None],
-) -> None:
+) -> Callable[[], None]:
     """Per-report AI prediction (read-only) plus the whole-case grade, which is the only one editable by hand."""
     case_ai_score = patient.case_ai_score
     manual_case_score = patient.manual_case_score
+
+    def refresh_report_prediction() -> None:
+        day = _parse_day_and_time(entry.record.date_start)[0]
+        if entry.is_analyzing:
+            unavailable = "Probíhá AI analýza zprávy…"
+        elif is_empty_report(entry.record):
+            unavailable = "Zpráva nemá textový obsah."
+        elif is_preoperative(entry.record):
+            unavailable = "Předoperační zpráva (D−X) se nepredikuje."
+        else:
+            unavailable = "Predikce pro zprávu není dostupná."
+        report_histogram.clear()
+        with report_histogram:
+            render_probability_histogram(
+                "Vybraná zpráva" if day == "unknown" else f"Vybraná zpráva · {day}",
+                "description", "#68b5f0", entry.class_probs, unavailable,
+            )
 
     with ui.element("aside").classes(
         "prediction-panel fnb-box rounded-xl border border-[#4d617e] bg-[#314056] p-5 flex flex-col no-wrap gap-4 min-w-0 min-h-0"
@@ -689,14 +718,8 @@ def render_prediction_card(
                         "text-xs px-2 py-0.5 rounded bg-[#243042] border border-[#4d617e] text-[#b3c3d9] font-semibold"
                     )
 
-            day = _parse_day_and_time(entry.record.date_start)[0]
-            render_probability_histogram(
-                "Vybraná zpráva" if day == "unknown" else f"Vybraná zpráva · {day}",
-                "description", "#68b5f0", entry.class_probs,
-                "Zpráva nemá textový obsah." if not entry.record.content.strip()
-                else "Předoperační zpráva (D−X) se nepredikuje." if is_preoperative(entry.record)
-                else "Predikce pro zprávu není dostupná.",
-            )
+            report_histogram = ui.element("div").classes("w-full")
+            refresh_report_prediction()
             render_probability_histogram(
                 "Celý případ · finální predikce", "folder_open", "#6ee7b7", patient.case_class_probs,
                 "Predikce pro celý případ není dostupná.",
@@ -750,11 +773,22 @@ def render_prediction_card(
                     )
                     with btn:
                         ui.tooltip(f"Celkový stupeň případu {grade} · přepíše predikci AI").props("delay=350")
+    return refresh_report_prediction
 
 
-def render_document_card(entry: TimelineDocument, on_highlights_changed: Callable[[], None]) -> None:
+def render_document_card(
+    entry: TimelineDocument, on_highlights_changed: Callable[[], None],
+) -> Callable[[], None]:
     document = entry.record
     icon, title = DOCUMENT_TYPES.get(document.doc_type, ("description", document.doc_type))
+    content: ui.html | None = None
+
+    def refresh_prediction() -> None:
+        prediction = entry.predicted_improvement
+        improvement.set_text(f"Vývoj stavu podle modelu · {IMPROVEMENT_LABELS[prediction]}" if prediction else "")
+        improvement.set_visibility(prediction is not None)
+        if content is not None:
+            content.set_content(highlight_document_text(document.content, entry.spans))
 
     def edit_highlight(event: events.GenericEventArguments) -> None:
         if not isinstance(event.args, dict):
@@ -769,7 +803,7 @@ def render_document_card(entry: TimelineDocument, on_highlights_changed: Callabl
             entry.add_highlight(start, end)
         else:
             return
-        content.set_content(highlight_document_text(document.content, entry.spans))
+        refresh_prediction()
         on_highlights_changed()
 
     with ui.element("article").classes(
@@ -787,10 +821,7 @@ def render_document_card(entry: TimelineDocument, on_highlights_changed: Callabl
                 if document.date_end:
                     meta_parts.append(f"Konec · {document.date_end}")
                 ui.label(" · ".join(meta_parts)).classes("text-xs text-[#b3c3d9]")
-                if entry.predicted_improvement is not None:
-                    ui.label(f"Vývoj stavu podle modelu · {IMPROVEMENT_LABELS[entry.predicted_improvement]}").classes(
-                        "text-xs font-semibold text-[#ebf1f9]"
-                    )
+                improvement = ui.label().classes("text-xs font-semibold text-[#ebf1f9]")
 
             with ui.element("div").classes(
                 "fnb-box inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[#68b5f0]/45 bg-[#243042]/75 text-xs font-medium text-[#ebf1f9] shrink-0 cursor-help"
@@ -805,7 +836,7 @@ def render_document_card(entry: TimelineDocument, on_highlights_changed: Callabl
             'tabindex="0" role="region" aria-label="Obsah zprávy"'
         ):
             if document.content.strip():
-                content = ui.html(highlight_document_text(document.content, entry.spans), sanitize=False).style(
+                content = ui.html(sanitize=False).style(
                     DOCUMENT_TEXT_STYLE
                 ).classes("document-content w-full text-base leading-relaxed text-[#ebf1f9]")
                 for event_type in ("contextmenu", "keydown"):
@@ -821,28 +852,34 @@ def render_document_card(entry: TimelineDocument, on_highlights_changed: Callabl
                 ):
                     for key, value in document.metadata.items():
                         ui.label(f"{key} · {value}").style(DOCUMENT_TEXT_STYLE).classes("text-xs text-[#b3c3d9]")
+    refresh_prediction()
+    return refresh_prediction
 
 
 def render_patient(
     patient: TimelinePatient,
     timeline_panel: ui.element,
-) -> None:
+) -> Callable[[int], None] | None:
     if not patient.documents:
         ui.label("Tento případ neobsahuje žádné dokumenty.").classes("text-sm text-[#b3c3d9]")
         return
 
     selected_point: TimelinePoint | None = None
-    selected_document: TimelineDocument = patient.documents[-1]
+    selected_document = patient.documents[patient.initial_report_index]
+    refresh_selected_document: Callable[[], None]
+    refresh_selected_prediction: Callable[[], None]
     points: list[TimelinePoint] = []
+    report_count = len(patient.documents)
 
     def show_document(entry: TimelineDocument, point: TimelinePoint) -> None:
+        nonlocal refresh_selected_document, refresh_selected_prediction
         detail.clear()
         with detail:
             with ui.element("div").classes(
                 "w-full flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_21rem] gap-4 items-stretch"
             ):
-                render_document_card(entry, lambda: update_timeline_point(entry, point))
-                render_prediction_card(entry, patient, apply_manual_case_score)
+                refresh_selected_document = render_document_card(entry, lambda: update_timeline_point(entry, point))
+                refresh_selected_prediction = render_prediction_card(entry, patient, apply_manual_case_score)
 
     def open_document(entry: TimelineDocument, point: TimelinePoint) -> None:
         nonlocal selected_point, selected_document
@@ -885,8 +922,16 @@ def render_patient(
         icon_size = "size-11" if is_operation and not is_empty else "size-8"
         point.icon.classes(replace=f"{icon_size} justify-center rounded-full {icon_colors}")
         point.caption.set_text(caption)
-        if entry.predicted_improvement is not None and not is_empty:
-            description += f" · Vývoj stavu podle modelu: {IMPROVEMENT_LABELS[entry.predicted_improvement]}"
+        improvement = entry.predicted_improvement
+        point.improvement.set_visibility(not is_empty and improvement in IMPROVEMENT_MARKERS)
+        if improvement in IMPROVEMENT_MARKERS:
+            point.improvement.set_text(IMPROVEMENT_LABELS[improvement].lower())
+            point.improvement.style(f"color: {IMPROVEMENT_MARKERS[improvement]}")
+        if improvement is not None and not is_empty:
+            description += f" · Vývoj stavu podle modelu: {IMPROVEMENT_LABELS[improvement]}"
+        point.spinner.set_visibility(entry.is_analyzing)
+        if entry.is_analyzing:
+            description += " · Probíhá AI analýza zprávy"
         point.button.props["aria-label"] = description
         point.tooltip.set_text(f"{description} · Kliknutím otevřete zprávu")
 
@@ -909,12 +954,14 @@ def render_patient(
                 title_classes = "text-xs font-semibold text-[#ebf1f9]"
             with ui.column().classes("w-full items-center gap-0.5 py-1"):
                 with ui.row().classes("relative h-11 items-center justify-center"):
-                    if not is_empty and entry.predicted_improvement in IMPROVEMENT_MARKERS:
-                        ui.label(IMPROVEMENT_LABELS[entry.predicted_improvement].lower()).classes(
-                            "pointer-events-none absolute bottom-full left-1/2 mb-0.5 -translate-x-1/2 "
-                            "whitespace-nowrap text-[11px] font-semibold leading-none"
-                        ).style(f"color: {IMPROVEMENT_MARKERS[entry.predicted_improvement]}").props('aria-hidden="true"')
+                    improvement = ui.label().classes(
+                        "pointer-events-none absolute bottom-full left-1/2 mb-0.5 -translate-x-1/2 "
+                        "whitespace-nowrap text-[11px] font-semibold leading-none"
+                    ).props('aria-hidden="true"')
                     symbol = ui.icon(icon, size="24px" if is_operation else "18px")
+                    spinner = ui.spinner("oval", size="3rem", color="cyan-3").classes(
+                        "pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+                    ).props('aria-hidden="true"')
                 ui.label(title).classes(f"w-full truncate px-1 text-center {title_classes}")
                 caption = ui.label().classes("whitespace-nowrap text-[11px] leading-4 text-[#b3c3d9]")
                 with ui.row(wrap=False).classes(
@@ -924,33 +971,22 @@ def render_patient(
                     span_count = ui.label()
             tooltip = ui.tooltip().props("delay=350")
         point.props["aria-pressed"] = "false"
-        timeline_point = TimelinePoint(point, symbol, caption, tooltip, span_badge, span_count)
+        timeline_point = TimelinePoint(point, symbol, caption, tooltip, span_badge, span_count, improvement, spinner)
         point.on_click(lambda: open_document(entry, timeline_point))
         update_timeline_point(entry, timeline_point)
         points.append(timeline_point)
         return point
 
-    def update_patient_view() -> None:
-        added = len(patient.documents)
-        timeline_nav.set_visibility(bool(added))
-        track.style(f"min-width: {added * TIMELINE_POINT_WIDTH_REM}rem")
-        inset = 50 / added
-        connector.style(f"left: {inset}%; right: {inset}%")
-        chart.options["xAxis"]["max"] = added
+    def update_chart() -> None:
         chart_data = []
-        for index, (entry, timeline_point) in enumerate(zip(patient.documents, points, strict=True)):
-            point = timeline_point.button
-            plot_center = index + 0.5
-            plot_position = plot_center / added
-            point.style(f"left: {100 * plot_position}%")
-            point.props["data-timeline-x"] = plot_position
+        for index, entry in enumerate(patient.documents):
             record = entry.record
             score = entry.score
             source = f"AI {entry.class_probs[DINDO_MODEL_CLASSES[score]]:.1%}" if score is not None else "bez predikce"
 
             sample: dict[str, object] = {
                 "name": f"{record.date_start or 'Datum neuvedeno'} · {record.doc_type} · {source}",
-                "value": [plot_center, score],
+                "value": [index + 0.5, score],
             }
             is_operation = record.doc_type == OPERATION_DOCUMENT_TYPE
             if is_operation:
@@ -960,16 +996,22 @@ def render_patient(
 
         chart.options["series"][0]["data"] = chart_data
         case_series = chart.options["series"][1]
-        case_series["data"], case_series["lineStyle"]["color"] = case_prediction_line(added)
+        case_series["data"], case_series["lineStyle"]["color"] = case_prediction_line(report_count)
         chart.update()
-        ui.run_javascript(
-            "requestAnimationFrame(() => globalThis.timelinePan.refreshVisibility("
-            f'document.getElementById("{scroller.html_id}")))'
-        )
+
+    def refresh_report(index: int) -> None:
+        entry = patient.documents[index]
+        update_timeline_point(entry, points[index])
+        if not entry.is_analyzing:
+            update_chart()
+        if entry is selected_document:
+            refresh_selected_prediction()
+            if not entry.is_analyzing:
+                refresh_selected_document()
 
     def apply_manual_case_score(score: int | None) -> None:
         patient.manual_case_score = score
-        update_patient_view()
+        update_chart()
         if selected_point is not None:
             show_document(selected_document, selected_point)
 
@@ -1030,7 +1072,9 @@ def render_patient(
                 ):
                     scroller.on(f"{event_name}.capture", js_handler=f"(event) => globalThis.timelinePan.{event_name}(event)")
 
-                with ui.column().classes("timeline-track relative w-full gap-0") as track:
+                with ui.column().classes("timeline-track relative w-full gap-0").style(
+                    f"min-width: {report_count * TIMELINE_POINT_WIDTH_REM}rem"
+                ):
                     with ui.element("div").classes("relative w-full"):
                         chart = ui.echart({
                             "animation": False,
@@ -1048,7 +1092,7 @@ def render_patient(
                                 "extraCssText": "font-size: 0.875rem; line-height: 1.5;",
                                 ":valueFormatter": DINDO_GRADE_FORMATTER,
                             },
-                            "xAxis": {"type": "value", "min": 0, "max": 1, "show": False},
+                            "xAxis": {"type": "value", "min": 0, "max": report_count, "show": False},
                             "yAxis": {
                                 "type": "value", "min": 0, "max": DINDO_MAX_SCORE, "interval": 1,
                                 "axisLabel": {"show": False},
@@ -1075,24 +1119,32 @@ def render_patient(
                                 "tooltip": {"show": False},
                             }],
                         }, renderer="svg").classes(f"timeline-chart w-full {CHART_HEIGHT_CLASSES}")
-                    with ui.element("nav").classes("w-full").props('aria-label="Časová osa dokumentů"') as timeline_nav:
-                        with ui.element("div").classes("relative h-[8.25rem] w-full") as timeline:
-                            connector = ui.element("div").classes(
+                    with ui.element("nav").classes("w-full").props('aria-label="Časová osa dokumentů"'):
+                        with ui.element("div").classes("relative h-[8.25rem] w-full"):
+                            inset = 50 / report_count
+                            ui.element("div").classes(
                                 "pointer-events-none absolute h-0.5 bg-[#4d617e]"
-                            ).style(f"top: {TIMELINE_ICON_CENTER_REM}rem")
-                            for entry in patient.documents:
-                                add_timeline_point(entry)
+                            ).style(f"top: {TIMELINE_ICON_CENTER_REM}rem; left: {inset}%; right: {inset}%")
+                            for index, entry in enumerate(patient.documents):
+                                plot_position = (index + 0.5) / report_count
+                                point = add_timeline_point(entry)
+                                point.style(f"left: {100 * plot_position}%")
+                                point.props["data-timeline-x"] = plot_position
 
-    update_patient_view()
-    open_document(patient.documents[-1], points[-1])
+    update_chart()
+    initial_point = points[patient.initial_report_index]
+    open_document(selected_document, initial_point)
     ui.run_javascript(
         "requestAnimationFrame(() => {"
         f'const scroller = document.getElementById("{scroller.html_id}");'
         "if (!scroller) return;"
-        "scroller.scrollLeft = scroller.scrollWidth;"
+        f'const point = document.getElementById("{initial_point.button.html_id}");'
+        "const position = Number(point?.dataset.timelineX ?? 1);"
+        "scroller.scrollLeft = scroller.scrollWidth * position - scroller.clientWidth / 2;"
         "globalThis.timelinePan.observeViewport(scroller);"
         "})"
     )
+    return refresh_report
 
 
 @ui.page("/")
@@ -1102,9 +1154,11 @@ def home() -> None:
     ui.add_head_html(f"<script>{DOCUMENT_HIGHLIGHTS_JS}</script>")
     ui.add_head_html(f"<script>{FONT_SCALE_JS}</script>")
 
+    client = ui.context.client
     cases: list[CaseItem] = discover_cases()
     patients_cache: dict[str, TimelinePatient] = {}
     current_patient: TimelinePatient | None = None
+    refresh_workspace_report: Callable[[int], None] | None = None
     active_step: Literal["load", "workspace"] = "load"
     is_loading = False
 
@@ -1227,8 +1281,8 @@ def home() -> None:
                 entry.predicted_improvement = improvement
 
     async def run_batch_inference(patient: TimelinePatient) -> None:
-        """Full inference on the inference server if reachable, else the local model on the final report only."""
-        non_empty = [entry for entry in patient.documents if entry.record.content.strip()]
+        """Run remote inference in full, or prepare the latest local prediction before showing the case."""
+        non_empty = [entry for entry in patient.documents if not is_empty_report(entry.record)]
         if not non_empty:
             return
         batch_stage.set_text("Připojování k inferenčnímu serveru…")
@@ -1236,40 +1290,64 @@ def home() -> None:
         if remote is not None:
             await run_full_inference(patient, non_empty, remote)
         else:
-            await run_final_report_inference(patient, non_empty)
+            await run_latest_local_inference(patient)
 
-    async def run_final_report_inference(patient: TimelinePatient, non_empty: list[TimelineDocument]) -> None:
-        """Local fallback: whole-case inference is too slow, so predict only the last final report."""
-        final_reports = [
-            entry for entry in non_empty
-            if entry.record.doc_type == FINAL_REPORT_DOCUMENT_TYPE and not is_preoperative(entry.record)
+    async def infer_local_report(patient: TimelinePatient, index: int) -> "InferenceResult":
+        records = [entry.record for entry in patient.documents[:index + 1]]
+        result, spans = await run.io_bound(predict_local_report, records)
+        entry = patient.documents[index]
+        entry.score = DINDO_MODEL_CLASSES.index(result.predicted_class) if result.predicted_class is not None else None
+        entry.class_probs = result.class_probs
+        entry.predicted_spans = spans
+        entry.predicted_improvement = result.predicted_improvement
+        return result
+
+    async def run_latest_local_inference(patient: TimelinePatient) -> None:
+        indices = [
+            index for index, entry in enumerate(patient.documents)
+            if not is_empty_report(entry.record) and not is_preoperative(entry.record)
         ]
-        if not final_reports:
-            LOGGER.info("Case %s has no final report; skipping local inference", patient.case_id)
+        if not indices:
             return
         if not CHECKPOINT.is_file():
-            # shortcut: model checkpoint missing locally, allow UI inspection without inference; upgrade when checkpoint is deployed
             LOGGER.warning("Checkpoint %s not found and inference server unavailable; skipping inference", CHECKPOINT)
             return
-        final_report = final_reports[-1]
         try:
             batch_stage.set_text("Načítání lokálního AI modelu…")
-            model = await run.io_bound(get_local_model)
-            batch_stage.set_text("Server nedostupný — výpočet AI predikce pouze pro závěrečnou zprávu…")
-            result, (spans,) = await run.io_bound(predict_patient, [final_report.record], model)
+            await run.io_bound(get_local_model)
         except Exception:
-            LOGGER.exception("Final report inference failed for case %s", patient.case_id)
+            LOGGER.exception("Failed to load the local model for case %s", patient.case_id)
             ui.notify("AI predikce se nezdařila — zprávy byly načteny bez predikce.", type="warning")
             return
 
-        # The final report summarises the stay, so its prediction also stands in for the whole case.
-        patient.case_class_probs = result.class_probs
-        final_report.predicted_spans = spans
-        final_report.class_probs = result.class_probs
-        final_report.score = (
-            DINDO_MODEL_CLASSES.index(result.predicted_class) if result.predicted_class is not None else None
-        )
-        final_report.predicted_improvement = result.predicted_improvement
+        patient.initial_report_index = indices.pop()
+        patient.pending_local_reports = indices
+        batch_stage.set_text("Výpočet lokální AI predikce pro poslední zprávu…")
+        try:
+            result = await infer_local_report(patient, patient.initial_report_index)
+            patient.case_class_probs = result.class_probs
+        except Exception:
+            LOGGER.exception("Latest report inference failed for case %s", patient.case_id)
+            ui.notify("AI predikce poslední zprávy se nezdařila.", type="warning")
+
+    async def run_pending_local_reports(patient: TimelinePatient) -> None:
+        # Reopening a cached case can render a new view while its previous worker finishes a report.
+        if not patient.pending_local_reports or any(entry.is_analyzing for entry in patient.documents):
+            return
+        while patient.pending_local_reports and current_patient is patient and not is_loading and not client.is_deleted:
+            index = patient.pending_local_reports.pop()
+            entry = patient.documents[index]
+            entry.is_analyzing = True
+            if refresh_workspace_report is not None:
+                refresh_workspace_report(index)
+            try:
+                await infer_local_report(patient, index)
+            except Exception:
+                LOGGER.exception("Local inference failed for case %s, report %s", patient.case_id, entry.record.index)
+            finally:
+                entry.is_analyzing = False
+                if current_patient is patient and refresh_workspace_report is not None and not client.is_deleted:
+                    refresh_workspace_report(index)
 
     async def run_full_inference(
         patient: TimelinePatient, non_empty: list[TimelineDocument], model: "RemoteInferencer"
@@ -1331,7 +1409,7 @@ def home() -> None:
         records: list[DocumentRecord],
         source_kind: Literal["server", "xml"],
     ) -> None:
-        nonlocal current_patient, is_loading
+        nonlocal current_patient, is_loading, refresh_workspace_report
         if is_loading:
             return
         is_loading = True
@@ -1348,17 +1426,21 @@ def home() -> None:
                     documents=[TimelineDocument(record=r) for r in records],
                 )
                 await run_batch_inference(patient)
-                patients_cache[case_id] = patient
+                if source_kind == "server":
+                    patients_cache[case_id] = patient
 
+            if client.is_deleted:
+                return
             current_patient = patient
             workspace_host.clear()
             timeline_panel.clear()
             with workspace_host:
-                render_patient(patient, timeline_panel)
+                refresh_workspace_report = render_patient(patient, timeline_panel)
             select_step("workspace")
         finally:
             is_loading = False
             batch_progress_box.set_visibility(False)
+        await run_pending_local_reports(patient)
 
     async def load_case_item(item: CaseItem) -> None:
         try:
