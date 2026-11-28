@@ -65,13 +65,10 @@ if not app.storage.user.get('tour_done'):
 
 ---
 
-## 4. Prediction: "what if we strip out part of the operation?"
+## 4. Prediction before the final report
 
-- A list of operation steps as checkboxes. Untick one or more, and the model predicts the outcome **without them**.
-- Show **current prediction vs. modified prediction** side by side, with the difference (Δ) highlighted in red or green.
-
-> [!WARNING]
-> This is a **decision-support estimate, not causal truth**. Show the uncertainty (range or confidence) and a clear disclaimer. The model needs validation before anyone relies on it clinically.
+- Show a predicted Clavien–Dindo grade only while the final report is missing. Use the notes available at that point in the patient timeline.
+- Create incomplete examples from completed cases by cutting the timeline at realistic points before the final report. Keep the final recorded grade as the training and evaluation label.
 
 ---
 
@@ -142,7 +139,7 @@ async def test_day0_visible(user):
     await user.should_see('D0 – Operation')
 ```
 
-- The skill covers: first-start tour appears once, highlights render, D0 marker exists, the aura changes when severity changes, and the prediction toggles update the chart.
+- The skill covers: first-start tour appears once, highlights render, D0 marker exists, the aura changes when severity changes, and the prediction appears only when the final report is missing.
 
 ---
 
