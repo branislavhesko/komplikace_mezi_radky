@@ -1,3 +1,4 @@
+import base64
 import json
 import logging
 import sys
@@ -99,6 +100,24 @@ html, body, .q-layout, .q-page-container, .q-page, .nicegui-layout, .nicegui-con
 
 html {
     scrollbar-gutter: stable;
+}
+
+.fnb-easter-logo {
+    display: none;
+    height: 1.5rem;
+    width: auto;
+    user-select: none;
+    pointer-events: none;
+    opacity: 0.45;
+    filter: brightness(0) invert(1);
+    transition: opacity 0.3s ease;
+}
+html.fnb-watermark .fnb-easter-logo {
+    display: block;
+}
+html.light-mode.fnb-watermark .fnb-easter-logo {
+    opacity: 0.4;
+    filter: brightness(0);
 }
 
 /* UI fonts one step larger; report text uses its standard Tailwind size. */
@@ -689,6 +708,12 @@ DOCUMENT_HIGHLIGHTS_JS = Path(__file__).with_name("document_highlights.js").read
 FONT_SCALE_JS = Path(__file__).with_name("font_scale.js").read_text(encoding="utf-8")
 WALKTHROUGH_JS = Path(__file__).with_name("walkthrough.js").read_text(encoding="utf-8")
 I18N_JS = Path(__file__).with_name("i18n.js").read_text(encoding="utf-8")
+FN_BRNO_LOGO_PATH = Path(__file__).with_name("fn_brno_logo.png")
+FN_BRNO_LOGO_DATA_URI = (
+    "data:image/png;base64," + base64.b64encode(FN_BRNO_LOGO_PATH.read_bytes()).decode("ascii")
+    if FN_BRNO_LOGO_PATH.is_file()
+    else ""
+)
 DOCUMENT_TYPES = {
     OPERATION_DOCUMENT_TYPE: ("healing", "Operace"),
     "INP.ZaverecnaZprava": ("assignment_turned_in", "Závěr. zpráva"),
@@ -2100,11 +2125,19 @@ def render_cohort_comparison(
                     value=state["dimension"],
                     label="Srovnat podle",
                 ).props("dense outlined dark").classes("min-w-[14rem] flex-1")
+                with dim_select:
+                    ui.tooltip(
+                        "Vybere parametr z metadat operačního protokolu (OPE.Protokol), podle kterého se případy rozdělí."
+                    ).props("delay=300")
                 metric_select = ui.select(
                     options=metric_options,
                     value=state["metric"],
                     label="Sledovaná metrika",
                 ).props("dense outlined dark").classes("min-w-[12rem] w-56")
+                with metric_select:
+                    ui.tooltip(
+                        "Určí práh závažnosti Clavien–Dindo porovnávaný mezi Metodou A a Metodou B."
+                    ).props("delay=300")
                 proc_filter = ui.select(
                     options=filter_options("procedure"),
                     value="",
@@ -2130,8 +2163,12 @@ def render_cohort_comparison(
                     ui.label("vs.").classes("text-xs font-semibold text-[#b3c3d9] shrink-0")
                     select_b = ui.select(options=[], label="Metoda B").props("dense outlined dark").classes("min-w-[12rem] flex-1")
                     delta_badge = ui.label("").classes(
-                        "shrink-0 rounded-full px-3 py-1 text-xs font-bold tabular-nums"
+                        "shrink-0 rounded-full px-3 py-1 text-xs font-bold tabular-nums cursor-help"
                     )
+                    with delta_badge:
+                        ui.tooltip(
+                            "Rozdíl v procentních bodech (Metoda A − Metoda B). Záporná hodnota znamená méně komplikací u Metody A."
+                        ).props("delay=300")
                 comparison_text = ui.label("").classes("text-sm font-medium text-[#ebf1f9]")
 
             # Bottom workspace: chart + table side-by-side on wide screens
@@ -2200,19 +2237,20 @@ def render_cohort_comparison(
         kpi_host.clear()
         with kpi_host:
             kpi_items = (
-                ("Celkem případů", str(total_n), total_sub, "text-[#ebf1f9]"),
-                ("Bez komplikací (0)", f"{(no_c / total_n * 100):.1f} %" if total_n else "—", f"n = {no_c}", "text-[#4ade80]"),
-                ("Jakákoliv (≥ I)", f"{(any_c / total_n * 100):.1f} %" if total_n else "—", f"n = {any_c}", "text-[#68b5f0]"),
-                ("Závažné (≥ IIIa)", f"{(sev_c / total_n * 100):.1f} %" if total_n else "—", f"n = {sev_c}", "text-[#fbbf24]"),
-                ("Stupeň IIIb", f"{(iiib_c / total_n * 100):.1f} %" if total_n else "—", f"n = {iiib_c}", "text-[#fb923c]"),
+                ("Celkem případů", str(total_n), total_sub, "text-[#ebf1f9]", "Počet pacientů zahrnutých v aktuálním výběru/filtru."),
+                ("Bez komplikací (0)", f"{(no_c / total_n * 100):.1f} %" if total_n else "—", f"n = {no_c}", "text-[#4ade80]", "CDC 0: normální pooperační průběh bez odchylek vyžadujících léčbu."),
+                ("Jakákoliv (≥ I)", f"{(any_c / total_n * 100):.1f} %" if total_n else "—", f"n = {any_c}", "text-[#68b5f0]", "CDC I–V: jakákoliv zaznamenaná pooperační komplikace."),
+                ("Závažné (≥ IIIa)", f"{(sev_c / total_n * 100):.1f} %" if total_n else "—", f"n = {sev_c}", "text-[#fbbf24]", "CDC IIIa–V: komplikace vyžadující intervenci, intenzivní péči (JIP/ARO) nebo vedoucí k úmrtí."),
+                ("Stupeň IIIb", f"{(iiib_c / total_n * 100):.1f} %" if total_n else "—", f"n = {iiib_c}", "text-[#fb923c]", "CDC IIIb: komplikace vyžadující intervenci v celkové anestezii (např. relaparotomie)."),
             )
-            for title, val, sub, color_cls in kpi_items:
+            for title, val, sub, color_cls, tip in kpi_items:
                 with ui.element("div").classes(
-                    "fnb-box rounded-lg border border-[#4d617e] bg-[#243042] px-3 py-2 flex flex-col gap-0.5"
+                    "fnb-box rounded-lg border border-[#4d617e] bg-[#243042] px-3 py-2 flex flex-col gap-0.5 cursor-help"
                 ):
                     ui.label(title).classes("text-[11px] text-[#b3c3d9] truncate")
                     ui.label(val).classes(f"text-base font-bold tabular-nums {color_cls}")
                     ui.label(sub).classes("text-[11px] text-[#b3c3d9] tabular-nums")
+                    ui.tooltip(tip).props("delay=300")
 
         group_names = [g.value for g in groups]
         updating_ab = True
@@ -2362,6 +2400,7 @@ def home() -> None:
     ui.add_head_html(
         "<script>"
         "if (localStorage.getItem('fnb-theme') === 'light') document.documentElement.classList.add('light-mode');"
+        "if (localStorage.getItem('fnb-watermark') === '1') document.documentElement.classList.add('fnb-watermark');"
         "(() => {"
         "  let wasLost = false;"
         "  let dismiss;"
@@ -3354,6 +3393,9 @@ def home() -> None:
                     ).props('data-fnb-ai-pill="true"') as ai_status_pill:
                         ui.element("span").classes("h-1.5 w-1.5 shrink-0 rounded-full bg-current").props('aria-hidden="true"')
                         ai_status_label = ui.label("Ověřuji…")
+                        ui.tooltip(
+                            "Online = vzdálený inferenční server; Offline = lokální model nebo režim bez AI."
+                        ).props("delay=300")
                 with ui.row(wrap=False).classes("w-full items-center justify-between pt-2 border-t border-[#4d617e]/70 text-[11px] text-[#b3c3d9] font-mono"):
                     sidebar_source_path = ui.label("data / server").classes("truncate")
                     sidebar_sync_time = ui.label("--:--").classes("tabular-nums shrink-0")
@@ -3380,6 +3422,15 @@ def home() -> None:
                 ).props('flat dense no-caps role="tab" data-wt-click="cohorts-tab"').classes(
                     "step-btn h-9 rounded-lg px-3.5 text-xs font-semibold"
                 )
+                with tab_cohorts_btn:
+                    ui.tooltip(
+                        "Objektivní porovnání komplikací Clavien–Dindo napříč datasetem podle operačních metadat (OPE.Protokol)."
+                    ).props("delay=300")
+                if FN_BRNO_LOGO_DATA_URI:
+                    ui.html(
+                        f'<img src="{FN_BRNO_LOGO_DATA_URI}" alt="FN Brno" class="fnb-easter-logo" draggable="false" />',
+                        sanitize=False,
+                    ).classes("ml-auto pr-2 shrink-0")
 
             # STEP 1: PATIENT LIST + MANUAL XML
             with ui.element("main").classes("w-full flex-1 flex flex-col no-wrap gap-4 min-h-0").props(
@@ -3656,7 +3707,28 @@ def home() -> None:
                 on_change=lambda e: apply_language(str(e.value or "cs")),
             ).props("dense unelevated no-caps toggle-color=light-blue-5 color=blue-grey-9 text-color=white")
 
-        with ui.row().classes("w-full items-center justify-end pt-1"):
+        with ui.row().classes("w-full items-center justify-between pt-1"):
+            easter_clicks = {"n": 0}
+
+            async def trigger_watermark_easter_egg() -> None:
+                if not FN_BRNO_LOGO_DATA_URI or client.is_deleted:
+                    return
+                easter_clicks["n"] += 1
+                if easter_clicks["n"] < 5:
+                    return
+                easter_clicks["n"] = 0
+                active = await client.run_javascript(
+                    "(() => { const on = document.documentElement.classList.toggle('fnb-watermark'); "
+                    "localStorage.setItem('fnb-watermark', on ? '1' : '0'); return on; })()"
+                )
+                ui.notify(
+                    "Vodoznak FN Brno aktivován." if active else "Vodoznak FN Brno skryt.",
+                    type="info",
+                )
+
+            ui.label("FN Brno · v1.0").classes(
+                "text-[11px] text-[#8796ab] select-none cursor-pointer hover:text-[#b3c3d9]"
+            ).on("click", trigger_watermark_easter_egg)
             ui.button("Zavřít", icon="close", color=None, on_click=settings_dialog.close).props("flat dense no-caps").classes(
                 f"px-3.5 py-1.5 rounded-lg text-xs {DIALOG_CLOSE_BUTTON_CLASSES}"
             )
