@@ -1485,7 +1485,7 @@ def last_report_timestamp(path: Path) -> str:
 
 
 def discover_cases() -> list[CaseItem]:
-    """List curated examples, then validation patients and up to ten training patients."""
+    """List the featured case, curated examples, validation patients and up to ten training patients."""
     examples_dir = DATA_DIR / "parquet_good_examples"
     example_paths = sorted(path for path in examples_dir.glob("*.parquet") if path.is_file())
     example_ids = {path.stem for path in example_paths}
@@ -1499,6 +1499,13 @@ def discover_cases() -> list[CaseItem]:
         path for path in (DATA_DIR / "parquet").glob("*.parquet")
         if path.is_file() and path.stem not in listed_ids
     )[:10]
+    paths = [*example_paths, *validation_paths, *training_paths]
+    positions = {path.stem: index for index, path in enumerate(paths)}
+    positions["SYN-0489"] = -1
+    paths.sort(key=lambda path: (
+        positions.get(path.stem.removesuffix("-split"), positions[path.stem]),
+        path.stem.endswith("-split"),
+    ))
     return [
         CaseItem(
             case_id=path.stem,
@@ -1507,7 +1514,7 @@ def discover_cases() -> list[CaseItem]:
             path=path,
             last_report_at=last_report_timestamp(path),
         )
-        for path in [*example_paths, *validation_paths, *training_paths]
+        for path in paths
     ]
 
 
