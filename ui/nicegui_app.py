@@ -1578,18 +1578,22 @@ def render_document_card(
                 with ui.column().classes(
                     "ml-auto w-96 max-w-full gap-2 rounded-md border border-[#4d617e] bg-[#243042]/75 p-3"
                 ):
-                    with ui.row(wrap=False).classes("w-full items-stretch gap-2"):
+                    with ui.row(wrap=False).classes("w-full items-center justify-between gap-2"):
                         with ui.row(wrap=False).classes(
                             "min-w-0 flex-1 items-center gap-2 text-sm font-semibold text-[#ebf1f9]"
                         ):
                             ui.icon("border_color", size="18px").classes("shrink-0 text-[#68b5f0]").props('aria-hidden="true"')
                             ui.label("Zvýraznění textu")
-                        for icon_name, label, redo in (("undo", "Vrátit zvýraznění", False), ("redo", "Zopakovat zvýraznění", True)):
-                            history_buttons.append(ui.button(
-                                icon=icon_name, color=None, on_click=lambda redo=redo: restore_highlight(redo),
-                            ).props(f'flat dense no-caps aria-label="{label}" title="{label}"').classes(
-                                "fnb-box size-10 shrink-0 rounded-md border border-[#4d617e] bg-[#243042] text-[#ebf1f9]"
-                            ))
+                        with ui.row(wrap=False).classes(
+                            "shrink-0 items-stretch gap-0 overflow-hidden rounded-md border border-[#4d617e] "
+                            "divide-x divide-[#4d617e] bg-[#243042]"
+                        ).props('role="group" aria-label="Historie zvýraznění"'):
+                            for icon_name, label, redo in (("undo", "Vrátit zvýraznění", False), ("redo", "Zopakovat zvýraznění", True)):
+                                history_buttons.append(ui.button(
+                                    icon=icon_name, color=None, on_click=lambda redo=redo: restore_highlight(redo),
+                                ).props(f'flat dense square padding="0" aria-label="{label}" title="{label}"').classes(
+                                    "size-9 shrink-0 text-[#ebf1f9] hover:bg-[#3a4b64]"
+                                ))
                     with ui.row(wrap=False).classes(
                         "w-full items-center gap-1.5 text-xs text-[#b3c3d9]"
                     ):
