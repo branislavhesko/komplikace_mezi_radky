@@ -622,6 +622,7 @@ html.light-mode {
 }
 
 html.light-mode .bg-\\[\\#314056\\],
+html.light-mode .bg-\\[\\#314056\\]\\/80,
 html.light-mode .bg-\\[\\#1b273b\\] {
     background-color: #ffffff !important;
 }
@@ -675,6 +676,19 @@ html.light-mode .text-\\[\\#4ade80\\] {
     color: #15803d !important;
 }
 
+html.light-mode .text-emerald-300 {
+    color: #059669 !important;
+}
+
+html.light-mode .text-amber-300 {
+    color: #92400e !important;
+}
+
+html.light-mode [data-wt-target="save-btn"]:not([data-locked="true"]) {
+    color: #065f46 !important;
+    border-color: rgba(5, 150, 105, 0.45) !important;
+}
+
 html.light-mode .border-\\[\\#4d617e\\],
 html.light-mode .border-\\[\\#4d617e\\]\\/60,
 html.light-mode .border-\\[\\#4d617e\\]\\/70 {
@@ -700,6 +714,10 @@ html.light-mode .nicegui-error-popup {
 
 html.light-mode .timeline-chart svg > rect:first-of-type {
     fill: #f8fafc !important;
+}
+
+html.light-mode .timeline-yaxis {
+    background-color: #f8fafc !important;
 }
 """
 
@@ -1970,7 +1988,7 @@ def render_patient(
                 "w-full items-start gap-0 rounded-lg border border-[#4d617e] bg-[#243042] overflow-hidden"
             ) as plot_row:
                 with ui.element("aside").classes(
-                    f"relative w-10 shrink-0 select-none {CHART_HEIGHT_CLASSES}"
+                    f"timeline-yaxis relative w-10 shrink-0 select-none {CHART_HEIGHT_CLASSES}"
                 ).props('aria-label="Stupnice Clavien–Dindo"').style(f"background-color: {CHART_BACKGROUND}"):
                     with ui.element("div").classes("absolute inset-x-0 border-r border-[#4d617e]").style(
                         f"top: {CHART_VERTICAL_PADDING}px; bottom: {CHART_VERTICAL_PADDING}px"
