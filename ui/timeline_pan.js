@@ -137,6 +137,27 @@ globalThis.timelinePan = (() => {
         }
     }
 
+    function revealPoint(scroller, point = null) {
+        if (!scroller?.clientWidth) return;
+        const track = scroller.querySelector(".timeline-track");
+        point ??= track?.querySelector('.timeline-point[aria-pressed="true"]');
+        if (!track || !point) return;
+
+        const viewport = scroller.clientWidth;
+        const width = track.getBoundingClientRect().width;
+        if (width <= viewport) return;
+        const center = Number(point.dataset.timelineX) * width;
+        if (!Number.isFinite(center)) return;
+
+        const halfWidth = Math.min(point.offsetWidth, viewport) / 2;
+        const left = Math.max(0, center - halfWidth);
+        const right = Math.min(width, center + halfWidth);
+        if (left >= scroller.scrollLeft && right <= scroller.scrollLeft + viewport) return;
+
+        scroller.scrollLeft = Math.max(0, Math.min(width - viewport, center - viewport / 2));
+        refreshVisibility(scroller);
+    }
+
     function reportViewport(scroller) {
         const rem = Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
         const zoomWidth = Number.parseFloat(scroller.style.getPropertyValue(zoomWidthProperty)) || 0;
@@ -168,15 +189,22 @@ globalThis.timelinePan = (() => {
         reportViewport(scroller);
     }
 
-    function observeViewport(scroller) {
+    function observeViewport(scroller, initialPoint = null) {
         viewportObserver?.disconnect();
         if (!scroller) return;
 
+        let previousWidth = 0;
         viewportObserver = new ResizeObserver((_, observer) => {
             if (!scroller.isConnected) {
                 observer.disconnect();
                 return;
             }
+            const width = scroller.clientWidth;
+            if (width > 0 && width !== previousWidth) {
+                revealPoint(scroller, initialPoint);
+                initialPoint = null;
+            }
+            previousWidth = width;
             reportViewport(scroller);
             refreshVisibility(scroller);
         });
@@ -186,6 +214,7 @@ globalThis.timelinePan = (() => {
     return {
         observeViewport,
         refreshVisibility,
+        revealPoint,
         resetZoom,
         pointerdown: startDrag,
         pointermove: moveDrag,

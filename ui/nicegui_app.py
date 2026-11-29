@@ -1682,6 +1682,12 @@ def render_patient(
         selected_document = entry
         point.button.props["aria-pressed"] = "true"
         show_document(entry, point)
+        if user_initiated:
+            ui.run_javascript(
+                "globalThis.timelinePan.revealPoint("
+                f'document.getElementById("{scroller.html_id}"), '
+                f'document.getElementById("{point.button.html_id}"))'
+            )
         if user_initiated and patient.is_demo:
             patient.initial_report_index = points.index(point)
         if user_initiated and point is points[guide_index] and on_timeline_click is not None:
@@ -1999,9 +2005,7 @@ def render_patient(
         f'const scroller = document.getElementById("{scroller.html_id}");'
         "if (!scroller) return;"
         f'const point = document.getElementById("{points[guide_index].button.html_id}");'
-        "const position = Number(point?.dataset.timelineX ?? 1);"
-        "scroller.scrollLeft = scroller.scrollWidth * position - scroller.clientWidth / 2;"
-        "globalThis.timelinePan.observeViewport(scroller);"
+        "globalThis.timelinePan.observeViewport(scroller, point);"
         "})"
     )
     return refresh_report
