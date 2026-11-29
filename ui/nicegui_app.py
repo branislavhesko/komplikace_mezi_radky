@@ -2424,9 +2424,8 @@ def render_cohort_comparison(
 
 
 @ui.page("/login")
-def login_page() -> RedirectResponse | None:
-    if app.storage.user.get("authenticated"):
-        return RedirectResponse("/")
+def login_page() -> None:
+    app.storage.user.pop("authenticated", None)
     ui.add_css(PAGE_CSS)
     ui.add_head_html(
         "<script>"
@@ -2463,12 +2462,11 @@ def login_page() -> RedirectResponse | None:
             ui.button("Přihlásit se", icon="login", color=None, on_click=try_login).props(
                 "unelevated no-caps"
             ).classes("w-full h-10 rounded-lg bg-[#68b5f0] text-[#0c1220] font-bold text-sm hover:bg-[#9ed2f6]")
-    return None
 
 
 @ui.page("/")
 def home() -> RedirectResponse | None:
-    if not app.storage.user.get("authenticated"):
+    if not app.storage.user.pop("authenticated", False):
         return RedirectResponse("/login")
     ui.add_css(PAGE_CSS)
     ui.add_head_html(f"<script>{TIMELINE_PAN_JS}</script>")
