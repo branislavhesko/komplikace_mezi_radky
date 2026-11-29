@@ -2055,11 +2055,12 @@ def render_patient(
     update_chart()
     initial_point = points[initial_index]
     open_document(selected_document, initial_point)
+    scroll_target_index = guide_index if on_timeline_click is not None else (len(points) - 1)
     ui.run_javascript(
         "requestAnimationFrame(() => {"
         f'const scroller = document.getElementById("{scroller.html_id}");'
         "if (!scroller) return;"
-        f'const point = document.getElementById("{points[guide_index].button.html_id}");'
+        f'const point = document.getElementById("{points[scroll_target_index].button.html_id}");'
         "globalThis.timelinePan.observeViewport(scroller, point);"
         "})"
     )
@@ -2118,13 +2119,13 @@ def render_cohort_comparison(
             # Dataset KPI summary strip (live for current filter)
             kpi_host = ui.element("div").classes("w-full grid grid-cols-2 sm:grid-cols-5 gap-2.5")
 
-            # Controls: dimension, metric, subgroup filters
-            with ui.row().classes("w-full items-end gap-3"):
+            # Controls: dimension, metric, subgroup filters (5-across on wide monitors, clean grid on laptops/tablets)
+            with ui.element("div").classes("w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5 gap-3 items-end"):
                 dim_select = ui.select(
                     options=dim_options,
                     value=state["dimension"],
                     label="Srovnat podle",
-                ).props("dense outlined dark").classes("min-w-[14rem] flex-1")
+                ).props("dense outlined dark").classes("w-full min-w-0")
                 with dim_select:
                     ui.tooltip(
                         "Vybere parametr z metadat operačního protokolu (OPE.Protokol), podle kterého se případy rozdělí."
@@ -2133,7 +2134,7 @@ def render_cohort_comparison(
                     options=metric_options,
                     value=state["metric"],
                     label="Sledovaná metrika",
-                ).props("dense outlined dark").classes("min-w-[12rem] w-56")
+                ).props("dense outlined dark").classes("w-full min-w-0")
                 with metric_select:
                     ui.tooltip(
                         "Určí práh závažnosti Clavien–Dindo porovnávaný mezi Metodou A a Metodou B."
@@ -2142,26 +2143,26 @@ def render_cohort_comparison(
                     options=filter_options("procedure"),
                     value="",
                     label="Filtr: Typ operace",
-                ).props("dense outlined dark").classes("min-w-[12rem] flex-1")
+                ).props("dense outlined dark").classes("w-full min-w-0")
                 dg_filter = ui.select(
                     options=filter_options("dg"),
                     value="",
                     label="Filtr: Diagnóza",
-                ).props("dense outlined dark").classes("min-w-[8rem] w-36")
+                ).props("dense outlined dark").classes("w-full min-w-0")
                 tex_filter = ui.select(
                     options=filter_options("pancreas_texture"),
                     value="",
                     label="Filtr: Pankreas",
-                ).props("dense outlined dark").classes("min-w-[9rem] w-40")
+                ).props("dense outlined dark").classes("w-full min-w-0")
 
             # Head-to-head A vs B comparison card
             with ui.element("div").classes(
                 "fnb-box w-full rounded-xl border border-[#68b5f0]/45 bg-[#243042] p-4 flex flex-col gap-3"
             ):
                 with ui.row().classes("w-full items-center gap-3"):
-                    select_a = ui.select(options=[], label="Metoda A").props("dense outlined dark").classes("min-w-[12rem] flex-1")
+                    select_a = ui.select(options=[], label="Metoda A").props("dense outlined dark").classes("min-w-[11rem] flex-1")
                     ui.label("vs.").classes("text-xs font-semibold text-[#b3c3d9] shrink-0")
-                    select_b = ui.select(options=[], label="Metoda B").props("dense outlined dark").classes("min-w-[12rem] flex-1")
+                    select_b = ui.select(options=[], label="Metoda B").props("dense outlined dark").classes("min-w-[11rem] flex-1")
                     delta_badge = ui.label("").classes(
                         "shrink-0 rounded-full px-3 py-1 text-xs font-bold tabular-nums cursor-help"
                     )
@@ -2171,21 +2172,21 @@ def render_cohort_comparison(
                         ).props("delay=300")
                 comparison_text = ui.label("").classes("text-sm font-medium text-[#ebf1f9]")
 
-            # Bottom workspace: chart + table side-by-side on wide screens
-            with ui.element("div").classes("w-full flex-1 min-h-0 grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch"):
+            # Bottom workspace: full-width chart on top + full-width table below (never overlaps or clips on any monitor)
+            with ui.column().classes("w-full min-w-0 gap-4"):
                 # Stacked 100% CDC bar chart
                 with ui.element("div").classes(
-                    "fnb-box w-full xl:col-span-7 rounded-xl border border-[#4d617e] bg-[#243042] p-4 flex flex-col gap-2 min-h-[20rem]"
+                    "fnb-box w-full min-w-0 overflow-hidden rounded-xl border border-[#4d617e] bg-[#243042] p-4 flex flex-col gap-2"
                 ):
                     ui.label("Rozložení stupňů Clavien–Dindo podle skupiny (%)").classes("text-xs font-semibold text-[#b3c3d9]")
-                    chart = ui.echart({}).classes("w-full flex-1 min-h-[18rem]")
+                    chart = ui.echart({}).classes("w-full h-64 sm:h-72 lg:h-80")
 
                 # Summary table
                 with ui.element("div").classes(
-                    "fnb-box w-full xl:col-span-5 rounded-xl border border-[#4d617e] bg-[#243042] p-4 flex flex-col gap-2 overflow-x-auto"
+                    "fnb-box w-full min-w-0 rounded-xl border border-[#4d617e] bg-[#243042] p-4 flex flex-col gap-2 overflow-x-auto"
                 ):
                     ui.label("Přehled podle skupin").classes("text-xs font-semibold text-[#b3c3d9]")
-                    table_host = ui.column().classes("w-full gap-1.5")
+                    table_host = ui.column().classes("w-full min-w-[28rem] gap-1.5")
 
     updating_ab = False
 
@@ -2290,6 +2291,7 @@ def render_cohort_comparison(
                 "backgroundColor": "transparent",
                 "tooltip": {"trigger": "axis", "axisPointer": {"type": "shadow"}},
                 "legend": {
+                    "type": "scroll",
                     "top": 0,
                     "textStyle": {"color": "#e2e8f0", "fontSize": 13},
                 },
@@ -3264,7 +3266,7 @@ def home() -> None:
                 )
 
         with ui.element("div").classes(
-            "patient-status fnb-box flex min-w-0 items-center rounded-full px-3.5 "
+            "patient-status fnb-box flex min-w-0 max-w-[14rem] lg:max-w-[20rem] items-center rounded-full px-3.5 "
             "border border-[#4d617e] bg-[#243042] text-sm"
         ):
             patient_dot = ui.element("span").classes("mr-2 size-2.5 shrink-0 rounded-full")
@@ -3309,7 +3311,7 @@ def home() -> None:
     # =========================================================
     # MAIN SHELL: FLOATING ROUNDED SIDEBAR + CONTENT
     # =========================================================
-    with ui.element("div").classes("w-full flex flex-1 min-h-0 flex-col lg:flex-row no-wrap p-4 gap-4 lg:gap-5"):
+    with ui.element("div").classes("w-full flex flex-1 min-h-0 flex-col lg:flex-row no-wrap p-2.5 sm:p-4 gap-3 lg:gap-5"):
         # LEFT FLOATING SIDEBAR (Steps 1, 2, 3 + Walkthrough Board + Server FN Brno card)
         with ui.element("aside").classes(
             "wt-sidebar fnb-box w-full lg:w-56 rounded-xl border border-[#4d617e] bg-[#2a374b] p-3 flex flex-col justify-between gap-4 shrink-0"
@@ -3409,7 +3411,7 @@ def home() -> None:
         # RIGHT CONTENT COLUMN
         with ui.element("div").classes("flex-1 flex flex-col no-wrap min-w-0 min-h-0 gap-3"):
             # TOP DASHBOARD TABS (Seznam pacientů | Srovnání metod CDC)
-            with ui.row(wrap=False).classes(
+            with ui.row(wrap=True).classes(
                 "fnb-box w-full shrink-0 items-center gap-2 rounded-xl border border-[#4d617e] bg-[#2a374b] p-1.5"
             ).props('role="tablist" aria-label="Přepínač přehledu" data-wt-target="dashboard-tabs"') as dashboard_tabs_bar:
                 tab_patients_btn = ui.button(
@@ -3436,7 +3438,7 @@ def home() -> None:
                     ui.html(
                         f'<img src="{FN_BRNO_LOGO_DATA_URI}" alt="FN Brno" class="fnb-easter-logo" draggable="false" />',
                         sanitize=False,
-                    ).classes("ml-auto pr-2 shrink-0")
+                    ).classes("hidden sm:block ml-auto pr-2 shrink-0")
 
             # STEP 1: PATIENT LIST + MANUAL XML
             with ui.element("main").classes("w-full flex-1 flex flex-col no-wrap gap-4 min-h-0").props(
@@ -3469,7 +3471,8 @@ def home() -> None:
                                 ui.tooltip("Obnovit seznam pacientů").props("delay=300")
 
                     with ui.element("div").classes(
-                        "case-list flex-1 overflow-y-auto rounded-lg border border-[#4d617e] bg-[#243042] min-h-[16rem] max-h-[54vh]"
+                        "case-list flex-1 overflow-y-auto rounded-lg border border-[#4d617e] bg-[#243042] "
+                        "min-h-[12rem] max-h-[60vh] lg:max-h-[calc(100vh-20.5rem)]"
                     ):
                         with ui.element("div").classes(
                             f"{CASE_TABLE_COLUMNS} sticky top-0 z-10 w-full min-w-[28rem] px-4 py-2 border-b border-[#4d617e] bg-[#243042] text-xs font-medium text-[#b3c3d9]"
