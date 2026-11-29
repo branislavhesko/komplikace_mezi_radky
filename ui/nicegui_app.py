@@ -1,6 +1,9 @@
 import base64
+import hmac
 import json
 import logging
+import os
+import secrets
 import sys
 import tomllib
 from collections import defaultdict
@@ -16,6 +19,7 @@ from threading import Lock
 from typing import TYPE_CHECKING, Literal
 from xml.etree.ElementTree import ParseError
 
+from fastapi.responses import RedirectResponse
 from nicegui import app, events, run, ui
 from pyarrow import ArrowException
 from pyarrow import parquet as pq
@@ -52,6 +56,12 @@ if TYPE_CHECKING:
 DATA_DIR = REPO_ROOT / "data"
 SAVED_REVIEWS_DIR = REPO_ROOT / "outputs" / "saved_reviews"
 CHECKPOINT = REPO_ROOT / "models" / "gemma2_spanner.pth"
+# shortcut: single static password with no rate limit; upgrade to per-user hashed accounts before multi-user production
+AUTH_PASS = os.environ.get("FNB_AUTH_PASS", "ACGT")
+
+
+def verify_password(password: str) -> bool:
+    return hmac.compare_digest(password, AUTH_PASS)
 # host/port of `src.inference.server`; if it is reachable, all inference runs there.
 INFERENCE_SERVER_CONFIG = Path(__file__).with_name("inference_server.toml")
 REMOTE_REPORT_BATCH_SIZE = 16
@@ -2413,8 +2423,53 @@ def render_cohort_comparison(
     return refresh_all
 
 
+@ui.page("/login")
+def login_page() -> RedirectResponse | None:
+    if app.storage.user.get("authenticated"):
+        return RedirectResponse("/")
+    ui.add_css(PAGE_CSS)
+    ui.add_head_html(
+        "<script>"
+        "if (localStorage.getItem('fnb-theme') === 'light') document.documentElement.classList.add('light-mode');"
+        "</script>"
+    )
+
+    def try_login() -> None:
+        if verify_password(password_input.value or ""):
+            app.storage.user["authenticated"] = True
+            ui.navigate.to("/")
+            return
+        ui.notify("Neplatné heslo.", type="negative")
+
+    with ui.element("div").classes("min-h-screen w-full flex items-center justify-center p-4"):
+        with ui.card().classes(
+            "fnb-box w-full max-w-sm gap-4 rounded-xl border border-[#4d617e] bg-[#243042] p-6 text-[#ebf1f9]"
+        ):
+            with ui.row(wrap=False).classes("items-center gap-3"):
+                with ui.element("span").classes(
+                    "w-10 h-10 rounded-lg bg-[#0b2265] border border-[#68b5f0]/60 text-[#68b5f0] "
+                    "flex items-center justify-center shrink-0"
+                ):
+                    ui.icon("lock", size="20px")
+                with ui.column().classes("gap-0.5"):
+                    ui.label("Komplikace mezi řádky").classes("text-base font-bold text-[#ebf1f9]")
+                    ui.label("FN Brno · Přihlášení").classes("text-xs text-[#b3c3d9]")
+
+            password_input = ui.input(
+                "Heslo", password=True, password_toggle_button=True
+            ).props("outlined dense autofocus autocomplete=current-password").classes("w-full")
+            password_input.on("keydown.enter", try_login)
+
+            ui.button("Přihlásit se", icon="login", color=None, on_click=try_login).props(
+                "unelevated no-caps"
+            ).classes("w-full h-10 rounded-lg bg-[#68b5f0] text-[#0c1220] font-bold text-sm hover:bg-[#9ed2f6]")
+    return None
+
+
 @ui.page("/")
-def home() -> None:
+def home() -> RedirectResponse | None:
+    if not app.storage.user.get("authenticated"):
+        return RedirectResponse("/login")
     ui.add_css(PAGE_CSS)
     ui.add_head_html(f"<script>{TIMELINE_PAN_JS}</script>")
     ui.add_head_html(f"<script>{DOCUMENT_HIGHLIGHTS_JS}</script>")
@@ -3810,4 +3865,9 @@ app.on_startup(preload_model)
 
 
 if __name__ in {"__main__", "__mp_main__"}:
-    ui.run(host="127.0.0.1", port=8080, title="Komplikace mezi řádky · FN Brno")
+    ui.run(
+        host="127.0.0.1",
+        port=8080,
+        title="Komplikace mezi řádky · FN Brno",
+        storage_secret=os.environ.get("FNB_STORAGE_SECRET") or secrets.token_hex(32),
+    )
