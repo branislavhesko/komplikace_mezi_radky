@@ -3248,14 +3248,20 @@ def home() -> None:
         "w-full min-h-14 flex flex-wrap items-center gap-2 px-2 py-2 shrink-0 border-b border-[#4d617e] "
         "bg-[#314056] sm:h-14 sm:flex-nowrap sm:gap-3 sm:px-4 sm:py-0"
     ).props('data-wt-target="top-bar"'):
-        with ui.row(wrap=False).classes("items-center gap-2 sm:gap-3 min-w-0"):
+        with ui.row(wrap=False).classes("items-center gap-2.5 sm:gap-3 min-w-0"):
             with ui.element("div").classes(
-                "size-10 rounded-lg bg-[#0b2265] border border-[#68b5f0]/40 flex items-center justify-center shrink-0"
+                "size-9 rounded-lg bg-gradient-to-br from-[#0b2265] to-[#1e3a8a] border border-[#68b5f0]/55 "
+                "shadow-sm flex items-center justify-center shrink-0"
             ):
-                ui.icon("add", size="24px").classes("text-[#68b5f0] font-bold").props('aria-hidden="true"')
-            with ui.column().classes("gap-0 leading-tight min-w-0"):
-                ui.label("Komplikace mezi řádky").classes("max-w-full font-semibold text-sm text-[#ebf1f9] truncate")
-                ui.label("FN Brno · Fakultní nemocnice Brno").classes("max-w-full text-xs text-[#b3c3d9] truncate")
+                ui.icon("add", size="22px").classes("text-[#68b5f0] font-bold").props('aria-hidden="true"')
+            with ui.row(wrap=False).classes("items-center gap-2 min-w-0"):
+                with ui.row(wrap=False).classes("items-baseline gap-1.5 min-w-0 tracking-tight"):
+                    ui.label("Komplikace").classes("font-bold text-base text-[#ebf1f9] whitespace-nowrap")
+                    ui.label("mezi řádky").classes("font-semibold text-base text-[#68b5f0] truncate")
+                ui.label("CDC").classes(
+                    "shrink-0 rounded-md border border-[#68b5f0]/40 bg-[#0b2265]/80 px-1.5 py-0.5 "
+                    "text-[10px] font-bold tracking-wider text-[#68b5f0]"
+                )
 
         with ui.element("div").classes(
             "patient-status fnb-box flex min-w-0 items-center rounded-full px-3.5 "
