@@ -182,7 +182,7 @@ body, .q-btn, .q-field, .q-notification { font-size: 0.875rem; }
 }
 
 .document-panel {
-    height: clamp(18rem, 55dvh, 30rem);
+    height: clamp(24rem, 55dvh, 30rem);
 }
 
 .document-scroll {
@@ -204,18 +204,152 @@ body, .q-btn, .q-field, .q-notification { font-size: 0.875rem; }
         min-height: 0;
         max-height: none;
     }
-
-    .nicegui-content:has(.patient-workspace:not(.hidden)) {
-        height: auto;
-        min-height: 100dvh;
-    }
 }
 
 @media (min-width: 1024px) {
+    .workspace-detail {
+        grid-template-columns: minmax(0, 1fr) min(21rem, 42%);
+        grid-template-rows: minmax(0, 1fr);
+    }
+
     .document-panel {
         height: auto;
         min-height: clamp(18rem, 55dvh, 30rem);
         contain: size;
+    }
+}
+
+.workspace-timeline {
+    --timeline-point-top: .625rem;
+    --timeline-icon-row-height: 2.75rem;
+}
+
+.timeline-lane { height: calc(6.125rem + var(--timeline-point-top) + var(--timeline-icon-row-height)); }
+.timeline-lane-line { top: calc(.625rem + var(--timeline-point-top) + var(--timeline-icon-row-height) / 2); }
+.timeline-point { top: var(--timeline-point-top); }
+.timeline-icon-row { height: var(--timeline-icon-row-height); }
+
+@media (min-width: 1024px) and (min-height: 560px) {
+    html:has(.patient-workspace:not(.hidden)) {
+        scrollbar-gutter: auto;
+    }
+
+    .nicegui-content:has(.patient-workspace:not(.hidden)) {
+        --workspace-inset: clamp(.625rem, 1.6dvh, 1rem);
+        height: 100dvh;
+        min-height: 0;
+    }
+
+    .nicegui-content:has(.patient-workspace:not(.hidden)) > .app-main {
+        padding: var(--workspace-inset);
+    }
+
+    .patient-workspace .document-panel {
+        container: report / inline-size;
+        min-height: 0;
+        overflow-y: auto;
+        padding: clamp(.75rem, 1.7dvh, 1.25rem);
+    }
+
+    .patient-workspace .document-body {
+        min-height: 3rem;
+    }
+
+    .patient-workspace .prediction-panel {
+        container: prediction / size;
+        overflow-y: auto;
+        gap: clamp(.5rem, 1.2dvh, 1rem);
+        padding: clamp(.625rem, 1.55dvh, 1.25rem);
+    }
+
+    .nicegui-content:has(.patient-workspace:not(.hidden)) .wt-sidebar,
+    .nicegui-content:has(.patient-workspace:not(.hidden)) .sidebar-navigation {
+        gap: .5rem;
+    }
+
+    .nicegui-content:has(.patient-workspace:not(.hidden)) .wt-sidebar .case-support-card {
+        min-height: 0;
+        padding-block: .375rem;
+        gap: .25rem;
+    }
+
+    .workspace-timeline {
+        --timeline-point-top: clamp(4px, .75dvh, 10px);
+        --timeline-icon-row-height: clamp(40px, 4.5dvh, 44px);
+        padding: 0 var(--workspace-inset) var(--workspace-inset);
+    }
+
+    .workspace-timeline .timeline-marker-icon {
+        max-width: var(--timeline-icon-row-height);
+        max-height: var(--timeline-icon-row-height);
+    }
+
+    .workspace-timeline :is(.timeline-chart, .timeline-yaxis) {
+        height: clamp(96px, 14dvh, 128px);
+    }
+
+    .timeline-yaxis .timeline-grade-label {
+        font-size: clamp(10px, 1.45dvh, 13px) !important;
+        line-height: 1;
+    }
+
+    .workspace-timeline .timeline-legend {
+        position: absolute;
+        z-index: 2;
+        inset-block-start: 3.125rem;
+        inset-inline-end: 1rem;
+        width: min(42rem, calc(100% - 2rem));
+        box-shadow: 0 .5rem 1.5rem rgb(0 0 0 / 30%);
+    }
+}
+
+@container report (min-width: 26rem) {
+    .document-panel .document-panel-header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, min(50%, 24rem));
+    }
+}
+
+@container report (max-width: 44rem) {
+    .document-panel .document-toolbar {
+        width: 100%;
+        padding: .5rem;
+        gap: .25rem;
+    }
+
+    .document-panel .document-toolbar-heading {
+        flex-wrap: wrap;
+    }
+}
+
+@container prediction (max-height: 39rem) {
+    .prediction-panel .prediction-summary { gap: .5rem; }
+    .prediction-panel .prediction-verdict { padding-block: .375rem; }
+    .prediction-panel .prediction-verdict .text-lg { font-size: 1rem !important; line-height: 1.25rem !important; }
+    .prediction-panel .prediction-verdict .text-2xl { font-size: 1.375rem !important; line-height: 1.5rem !important; }
+    .prediction-panel .probability-histograms { gap: .5rem; }
+    .prediction-panel .probability-histogram { padding: .375rem; gap: .25rem; }
+    .prediction-panel .probability-rows { gap: 0; }
+    .prediction-panel .probability-histogram .probability-row { gap: .25rem; line-height: 1.0625rem !important; }
+    .prediction-panel .grade-editor { padding: .5rem; gap: .375rem; }
+    .prediction-panel .grade-editor-header { padding: .375rem; }
+    .prediction-panel .grade-btn { min-height: 1.75rem; padding: .125rem; }
+}
+
+@container prediction (max-height: 39rem) and (min-width: 15rem) {
+    .prediction-panel .probability-histograms {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .prediction-panel .probability-heading {
+        min-height: 2.5rem;
+    }
+}
+
+@container prediction (max-height: 39rem) and (min-width: 17.5rem) {
+    .prediction-panel .grade-buttons {
+        grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+        gap: .25rem;
     }
 }
 
@@ -765,7 +899,6 @@ DOCUMENT_TYPES = {
     "RCP.Hlavicka": ("receipt", "Recept"),
 }
 TIMELINE_POINT_WIDTH_REM = 7.5
-TIMELINE_ICON_CENTER_REM = 2.625
 CHART_BACKGROUND = "#243042"
 CHART_HEIGHT_CLASSES = "h-28 sm:h-32"
 CHART_VERTICAL_PADDING = 14
@@ -837,22 +970,23 @@ class TimelineDocument:
                 visible.append((start, end, probability))
         return tuple(sorted(visible))
 
-    def add_highlight(self, start: int, end: int) -> None:
-        self._set_highlights(merge_highlight_ranges([*self.manual_spans, (start, end)]), self.removed_spans)
+    def add_highlight(self, start: int, end: int) -> bool:
+        return self._set_highlights(merge_highlight_ranges([*self.manual_spans, (start, end)]), self.removed_spans)
 
-    def remove_highlight(self, start: int, end: int) -> None:
+    def remove_highlight(self, start: int, end: int) -> bool:
         if not any((start, end) == span[:2] for span in self.spans):
-            return
+            return False
         manual = [span for span in self.manual_spans if span != (start, end)]
         removed = merge_highlight_ranges([*self.removed_spans, (start, end)])
-        self._set_highlights(manual, removed)
+        return self._set_highlights(manual, removed)
 
-    def _set_highlights(self, manual: list[tuple[int, int]], removed: list[tuple[int, int]]) -> None:
+    def _set_highlights(self, manual: list[tuple[int, int]], removed: list[tuple[int, int]]) -> bool:
         if (manual, removed) == (self.manual_spans, self.removed_spans):
-            return
+            return False
         self.highlight_undo.append((self.manual_spans, self.removed_spans))
         self.highlight_redo.clear()
         self.manual_spans, self.removed_spans = manual, removed
+        return True
 
     def restore_highlight_edit(self, *, redo: bool) -> bool:
         source, destination = (self.highlight_redo, self.highlight_undo) if redo else (self.highlight_undo, self.highlight_redo)
@@ -864,6 +998,7 @@ class TimelineDocument:
 
 
 HighlightRanges = tuple[tuple[int, int], ...]
+HighlightOperation = Literal["add", "remove"]
 
 
 @dataclass(frozen=True)
@@ -977,13 +1112,15 @@ DEMO_CASES = {
 }
 
 
-def build_walkthrough_steps(mode: Literal["demo", "real"]) -> list[WalkthroughStep]:
+def build_walkthrough_steps(
+    mode: Literal["demo", "real"], *, include_highlights: bool = True,
+) -> list[WalkthroughStep]:
     """Ordered mission steps from data selection (step 1) through saving changes (step 3)."""
     load_step = WalkthroughStep(
         id="load_case",
         stage=1,
         short_title="Vybrat pacienta",
-        title="1. Výběr reálného pacienta",
+        title="Výběr reálného pacienta",
         description=(
             "Klikněte na řádek pacienta v seznamu (lze filtrovat podle ID) "
             "nebo nahrajte vlastní XML soubor ve spodní kartě."
@@ -1001,6 +1138,29 @@ def build_walkthrough_steps(mode: Literal["demo", "real"]) -> list[WalkthroughSt
         "Vyzkoušet ruční stupeň Clavien–Dindo" if mode == "demo" else "Ručně změnit výsledný stupeň (pokud se váš závěr liší od AI)",
         required=mode == "demo",
     )
+    highlight_add = WalkthroughStep(
+        id="highlight_add",
+        stage=2,
+        short_title="Přidat zvýraznění",
+        title="Přidat zvýraznění",
+        description=(
+            "Označte část textu a klikněte pravým tlačítkem přímo do výběru. "
+            "Vlastní zvýraznění se zobrazí modře. Šipkami v panelu můžete změnu vrátit nebo zopakovat."
+        ),
+        target_selector='[data-wt-target="document"]',
+        placement="right",
+        tasks=(WalkthroughTask("highlight_add", "Přidat vlastní zvýraznění"),),
+    )
+    highlight_remove = replace(
+        highlight_add,
+        id="highlight_remove",
+        short_title="Odebrat zvýraznění",
+        title="Odebrat zvýraznění",
+        description="Klikněte pravým tlačítkem na zvýrazněný úsek a potvrďte tlačítkem „Odebrat“.",
+        tasks=(WalkthroughTask("highlight_remove", "Potvrdit odebrání zvýrazněného úseku"),),
+        click_selector='[data-wt-target="document"] mark[data-span-start]',
+        click_label="Klikněte sem pravým tlačítkem",
+    )
 
     steps = [
         load_step,
@@ -1008,7 +1168,7 @@ def build_walkthrough_steps(mode: Literal["demo", "real"]) -> list[WalkthroughSt
             id="timeline",
             stage=2,
             short_title="Časová osa & graf",
-            title="2. Časová osa a vývoj skóre",
+            title="Časová osa a vývoj skóre",
             description=(
                 "Graf ukazuje vývoj predikovaného stupně Clavien–Dindo napříč hospitalizací. "
                 "Tyrkysový bod označuje den operace (D+0), žluté štítky počet důležitých pasáží. "
@@ -1021,26 +1181,10 @@ def build_walkthrough_steps(mode: Literal["demo", "real"]) -> list[WalkthroughSt
             click_label="Otevřete tuto zprávu",
         ),
         WalkthroughStep(
-            id="document",
-            stage=2,
-            short_title="Text zprávy & zvýraznění",
-            title="3. Obsah zprávy a zvýraznění textu",
-            description=(
-                "V panelu Zvýraznění textu nad zprávou najdete nápovědu a šipky zpět a znovu. "
-                "Žlutě podtržené pasáže označil AI model. Vlastní zvýraznění přidáte pravým kliknutím "
-                "na vybraný text. Zvýraznění odeberete pravým kliknutím na podtržený úsek."
-            ),
-            target_selector='[data-wt-target="document"]',
-            placement="right",
-            tasks=(WalkthroughTask("highlight_edit", "Přidat nebo odebrat zvýraznění v textu", required=False),),
-            click_selector='[data-wt-target="document"] .document-highlight--predicted',
-            click_label="Klikněte sem pravým tlačítkem",
-        ),
-        WalkthroughStep(
             id="prediction",
             stage=2,
             short_title="AI predikce",
-            title="4. Predikce komplikace",
+            title="Predikce komplikace",
             description=(
                 "Nahoře vidíte výslednou třídu Clavien–Dindo pro celý případ. Níže porovnáte rozdělení "
                 "pravděpodobností pro aktuálně zobrazenou zprávu i celý případ dohromady."
@@ -1053,7 +1197,7 @@ def build_walkthrough_steps(mode: Literal["demo", "real"]) -> list[WalkthroughSt
             id="grade_editor",
             stage=2,
             short_title="Ruční změna stupně",
-            title="5. Ruční změna klasifikace",
+            title="Ruční změna klasifikace",
             description=(
                 "Zde můžete přepsat výsledný stupeň Clavien–Dindo pro celý případ podle klinického úsudku. "
                 "Tlačítkem Reset se kdykoli vrátíte zpět k predikci AI."
@@ -1068,7 +1212,7 @@ def build_walkthrough_steps(mode: Literal["demo", "real"]) -> list[WalkthroughSt
             id="save_changes",
             stage=3,
             short_title="Uložit změny",
-            title="6. Uložení výsledku",
+            title="Uložení výsledku",
             description="Po potvrzení se uloží klasifikace a anotace případu.",
             target_selector='[data-wt-target="save-btn"]',
             placement="right",
@@ -1078,9 +1222,9 @@ def build_walkthrough_steps(mode: Literal["demo", "real"]) -> list[WalkthroughSt
         ),
     ]
     if mode == "real":
-        return steps
+        return [*steps[:2], highlight_add, highlight_remove, *steps[2:]] if include_highlights else steps
 
-    _, timeline, document, _, grade, save = steps
+    _, timeline, _, grade, save = steps
     cohorts_step = WalkthroughStep(
         id="cohorts",
         stage=4,
@@ -1099,7 +1243,8 @@ def build_walkthrough_steps(mode: Literal["demo", "real"]) -> list[WalkthroughSt
         timeline, short_title="Časová osa a legenda", title="Jak číst časovou osu",
         description=(
             "Plná čára ukazuje stupeň Clavien–Dindo pro celý případ, v této ukázce IVb. "
-            "Přerušovaná čára spojuje odhady podle zpráv dostupných v daný okamžik."
+            "Přerušovaná čára spojuje odhady podle zpráv dostupných v daný okamžik. "
+            "Otevřete legendu a potom klikněte na označenou epikrízu D+16."
         ),
         tasks=(
             WalkthroughTask("open_legend", "Otevřít legendu"),
@@ -1110,6 +1255,14 @@ def build_walkthrough_steps(mode: Literal["demo", "real"]) -> list[WalkthroughSt
     case_steps = {
         "SYN-0448": (
             demo_timeline,
+            replace(
+                highlight_add,
+                id="document",
+                short_title="Epikríza D+16",
+                title="Epikríza D+16",
+                description="Prohlédněte si text otevřené epikrízy. Žlutě podtržené pasáže označil AI model.",
+                tasks=(),
+            ),
             WalkthroughStep(
                 id="back_to_cases", stage=2, short_title="Zpět na seznam", title="Návrat na výběr pacienta",
                 description="Zkrácenou verzi případu najdete v seznamu pacientů.",
@@ -1120,10 +1273,8 @@ def build_walkthrough_steps(mode: Literal["demo", "real"]) -> list[WalkthroughSt
             ),
         ),
         "SYN-448-split": (
-            replace(document, title="Upravit zvýraznění v epikríze D+6", description=(
-                "Žluté pasáže navrhla AI. Pravým tlačítkem upravíte zvýraznění vybraného textu. "
-                "Šipkami změnu vrátíte nebo zopakujete."
-            )),
+            replace(highlight_add, title="Přidat zvýraznění v epikríze D+6"),
+            replace(highlight_remove, title="Odebrat zvýraznění v epikríze D+6"),
             replace(grade, short_title="Porovnat a změnit stupeň", title="Porovnat a upravit predikci",
                     target_selector='[data-wt-target="prediction-panel"]', description=(
                 "Porovnejte graf otevřené zprávy s grafem celého zkráceného případu. "
@@ -1472,17 +1623,19 @@ def render_section_heading(title: str, icon: str, *, large: bool = False) -> Non
 def render_probability_histogram(
     title: str, icon: str, header_color: str, probabilities: dict[str, float], unavailable: str,
 ) -> None:
-    with ui.element("section").classes("w-full flex flex-col gap-1.5 rounded-lg border border-[#4d617e] bg-[#243042]/50 p-2.5").props(
+    with ui.element("section").classes(
+        "probability-histogram w-full min-w-0 flex flex-col gap-1.5 rounded-lg border border-[#4d617e] bg-[#243042]/50 p-2.5"
+    ).props(
         f'aria-label="{title}"'
     ):
-        with ui.row(wrap=False).classes("items-center gap-1.5").style(f"color: {header_color}"):
-            ui.icon(icon, size="16px").props('aria-hidden="true"')
+        with ui.row(wrap=False).classes("probability-heading items-center gap-1.5").style(f"color: {header_color}"):
+            ui.icon(icon, size="16px").classes("shrink-0").props('aria-hidden="true"')
             ui.label(title).classes("text-xs font-semibold")
         with ui.element("div").classes("relative w-full"):
-            with ui.column().classes("w-full gap-1.5" if probabilities else "w-full gap-1.5 invisible"):
+            with ui.column().classes("probability-rows w-full gap-1.5" + ("" if probabilities else " invisible")):
                 for grade, label, color in zip(DINDO_GRADES, DINDO_MODEL_CLASSES, DINDO_COLORS, strict=True):
                     pct = 100 * probabilities.get(label, 0.0)
-                    with ui.row(wrap=False).classes("w-full items-center gap-2 text-xs"):
+                    with ui.row(wrap=False).classes("probability-row w-full items-center gap-2 text-xs"):
                         ui.label(grade).classes("w-8 font-mono text-[#b3c3d9]")
                         with ui.element("div").classes("flex-1 h-2 rounded-full bg-[#243042] overflow-hidden"):
                             ui.element("div").classes("h-full rounded-full").style(f"width: {pct:.2f}%; background-color: {color}")
@@ -1520,7 +1673,7 @@ def render_prediction_card(
     with ui.element("aside").classes(
         "prediction-panel fnb-box rounded-xl border border-[#4d617e] bg-[#314056] p-5 flex flex-col no-wrap gap-4 min-w-0 min-h-0"
     ).props('data-wt-target="prediction-panel"'):
-        with ui.column().classes("w-full shrink-0 gap-3").props('data-wt-target="prediction"'):
+        with ui.column().classes("prediction-summary w-full shrink-0 gap-3").props('data-wt-target="prediction"'):
             render_section_heading("Predikce komplikace", "insights")
             if patient.is_demo:
                 ui.label("Ukázkové výsledky").classes(
@@ -1530,7 +1683,7 @@ def render_prediction_card(
             # Final case classification: manual grade if set, otherwise the AI prediction.
             final_score = manual_case_score if manual_case_score is not None else case_ai_score
             with ui.row(wrap=False).classes(
-                "w-full shrink-0 items-center justify-between gap-2 rounded-xl border-2 px-3.5 py-2.5"
+                "prediction-verdict w-full shrink-0 items-center justify-between gap-2 rounded-xl border-2 px-3.5 py-2.5"
             ).style(
                 f"border-color: {DINDO_COLORS[final_score]}; background-color: {DINDO_COLORS[final_score]}1f"
                 if final_score is not None else "border-color: #4d617e; background-color: #243042"
@@ -1551,18 +1704,19 @@ def render_prediction_card(
                             "text-sm px-2 py-0.5 rounded bg-[#243042] border border-[#4d617e] text-[#ebf1f9] font-bold"
                         )
 
-            report_histogram = ui.element("div").classes("w-full")
-            refresh_report_prediction()
-            render_probability_histogram(
-                "Celý případ · finální predikce", "folder_open", "#6ee7b7", patient.case_class_probs,
-                "Predikce pro celý případ není dostupná.",
-            )
+            with ui.element("div").classes("probability-histograms w-full grid gap-3"):
+                report_histogram = ui.element("div").classes("w-full")
+                refresh_report_prediction()
+                render_probability_histogram(
+                    "Celý případ · finální predikce", "folder_open", "#6ee7b7", patient.case_class_probs,
+                    "Predikce pro celý případ není dostupná.",
+                )
 
         # Manual grade editor — whole case only
         with ui.element("div").classes(
-            "fnb-box w-full mt-auto shrink-0 p-3.5 rounded-xl border-2 border-[#68b5f0]/55 bg-[#243042]/75 flex flex-col gap-2.5"
+            "grade-editor fnb-box w-full mt-auto shrink-0 p-3.5 rounded-xl border-2 border-[#68b5f0]/55 bg-[#243042]/75 flex flex-col gap-2.5"
         ).props('data-wt-target="grade-editor"'):
-            with ui.column().classes("w-full gap-1.5 rounded-md border border-[#4d617e] bg-[#314056]/80 p-2"):
+            with ui.column().classes("grade-editor-header w-full gap-1.5 rounded-md border border-[#4d617e] bg-[#314056]/80 p-2"):
                 with ui.row(wrap=False).classes("w-full items-center justify-between gap-2"):
                     with ui.row(wrap=False).classes("min-w-0 items-center gap-1.5 text-xs font-semibold text-[#ebf1f9]"):
                         ui.icon("border_color", size="16px").classes("shrink-0 text-[#68b5f0]").props('aria-hidden="true"')
@@ -1580,7 +1734,7 @@ def render_prediction_card(
                     ui.icon("info_outline", size="14px").classes("shrink-0 text-[#68b5f0]").props('aria-hidden="true"')
                     ui.label("Klikněte na požadovaný stupeň.")
 
-            with ui.grid(columns=4).classes("w-full gap-1.5").props('data-wt-click="grade-buttons"'):
+            with ui.grid(columns=4).classes("grade-buttons w-full gap-1.5").props('data-wt-click="grade-buttons"'):
                 for idx, (grade, color) in enumerate(zip(DINDO_GRADES, DINDO_COLORS, strict=True)):
                     selected = manual_case_score == idx
                     bg = f"{color}38" if selected else f"{color}16"
@@ -1600,7 +1754,7 @@ def render_prediction_card(
 
 
 def render_document_card(
-    entry: TimelineDocument, on_highlights_changed: Callable[[], None],
+    entry: TimelineDocument, on_highlights_changed: Callable[[HighlightOperation | None], None],
 ) -> Callable[[], None]:
     document = entry.record
     _, title = DOCUMENT_TYPES.get(document.doc_type, ("description", document.doc_type))
@@ -1619,7 +1773,7 @@ def render_document_card(
     def restore_highlight(redo: bool) -> None:
         if entry.restore_highlight_edit(redo=redo):
             refresh_prediction()
-            on_highlights_changed()
+            on_highlights_changed(None)
 
     def edit_highlight(event: events.GenericEventArguments) -> None:
         if not isinstance(event.args, dict):
@@ -1629,18 +1783,21 @@ def render_document_card(
             return
         operation = event.args.get("operation")
         if operation == "remove":
-            entry.remove_highlight(start, end)
+            changed = entry.remove_highlight(start, end)
         elif operation == "add" and document.content[start:end].strip():
-            entry.add_highlight(start, end)
+            changed = entry.add_highlight(start, end)
         else:
             return
-        refresh_prediction()
-        on_highlights_changed()
+        if changed:
+            refresh_prediction()
+            on_highlights_changed(operation)
 
     with ui.element("article").classes(
         "document-panel fnb-box rounded-xl border border-[#4d617e] bg-[#314056] p-5 flex flex-col no-wrap gap-3 min-w-0 min-h-0"
     ).props('data-wt-target="document"'):
-        with ui.row().classes("w-full shrink-0 items-start justify-between gap-3 border-b border-[#4d617e] pb-3"):
+        with ui.row().classes(
+            "document-panel-header w-full shrink-0 items-start justify-between gap-3 border-b border-[#4d617e] pb-3"
+        ):
             with ui.column().classes("gap-1 min-w-0"):
                 with ui.row().classes("min-w-0 items-center gap-x-2 gap-y-1"):
                     if document.doc_type != title:
@@ -1659,9 +1816,9 @@ def render_document_card(
 
             if document.content.strip():
                 with ui.column().classes(
-                    "ml-auto w-96 max-w-full gap-2 rounded-md border border-[#4d617e] bg-[#243042]/75 p-3"
+                    "document-toolbar ml-auto w-96 max-w-full gap-2 rounded-md border border-[#4d617e] bg-[#243042]/75 p-3"
                 ):
-                    with ui.row(wrap=False).classes("w-full items-center justify-between gap-2"):
+                    with ui.row(wrap=False).classes("document-toolbar-heading w-full items-center justify-between gap-2"):
                         with ui.row(wrap=False).classes(
                             "min-w-0 flex-1 items-center gap-2 text-sm font-semibold text-[#ebf1f9]"
                         ):
@@ -1684,7 +1841,7 @@ def render_document_card(
                         ui.label("Označte text a klikněte pravým tlačítkem.")
 
         with ui.element("div").classes(
-            "fnb-box w-full flex-1 min-h-0 flex flex-col rounded-lg border border-[#4d617e] bg-[#243042]/50"
+            "document-body fnb-box w-full flex-1 min-h-0 flex flex-col rounded-lg border border-[#4d617e] bg-[#243042]/50"
         ):
             with ui.column().classes("document-scroll w-full flex-1 min-h-0 no-wrap gap-4 px-3 py-2").props(
                 'tabindex="0" role="region" aria-label="Obsah zprávy"'
@@ -1714,7 +1871,7 @@ def render_patient(
     patient: TimelinePatient,
     timeline_panel: ui.element,
     on_timeline_click: Callable[[], None] | None = None,
-    on_highlight_edit: Callable[[], None] | None = None,
+    on_highlight_edit: Callable[[HighlightOperation], None] | None = None,
     on_grade_change: Callable[[], None] | None = None,
     on_legend_open: Callable[[], None] | None = None,
 ) -> Callable[[int | None], None] | None:
@@ -1744,20 +1901,20 @@ def render_patient(
             default=initial_index,
         )
 
-    def handle_highlights_changed(entry: TimelineDocument, point: TimelinePoint) -> None:
+    def handle_highlights_changed(
+        entry: TimelineDocument, point: TimelinePoint, operation: HighlightOperation | None,
+    ) -> None:
         update_timeline_point(entry, point)
-        if on_highlight_edit is not None:
-            on_highlight_edit()
+        if operation is not None and on_highlight_edit is not None:
+            on_highlight_edit(operation)
 
     def show_document(entry: TimelineDocument, point: TimelinePoint) -> None:
         nonlocal refresh_selected_document, refresh_selected_prediction
         detail.clear()
         with detail:
-            with ui.element("div").classes(
-                "w-full flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_21rem] gap-4 items-stretch"
-            ):
+            with ui.element("div").classes("workspace-detail w-full flex-1 min-h-0 grid gap-4 items-stretch"):
                 refresh_selected_document = render_document_card(
-                    entry, lambda: handle_highlights_changed(entry, point)
+                    entry, lambda operation: handle_highlights_changed(entry, point, operation)
                 )
                 refresh_selected_prediction = render_prediction_card(entry, patient, apply_manual_case_score)
 
@@ -1833,7 +1990,7 @@ def render_patient(
             "timeline-point rounded-lg border border-transparent "
             + ("text-[#8796ab] opacity-60 hover:opacity-90" if is_empty else "text-[#ebf1f9]")
         ).style(
-            f"position: absolute; top: 0.625rem; width: {TIMELINE_POINT_WIDTH_REM}rem; transform: translateX(-50%)"
+            f"position: absolute; width: {TIMELINE_POINT_WIDTH_REM}rem; transform: translateX(-50%)"
         ) as point:
             if is_operation:
                 title_classes = "text-sm font-bold text-cyan-200"
@@ -1843,7 +2000,7 @@ def render_patient(
                 title_classes = "text-xs font-semibold text-[#ebf1f9]"
             with ui.column().classes("w-full items-center gap-0.5 py-1"):
                 with ui.column().classes("timeline-point-main items-center gap-0.5 rounded-lg pb-0.5"):
-                    with ui.row().classes("relative h-11 items-center justify-center"):
+                    with ui.row().classes("timeline-icon-row relative items-center justify-center"):
                         symbol = ui.icon(icon, size="24px" if is_operation else "18px")
                         spinner = ui.spinner("oval", size="3rem", color="cyan-3").classes(
                             "pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
@@ -1950,7 +2107,7 @@ def render_patient(
 
     with timeline_panel:
         with ui.element("div").classes(
-            "fnb-box w-full rounded-xl border border-[#4d617e] bg-[#314056] px-4 py-2.5 flex flex-col gap-2"
+            "fnb-box relative w-full rounded-xl border border-[#4d617e] bg-[#314056] px-4 py-2.5 flex flex-col gap-2"
         ).props('data-wt-target="timeline"'):
             with ui.row().classes("w-full items-center justify-between gap-2"):
                 ui.label("Časová osa & Skóre Clavien–Dindo").classes("text-xs font-semibold text-[#ebf1f9]")
@@ -1967,7 +2124,7 @@ def render_patient(
                         "min-h-8 shrink-0 rounded-md bg-[#68b5f0] px-2.5 text-xs font-semibold text-[#0c1220] hover:bg-[#9ed2f6]"
                     )
             with ui.column().classes(
-                "w-full gap-2 rounded-lg border border-[#4d617e] bg-[#243042] px-3 py-2 text-xs text-[#ebf1f9]"
+                "timeline-legend w-full gap-2 rounded-lg border border-[#4d617e] bg-[#243042] px-3 py-2 text-xs text-[#ebf1f9]"
             ).props('role="region" aria-label="Legenda časové osy"') as timeline_legend:
                 with ui.row().classes("items-center gap-x-5 gap-y-2"):
                     for line_style, label in (("dashed", "AI stupeň zprávy"), ("solid", "Výsledný stupeň případu")):
@@ -2010,7 +2167,7 @@ def render_patient(
                         for score in reversed(range(len(DINDO_GRADES))):
                             top = 100 * (1 - score / DINDO_MAX_SCORE)
                             ui.label(DINDO_GRADES[score]).classes(
-                                "absolute w-full -translate-y-1/2 text-center text-[11px] font-semibold"
+                                "timeline-grade-label absolute w-full -translate-y-1/2 text-center text-[11px] font-semibold"
                             ).style(f"top: {top}%; color: {DINDO_COLORS[score]}")
 
             with plot_row, ui.element("div").classes(
@@ -2071,11 +2228,11 @@ def render_patient(
                             }],
                         }, renderer="svg").classes(f"timeline-chart w-full {CHART_HEIGHT_CLASSES}")
                     with ui.element("nav").classes("w-full").props('aria-label="Časová osa dokumentů"'):
-                        with ui.element("div").classes("relative h-[9.25rem] w-full"):
+                        with ui.element("div").classes("timeline-lane relative w-full"):
                             inset = 50 / report_count
                             ui.element("div").classes(
-                                "pointer-events-none absolute h-0.5 bg-[#4d617e]"
-                            ).style(f"top: {TIMELINE_ICON_CENTER_REM}rem; left: {inset}%; right: {inset}%")
+                                "timeline-lane-line pointer-events-none absolute h-0.5 bg-[#4d617e]"
+                            ).style(f"left: {inset}%; right: {inset}%")
                             for index, entry in enumerate(patient.documents):
                                 plot_position = (index + 0.5) / report_count
                                 point = add_timeline_point(entry)
@@ -2773,7 +2930,7 @@ def home() -> RedirectResponse | None:
                 patient,
                 timeline_panel,
                 on_timeline_click=wt_opened_timeline_report if wt_active else None,
-                on_highlight_edit=lambda: wt_complete_task("highlight_edit"),
+                on_highlight_edit=lambda operation: wt_complete_task(f"highlight_{operation}"),
                 on_grade_change=lambda: wt_complete_task("grade_change"),
                 on_legend_open=lambda: wt_complete_task("open_legend"),
             )
@@ -2784,7 +2941,7 @@ def home() -> RedirectResponse | None:
         records: list[DocumentRecord],
         source_kind: Literal["server", "xml"],
     ) -> None:
-        nonlocal is_loading
+        nonlocal is_loading, wt_steps
         if is_loading or (wt_active and wt_mode == "demo"):
             return
         is_loading = True
@@ -2809,7 +2966,12 @@ def home() -> RedirectResponse | None:
             if client.is_deleted:
                 return
             present_patient(patient)
-            if wt_active:
+            step = wt_current_step()
+            if step is not None and step.id == "load_case":
+                wt_steps = build_walkthrough_steps(
+                    "real", include_highlights=any(not is_empty_report(entry.record) for entry in patient.documents),
+                )
+                wt_completed_tasks.clear()
                 if not patient.documents:
                     wt_completed_tasks[wt_index + 1].add("timeline_click")
                 wt_complete_task("load_case", auto_advance=True)
@@ -3057,6 +3219,8 @@ def home() -> RedirectResponse | None:
                 click_selector, click_label = '[data-wt-click="timeline-legend"]', "Otevřete legendu"
         if step.id == "timeline" and "timeline_click" in completed and timeline_line != "case":
             click_selector = None
+        if step.id == "highlight_remove" and "highlight_remove" in completed:
+            click_selector = None
         click_sel_js = json.dumps(click_selector)
         click_lbl_js = json.dumps(click_label)
         alt_sel_js = json.dumps(step.alt_click_selector)
@@ -3070,11 +3234,11 @@ def home() -> RedirectResponse | None:
     def wt_render_board() -> None:
         if wt_active:
             sidebar_el.classes(
-                replace="wt-sidebar wt-sidebar-active fnb-box w-full lg:w-72 rounded-xl border border-[#68b5f0]/75 bg-[#2a374b] p-3 flex flex-col justify-between gap-4 shrink-0"
+                replace="wt-sidebar wt-sidebar-active fnb-box w-full lg:w-72 rounded-xl border border-[#68b5f0]/75 bg-[#2a374b] p-3 flex flex-col no-wrap justify-between gap-4 shrink-0"
             )
         else:
             sidebar_el.classes(
-                replace="wt-sidebar fnb-box w-full lg:w-56 rounded-xl border border-[#4d617e] bg-[#2a374b] p-3 flex flex-col justify-between gap-4 shrink-0"
+                replace="wt-sidebar fnb-box w-full lg:w-56 rounded-xl border border-[#4d617e] bg-[#2a374b] p-3 flex flex-col no-wrap justify-between gap-4 shrink-0"
             )
 
         wt_board_header.set_visibility(wt_active)
@@ -3232,8 +3396,11 @@ def home() -> RedirectResponse | None:
 
     def wt_opened_timeline_report() -> None:
         step = wt_current_step()
-        if step is not None and step.id == "timeline":
-            wt_complete_task("timeline_click", auto_advance=True)
+        if step is None or step.id != "timeline":
+            return
+        if step.timeline_line == "case" and "open_legend" not in wt_completed_tasks[wt_index]:
+            return
+        wt_complete_task("timeline_click", auto_advance=True)
 
     def wt_complete_task(task_key: str, *, auto_advance: bool = False) -> None:
         nonlocal wt_index
@@ -3261,6 +3428,8 @@ def home() -> RedirectResponse | None:
         next_step = wt_steps[wt_index]
         if next_step.id == "back_to_cases":
             wt_completed_tasks[wt_index].discard("back_to_cases")
+        elif next_step.id == "timeline" and next_step.demo_case_id is not None:
+            wt_completed_tasks[wt_index].discard("timeline_click")
         if next_step.stage == 1:
             select_step("load", from_walkthrough=True)
             render_case_rows()
@@ -3331,14 +3500,7 @@ def home() -> RedirectResponse | None:
                 "shadow-sm flex items-center justify-center shrink-0"
             ):
                 ui.icon("add", size="22px").classes("text-[#68b5f0] font-bold").props('aria-hidden="true"')
-            with ui.row(wrap=False).classes("items-center gap-2 min-w-0"):
-                with ui.row(wrap=False).classes("items-baseline gap-1.5 min-w-0 tracking-tight"):
-                    ui.label("Komplikace").classes("font-bold text-base text-[#ebf1f9] whitespace-nowrap")
-                    ui.label("mezi řádky").classes("font-semibold text-base text-[#68b5f0] truncate")
-                ui.label("CDC").classes(
-                    "shrink-0 rounded-md border border-[#68b5f0]/40 bg-[#0b2265]/80 px-1.5 py-0.5 "
-                    "text-[10px] font-bold tracking-wider text-[#68b5f0]"
-                )
+            ui.label("CDC Expert").classes("font-bold text-base text-[#ebf1f9] tracking-tight whitespace-nowrap")
 
         with ui.element("div").classes(
             "patient-status fnb-box flex min-w-0 max-w-[14rem] lg:max-w-[20rem] items-center rounded-full px-3.5 "
@@ -3386,12 +3548,12 @@ def home() -> RedirectResponse | None:
     # =========================================================
     # MAIN SHELL: FLOATING ROUNDED SIDEBAR + CONTENT
     # =========================================================
-    with ui.element("div").classes("w-full flex flex-1 min-h-0 flex-col lg:flex-row no-wrap p-2.5 sm:p-4 gap-3 lg:gap-5"):
+    with ui.element("div").classes("app-main w-full flex flex-1 min-h-0 flex-col lg:flex-row no-wrap p-2.5 sm:p-4 gap-3 lg:gap-5"):
         # LEFT FLOATING SIDEBAR (Steps 1, 2, 3 + Walkthrough Board + Server FN Brno card)
         with ui.element("aside").classes(
-            "wt-sidebar fnb-box w-full lg:w-56 rounded-xl border border-[#4d617e] bg-[#2a374b] p-3 flex flex-col justify-between gap-4 shrink-0"
+            "wt-sidebar fnb-box w-full lg:w-56 rounded-xl border border-[#4d617e] bg-[#2a374b] p-3 flex flex-col no-wrap justify-between gap-4 shrink-0"
         ) as sidebar_el:
-            with ui.column().classes("w-full gap-3 min-h-0 overflow-y-auto"):
+            with ui.column().classes("sidebar-navigation w-full gap-3 min-h-0 overflow-y-auto"):
                 wt_board_header = ui.column().classes(
                     "w-full gap-1.5 rounded-lg border border-[#22d3ee]/40 bg-[#1e293b]/90 p-2.5"
                 )
@@ -3629,7 +3791,7 @@ def home() -> RedirectResponse | None:
                 cohorts_host = ui.column().classes("w-full flex-1 min-h-0 gap-0")
             view_cohorts.set_visibility(False)
 
-    timeline_panel = ui.element("footer").classes("w-full shrink-0 px-4 pb-4")
+    timeline_panel = ui.element("footer").classes("workspace-timeline w-full shrink-0 px-4 pb-4")
     timeline_panel.set_visibility(False)
 
     # SAVE CONFIRMATION MODAL
