@@ -2,12 +2,15 @@ import json
 import logging
 import sys
 import tomllib
-from collections.abc import Callable, Sequence
-from dataclasses import dataclass, field
+from collections import defaultdict
+from collections.abc import Awaitable, Callable, Sequence
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timezone
 from functools import cache
+from hashlib import sha256
 from html import escape
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from threading import Lock
 from typing import TYPE_CHECKING, Literal
 from xml.etree.ElementTree import ParseError
@@ -21,6 +24,7 @@ if not __package__:
     sys.path.insert(0, str(REPO_ROOT))
 
 from data.patient_records import (
+    ANNOTATION_RE,
     DocumentRecord,
     REL_TIME_RE,
     parse_patient_parquet,
@@ -46,11 +50,15 @@ LOCAL_PREDICTION_LOCK = Lock()
 DOCUMENT_TEXT_STYLE = "white-space: pre-wrap; overflow-wrap: anywhere"
 OPERATION_DOCUMENT_TYPE = "OPE.Protokol"
 DAY0_COLOR = "#22d3ee"
-CASE_TABLE_COLUMNS = "grid grid-cols-[minmax(7rem,1fr)_9rem_9rem_8rem] items-center gap-3"
+CASE_TABLE_COLUMNS = "grid grid-cols-[minmax(7rem,1fr)_9rem_9rem] items-center gap-3"
+CASE_ACTION_BUTTON_CLASSES = "fnb-box h-9 shrink-0 rounded-lg border px-3 text-xs font-semibold"
+DIALOG_CLOSE_BUTTON_CLASSES = "border border-[#4d617e] bg-[#243042] font-semibold text-[#ebf1f9] hover:bg-[#3a4b64]"
 
 PAGE_CSS = """
 :root {
     --fnb-bg: #243042;
+    --fnb-desktop-blue: #284a70;
+    --fnb-desktop-cyan: #356d83;
     --fnb-sidebar: #2a374b;
     --fnb-surface: #314056;
     --fnb-surface-alt: #3a4b64;
@@ -74,6 +82,9 @@ html, body, .q-layout, .q-page-container, .q-page, .nicegui-layout, .nicegui-con
     padding: 0 !important;
     gap: 0 !important;
     min-height: 100vh;
+    background-image: radial-gradient(
+        ellipse at top right, var(--fnb-desktop-cyan), var(--fnb-desktop-blue) 42%, var(--fnb-bg) 95%
+    );
 }
 
 html {
@@ -82,6 +93,14 @@ html {
 
 /* UI fonts one step larger; report text uses its standard Tailwind size. */
 body, .q-btn, .q-field, .q-notification { font-size: 0.875rem; }
+.q-notification.review-success-toast {
+    background-color: #243042 !important;
+    border: 1px solid #4d617e;
+    color: #ebf1f9 !important;
+}
+.review-success-toast .q-notification__icon {
+    color: #86efac;
+}
 .text-\\[10px\\]:not(.document-scroll *) { font-size: 0.75rem !important; }
 .text-\\[11px\\]:not(.document-scroll *) { font-size: 0.8125rem !important; }
 .text-xs:not(.document-scroll *) { font-size: 0.875rem !important; line-height: 1.25rem !important; }
@@ -92,27 +111,44 @@ body, .q-btn, .q-field, .q-notification { font-size: 0.875rem; }
 .text-2xl:not(.document-scroll *) { font-size: 1.6875rem !important; line-height: 2.25rem !important; }
 .text-3xl:not(.document-scroll *) { font-size: 2.0625rem !important; line-height: 2.5rem !important; }
 
+.header-actions .q-btn, .patient-status {
+    height: 2.25rem;
+    min-height: 2.25rem;
+    padding-block: 0;
+}
+
+:is(.header-actions .q-btn, .case-refresh-button) {
+    background-color: transparent;
+    border: 1px solid transparent;
+    transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+:is(.header-actions .q-btn, .case-refresh-button):enabled:not([aria-disabled="true"]):is(:hover, :focus-visible) {
+    background-color: var(--fnb-surface-alt);
+    border-color: var(--fnb-accent);
+}
+
+:is(.header-actions .q-btn, .case-refresh-button):focus-visible {
+    outline: 2px solid var(--fnb-accent);
+    outline-offset: 2px;
+}
+
+.case-support-card {
+    min-height: 8rem;
+}
+
 .font-size-button[aria-disabled="true"] {
     cursor: default;
     opacity: 0.45;
 }
 
-.document-panel, .prediction-panel {
+.document-panel {
     height: clamp(18rem, 55dvh, 30rem);
 }
 
-.document-scroll, .prediction-panel {
+.document-scroll {
     overflow-y: auto;
     scrollbar-gutter: stable;
-}
-
-.document-metadata {
-    width: fit-content;
-    max-width: 100%;
-}
-
-.document-metadata.q-expansion-item--expanded {
-    width: 100%;
 }
 
 @media (min-width: 1024px) and (min-height: 680px) {
@@ -130,8 +166,17 @@ body, .q-btn, .q-field, .q-notification { font-size: 0.875rem; }
         max-height: none;
     }
 
-    .document-panel, .prediction-panel {
+    .nicegui-content:has(.patient-workspace:not(.hidden)) {
         height: auto;
+        min-height: 100dvh;
+    }
+}
+
+@media (min-width: 1024px) {
+    .document-panel {
+        height: auto;
+        min-height: clamp(18rem, 55dvh, 30rem);
+        contain: size;
     }
 }
 
@@ -146,6 +191,33 @@ body, .q-btn, .q-field, .q-notification { font-size: 0.875rem; }
 .fnb-box:hover {
     border-color: rgba(104, 181, 240, 0.72) !important;
     box-shadow: 0 0 18px rgba(104, 181, 240, 0.18);
+}
+
+.timeline-point .q-focus-helper {
+    opacity: 0 !important;
+}
+
+.timeline-point-main {
+    width: calc(100% - 0.75rem);
+}
+
+.timeline-point[aria-pressed="true"] .timeline-point-main {
+    background-color: var(--fnb-navy);
+    box-shadow: inset 0 0 0 1px var(--fnb-accent);
+}
+
+.timeline-point[data-empty="true"][aria-pressed="true"] .timeline-point-main {
+    background-color: var(--fnb-surface-alt);
+    box-shadow: inset 0 0 0 1px var(--fnb-border);
+}
+
+.timeline-marker-icon {
+    position: relative;
+    transition: box-shadow 160ms ease;
+}
+
+.timeline-point:is(:hover, :focus-visible) .timeline-marker-icon {
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--timeline-aura) 32%, transparent), 0 0 14px var(--timeline-aura) !important;
 }
 
 .step-btn {
@@ -191,25 +263,37 @@ body, .q-btn, .q-field, .q-notification { font-size: 0.875rem; }
 }
 
 .xml-upload.q-uploader {
-    width: fit-content;
+    width: 100%;
     max-width: 100%;
     background: transparent;
 }
 
 .xml-upload .q-uploader__header {
     background: transparent;
+    padding: 0;
+}
+
+.xml-upload-button {
+    background-color: var(--fnb-surface-alt);
+    border-color: var(--fnb-accent);
+    color: var(--fnb-text);
+}
+
+.xml-upload-button .q-icon {
+    color: var(--fnb-accent);
+}
+
+.xml-upload-button:is(:hover, :focus-visible) {
+    background-color: var(--fnb-navy);
 }
 
 .xml-upload .q-uploader__list {
     display: none;
 }
 
-.xml-upload .q-btn {
-    padding: 0.5rem 1.25rem;
-    border: 1px solid var(--fnb-text);
-    border-radius: 0.625rem;
-    background: var(--fnb-navy);
-    color: var(--fnb-text);
+.xml-path-input input::placeholder {
+    color: var(--fnb-muted);
+    opacity: 0.72;
 }
 
 .timeline-dragging, .timeline-dragging * {
@@ -232,11 +316,46 @@ body, .q-btn, .q-field, .q-notification { font-size: 0.875rem; }
     font-size: 0.8125rem !important;
 }
 
+html[data-wt-timeline-line="case"] .timeline-chart svg path[stroke-width="3"]:not([stroke-dasharray]),
+html[data-wt-timeline-line="reports"] .timeline-chart svg path[stroke-width="2.5"][stroke-dasharray] {
+    filter: drop-shadow(0 0 4px rgba(235, 241, 249, 0.72));
+    animation: wt-timeline-line-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes wt-timeline-line-pulse {
+    0%, 100% { filter: drop-shadow(0 0 2px rgba(235, 241, 249, 0.45)); }
+    50% { filter: drop-shadow(0 0 6px #ebf1f9) brightness(1.55); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html[data-wt-timeline-line] .timeline-chart svg path {
+        animation: none !important;
+    }
+}
+
 .document-highlight--predicted {
     background-color: rgba(251, 191, 36, 0.25);
     --highlight-underline: #f59e0b;
     --highlight-line-style: solid;
     color: #fef3c7 !important;
+}
+
+.wt-document-step [data-wt-target="document"] .document-highlight--predicted {
+    box-shadow: 0 0 7px rgba(251, 191, 36, 0.48);
+    animation: wt-highlight-aura 2.4s ease-in-out infinite;
+}
+
+@keyframes wt-highlight-aura {
+    0%, 100% { box-shadow: 0 0 4px rgba(251, 191, 36, 0.34); }
+    50% { box-shadow: 0 0 10px 2px rgba(251, 191, 36, 0.64); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wt-document-step [data-wt-target="document"] .document-highlight--predicted,
+    .wt-document-step .wt-click-ring,
+    .wt-document-step .wt-click-pill {
+        animation: none;
+    }
 }
 
 .document-highlight--manual {
@@ -290,11 +409,268 @@ body, .q-btn, .q-field, .q-notification { font-size: 0.875rem; }
 .document-highlight-menu button:first-child {
     color: #f87171;
 }
+
+.wt-overlay-root {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 4000;
+}
+
+.wt-mask {
+    position: fixed;
+    background: rgba(3, 6, 14, 0.88);
+    backdrop-filter: blur(2.5px);
+    pointer-events: auto;
+    z-index: 4000;
+    transition: top 180ms ease, left 180ms ease, width 180ms ease, height 180ms ease;
+}
+
+.q-dialog__backdrop {
+    background: rgba(3, 6, 14, 0.82) !important;
+    backdrop-filter: blur(2px);
+}
+
+.nicegui-error-popup {
+    background-color: #1b273b !important;
+    color: #ebf1f9 !important;
+    border: 1px solid #68b5f0 !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6) !important;
+}
+
+#popup {
+    display: none !important;
+}
+
+[data-fnb-server-pill], [data-fnb-ai-pill] {
+    width: 5.5rem;
+    justify-content: center;
+}
+
+[data-fnb-server-pill][data-offline="true"] {
+    background-color: rgba(239, 68, 68, 0.18) !important;
+    border-color: rgba(248, 113, 113, 0.55) !important;
+    color: #f87171 !important;
+}
+
+.wt-spotlight-ring {
+    position: fixed;
+    pointer-events: none;
+    z-index: 4200;
+    border-radius: 12px;
+    border: 2px solid #68b5f0;
+    animation: wt-ambient-pulse 2.2s ease-in-out infinite;
+    transition: top 180ms ease, left 180ms ease, width 180ms ease, height 180ms ease;
+}
+
+@keyframes wt-ambient-pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 3px rgba(104, 181, 240, 0.28), 0 0 22px rgba(104, 181, 240, 0.45);
+    }
+    50% {
+        box-shadow: 0 0 0 6px rgba(34, 211, 238, 0.42), 0 0 38px rgba(104, 181, 240, 0.75);
+    }
+}
+
+.wt-sidebar {
+    transition: width 220ms ease;
+}
+
+.wt-sidebar-active {
+    position: relative;
+    z-index: 4100;
+}
+
+.wt-popover {
+    position: fixed;
+    z-index: 4300;
+    width: min(26rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+    flex-wrap: nowrap;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 24px rgba(104, 181, 240, 0.28);
+    transition: top 180ms ease, left 180ms ease;
+}
+
+.wt-popover > * {
+    flex-shrink: 0;
+}
+
+@media (max-height: 480px) {
+    .wt-popover {
+        max-height: 50dvh;
+    }
+}
+
+.wt-click-ring {
+    position: fixed;
+    pointer-events: none;
+    z-index: 4250;
+    border-radius: 10px;
+    border: 2px solid #22d3ee;
+    animation: wt-click-pulse 1.3s ease-in-out infinite;
+}
+
+.wt-click-pill {
+    position: fixed;
+    pointer-events: none;
+    z-index: 4260;
+    align-items: center;
+    padding: 0.2rem 0.65rem;
+    border-radius: 9999px;
+    background: #22d3ee;
+    color: #0b1220;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55), 0 0 16px rgba(34, 211, 238, 0.65);
+    animation: wt-pill-bounce 1.3s ease-in-out infinite;
+}
+
+@keyframes wt-click-pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.45), 0 0 18px rgba(34, 211, 238, 0.7);
+    }
+    50% {
+        box-shadow: 0 0 0 6px rgba(34, 211, 238, 0.15), 0 0 28px rgba(34, 211, 238, 0.95);
+    }
+}
+
+@keyframes wt-pill-bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+.wt-alt-ring {
+    position: fixed;
+    pointer-events: none;
+    z-index: 4240;
+    border-radius: 10px;
+    border: 2px dashed #fbbf24;
+    box-shadow: 0 0 14px rgba(251, 191, 36, 0.35);
+}
+
+.wt-alt-pill {
+    position: fixed;
+    pointer-events: none;
+    z-index: 4255;
+    align-items: center;
+    padding: 0.18rem 0.6rem;
+    border-radius: 9999px;
+    background: #1b273b;
+    border: 1.5px dashed #fbbf24;
+    color: #fde68a;
+    font-size: 0.72rem;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+
+/* Light mode theme overrides */
+html.light-mode {
+    --fnb-bg: #eef2f7;
+    --fnb-desktop-blue: #d2e2f9;
+    --fnb-desktop-cyan: #b6def2;
+    --fnb-sidebar: #e2e8f0;
+    --fnb-surface: #ffffff;
+    --fnb-surface-alt: #f1f5f9;
+    --fnb-border: #cbd5e1;
+    --fnb-navy: #dbeafe;
+    --fnb-accent: #0284c7;
+    --fnb-text: #0f172a;
+    --fnb-muted: #475569;
+    --fnb-success: #16a34a;
+    --fnb-warning: #d97706;
+    --fnb-cyan: #0891b2;
+}
+
+html.light-mode .bg-\\[\\#314056\\],
+html.light-mode .bg-\\[\\#1b273b\\] {
+    background-color: #ffffff !important;
+}
+
+html.light-mode .bg-\\[\\#2a374b\\] {
+    background-color: #e8eef6 !important;
+}
+
+html.light-mode .bg-\\[\\#243042\\],
+html.light-mode .bg-\\[\\#243042\\]\\/50,
+html.light-mode .bg-\\[\\#243042\\]\\/60,
+html.light-mode .bg-\\[\\#243042\\]\\/75,
+html.light-mode .bg-\\[\\#243042\\]\\/80,
+html.light-mode .bg-\\[\\#1e293b\\]\\/90 {
+    background-color: #f8fafc !important;
+}
+
+html.light-mode .bg-\\[\\#3a4b64\\],
+html.light-mode .hover\\:bg-\\[\\#3a4b64\\]:hover {
+    background-color: #e2e8f0 !important;
+}
+
+html.light-mode .bg-\\[\\#0b2265\\],
+html.light-mode .bg-\\[\\#0b2265\\]\\/80,
+html.light-mode .bg-\\[\\#0b2265\\]\\/65 {
+    background-color: #dbeafe !important;
+}
+
+html.light-mode .from-\\[\\#314056\\] {
+    --tw-gradient-from: #ffffff !important;
+}
+
+html.light-mode .to-\\[\\#243042\\] {
+    --tw-gradient-to: #f1f5f9 !important;
+}
+
+html.light-mode .text-\\[\\#ebf1f9\\] {
+    color: #0f172a !important;
+}
+
+html.light-mode .text-\\[\\#b3c3d9\\],
+html.light-mode .text-\\[\\#8796ab\\] {
+    color: #475569 !important;
+}
+
+html.light-mode .text-\\[\\#68b5f0\\] {
+    color: #0284c7 !important;
+}
+
+html.light-mode .text-\\[\\#4ade80\\] {
+    color: #15803d !important;
+}
+
+html.light-mode .border-\\[\\#4d617e\\],
+html.light-mode .border-\\[\\#4d617e\\]\\/60,
+html.light-mode .border-\\[\\#4d617e\\]\\/70 {
+    border-color: #cbd5e1 !important;
+}
+
+html.light-mode .document-highlight--predicted {
+    background-color: rgba(251, 191, 36, 0.35);
+    color: #78350f !important;
+}
+
+html.light-mode .document-highlight--manual {
+    background-color: rgba(56, 189, 248, 0.28);
+    color: #0c4a6e !important;
+}
+
+html.light-mode .q-tooltip,
+html.light-mode .nicegui-error-popup {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #0284c7 !important;
+}
+
+html.light-mode .timeline-chart svg > rect:first-of-type {
+    fill: #f8fafc !important;
+}
 """
 
 TIMELINE_PAN_JS = Path(__file__).with_name("timeline_pan.js").read_text(encoding="utf-8")
 DOCUMENT_HIGHLIGHTS_JS = Path(__file__).with_name("document_highlights.js").read_text(encoding="utf-8")
 FONT_SCALE_JS = Path(__file__).with_name("font_scale.js").read_text(encoding="utf-8")
+WALKTHROUGH_JS = Path(__file__).with_name("walkthrough.js").read_text(encoding="utf-8")
 DOCUMENT_TYPES = {
     OPERATION_DOCUMENT_TYPE: ("healing", "Operace"),
     "INP.ZaverecnaZprava": ("assignment_turned_in", "Závěr. zpráva"),
@@ -357,6 +733,8 @@ class TimelineDocument:
     removed_spans: list[tuple[int, int]] = field(default_factory=list)
     predicted_improvement: str | None = None
     is_analyzing: bool = False
+    highlight_undo: list[tuple[list[tuple[int, int]], list[tuple[int, int]]]] = field(default_factory=list)
+    highlight_redo: list[tuple[list[tuple[int, int]], list[tuple[int, int]]]] = field(default_factory=list)
 
     def set_prediction(self, result: "InferenceResult", spans: tuple[tuple[int, int, float], ...]) -> None:
         grade = result.predicted_class
@@ -385,14 +763,40 @@ class TimelineDocument:
         return tuple(sorted(visible))
 
     def add_highlight(self, start: int, end: int) -> None:
-        self.manual_spans = merge_highlight_ranges([*self.manual_spans, (start, end)])
+        self._set_highlights(merge_highlight_ranges([*self.manual_spans, (start, end)]), self.removed_spans)
 
     def remove_highlight(self, start: int, end: int) -> None:
         if not any((start, end) == span[:2] for span in self.spans):
             return
-        if (start, end) in self.manual_spans:
-            self.manual_spans.remove((start, end))
-        self.removed_spans = merge_highlight_ranges([*self.removed_spans, (start, end)])
+        manual = [span for span in self.manual_spans if span != (start, end)]
+        removed = merge_highlight_ranges([*self.removed_spans, (start, end)])
+        self._set_highlights(manual, removed)
+
+    def _set_highlights(self, manual: list[tuple[int, int]], removed: list[tuple[int, int]]) -> None:
+        if (manual, removed) == (self.manual_spans, self.removed_spans):
+            return
+        self.highlight_undo.append((self.manual_spans, self.removed_spans))
+        self.highlight_redo.clear()
+        self.manual_spans, self.removed_spans = manual, removed
+
+    def restore_highlight_edit(self, *, redo: bool) -> bool:
+        source, destination = (self.highlight_redo, self.highlight_undo) if redo else (self.highlight_undo, self.highlight_redo)
+        if not source:
+            return False
+        destination.append((self.manual_spans, self.removed_spans))
+        self.manual_spans, self.removed_spans = source.pop()
+        return True
+
+
+HighlightRanges = tuple[tuple[int, int], ...]
+
+
+@dataclass(frozen=True)
+class ReviewEdits:
+    manual_case_score: int | None
+    highlights: tuple[tuple[HighlightRanges, HighlightRanges], ...]
+    case_ai_score: int | None
+    report_scores: tuple[int | None, ...]
 
 
 @dataclass
@@ -408,6 +812,35 @@ class TimelinePatient:
     initial_report_index: int = -1
     pending_local_reports: list[int] = field(default_factory=list)
     case_ai_score: int | None = None
+    is_demo: bool = False
+    review_baseline: ReviewEdits | None = None
+
+    def review_edits(self) -> ReviewEdits:
+        baseline = self.review_baseline
+        previous_scores = baseline.report_scores if baseline is not None else (None,) * len(self.documents)
+        case_score = self.case_ai_score
+        if case_score is None and baseline is not None:
+            case_score = baseline.case_ai_score
+        return ReviewEdits(
+            self.manual_case_score,
+            tuple((tuple(entry.manual_spans), tuple(entry.removed_spans)) for entry in self.documents),
+            case_score,
+            tuple(entry.score if entry.score is not None else previous for entry, previous in zip(self.documents, previous_scores, strict=True)),
+        )
+
+    def has_review_changes(self) -> bool:
+        return self.review_baseline is not None and self.review_edits() != self.review_baseline
+
+    def restore_manual_edits(self) -> None:
+        saved = self.review_baseline
+        if saved is None:
+            return
+        self.manual_case_score = saved.manual_case_score
+        for entry, (manual, removed) in zip(self.documents, saved.highlights, strict=True):
+            entry.manual_spans = list(manual)
+            entry.removed_spans = list(removed)
+            entry.highlight_undo.clear()
+            entry.highlight_redo.clear()
 
     def set_case_prediction(self, result: "InferenceResult") -> None:
         # The model chooses the grade before rounding the displayed probabilities.
@@ -425,11 +858,277 @@ class TimelinePoint:
     button: ui.button
     icon: ui.icon
     caption: ui.label
-    tooltip: ui.tooltip
     span_badge: ui.element
     span_count: ui.label
     improvement: ui.label
     spinner: ui.spinner
+
+
+@dataclass(frozen=True)
+class WalkthroughTask:
+    key: str
+    label: str
+    required: bool = True
+
+
+@dataclass(frozen=True)
+class WalkthroughStep:
+    id: str
+    stage: Literal[1, 2, 3]
+    short_title: str
+    title: str
+    description: str
+    target_selector: str
+    placement: Literal["bottom", "top", "right"] = "bottom"
+    tasks: tuple[WalkthroughTask, ...] = ()
+    click_selector: str | None = None
+    click_label: str = "Klikněte zde"
+    alt_click_selector: str | None = None
+    alt_click_label: str = "Nebo volitelně"
+    demo_case_id: str | None = None
+    timeline_line: Literal["case", "reports"] | None = None
+
+
+@dataclass(frozen=True)
+class DemoCase:
+    summary: str
+    document_index: int
+    grade_changes: tuple[tuple[int, str], ...]
+
+
+DEMO_CASES = {
+    "SYN-0448": DemoCase("Delší průběh se dvěma operacemi", 37, ((6, "II"), (7, "IVb"))),
+    "SYN-448-split": DemoCase("Stejný případ pouze do D+6", 21, ((6, "II"),)),
+}
+
+
+def build_walkthrough_steps(mode: Literal["demo", "real"]) -> list[WalkthroughStep]:
+    """Ordered mission steps from data selection (step 1) through saving changes (step 3)."""
+    load_step = WalkthroughStep(
+        id="load_case",
+        stage=1,
+        short_title="Vybrat pacienta",
+        title="1. Výběr reálného pacienta",
+        description=(
+            "Klikněte na řádek pacienta v seznamu (lze filtrovat podle ID) "
+            "nebo nahrajte vlastní XML soubor ve spodní kartě."
+        ),
+        target_selector='[data-wt-target="case-picker"]',
+        placement="bottom",
+        tasks=(WalkthroughTask("load_case", "Načíst pacienta ze seznamu nebo nahrát XML", required=True),),
+        click_selector='column:[data-wt-click="case-row"]',
+        click_label="Vyberte libovolného pacienta",
+        alt_click_selector='[data-wt-click="xml-upload-btn"]',
+        alt_click_label="Volitelně: vlastní XML",
+    )
+    grade_task = WalkthroughTask(
+        "grade_change",
+        "Vyzkoušet ruční stupeň Clavien–Dindo" if mode == "demo" else "Ručně změnit výsledný stupeň (pokud se váš závěr liší od AI)",
+        required=mode == "demo",
+    )
+
+    steps = [
+        load_step,
+        WalkthroughStep(
+            id="timeline",
+            stage=2,
+            short_title="Časová osa & graf",
+            title="2. Časová osa a vývoj skóre",
+            description=(
+                "Graf ukazuje vývoj predikovaného stupně Clavien–Dindo napříč hospitalizací. "
+                "Tyrkysový bod označuje den operace (D+0), žluté štítky počet důležitých pasáží. "
+                "Otevřete označenou epikrízu nebo jinou označenou zprávu, pokud epikríza v případu chybí."
+            ),
+            target_selector='[data-wt-target="timeline"]',
+            placement="top",
+            tasks=(WalkthroughTask("timeline_click", "Otevřít označenou zprávu na časové ose", required=True),),
+            click_selector='[data-wt-click="timeline-report"]',
+            click_label="Otevřete tuto zprávu",
+        ),
+        WalkthroughStep(
+            id="document",
+            stage=2,
+            short_title="Text zprávy & zvýraznění",
+            title="3. Obsah zprávy a zvýraznění textu",
+            description=(
+                "V panelu Zvýraznění textu nad zprávou najdete nápovědu a šipky zpět a znovu. "
+                "Žlutě podtržené pasáže označil AI model. Vlastní zvýraznění přidáte pravým kliknutím "
+                "na vybraný text. Zvýraznění odeberete pravým kliknutím na podtržený úsek."
+            ),
+            target_selector='[data-wt-target="document"]',
+            placement="right",
+            tasks=(WalkthroughTask("highlight_edit", "Přidat nebo odebrat zvýraznění v textu", required=False),),
+            click_selector='[data-wt-target="document"] .document-highlight--predicted',
+            click_label="Klikněte pravým tlačítkem",
+        ),
+        WalkthroughStep(
+            id="prediction",
+            stage=2,
+            short_title="AI predikce",
+            title="4. Predikce komplikace",
+            description=(
+                "Nahoře vidíte výslednou třídu Clavien–Dindo pro celý případ. Níže porovnáte rozdělení "
+                "pravděpodobností pro aktuálně zobrazenou zprávu i celý případ dohromady."
+            ),
+            target_selector='[data-wt-target="prediction"]',
+            placement="bottom",
+            tasks=(),
+        ),
+        WalkthroughStep(
+            id="grade_editor",
+            stage=2,
+            short_title="Ruční změna stupně",
+            title="5. Ruční změna klasifikace",
+            description=(
+                "Zde můžete přepsat výsledný stupeň Clavien–Dindo pro celý případ podle klinického úsudku. "
+                "Tlačítkem Reset se kdykoli vrátíte zpět k predikci AI."
+            ),
+            target_selector='[data-wt-target="grade-editor"]',
+            placement="top",
+            tasks=(grade_task,),
+            click_selector='[data-wt-click="grade-buttons"]',
+            click_label="Zvolte stupeň zde",
+        ),
+        WalkthroughStep(
+            id="save_changes",
+            stage=3,
+            short_title="Uložit změny",
+            title="6. Uložení výsledku",
+            description=(
+                "Na závěr uložte zkontrolovanou klasifikaci a anotace kliknutím na tlačítko "
+                "„3. Uložit změny“ v levém panelu."
+            ),
+            target_selector='[data-wt-target="save-btn"]',
+            placement="right",
+            tasks=(WalkthroughTask("save_review", "Kliknout na „3. Uložit změny“", required=True),),
+            click_selector='[data-wt-target="save-btn"]',
+            click_label="Klikněte pro uložení",
+        ),
+    ]
+    if mode == "real":
+        return steps
+
+    _, timeline, document, _, grade, save = steps
+    legend = WalkthroughStep(
+        id="legend", stage=2, short_title="Výsledek celého případu", title="Plná čára · výsledek celého případu",
+        description=(
+            "Pulzující plná čára ukazuje výsledný stupeň Clavien–Dindo pro celý případ, v této ukázce IVb. "
+            "Je vodorovná, protože stejný výsledek platí pro celý případ. Při ruční změně se přesune na zvolený stupeň. "
+            "Otevřete legendu a prohlédněte si její značky."
+        ),
+        target_selector=timeline.target_selector, placement="top",
+        tasks=(WalkthroughTask("open_legend", "Otevřít legendu"),),
+        click_selector='[data-wt-click="timeline-legend"]', click_label="Otevřete legendu",
+        timeline_line="case",
+    )
+    case_steps = {
+        "SYN-0448": (
+            legend,
+            replace(timeline, short_title="Vývoj po zprávách", title="Přerušovaná čára · vývoj po zprávách",
+                    timeline_line="reports", description=(
+                "Přerušovaná čára spojuje body s odhadem stupně podle zpráv dostupných v daný okamžik. "
+                "Posunem do stran si prohlédněte značky obou operací a otevřete epikrízu D+16."
+            )),
+            replace(document, id="report_overview", short_title="Prohlédnout zprávu", title="Prohlédnout epikrízu D+16",
+                    tasks=(), click_selector=None, description=(
+                "V otevřené zprávě si prohlédněte zvýrazněné pasáže a rozbalte metadata pod textem. "
+                "Úpravy si vyzkoušíte v další ukázce."
+            )),
+            WalkthroughStep(
+                id="back_to_cases", stage=2, short_title="Zpět na seznam", title="Návrat na výběr pacienta",
+                description="V horní liště klikněte na šipku zpět. Potom otevřete zkrácenou verzi případu.",
+                target_selector='[data-wt-target="top-bar"]',
+                tasks=(WalkthroughTask("back_to_cases", "Vrátit se na seznam pacientů"),),
+                click_selector='[data-wt-click="page-back"]',
+                click_label="Klikněte na šipku zpět",
+            ),
+        ),
+        "SYN-448-split": (
+            replace(document, title="Upravit zvýraznění v epikríze D+6", description=(
+                "Zkrácený případ je otevřený na poslední epikríze D+6. Označte text a klikněte pravým tlačítkem, "
+                "nebo odeberte zvýraznění z již označeného textu. Šipkami změnu vrátíte a zopakujete."
+            )),
+            replace(grade, short_title="Porovnat a změnit stupeň", title="Porovnat a upravit predikci",
+                    target_selector='[data-wt-target="prediction-panel"]', description=(
+                "Porovnejte graf otevřené zprávy s grafem celého zkráceného případu. "
+                "Ukázkový výsledek je II, u plného případu IVb. Vyberte ruční stupeň a sledujte změnu výsledku. "
+                "Ruční volba posune plnou čáru v časové ose. Tlačítko Reset obnoví ukázkovou predikci."
+            )),
+            replace(save, title="Vyzkoušet uložení", description=(
+                "Klikněte na „3. Uložit změny“. Ukázka zobrazí potvrzení uložení bez zápisu do souboru."
+            )),
+        ),
+    }
+    demo_steps = []
+    for case_id, scenario in DEMO_CASES.items():
+        demo_steps.append(WalkthroughStep(
+            id="load_case", stage=1, short_title=case_id, title=f"Otevřít {case_id}",
+            description=f"{scenario.summary}. Klikněte na označený řádek v seznamu.",
+            target_selector='[data-wt-target="demo-row"]',
+            tasks=(WalkthroughTask("load_case", f"Otevřít {case_id}"),),
+            click_selector='[data-wt-target="demo-row"]',
+            demo_case_id=case_id,
+        ))
+        demo_steps.extend(replace(step, demo_case_id=case_id) for step in case_steps[case_id])
+    return demo_steps
+
+
+def step_requirements_met(step: WalkthroughStep, completed_tasks: set[str]) -> bool:
+    return all(task.key in completed_tasks for task in step.tasks if task.required)
+
+
+def build_synthetic_demo_patient(item: CaseItem) -> TimelinePatient:
+    """Replay bundled report annotations with illustrative grades, without calling inference."""
+    scenario = DEMO_CASES[item.case_id]
+    records = load_case_documents(item)
+    text_indices = [index for index, record in enumerate(records) if not is_empty_report(record)]
+    if not text_indices or item.path is None:
+        raise ValueError(f"Demo case {item.case_id} has no reports")
+    changes = {
+        row["doc_index"]: row["change"]
+        for row in pq.read_table(item.path, columns=["doc_index", "change"]).to_pylist()
+    }
+
+    def example_probabilities(score: int, confidence: float) -> dict[str, float]:
+        neighbor = score - 1 if score > 0 else 1
+        return {DINDO_MODEL_CLASSES[score]: confidence, DINDO_MODEL_CLASSES[neighbor]: 1.0 - confidence}
+
+    documents = []
+    for record in records:
+        entry = TimelineDocument(record)
+        documents.append(entry)
+        if is_empty_report(record) or is_preoperative(record):
+            continue
+
+        _, day, _ = _parse_day_and_time(record.date_start)
+        grade = next((grade for since, grade in reversed(scenario.grade_changes) if day >= since), "0")
+        entry.score = DINDO_GRADES.index(grade)
+        entry.class_probs = example_probabilities(entry.score, 0.72)
+        change = changes.get(record.index)
+        if change in IMPROVEMENT_LABELS:
+            entry.predicted_improvement = change
+
+        parts = ANNOTATION_RE.split(record.content_annotated)
+        if "".join(parts) == record.content:
+            offset = 0
+            spans = []
+            for index, part in enumerate(parts):
+                end = offset + len(part)
+                if index % 2 and part:
+                    spans.append((offset, end, 1.0))
+                offset = end
+            entry.predicted_spans = tuple(spans)
+
+    final_score = DINDO_GRADES.index(scenario.grade_changes[-1][1])
+    return TimelinePatient(
+        case_id=item.case_id,
+        source_documents=records,
+        documents=documents,
+        case_class_probs=example_probabilities(final_score, 0.87),
+        case_ai_score=final_score,
+        initial_report_index=text_indices[-1],
+        is_demo=True,
+    )
 
 
 def get_remote_model() -> "RemoteInferencer | None":
@@ -614,16 +1313,52 @@ def last_save_timestamp(case_id: str) -> str:
     return saved_at.strftime("%d.%m.%Y %H:%M:%S")
 
 
+def load_patient_review(patient: TimelinePatient) -> ReviewEdits | None:
+    try:
+        payload = json.loads(patient_review_path(patient.case_id).read_text(encoding="utf-8"))
+        if payload["patient_id"] != patient.case_id or payload["source_kind"] != patient.source_kind:
+            return None
+        saved_reports = {(row["index"], row["doc_type"], row["date_start"]): row for row in payload["documents"]}
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+    def score(grade: object) -> int | None:
+        return DINDO_GRADES.index(grade) if grade in DINDO_GRADES else None
+
+    def spans(value: object, length: int) -> HighlightRanges:
+        if not isinstance(value, list):
+            return ()
+        return tuple(
+            (span[0], span[1]) for span in value
+            if isinstance(span, list) and len(span) == 2 and all(type(offset) is int for offset in span)
+            and 0 <= span[0] < span[1] <= length
+        )
+
+    highlights = []
+    report_scores = []
+    for entry in patient.documents:
+        report = entry.record
+        row = saved_reports.get((report.index, report.doc_type, report.date_start), {})
+        length = len(report.content)
+        highlights.append((spans(row.get("manual_spans"), length), spans(row.get("removed_spans"), length)))
+        report_scores.append(score(row.get("predicted_grade")))
+    return ReviewEdits(
+        score(payload.get("manual_case_grade")), tuple(highlights),
+        score(payload.get("predicted_case_grade")), tuple(report_scores),
+    )
+
+
 def save_patient_review(patient: TimelinePatient) -> Path:
     """Persist clinician overrides and manual highlights to outputs/saved_reviews/<case_id>.json."""
     SAVED_REVIEWS_DIR.mkdir(parents=True, exist_ok=True)
     out_path = patient_review_path(patient.case_id)
+    review = patient.review_edits()
     payload = {
         "hospital": "FN Brno - Fakultní nemocnice Brno",
         "patient_id": patient.case_id,
         "source_kind": patient.source_kind,
         "saved_at": datetime.now().isoformat(timespec="seconds"),
-        "predicted_case_grade": DINDO_GRADES[patient.case_ai_score] if patient.case_ai_score is not None else None,
+        "predicted_case_grade": DINDO_GRADES[review.case_ai_score] if review.case_ai_score is not None else None,
         "manual_case_grade": (
             DINDO_GRADES[patient.manual_case_score] if patient.manual_case_score is not None else None
         ),
@@ -632,15 +1367,31 @@ def save_patient_review(patient: TimelinePatient) -> Path:
                 "index": entry.record.index,
                 "doc_type": entry.record.doc_type,
                 "date_start": entry.record.date_start,
-                "predicted_grade": DINDO_GRADES[entry.score] if entry.score is not None else None,
+                "predicted_grade": DINDO_GRADES[score] if score is not None else None,
                 "manual_spans": entry.manual_spans,
                 "removed_spans": entry.removed_spans,
             }
-            for entry in patient.documents
+            for entry, score in zip(patient.documents, review.report_scores, strict=True)
         ],
     }
-    out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    with TemporaryDirectory(dir=out_path.parent) as staging_dir:
+        staged_review = Path(staging_dir) / out_path.name
+        staged_review.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        staged_review.replace(out_path)
     return out_path
+
+
+def render_section_heading(title: str, icon: str, *, large: bool = False) -> None:
+    icon_box = "size-8" if large else "size-6"
+    text_size = "text-base" if large else "text-xs"
+    with ui.row(wrap=False).classes("w-full items-center gap-2 px-2 py-1"):
+        ui.icon(icon, size="20px" if large else "16px").classes(
+            f"{icon_box} shrink-0 justify-center rounded-md border border-[#68b5f0]/35 bg-[#243042] text-[#68b5f0]"
+        ).props('aria-hidden="true"')
+        ui.label(title).classes(
+            f"{text_size} font-semibold uppercase tracking-wider text-[#ebf1f9]"
+        ).props('role="heading" aria-level="2"')
+        ui.element("span").classes("h-px flex-1 bg-[#4d617e]").props('aria-hidden="true"')
 
 
 def render_probability_histogram(
@@ -652,16 +1403,17 @@ def render_probability_histogram(
         with ui.row(wrap=False).classes("items-center gap-1.5").style(f"color: {header_color}"):
             ui.icon(icon, size="16px").props('aria-hidden="true"')
             ui.label(title).classes("text-xs font-semibold")
-        if not probabilities:
-            ui.label(unavailable).classes("text-xs text-[#b3c3d9]")
-            return
-        for grade, label, color in zip(DINDO_GRADES, DINDO_MODEL_CLASSES, DINDO_COLORS, strict=True):
-            pct = 100 * probabilities[label]
-            with ui.row(wrap=False).classes("w-full items-center gap-2 text-xs"):
-                ui.label(grade).classes("w-8 font-mono text-[#b3c3d9]")
-                with ui.element("div").classes("flex-1 h-2 rounded-full bg-[#243042] overflow-hidden"):
-                    ui.element("div").classes("h-full rounded-full").style(f"width: {pct:.2f}%; background-color: {color}")
-                ui.label(f"{pct:.0f}%").classes("w-9 text-right font-mono tabular-nums text-[#b3c3d9]")
+        with ui.element("div").classes("relative w-full"):
+            with ui.column().classes("w-full gap-1.5" if probabilities else "w-full gap-1.5 invisible"):
+                for grade, label, color in zip(DINDO_GRADES, DINDO_MODEL_CLASSES, DINDO_COLORS, strict=True):
+                    pct = 100 * probabilities.get(label, 0.0)
+                    with ui.row(wrap=False).classes("w-full items-center gap-2 text-xs"):
+                        ui.label(grade).classes("w-8 font-mono text-[#b3c3d9]")
+                        with ui.element("div").classes("flex-1 h-2 rounded-full bg-[#243042] overflow-hidden"):
+                            ui.element("div").classes("h-full rounded-full").style(f"width: {pct:.2f}%; background-color: {color}")
+                        ui.label(f"{pct:.0f}%").classes("w-9 text-right font-mono tabular-nums text-[#b3c3d9]")
+            if not probabilities:
+                ui.label(unavailable).classes("absolute inset-0 text-xs text-[#b3c3d9]")
 
 
 def render_prediction_card(
@@ -692,11 +1444,13 @@ def render_prediction_card(
 
     with ui.element("aside").classes(
         "prediction-panel fnb-box rounded-xl border border-[#4d617e] bg-[#314056] p-5 flex flex-col no-wrap gap-4 min-w-0 min-h-0"
-    ):
-        with ui.column().classes("w-full shrink-0 gap-3"):
-            ui.label("Predikce komplikace").classes(
-                "text-xs font-semibold uppercase tracking-wider text-[#b3c3d9]"
-            )
+    ).props('data-wt-target="prediction-panel"'):
+        with ui.column().classes("w-full shrink-0 gap-3").props('data-wt-target="prediction"'):
+            render_section_heading("Predikce komplikace", "insights")
+            if patient.is_demo:
+                ui.label("Ukázkové výsledky").classes(
+                    "self-start rounded-md border border-[#f4bc54]/60 bg-[#f4bc54]/15 px-2 py-1 text-xs font-semibold text-[#f4bc54]"
+                )
 
             # Final case classification: manual grade if set, otherwise the AI prediction.
             final_score = manual_case_score if manual_case_score is not None else case_ai_score
@@ -707,8 +1461,8 @@ def render_prediction_card(
                 if final_score is not None else "border-color: #4d617e; background-color: #243042"
             ).props('role="status"'):
                 with ui.row().classes("min-w-0 items-baseline gap-x-2 gap-y-0"):
-                    ui.label("Predikce: třída" if final_score is not None else "Predikce:").classes(
-                        "text-2xl font-normal leading-tight text-[#8796ab]"
+                    ui.label("Clavien–Dindo: třída" if final_score is not None else "Clavien–Dindo:").classes(
+                        "text-lg font-medium leading-tight text-[#ebf1f9]"
                     )
                     if final_score is not None:
                         ui.label(DINDO_GRADES[final_score]).classes(
@@ -717,9 +1471,10 @@ def render_prediction_card(
                     else:
                         ui.label("není dostupná").classes("text-2xl font-black leading-tight text-[#b3c3d9]")
                 if final_score is not None:
-                    ui.label("Ručně" if manual_case_score is not None else "AI").classes(
-                        "text-xs px-2 py-0.5 rounded bg-[#243042] border border-[#4d617e] text-[#b3c3d9] font-semibold"
-                    )
+                    with ui.row(wrap=False).classes("shrink-0 self-stretch items-center border-l border-[#4d617e] pl-2"):
+                        ui.label("Ručně" if manual_case_score is not None else "AI").classes(
+                            "text-sm px-2 py-0.5 rounded bg-[#243042] border border-[#4d617e] text-[#ebf1f9] font-bold"
+                        )
 
             report_histogram = ui.element("div").classes("w-full")
             refresh_report_prediction()
@@ -731,36 +1486,26 @@ def render_prediction_card(
         # Manual grade editor — whole case only
         with ui.element("div").classes(
             "fnb-box w-full mt-auto shrink-0 p-3.5 rounded-xl border-2 border-[#68b5f0]/55 bg-[#243042]/75 flex flex-col gap-2.5"
-        ):
-            with ui.row(wrap=False).classes("w-full items-center justify-between gap-2"):
-                with ui.row(wrap=False).classes("items-center gap-2"):
-                    with ui.element("span").classes(
-                        "w-8 h-8 rounded-md bg-[#0b2265] border border-[#68b5f0]/50 text-[#68b5f0] flex items-center justify-center shrink-0"
-                    ):
-                        ui.icon("edit", size="18px")
-                    with ui.column().classes("gap-0.5 leading-tight"):
-                        ui.label("Ruční změna klasifikace").classes("text-base font-semibold text-[#ebf1f9]")
-                        if manual_case_score is not None:
-                            status = f"Ručně {DINDO_GRADES[manual_case_score]}"
-                            if case_ai_score is not None:
-                                status += f" · AI {DINDO_GRADES[case_ai_score]}"
-                        elif case_ai_score is not None:
-                            status = f"AI {DINDO_GRADES[case_ai_score]} · kliknutím označte"
-                        else:
-                            status = "Bez AI predikce · zvolte stupeň"
-                        ui.label(status).classes("text-sm text-[#b3c3d9]")
+        ).props('data-wt-target="grade-editor"'):
+            with ui.column().classes("w-full gap-1.5 rounded-md border border-[#4d617e] bg-[#314056]/80 p-2"):
+                with ui.row(wrap=False).classes("w-full items-center justify-between gap-2"):
+                    with ui.row(wrap=False).classes("min-w-0 items-center gap-1.5 text-xs font-semibold text-[#ebf1f9]"):
+                        ui.icon("border_color", size="16px").classes("shrink-0 text-[#68b5f0]").props('aria-hidden="true"')
+                        ui.label("Ruční stupeň")
+                    reset_btn = ui.button(
+                        "Reset", icon="restart_alt", color=None, on_click=lambda: on_manual_case_grade(None)
+                    ).props("flat dense no-caps").classes(
+                        "fnb-box h-8 shrink-0 rounded-md border border-[#4d617e] bg-[#243042] px-2 text-xs text-[#ebf1f9]"
+                    )
+                    if manual_case_score is None:
+                        reset_btn.disable()
+                    with reset_btn:
+                        ui.tooltip("Zruší ruční celkový stupeň a vrátí predikci AI").props("delay=350")
+                with ui.row(wrap=False).classes("w-full items-center gap-1.5 text-xs text-[#b3c3d9]"):
+                    ui.icon("info_outline", size="14px").classes("shrink-0 text-[#68b5f0]").props('aria-hidden="true"')
+                    ui.label("Klikněte na požadovaný stupeň.")
 
-                reset_btn = ui.button(
-                    "Reset", icon="restart_alt", color=None, on_click=lambda: on_manual_case_grade(None)
-                ).props("flat dense no-caps").classes(
-                    "fnb-box px-2.5 py-1 rounded-md border border-[#4d617e] bg-[#314056] text-xs font-medium text-[#ebf1f9]"
-                )
-                if manual_case_score is None:
-                    reset_btn.disable()
-                with reset_btn:
-                    ui.tooltip("Zruší ruční celkový stupeň a vrátí predikci AI").props("delay=350")
-
-            with ui.grid(columns=4).classes("w-full gap-1.5"):
+            with ui.grid(columns=4).classes("w-full gap-1.5").props('data-wt-click="grade-buttons"'):
                 for idx, (grade, color) in enumerate(zip(DINDO_GRADES, DINDO_COLORS, strict=True)):
                     selected = manual_case_score == idx
                     bg = f"{color}38" if selected else f"{color}16"
@@ -783,8 +1528,9 @@ def render_document_card(
     entry: TimelineDocument, on_highlights_changed: Callable[[], None],
 ) -> Callable[[], None]:
     document = entry.record
-    icon, title = DOCUMENT_TYPES.get(document.doc_type, ("description", document.doc_type))
+    _, title = DOCUMENT_TYPES.get(document.doc_type, ("description", document.doc_type))
     content: ui.html | None = None
+    history_buttons: list[ui.button] = []
 
     def refresh_prediction() -> None:
         prediction = entry.predicted_improvement
@@ -792,6 +1538,13 @@ def render_document_card(
         improvement.set_visibility(prediction is not None)
         if content is not None:
             content.set_content(highlight_document_text(document.content, entry.spans))
+        for button, history in zip(history_buttons, (entry.highlight_undo, entry.highlight_redo)):
+            button.set_enabled(bool(history))
+
+    def restore_highlight(redo: bool) -> None:
+        if entry.restore_highlight_edit(redo=redo):
+            refresh_prediction()
+            on_highlights_changed()
 
     def edit_highlight(event: events.GenericEventArguments) -> None:
         if not isinstance(event.args, dict):
@@ -810,51 +1563,70 @@ def render_document_card(
         on_highlights_changed()
 
     with ui.element("article").classes(
-        "document-panel fnb-box rounded-xl border border-[#4d617e] bg-[#314056] p-5 flex flex-col no-wrap gap-4 min-w-0 min-h-0"
-    ):
+        "document-panel fnb-box rounded-xl border border-[#4d617e] bg-[#314056] p-5 flex flex-col no-wrap gap-3 min-w-0 min-h-0"
+    ).props('data-wt-target="document"'):
         with ui.row().classes("w-full shrink-0 items-start justify-between gap-3 border-b border-[#4d617e] pb-3"):
             with ui.column().classes("gap-1 min-w-0"):
-                with ui.row().classes("items-center gap-2"):
-                    ui.label(document.doc_type).classes(
-                        "px-2 py-0.5 rounded text-xs font-semibold bg-[#0b2265] text-[#68b5f0] border border-[#68b5f0]/40"
-                    )
-                    ui.icon(icon, size="xs").classes("text-[#68b5f0]")
-                    ui.label(title).classes("text-lg font-semibold text-[#ebf1f9]")
+                with ui.row().classes("min-w-0 items-center gap-x-2 gap-y-1"):
+                    if document.doc_type != title:
+                        ui.label(document.doc_type).classes(
+                            "inline-flex min-h-8 max-w-full items-center break-all rounded-md border border-[#68b5f0]/40 "
+                            "bg-[#0b2265] px-2.5 py-1 text-xs font-semibold text-[#68b5f0]"
+                        )
+                    ui.label(title).classes(
+                        "text-2xl font-semibold leading-tight text-[#ebf1f9]"
+                    ).props('role="heading" aria-level="2"')
                 meta_parts = [f"Začátek · {document.date_start or 'Datum neuvedeno'}"]
                 if document.date_end:
                     meta_parts.append(f"Konec · {document.date_end}")
                 ui.label(" · ".join(meta_parts)).classes("text-xs text-[#b3c3d9]")
                 improvement = ui.label().classes("text-xs font-semibold text-[#ebf1f9]")
 
-            with ui.element("div").classes(
-                "fnb-box inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[#68b5f0]/45 bg-[#243042]/75 text-xs font-medium text-[#ebf1f9] shrink-0 cursor-help"
-            ):
-                ui.icon("border_color", size="14px").classes("text-[#68b5f0]")
-                ui.label("Zvýraznění textu")
-                ui.tooltip(
-                    "Označte pasáž a pravým kliknutím přidejte zvýraznění, nebo pravým kliknutím odeberte stávající."
-                ).props("delay=350")
-
-        with ui.column().classes("document-scroll w-full flex-1 min-h-0 gap-4").props(
-            'tabindex="0" role="region" aria-label="Obsah zprávy"'
-        ):
             if document.content.strip():
-                content = ui.html(sanitize=False).style(
-                    DOCUMENT_TEXT_STYLE
-                ).classes("document-content w-full text-base leading-relaxed text-[#ebf1f9]")
-                for event_type in ("contextmenu", "keydown"):
-                    content.on(event_type, edit_highlight, js_handler="event => globalThis.documentHighlights.handle(event, emit)")
-            else:
-                ui.label("Dokument nemá textový obsah.").classes("text-sm font-medium text-amber-300")
-
-            if document.note:
-                ui.label(document.note).style(DOCUMENT_TEXT_STYLE).classes("text-sm text-[#b3c3d9]")
-            if document.metadata:
-                with ui.expansion("Metadata").props("dense").classes(
-                    "document-metadata rounded-lg border border-[#4d617e] bg-[#243042]/60 text-xs"
+                with ui.column().classes(
+                    "ml-auto w-96 max-w-full gap-2 rounded-md border border-[#4d617e] bg-[#243042]/75 p-3"
                 ):
-                    for key, value in document.metadata.items():
-                        ui.label(f"{key} · {value}").style(DOCUMENT_TEXT_STYLE).classes("text-xs text-[#b3c3d9]")
+                    with ui.row(wrap=False).classes("w-full items-stretch gap-2"):
+                        with ui.row(wrap=False).classes(
+                            "min-w-0 flex-1 items-center gap-2 text-sm font-semibold text-[#ebf1f9]"
+                        ):
+                            ui.icon("border_color", size="18px").classes("shrink-0 text-[#68b5f0]").props('aria-hidden="true"')
+                            ui.label("Zvýraznění textu")
+                        for icon_name, label, redo in (("undo", "Vrátit zvýraznění", False), ("redo", "Zopakovat zvýraznění", True)):
+                            history_buttons.append(ui.button(
+                                icon=icon_name, color=None, on_click=lambda redo=redo: restore_highlight(redo),
+                            ).props(f'flat dense no-caps aria-label="{label}" title="{label}"').classes(
+                                "fnb-box size-10 shrink-0 rounded-md border border-[#4d617e] bg-[#243042] text-[#ebf1f9]"
+                            ))
+                    with ui.row(wrap=False).classes(
+                        "w-full items-center gap-1.5 text-xs text-[#b3c3d9]"
+                    ):
+                        ui.icon("info_outline", size="14px").classes("shrink-0 text-[#68b5f0]").props('aria-hidden="true"')
+                        ui.label("Označte text a klikněte pravým tlačítkem.")
+
+        with ui.element("div").classes(
+            "fnb-box w-full flex-1 min-h-0 flex flex-col rounded-lg border border-[#4d617e] bg-[#243042]/50"
+        ):
+            with ui.column().classes("document-scroll w-full flex-1 min-h-0 no-wrap gap-4 px-3 py-2").props(
+                'tabindex="0" role="region" aria-label="Obsah zprávy"'
+            ):
+                if document.content.strip():
+                    content = ui.html(sanitize=False).style(
+                        DOCUMENT_TEXT_STYLE
+                    ).classes("document-content w-full text-base leading-relaxed text-[#ebf1f9]")
+                    for event_type in ("contextmenu", "keydown"):
+                        content.on(event_type, edit_highlight, js_handler="event => globalThis.documentHighlights.handle(event, emit)")
+                else:
+                    ui.label("Dokument nemá textový obsah.").classes("text-sm font-medium text-amber-300")
+
+                if document.note:
+                    ui.label(document.note).style(DOCUMENT_TEXT_STYLE).classes("text-sm text-[#b3c3d9]")
+                if document.metadata:
+                    with ui.expansion("Metadata").props("dense").classes(
+                        "w-full rounded-lg border border-[#4d617e] bg-[#243042]/60 text-xs"
+                    ):
+                        for key, value in document.metadata.items():
+                            ui.label(f"{key} · {value}").style(DOCUMENT_TEXT_STYLE).classes("text-xs text-[#b3c3d9]")
     refresh_prediction()
     return refresh_prediction
 
@@ -862,7 +1634,11 @@ def render_document_card(
 def render_patient(
     patient: TimelinePatient,
     timeline_panel: ui.element,
-) -> Callable[[int], None] | None:
+    on_timeline_click: Callable[[], None] | None = None,
+    on_highlight_edit: Callable[[], None] | None = None,
+    on_grade_change: Callable[[], None] | None = None,
+    on_legend_open: Callable[[], None] | None = None,
+) -> Callable[[int | None], None] | None:
     if not patient.documents:
         ui.label("Tento případ neobsahuje žádné dokumenty.").classes("text-sm text-[#b3c3d9]")
         return
@@ -873,6 +1649,26 @@ def render_patient(
     refresh_selected_prediction: Callable[[], None]
     points: list[TimelinePoint] = []
     report_count = len(patient.documents)
+    initial_index = patient.initial_report_index % report_count
+    guide_index = initial_index
+    if on_timeline_click is not None:
+        scenario = DEMO_CASES.get(patient.case_id) if patient.is_demo else None
+        guide_index = min(
+            (index for index, entry in enumerate(patient.documents) if not is_empty_report(entry.record)),
+            key=lambda index: (
+                scenario is not None and patient.documents[index].record.index != scenario.document_index,
+                patient.documents[index].record.doc_type != "INP.Epikriza",
+                not patient.documents[index].spans,
+                index == initial_index,
+                abs(index - initial_index),
+            ),
+            default=initial_index,
+        )
+
+    def handle_highlights_changed(entry: TimelineDocument, point: TimelinePoint) -> None:
+        update_timeline_point(entry, point)
+        if on_highlight_edit is not None:
+            on_highlight_edit()
 
     def show_document(entry: TimelineDocument, point: TimelinePoint) -> None:
         nonlocal refresh_selected_document, refresh_selected_prediction
@@ -881,22 +1677,23 @@ def render_patient(
             with ui.element("div").classes(
                 "w-full flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_21rem] gap-4 items-stretch"
             ):
-                refresh_selected_document = render_document_card(entry, lambda: update_timeline_point(entry, point))
+                refresh_selected_document = render_document_card(
+                    entry, lambda: handle_highlights_changed(entry, point)
+                )
                 refresh_selected_prediction = render_prediction_card(entry, patient, apply_manual_case_score)
 
-    def open_document(entry: TimelineDocument, point: TimelinePoint) -> None:
+    def open_document(entry: TimelineDocument, point: TimelinePoint, *, user_initiated: bool = False) -> None:
         nonlocal selected_point, selected_document
         if selected_point is not None:
             selected_point.button.props["aria-pressed"] = "false"
-            selected_point.button.style("background-color: transparent; border-color: transparent;")
         selected_point = point
         selected_document = entry
         point.button.props["aria-pressed"] = "true"
-        if is_empty_report(entry.record):
-            point.button.style("background-color: #2a3546; border-color: #5b6b82;")
-        else:
-            point.button.style("background-color: #0b2265; border-color: #68b5f0;")
         show_document(entry, point)
+        if user_initiated and patient.is_demo:
+            patient.initial_report_index = points.index(point)
+        if user_initiated and point is points[guide_index] and on_timeline_click is not None:
+            on_timeline_click()
 
     def update_timeline_point(entry: TimelineDocument, point: TimelinePoint) -> None:
         document = entry.record
@@ -923,20 +1720,24 @@ def render_patient(
             icon_colors = "border border-[#4d617e] bg-[#314056] text-[#68b5f0]"
 
         icon_size = "size-11" if is_operation and not is_empty else "size-8"
-        point.icon.classes(replace=f"{icon_size} justify-center rounded-full {icon_colors}")
+        point.icon.classes(replace=f"timeline-marker-icon {icon_size} justify-center rounded-full {icon_colors}")
         point.caption.set_text(caption)
         improvement = entry.predicted_improvement
-        point.improvement.set_visibility(not is_empty and improvement in IMPROVEMENT_MARKERS)
-        if improvement in IMPROVEMENT_MARKERS:
+        marker_color = IMPROVEMENT_MARKERS.get(improvement) if improvement and not is_empty else None
+        point.icon.style(
+            f"outline: 2px solid {marker_color or 'transparent'}; outline-offset: 2px; "
+            f"--timeline-aura: {marker_color or 'var(--fnb-accent)'}"
+        )
+        point.improvement.set_visibility(bool(marker_color))
+        if marker_color:
             point.improvement.set_text(IMPROVEMENT_LABELS[improvement].lower())
-            point.improvement.style(f"color: {IMPROVEMENT_MARKERS[improvement]}")
+            point.improvement.style(f"color: {marker_color}")
         if improvement is not None and not is_empty:
             description += f" · Vývoj stavu podle modelu: {IMPROVEMENT_LABELS[improvement]}"
         point.spinner.set_visibility(entry.is_analyzing)
         if entry.is_analyzing:
             description += " · Probíhá AI analýza zprávy"
         point.button.props["aria-label"] = description
-        point.tooltip.set_text(f"{description} · Kliknutím otevřete zprávu")
 
     def add_timeline_point(entry: TimelineDocument) -> ui.button:
         document = entry.record
@@ -944,7 +1745,7 @@ def render_patient(
         is_empty = is_empty_report(document)
         is_operation = document.doc_type == OPERATION_DOCUMENT_TYPE and not is_empty
         with ui.button(color=None).props('flat no-caps padding="0"').classes(
-            "fnb-box rounded-lg border border-transparent "
+            "timeline-point rounded-lg border border-transparent "
             + ("text-[#8796ab] opacity-60 hover:opacity-90" if is_empty else "text-[#ebf1f9]")
         ).style(
             f"position: absolute; top: 0.625rem; width: {TIMELINE_POINT_WIDTH_REM}rem; transform: translateX(-50%)"
@@ -956,26 +1757,26 @@ def render_patient(
             else:
                 title_classes = "text-xs font-semibold text-[#ebf1f9]"
             with ui.column().classes("w-full items-center gap-0.5 py-1"):
-                with ui.row().classes("relative h-11 items-center justify-center"):
-                    improvement = ui.label().classes(
-                        "pointer-events-none absolute bottom-full left-1/2 mb-0.5 -translate-x-1/2 "
-                        "whitespace-nowrap text-[11px] font-semibold leading-none"
-                    ).props('aria-hidden="true"')
-                    symbol = ui.icon(icon, size="24px" if is_operation else "18px")
-                    spinner = ui.spinner("oval", size="3rem", color="cyan-3").classes(
-                        "pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
-                    ).props('aria-hidden="true"')
-                ui.label(title).classes(f"w-full truncate px-1 text-center {title_classes}")
-                caption = ui.label().classes("whitespace-nowrap text-[11px] leading-4 text-[#b3c3d9]")
+                with ui.column().classes("timeline-point-main items-center gap-0.5 rounded-lg pb-0.5"):
+                    with ui.row().classes("relative h-11 items-center justify-center"):
+                        symbol = ui.icon(icon, size="24px" if is_operation else "18px")
+                        spinner = ui.spinner("oval", size="3rem", color="cyan-3").classes(
+                            "pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+                        ).props('aria-hidden="true"')
+                    ui.label(title).classes(f"w-full truncate px-1 text-center {title_classes}")
+                    caption = ui.label().classes("whitespace-nowrap text-[11px] leading-4 text-[#b3c3d9]")
+                improvement = ui.label().classes(
+                    "pointer-events-none mt-0.5 whitespace-nowrap text-[11px] font-semibold leading-none"
+                ).props('aria-hidden="true"')
                 with ui.row(wrap=False).classes(
                     "pointer-events-none mt-0.5 items-center rounded-sm border border-[#c9a55a]/50 "
                     "bg-[#c9a55a]/20 px-1.5 py-px text-[11px] font-semibold leading-4 text-[#e3c98f]"
                 ).props('aria-hidden="true"') as span_badge:
                     span_count = ui.label()
-            tooltip = ui.tooltip().props("delay=350")
         point.props["aria-pressed"] = "false"
-        timeline_point = TimelinePoint(point, symbol, caption, tooltip, span_badge, span_count, improvement, spinner)
-        point.on_click(lambda: open_document(entry, timeline_point))
+        point.props["data-empty"] = str(is_empty).lower()
+        timeline_point = TimelinePoint(point, symbol, caption, span_badge, span_count, improvement, spinner)
+        point.on_click(lambda: open_document(entry, timeline_point, user_initiated=True))
         update_timeline_point(entry, timeline_point)
         points.append(timeline_point)
         return point
@@ -1002,7 +1803,14 @@ def render_patient(
         case_series["data"], case_series["lineStyle"]["color"] = case_prediction_line(report_count)
         chart.update()
 
-    def refresh_report(index: int) -> None:
+    def refresh_report(index: int | None) -> None:
+        if index is None:
+            for entry, point in zip(patient.documents, points, strict=True):
+                update_timeline_point(entry, point)
+            update_chart()
+            if selected_point is not None:
+                show_document(selected_document, selected_point)
+            return
         entry = patient.documents[index]
         update_timeline_point(entry, points[index])
         if not entry.is_analyzing:
@@ -1017,6 +1825,8 @@ def render_patient(
         update_chart()
         if selected_point is not None:
             show_document(selected_document, selected_point)
+        if on_grade_change is not None:
+            on_grade_change()
 
     def case_prediction_line(added: int) -> tuple[list[dict[str, object]], str]:
         """Whole-case (global) prediction as a solid line spanning the whole timeline, with its grade color."""
@@ -1044,11 +1854,64 @@ def render_patient(
 
     detail = ui.column().classes("w-full flex-1 min-h-0 gap-0")
 
+    def toggle_legend() -> None:
+        expanded = not timeline_legend.visible
+        timeline_legend.set_visibility(expanded)
+        legend_button.props["aria-expanded"] = str(expanded).lower()
+        legend_button.props["title"] = "Kliknutím zavřete legendu" if expanded else "Kliknutím otevřete legendu"
+        legend_button.props["icon-right"] = "expand_less" if expanded else "expand_more"
+        if expanded and on_legend_open is not None:
+            on_legend_open()
+
     with timeline_panel:
         with ui.element("div").classes(
             "fnb-box w-full rounded-xl border border-[#4d617e] bg-[#314056] px-4 py-2.5 flex flex-col gap-2"
-        ):
-            ui.label("Časová osa & Skóre Clavien–Dindo").classes("text-xs font-semibold text-[#ebf1f9]")
+        ).props('data-wt-target="timeline"'):
+            with ui.row().classes("w-full items-center justify-between gap-2"):
+                ui.label("Časová osa & Skóre Clavien–Dindo").classes("text-xs font-semibold text-[#ebf1f9]")
+                with ui.row().classes("items-center gap-1.5 sm:ml-auto"):
+                    with ui.row(wrap=False).classes(
+                        "min-h-8 items-center gap-1.5 rounded-md bg-[#243042] px-2.5 text-xs text-[#b3c3d9]"
+                    ):
+                        ui.icon("info_outline", size="16px").props('aria-hidden="true"')
+                        ui.label("Klikněte na zprávu pod grafem")
+                    legend_button = ui.button("Legenda", color=None, on_click=toggle_legend).props(
+                        'unelevated dense no-caps icon-right=expand_more aria-expanded="false" '
+                        'title="Kliknutím otevřete legendu" data-wt-click="timeline-legend"'
+                    ).classes(
+                        "min-h-8 shrink-0 rounded-md bg-[#68b5f0] px-2.5 text-xs font-semibold text-[#0c1220] hover:bg-[#9ed2f6]"
+                    )
+            with ui.column().classes(
+                "w-full gap-2 rounded-lg border border-[#4d617e] bg-[#243042] px-3 py-2 text-xs text-[#ebf1f9]"
+            ).props('role="region" aria-label="Legenda časové osy"') as timeline_legend:
+                with ui.row().classes("items-center gap-x-5 gap-y-2"):
+                    for line_style, label in (("dashed", "AI stupeň zprávy"), ("solid", "Výsledný stupeň případu")):
+                        with ui.row(wrap=False).classes("items-center gap-2"):
+                            with ui.element("span").classes("relative w-7 shrink-0").style(
+                                f"border-top: 2px {line_style} #86efac"
+                            ).props('aria-hidden="true"'):
+                                if line_style == "dashed":
+                                    ui.element("span").classes("absolute -top-1 left-3 size-1.5 rounded-full bg-[#86efac]")
+                            ui.label(label)
+                    for color, label in (
+                        (DAY0_COLOR, "Den operace"),
+                        ("#e3c98f", "Důležité pasáže"),
+                        (IMPROVEMENT_MARKERS["better"], "Zlepšení"),
+                        (IMPROVEMENT_MARKERS["worse"], "Zhoršení"),
+                    ):
+                        with ui.row(wrap=False).classes("items-center gap-2"):
+                            ui.element("span").classes("size-2 shrink-0 rounded-full").style(
+                                f"background-color: {color}"
+                            ).props('aria-hidden="true"')
+                            ui.label(label)
+                with ui.row().classes("items-center gap-2"):
+                    ui.label("Stupně Clavien–Dindo").classes("text-[#b3c3d9]")
+                    for grade, color in zip(DINDO_GRADES, DINDO_COLORS, strict=True):
+                        ui.label(grade).classes("min-w-7 rounded border px-1.5 text-center font-semibold").style(
+                            f"border-color: {color}; color: {color}; background-color: {color}16"
+                        )
+            timeline_legend.set_visibility(False)
+            legend_button.props["aria-controls"] = timeline_legend.html_id
 
             with ui.row(wrap=False).classes(
                 "w-full items-start gap-0 rounded-lg border border-[#4d617e] bg-[#243042] overflow-hidden"
@@ -1062,8 +1925,8 @@ def render_patient(
                         for score in reversed(range(len(DINDO_GRADES))):
                             top = 100 * (1 - score / DINDO_MAX_SCORE)
                             ui.label(DINDO_GRADES[score]).classes(
-                                "absolute w-full -translate-y-1/2 text-center text-[11px] font-semibold text-[#b3c3d9]"
-                            ).style(f"top: {top}%")
+                                "absolute w-full -translate-y-1/2 text-center text-[11px] font-semibold"
+                            ).style(f"top: {top}%; color: {DINDO_COLORS[score]}")
 
             with plot_row, ui.element("div").classes(
                 "timeline-scroll min-w-0 flex-1 select-none overflow-x-scroll overflow-y-hidden"
@@ -1123,7 +1986,7 @@ def render_patient(
                             }],
                         }, renderer="svg").classes(f"timeline-chart w-full {CHART_HEIGHT_CLASSES}")
                     with ui.element("nav").classes("w-full").props('aria-label="Časová osa dokumentů"'):
-                        with ui.element("div").classes("relative h-[8.25rem] w-full"):
+                        with ui.element("div").classes("relative h-[9.25rem] w-full"):
                             inset = 50 / report_count
                             ui.element("div").classes(
                                 "pointer-events-none absolute h-0.5 bg-[#4d617e]"
@@ -1133,15 +1996,17 @@ def render_patient(
                                 point = add_timeline_point(entry)
                                 point.style(f"left: {100 * plot_position}%")
                                 point.props["data-timeline-x"] = plot_position
+                                if on_timeline_click is not None and index == guide_index:
+                                    point.props["data-wt-click"] = "timeline-report"
 
     update_chart()
-    initial_point = points[patient.initial_report_index]
+    initial_point = points[initial_index]
     open_document(selected_document, initial_point)
     ui.run_javascript(
         "requestAnimationFrame(() => {"
         f'const scroller = document.getElementById("{scroller.html_id}");'
         "if (!scroller) return;"
-        f'const point = document.getElementById("{initial_point.button.html_id}");'
+        f'const point = document.getElementById("{points[guide_index].button.html_id}");'
         "const position = Number(point?.dataset.timelineX ?? 1);"
         "scroller.scrollLeft = scroller.scrollWidth * position - scroller.clientWidth / 2;"
         "globalThis.timelinePan.observeViewport(scroller);"
@@ -1156,27 +2021,82 @@ def home() -> None:
     ui.add_head_html(f"<script>{TIMELINE_PAN_JS}</script>")
     ui.add_head_html(f"<script>{DOCUMENT_HIGHLIGHTS_JS}</script>")
     ui.add_head_html(f"<script>{FONT_SCALE_JS}</script>")
+    ui.add_head_html(f"<script>{WALKTHROUGH_JS}</script>")
+    ui.add_head_html(
+        "<script>"
+        "if (localStorage.getItem('fnb-theme') === 'light') document.documentElement.classList.add('light-mode');"
+        "(() => {"
+        "  let wasLost = false;"
+        "  let dismiss;"
+        "  const sync = () => {"
+        "    const popup = document.getElementById('popup');"
+        "    const lost = Boolean(popup && popup.getAttribute('aria-hidden') === 'false');"
+        "    const pill = document.querySelector('[data-fnb-server-pill]');"
+        "    const label = document.querySelector('[data-fnb-server-label]');"
+        "    if (pill) pill.dataset.offline = String(lost);"
+        "    if (label) label.textContent = lost ? 'Přerušeno' : 'Spojeno';"
+        "    if (lost === wasLost) return;"
+        "    wasLost = lost;"
+        "    dismiss?.();"
+        "    dismiss = Quasar.Notify.create({"
+        "      message: lost ? 'Spojení přerušeno' : 'Spojení obnoveno',"
+        "      caption: lost ? 'Zkouším se znovu připojit…' : undefined,"
+        "      icon: lost ? 'cloud_off' : 'cloud_done',"
+        "      color: lost ? 'blue-grey-9' : 'positive',"
+        "      timeout: lost ? 0 : 3000,"
+        "      position: 'bottom',"
+        "      group: false,"
+        "      attrs: { role: 'status' },"
+        "    });"
+        "  };"
+        "  const attach = () => {"
+        "    const popup = document.getElementById('popup');"
+        "    if (!popup) return setTimeout(attach, 250);"
+        "    new MutationObserver(sync).observe(popup, { attributes: true, attributeFilter: ['aria-hidden'] });"
+        "    sync();"
+        "  };"
+        "  if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', attach); else attach();"
+        "})();"
+        "</script>"
+    )
 
     client = ui.context.client
+    try:
+        loopback_hosts = {"127.0.0.1", "::1", "localhost"}
+        allow_local_xml_path = client.ip in loopback_hosts and client.request.url.hostname in loopback_hosts
+    except RuntimeError:
+        allow_local_xml_path = False
     cases: list[CaseItem] = discover_cases()
     patients_cache: dict[str, TimelinePatient] = {}
+    demo_patients: dict[str, TimelinePatient] = {}
     current_patient: TimelinePatient | None = None
-    refresh_workspace_report: Callable[[int], None] | None = None
+    refresh_workspace_report: Callable[[int | None], None] | None = None
     active_step: Literal["load", "workspace"] = "load"
     is_loading = False
+    wt_active = False
+    wt_mode: Literal["demo", "real"] = "demo"
+    wt_steps: list[WalkthroughStep] = []
+    wt_index = 0
+    wt_completed_tasks: defaultdict[int, set[str]] = defaultdict(set)
+
+    def update_page_back() -> None:
+        step = wt_current_step()
+        guide_back = step is not None and step.id == "back_to_cases"
+        page_back_button.set_enabled(active_step == "workspace" and (not wt_active or guide_back))
 
     def update_chrome() -> None:
         has_data = current_patient is not None
-        patient_dot.style(f"background-color: {'#4ade80' if has_data else '#fbbf24'}")
-        if current_patient is not None:
-            patient_pill_text.set_text(f"{current_patient.case_id} · {len(current_patient.documents)} zpráv")
+        visible_patient = current_patient if active_step == "workspace" else None
+        update_page_back()
+        patient_dot.style(f"background-color: {'#4ade80' if visible_patient is not None else '#fbbf24'}")
+        if visible_patient is not None:
+            patient_pill_text.set_text(f"{visible_patient.case_id} · {len(visible_patient.documents)} zpráv")
             patient_pill_text.classes(replace="truncate text-[#ebf1f9] font-medium")
-            sidebar_source_path.set_text("lokální XML" if current_patient.source_kind == "xml" else "data / server")
         else:
             patient_pill_text.set_text("Pacient nenačten")
             patient_pill_text.classes(replace="truncate text-[#b3c3d9] font-medium")
-            sidebar_source_path.set_text("data / server")
 
+        sidebar_source_path.set_text("lokální XML" if current_patient and current_patient.source_kind == "xml" else "data / server")
         sidebar_sync_time.set_text(datetime.now().strftime("%H:%M"))
 
         # Step 1 button
@@ -1196,6 +2116,7 @@ def home() -> None:
         s2_locked = not has_data
         s2_active = active_step == "workspace"
         step2_btn.props["data-locked"] = "true" if s2_locked else "false"
+        step2_btn.props["title"] = "Nejprve vyberte pacienta." if s2_locked else None
         step2_btn.style(
             f"background-color: {'#0b2265' if s2_active else 'transparent'}; "
             f"border: 1px solid {'rgba(104,181,240,0.5)' if s2_active else 'transparent'}; "
@@ -1224,10 +2145,21 @@ def home() -> None:
             badge3.style("background-color: #34d399; color: #064e3b;")
         lock3.set_visibility(s3_locked)
 
-    def select_step(step: Literal["load", "workspace"]) -> None:
+    def select_step(step: Literal["load", "workspace"], *, from_walkthrough: bool = False) -> None:
         nonlocal active_step
+        if wt_active and not from_walkthrough:
+            ui.notify("Během průvodce postupujte podle zvýrazněného kroku, nebo průvodce ukončete.", type="info")
+            return
         if step == "workspace" and current_patient is None:
             ui.notify("Nejprve vyberte pacienta v kroku 1.", type="warning")
+            return
+        if (
+            step == "load" and active_step == "workspace" and not from_walkthrough
+            and current_patient is not None and current_patient.has_review_changes()
+        ):
+            save_review_desc.set_text("V případu máte neuložené změny.")
+            discard_review_button.set_visibility(True)
+            save_dialog.open()
             return
         active_step = step
         view_load.set_visibility(step == "load")
@@ -1236,7 +2168,7 @@ def home() -> None:
         update_chrome()
 
     async def run_batch_inference(patient: TimelinePatient) -> None:
-        """Run remote inference in full, or prepare the latest local prediction before showing the case."""
+        """Predict the case before showing its grade and filling in earlier reports."""
         if all(is_empty_report(entry.record) for entry in patient.documents):
             return
         batch_stage.set_text("Připojování k inferenčnímu serveru…")
@@ -1338,13 +2270,31 @@ def home() -> None:
             for index, result in zip(indices, results, strict=True):
                 patient.documents[index].set_prediction(result, spans_in_report(result, offsets[index]))
 
+    def present_patient(patient: TimelinePatient) -> None:
+        nonlocal current_patient, refresh_workspace_report
+        current_patient = patient
+        if patient.review_baseline is None:
+            patient.review_baseline = patient.review_edits()
+        workspace_host.clear()
+        timeline_panel.clear()
+        with workspace_host:
+            refresh_workspace_report = render_patient(
+                patient,
+                timeline_panel,
+                on_timeline_click=wt_opened_timeline_report if wt_active else None,
+                on_highlight_edit=lambda: wt_complete_task("highlight_edit"),
+                on_grade_change=lambda: wt_complete_task("grade_change"),
+                on_legend_open=lambda: wt_complete_task("open_legend"),
+            )
+        select_step("workspace", from_walkthrough=True)
+
     async def open_patient_batch(
         case_id: str,
         records: list[DocumentRecord],
         source_kind: Literal["server", "xml"],
     ) -> None:
-        nonlocal current_patient, is_loading, refresh_workspace_report
-        if is_loading:
+        nonlocal is_loading
+        if is_loading or (wt_active and wt_mode == "demo"):
             return
         is_loading = True
         batch_progress_box.set_visibility(True)
@@ -1359,22 +2309,39 @@ def home() -> None:
                     source_kind=source_kind,
                     documents=[TimelineDocument(record=r) for r in records],
                 )
+                patient.review_baseline = load_patient_review(patient) or patient.review_edits()
+                patient.restore_manual_edits()
                 await run_batch_inference(patient)
                 if source_kind == "server":
                     patients_cache[case_id] = patient
 
             if client.is_deleted:
                 return
-            current_patient = patient
-            workspace_host.clear()
-            timeline_panel.clear()
-            with workspace_host:
-                refresh_workspace_report = render_patient(patient, timeline_panel)
-            select_step("workspace")
+            present_patient(patient)
+            if wt_active:
+                if not patient.documents:
+                    wt_completed_tasks[wt_index + 1].add("timeline_click")
+                wt_complete_task("load_case", auto_advance=True)
         finally:
             is_loading = False
             batch_progress_box.set_visibility(False)
         await run_pending_local_reports(patient)
+
+    def open_demo_patient(item: CaseItem) -> None:
+        step = wt_current_step()
+        if step is None or step.id != "load_case" or step.demo_case_id != item.case_id:
+            return
+        patient = demo_patients.get(item.case_id)
+        if patient is None:
+            try:
+                patient = build_synthetic_demo_patient(item)
+            except (OSError, ArrowException, TypeError, ValueError):
+                LOGGER.exception("Failed to load synthetic case %s", item.case_id)
+                ui.notify(f"Ukázkový případ {item.case_id} se nepodařilo načíst.", type="negative")
+                return
+            demo_patients[item.case_id] = patient
+        present_patient(patient)
+        wt_complete_task("load_case", auto_advance=True)
 
     async def load_case_item(item: CaseItem) -> None:
         try:
@@ -1385,113 +2352,526 @@ def home() -> None:
             return
         await open_patient_batch(item.case_id, records, "server")
 
-    async def handle_xml_upload(event: events.UploadEventArguments) -> None:
-        try:
-            raw = await event.file.read()
-            parsed = parse_patient_xml(raw, event.file.name)
-            records = sorted(parsed.documents, key=lambda d: d.sort_key)
-        except (OSError, ParseError, ValueError):
-            LOGGER.exception("Failed to parse uploaded XML %s", event.file.name)
-            ui.notify(f"Nepodařilo se načíst XML soubor {event.file.name}.", type="negative")
+    async def handle_xml_upload(event: events.MultiUploadEventArguments) -> None:
+        await load_xml_files([(file.name, file.read) for file in event.files])
+
+    async def load_xml_path() -> None:
+        if not allow_local_xml_path or is_loading or (wt_active and wt_mode == "demo"):
             return
-        case_id = Path(event.file.name).stem
+        value = (xml_path_input.value or "").strip().strip('"')
+        if not value:
+            return
+        path = Path(value)
+        if path.suffix.lower() != ".xml" or path.drive.startswith("\\\\"):
+            ui.notify("Zadejte cestu k místnímu souboru XML.", type="warning")
+            return
+
+        async def read_path() -> bytes:
+            return await run.io_bound(path.read_bytes)
+
+        await load_xml_files([(path.name, read_path)])
+
+    async def load_xml_files(files: Sequence[tuple[str, Callable[[], Awaitable[bytes]]]]) -> None:
+        records: list[DocumentRecord] = []
+        case_metadata: dict[str, str] = {}
+        file_digests: list[bytes] = []
+        for filename, read in sorted(files, key=lambda file: file[0].casefold()):
+            try:
+                raw = await read()
+                bundle = await run.io_bound(parse_patient_xml, raw, filename)
+            except (OSError, ParseError, ValueError):
+                LOGGER.exception("Failed to load XML %s", filename)
+                ui.notify(f"Nepodařilo se načíst XML soubor {filename}.", type="negative")
+                return
+            if not bundle.documents:
+                ui.notify(f"XML soubor {filename} neobsahuje zprávy.", type="warning")
+                return
+            metadata = {"rc": bundle.rc}
+            for key in ("op_start", "op_end", "DTPrijeti", "DTPropusteni"):
+                metadata[key] = bundle.operation_attrs.get(key, "")
+            for key, value in metadata.items():
+                value = value.strip()
+                if value and case_metadata.setdefault(key, value) != value:
+                    ui.notify("Vyberte XML soubory ze stejného případu jednoho pacienta.", type="negative")
+                    return
+            records.extend(bundle.documents)
+            file_digests.append(sha256(raw).digest())
+        if not records:
+            return
+        for index, record in enumerate(records, start=1):
+            record.index = index
+        records.sort(key=lambda record: record.sort_key)
+        case_id = Path(files[0][0]).stem if len(files) == 1 else (
+            f"XML-{sha256(b''.join(sorted(file_digests))).hexdigest()[:12]}"
+        )
         await open_patient_batch(case_id, records, "xml")
 
     def render_case_rows() -> None:
-        query = (search_input.value or "").strip().lower()
-        filtered = [
-            c for c in cases
-            if not query or query in c.case_id.lower() or query in c.source_label.lower()
-        ]
+        def search_key(text: str) -> str:
+            return "".join(char for char in text.casefold() if char.isalnum())
+
+        demo_mode = wt_active and wt_mode == "demo"
+        step = wt_current_step()
+        if demo_mode:
+            filtered = [c for c in cases if c.case_id in DEMO_CASES and c.source_label == "parquet_good_examples"]
+        else:
+            query = search_key(search_input.value or "")
+            filtered = [
+                c for c in cases
+                if c.case_id not in DEMO_CASES
+                and (query in search_key(c.case_id) or query in search_key(c.source_label))
+            ]
         case_list_container.clear()
+        activate_row_on_key = """(event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                event.currentTarget.click();
+            }
+        }"""
         with case_list_container:
             if not filtered:
                 ui.label("Žádný pacient neodpovídá filtru.").classes("p-4 text-xs text-[#b3c3d9]")
                 return
             for item in filtered[:150]:
+                target = demo_mode and step is not None and step.id == "load_case" and step.demo_case_id == item.case_id
                 with ui.element("div").classes(
-                    f"{CASE_TABLE_COLUMNS} w-full px-4 py-2.5 border-b border-[#4d617e]/60 hover:bg-[#3a4b64] transition-colors"
-                ):
-                    ui.label(item.case_id).classes("font-mono text-xs font-semibold text-[#ebf1f9] truncate")
+                    f"{CASE_TABLE_COLUMNS} w-full px-4 py-2.5 border-b border-[#4d617e]/60"
+                ) as row:
+                    if target:
+                        row.classes("bg-[#0b2265]/65 cursor-pointer").props('data-wt-target="demo-row"')
+                        row.on("click", lambda _, c=item: open_demo_patient(c))
+                    elif not demo_mode:
+                        row.classes("hover:bg-[#3a4b64] transition-colors cursor-pointer").props('data-wt-click="case-row"')
+                        row.on("click", lambda _, c=item: load_case_item(c))
+                    if target or not demo_mode:
+                        row.props('role="button" tabindex="0"').on("keydown", js_handler=activate_row_on_key)
+                    with ui.row(wrap=False).classes("items-center gap-2 min-w-0"):
+                        ui.icon("chevron_right", size="28px").classes("shrink-0 text-[#68b5f0]").props('aria-hidden="true"')
+                        with ui.column().classes("min-w-0 gap-0"):
+                            ui.label(item.case_id).classes("font-mono text-xs font-semibold text-[#ebf1f9] truncate")
+                            if demo_mode:
+                                ui.label(DEMO_CASES[item.case_id].summary).classes("text-xs text-[#b3c3d9]")
                     ui.label(item.last_report_at).classes("text-xs tabular-nums whitespace-nowrap text-[#b3c3d9]")
-                    ui.label(last_save_timestamp(item.case_id)).classes("text-xs tabular-nums whitespace-nowrap text-[#b3c3d9]")
-                    ui.button(
-                        "Načíst pacienta",
-                        color=None,
-                        on_click=lambda _, c=item: load_case_item(c),
-                    ).props("unelevated dense no-caps").classes(
-                        "justify-self-end px-3 py-1 rounded-md bg-[#68b5f0] text-[#0c1220] text-xs font-semibold"
+                    ui.label("—" if demo_mode else last_save_timestamp(item.case_id)).classes(
+                        "text-xs tabular-nums whitespace-nowrap text-[#b3c3d9]"
                     )
 
     def refresh_case_list() -> None:
         nonlocal cases
         cases = discover_cases()
-        search_input.value = ""
         render_case_rows()
         update_chrome()
 
-    def handle_save_step() -> None:
+    def review_to_save() -> TimelinePatient | None:
+        if is_loading:
+            ui.notify("Počkejte na dokončení AI predikce.", type="info")
+            return None
+        if wt_active:
+            step = wt_current_step()
+            if step is None or step.id != "save_changes":
+                ui.notify("Uložení změn proběhne až v posledním kroku průvodce.", type="info")
+                return None
         if current_patient is None:
             ui.notify("Nejprve vyberte pacienta v kroku 1.", type="warning")
+        return current_patient
+
+    def request_save() -> None:
+        patient = review_to_save()
+        if patient is None:
             return
-        try:
-            saved_path = save_patient_review(current_patient)
-        except OSError:
-            LOGGER.exception("Failed to save review for %s", current_patient.case_id)
-            ui.notify("Nepodařilo se uložit změny na disk.", type="negative")
+        if not patient.is_demo and not patient.has_review_changes():
+            if wt_active:
+                wt_stop(completed=True)
+            else:
+                ui.notify("Žádné nové změny k uložení.", type="info")
             return
-        render_case_rows()
-        manual = current_patient.manual_case_score
-        save_modal_desc.set_text(
-            f"Případ {current_patient.case_id} uložen do {saved_path.name} "
-            f"({f'ruční celkový stupeň {DINDO_GRADES[manual]}' if manual is not None else 'ponechána AI predikce'})."
+        save_review_desc.set_text(
+            "Vyzkoušíte si uložení ukázkového případu nanečisto."
+            if patient.is_demo else f"Chcete uložit případ {patient.case_id} a vrátit se na seznam?"
         )
+        discard_review_button.set_visibility(False)
         save_dialog.open()
+
+    def confirm_save() -> None:
+        if not save_dialog.value:
+            return
+        patient = review_to_save()
+        if patient is None:
+            return
+        if patient.is_demo:
+            message = "Ukázkové uložení dokončeno."
+        else:
+            try:
+                saved_path = save_patient_review(patient)
+            except OSError:
+                LOGGER.exception("Failed to save review for %s", patient.case_id)
+                ui.notify("Nepodařilo se uložit změny na disk.", type="negative")
+                return
+            message = f"Případ {patient.case_id} uložen do {saved_path.name}."
+        patient.review_baseline = patient.review_edits()
+        save_dialog.close()
+        if wt_active:
+            wt_stop(completed=True, completion_message=f"Průvodce dokončen. {message}")
+        else:
+            render_case_rows()
+            ui.notify(message, type="positive", classes="review-success-toast")
+        select_step("load")
+
+    def discard_and_leave() -> None:
+        if not save_dialog.value or not discard_review_button.visible:
+            return
+        if current_patient is not None:
+            current_patient.restore_manual_edits()
+            # Keep computed results available in this session after declining to save them.
+            current_patient.review_baseline = current_patient.review_edits()
+            if refresh_workspace_report is not None:
+                refresh_workspace_report(None)
+        save_dialog.close()
+        select_step("load")
+
+    def wt_current_step() -> WalkthroughStep | None:
+        if not wt_active or not wt_steps or not (0 <= wt_index < len(wt_steps)):
+            return None
+        return wt_steps[wt_index]
+
+    def wt_sync_overlay() -> None:
+        if client.is_deleted:
+            return
+        step = wt_current_step()
+        if step is None:
+            client.run_javascript("globalThis.walkthroughOverlay?.clear()")
+            return
+        selector_js = json.dumps(step.target_selector)
+        placement_js = json.dumps(step.placement)
+        timeline_done = step.id == "timeline" and "timeline_click" in wt_completed_tasks[wt_index]
+        click_sel_js = json.dumps(None if timeline_done else step.click_selector)
+        click_lbl_js = json.dumps(step.click_label)
+        alt_sel_js = json.dumps(step.alt_click_selector)
+        alt_lbl_js = json.dumps(step.alt_click_label)
+        timeline_line_js = json.dumps(step.timeline_line)
+        client.run_javascript(
+            f"globalThis.walkthroughOverlay?.highlight({selector_js}, {placement_js}, {click_sel_js}, "
+            f"{click_lbl_js}, {alt_sel_js}, {alt_lbl_js}, {timeline_line_js})"
+        )
+
+    def wt_render_board() -> None:
+        if wt_active:
+            sidebar_el.classes(
+                replace="wt-sidebar wt-sidebar-active fnb-box w-full lg:w-72 rounded-xl border border-[#68b5f0]/75 bg-[#2a374b] p-3 flex flex-col justify-between gap-4 shrink-0"
+            )
+        else:
+            sidebar_el.classes(
+                replace="wt-sidebar fnb-box w-full lg:w-56 rounded-xl border border-[#4d617e] bg-[#2a374b] p-3 flex flex-col justify-between gap-4 shrink-0"
+            )
+
+        wt_board_header.set_visibility(wt_active)
+        wt_board_header.clear()
+        for stage_list in (wt_stage1_list, wt_stage2_list, wt_stage3_list):
+            stage_list.clear()
+            stage_list.set_visibility(wt_active)
+
+        step = wt_current_step()
+        if not wt_active or step is None:
+            return
+
+        total = len(wt_steps)
+        pct = int(100 * (wt_index + 1) / total)
+        mode_label = f"Ukázka · {step.demo_case_id}" if step.demo_case_id else "Reálná data"
+
+        with wt_board_header:
+            with ui.row(wrap=False).classes("w-full items-center justify-between gap-2"):
+                with ui.row(wrap=False).classes("items-center gap-1.5 min-w-0"):
+                    ui.icon("explore", size="16px").classes("text-[#22d3ee] shrink-0")
+                    ui.label("Průvodce").classes("text-xs font-bold uppercase tracking-wider text-[#22d3ee] truncate")
+                ui.button("Ukončit", color=None, on_click=lambda: wt_stop(completed=False)).props(
+                    "flat dense no-caps"
+                ).classes("px-2 py-0.5 rounded border border-[#4d617e] bg-[#243042] text-[11px] text-[#b3c3d9]")
+            with ui.row(wrap=False).classes("w-full items-center justify-between text-[11px] text-[#b3c3d9]"):
+                ui.label(mode_label).classes("font-medium text-[#ebf1f9]")
+                ui.label(f"Krok {wt_index + 1} / {total}").classes("font-mono tabular-nums")
+            with ui.element("div").classes("w-full h-1.5 rounded-full bg-[#243042] overflow-hidden"):
+                ui.element("div").classes("h-full rounded-full bg-[#22d3ee]").style(f"width: {pct}%")
+
+        stage_containers = {1: wt_stage1_list, 2: wt_stage2_list, 3: wt_stage3_list}
+        for idx, s in enumerate(wt_steps):
+            # Stage 3 already has the "3. Uložit změny" button directly above it.
+            if s.stage == 3 or s.demo_case_id != step.demo_case_id:
+                continue
+            is_current = idx == wt_index
+            is_done = idx < wt_index
+            with stage_containers[s.stage]:
+                card_cls = (
+                    "w-full rounded-lg border px-2.5 py-1.5 flex items-center gap-2 "
+                    + (
+                        "border-[#68b5f0] bg-[#0b2265]/80 text-[#ebf1f9]"
+                        if is_current
+                        else "border-[#4d617e]/60 bg-[#243042]/60 text-[#b3c3d9]"
+                    )
+                )
+                with ui.element("div").classes(card_cls):
+                    if is_done:
+                        ui.icon("check_circle", size="15px").classes("text-[#4ade80] shrink-0")
+                    elif is_current:
+                        ui.icon("radio_button_checked", size="15px").classes("text-[#22d3ee] shrink-0")
+                    else:
+                        ui.icon("radio_button_unchecked", size="15px").classes("text-[#6b7a90] shrink-0")
+                    ui.label(f"{idx + 1}. {s.short_title}").classes(
+                        "text-xs truncate " + ("font-semibold text-[#ebf1f9]" if is_current else "font-normal")
+                    )
+
+    def wt_render_popover() -> None:
+        step = wt_current_step()
+        wt_popover.set_visibility(wt_active and step is not None)
+        wt_popover.clear()
+        if not wt_active or step is None:
+            return
+        if step.target_selector == '[data-wt-target="document"]':
+            wt_popover.classes("lg:max-w-72")
+        else:
+            wt_popover.classes(remove="lg:max-w-72")
+
+        completed = wt_completed_tasks[wt_index]
+        can_advance = step_requirements_met(step, completed)
+        is_last = wt_index == len(wt_steps) - 1
+
+        with wt_popover:
+            with ui.row(wrap=False).classes("w-full items-start justify-between gap-2"):
+                with ui.row(wrap=False).classes("items-center gap-2 min-w-0"):
+                    ui.label(f"{wt_index + 1}/{len(wt_steps)}").classes(
+                        "px-2 py-0.5 rounded-full bg-[#0b2265] border border-[#68b5f0]/60 text-[11px] font-bold text-[#68b5f0] shrink-0"
+                    )
+                    ui.label(step.title).classes("text-sm font-bold text-[#ebf1f9] leading-tight")
+                ui.button(icon="close", color=None, on_click=lambda: wt_stop(completed=False)).props(
+                    'flat dense round size=xs aria-label="Ukončit průvodce" title="Ukončit průvodce"'
+                ).classes("text-[#b3c3d9]")
+
+            ui.label(step.description).classes("text-xs leading-relaxed text-[#ebf1f9]")
+
+            if step.tasks:
+                with ui.column().classes("w-full gap-1.5 rounded-lg border border-[#4d617e] bg-[#243042]/80 p-2.5"):
+                    for task in step.tasks:
+                        done = task.key in completed
+                        with ui.row(wrap=False).classes("w-full items-start justify-between gap-2"):
+                            with ui.row(wrap=False).classes("items-start gap-2 min-w-0"):
+                                ui.icon(
+                                    "check_box" if done else "check_box_outline_blank",
+                                    size="18px",
+                                ).classes(("text-[#4ade80]" if done else "text-[#68b5f0]") + " shrink-0 mt-0.5")
+                                ui.label(task.label).classes(
+                                    "text-xs leading-snug "
+                                    + ("line-through text-[#8796ab]" if done else "text-[#ebf1f9] font-medium")
+                                )
+                            badge_text = "Hotovo" if done else ("Povinné" if task.required else "Volitelné")
+                            badge_cls = (
+                                "bg-emerald-500/20 border-emerald-400/40 text-[#4ade80]"
+                                if done
+                                else (
+                                    "bg-amber-500/20 border-amber-400/40 text-amber-300"
+                                    if task.required
+                                    else "bg-[#314056] border-[#4d617e] text-[#b3c3d9]"
+                                )
+                            )
+                            ui.label(badge_text).classes(
+                                f"px-1.5 py-0.5 rounded border text-[10px] font-semibold shrink-0 {badge_cls}"
+                            )
+
+            with ui.row(wrap=False).classes("w-full items-center justify-between gap-2 pt-1"):
+                if wt_index > 0:
+                    ui.button("Zpět", icon="arrow_back", color=None, on_click=lambda: wt_go(-1)).props(
+                        "flat dense no-caps"
+                    ).classes("px-2.5 py-1 rounded-lg border border-[#4d617e] bg-[#243042] text-xs text-[#ebf1f9]")
+                else:
+                    ui.element("div")
+
+                if is_last:
+                    ui.label("Dokončete kliknutím na „3. Uložit změny“").classes("text-[11px] text-[#22d3ee] font-medium")
+                else:
+                    next_btn = ui.button(
+                        "Další", icon="arrow_forward", color=None, on_click=lambda: wt_go(1)
+                    ).props("unelevated dense no-caps").classes(
+                        "px-3.5 py-1.5 rounded-lg text-xs font-semibold "
+                        + (
+                            "bg-[#68b5f0] text-[#0c1220]"
+                            if can_advance
+                            else "bg-[#3a4b64] text-[#8796ab] opacity-60 cursor-not-allowed"
+                        )
+                    )
+                    if not can_advance:
+                        next_btn.disable()
+                        with next_btn:
+                            ui.tooltip("Nejprve splňte povinný úkol výše — tento krok nelze přeskočit.").props("delay=200")
+
+    def wt_refresh_all() -> None:
+        update_page_back()
+        wt_render_board()
+        wt_render_popover()
+        wt_sync_overlay()
+
+    def wt_opened_timeline_report() -> None:
+        step = wt_current_step()
+        if step is not None and step.id == "timeline":
+            wt_complete_task("timeline_click", auto_advance=True)
+
+    def wt_complete_task(task_key: str, *, auto_advance: bool = False) -> None:
+        nonlocal wt_index
+        step = wt_current_step()
+        if step is None or not any(task.key == task_key for task in step.tasks):
+            return
+        completed = wt_completed_tasks[wt_index]
+        completed.add(task_key)
+        if auto_advance and step_requirements_met(step, completed) and wt_index < len(wt_steps) - 1:
+            wt_index += 1
+        wt_refresh_all()
+
+    def wt_go(delta: int) -> None:
+        nonlocal wt_index
+        step = wt_current_step()
+        if step is None:
+            return
+        if delta > 0 and not step_requirements_met(step, wt_completed_tasks[wt_index]):
+            ui.notify("Nejprve dokončete povinný úkol v tomto kroku.", type="warning")
+            return
+        target_index = wt_index + delta
+        if not (0 <= target_index < len(wt_steps)):
+            return
+        wt_index = target_index
+        next_step = wt_steps[wt_index]
+        if next_step.stage == 1:
+            select_step("load", from_walkthrough=True)
+            render_case_rows()
+        elif next_step.demo_case_id is not None and current_patient is not demo_patients.get(next_step.demo_case_id):
+            present_patient(demo_patients[next_step.demo_case_id])
+        elif active_step != "workspace" and current_patient is not None:
+            select_step("workspace", from_walkthrough=True)
+        wt_refresh_all()
+
+    def handle_page_back() -> None:
+        step = wt_current_step()
+        if step is not None and step.id == "back_to_cases":
+            wt_completed_tasks[wt_index].add("back_to_cases")
+            wt_go(1)
+            return
+        select_step("load")
+
+    def wt_start(mode: Literal["demo", "real"]) -> None:
+        nonlocal wt_active, wt_mode, wt_steps, wt_index
+        if is_loading:
+            ui.notify("Počkejte na načtení pacienta.", type="info")
+            return
+        if mode == "demo":
+            available_ids = {item.case_id for item in cases if item.source_label == "parquet_good_examples"}
+            if DEMO_CASES.keys() - available_ids:
+                ui.notify("Některé ukázkové případy chybí v datové složce.", type="warning")
+                return
+        demo_patients.clear()
+        wt_start_dialog.close()
+        wt_active = True
+        wt_mode = mode
+        wt_steps = build_walkthrough_steps(mode)
+        wt_index = 0
+        wt_completed_tasks.clear()
+        manual_xml_card.set_visibility(mode != "demo")
+        search_input.set_enabled(mode != "demo")
+        select_step("load", from_walkthrough=True)
+        render_case_rows()
+        wt_refresh_all()
+
+    def wt_stop(*, completed: bool = False, completion_message: str = "Průvodce dokončen.") -> None:
+        nonlocal wt_active, wt_steps, wt_index
+        wt_active = False
+        wt_steps = []
+        wt_index = 0
+        wt_completed_tasks.clear()
+        manual_xml_card.set_visibility(True)
+        search_input.set_enabled(True)
+        render_case_rows()
+        wt_refresh_all()
+        update_chrome()
+        if completed and not client.is_deleted:
+            with client.content:
+                ui.notify(completion_message, type="positive", classes="review-success-toast")
 
     # =========================================================
     # TOP BAR
     # =========================================================
     with ui.element("header").classes(
-        "w-full h-14 px-2 sm:px-4 border-b border-[#4d617e] bg-[#314056] flex items-center gap-2 sm:gap-3 shrink-0"
-    ):
+        "w-full min-h-14 flex flex-wrap items-center gap-2 px-2 py-2 shrink-0 border-b border-[#4d617e] "
+        "bg-[#314056] sm:h-14 sm:flex-nowrap sm:gap-3 sm:px-4 sm:py-0"
+    ).props('data-wt-target="top-bar"'):
         with ui.row(wrap=False).classes("items-center gap-2 sm:gap-3 min-w-0"):
             with ui.element("div").classes(
-                "w-8 h-8 rounded-md bg-[#0b2265] border border-[#68b5f0]/40 flex items-center justify-center shrink-0"
+                "size-10 rounded-lg bg-[#0b2265] border border-[#68b5f0]/40 flex items-center justify-center shrink-0"
             ):
-                ui.icon("add", size="18px").classes("text-[#68b5f0] font-bold")
+                ui.icon("add", size="24px").classes("text-[#68b5f0] font-bold").props('aria-hidden="true"')
             with ui.column().classes("gap-0 leading-tight min-w-0"):
                 ui.label("Komplikace mezi řádky").classes("max-w-full font-semibold text-sm text-[#ebf1f9] truncate")
                 ui.label("FN Brno · Fakultní nemocnice Brno").classes("max-w-full text-xs text-[#b3c3d9] truncate")
 
         with ui.element("div").classes(
-            "fnb-box flex min-w-0 items-center px-3 py-1.5 rounded-full "
-            "border border-[#4d617e] bg-[#243042] text-xs"
+            "patient-status fnb-box flex min-w-0 items-center rounded-full px-3.5 "
+            "border border-[#4d617e] bg-[#243042] text-sm"
         ):
-            patient_dot = ui.element("span").classes("mr-2 h-2 w-2 shrink-0 rounded-full")
+            patient_dot = ui.element("span").classes("mr-2 size-2.5 shrink-0 rounded-full")
             patient_pill_text = ui.label("Pacient nenačten").classes("truncate text-[#b3c3d9] font-medium")
 
-        with ui.row(wrap=False).classes("ml-auto shrink-0 items-center gap-1").props(
-            'role="group" aria-label="Velikost písma"'
-        ):
-            for symbol, label, step in (("−", "Zmenšit písmo", -10), ("+", "Zvětšit písmo", 10)):
-                ui.button(symbol, color=None).props(
-                    f'flat dense no-caps aria-label="{label}" title="{label}" data-font-step={step}'
-                ).classes(
-                    "font-size-button fnb-box size-8 rounded-md border border-[#4d617e] bg-[#243042] text-lg text-[#ebf1f9]"
-                ).on("click", js_handler="event => globalThis.changeFontSize(event.currentTarget)")
+        with ui.row().classes("header-actions ml-auto w-full items-center justify-end gap-1 sm:w-auto sm:shrink-0 sm:flex-nowrap sm:gap-2"):
+            with ui.row(wrap=False).classes("shrink-0 items-center gap-1 sm:gap-2"):
+                page_back_button = ui.button(
+                    icon="arrow_back", color=None, on_click=handle_page_back
+                ).props(
+                    'flat dense no-caps aria-label="Zpět na výběr pacienta" title="Zpět na výběr pacienta" data-wt-click="page-back"'
+                ).classes("w-8 rounded-md text-[#ebf1f9]")
+                with ui.row(wrap=False).classes("shrink-0 items-center gap-1").props(
+                    'role="group" aria-label="Velikost písma"'
+                ):
+                    for symbol, label, step in (("−", "Zmenšit písmo", -10), ("+", "Zvětšit písmo", 10)):
+                        ui.button(symbol, color=None).props(
+                            f'flat dense no-caps aria-label="{label}" title="{label}" data-font-step={step}'
+                        ).classes(
+                            "font-size-button w-8 rounded-md text-lg text-[#ebf1f9]"
+                        ).on("click", js_handler="event => globalThis.changeFontSize(event.currentTarget)")
+
+            with ui.button(
+                "Průvodce",
+                icon="help_outline",
+                color=None,
+                on_click=lambda: wt_start_dialog.open(),
+            ).props("flat dense no-caps").classes(
+                "px-3 rounded-md text-xs font-medium text-[#ebf1f9]"
+            ):
+                ui.tooltip("Spustí interaktivního průvodce aplikací na ukázkových nebo vlastních datech").props("delay=300")
+
+            with ui.button(
+                icon="settings",
+                color=None,
+                on_click=lambda: open_settings_dialog(),
+            ).props('flat dense no-caps aria-label="Nastavení"').classes(
+                "w-8 rounded-md text-[#ebf1f9]"
+            ):
+                ui.tooltip("Nastavení").props("delay=300")
 
     # =========================================================
     # MAIN SHELL: FLOATING ROUNDED SIDEBAR + CONTENT
     # =========================================================
-    with ui.element("div").classes("w-full flex flex-1 min-h-0 flex-col lg:flex-row no-wrap p-4 gap-4"):
-        # LEFT FLOATING SIDEBAR (Steps 1, 2, 3 + Server FN Brno card)
+    with ui.element("div").classes("w-full flex flex-1 min-h-0 flex-col lg:flex-row no-wrap p-4 gap-4 lg:gap-5"):
+        # LEFT FLOATING SIDEBAR (Steps 1, 2, 3 + Walkthrough Board + Server FN Brno card)
         with ui.element("aside").classes(
-            "fnb-box w-full lg:w-56 rounded-xl border border-[#4d617e] bg-[#2a374b] p-3 flex flex-col justify-between gap-4 shrink-0"
-        ):
-            with ui.column().classes("w-full gap-4"):
-                ui.label("Postup").classes("px-2 pt-1 text-xs font-semibold uppercase tracking-wider text-[#b3c3d9]")
+            "wt-sidebar fnb-box w-full lg:w-56 rounded-xl border border-[#4d617e] bg-[#2a374b] p-3 flex flex-col justify-between gap-4 shrink-0"
+        ) as sidebar_el:
+            with ui.column().classes("w-full gap-3 min-h-0 overflow-y-auto"):
+                wt_board_header = ui.column().classes(
+                    "w-full gap-1.5 rounded-lg border border-[#22d3ee]/40 bg-[#1e293b]/90 p-2.5"
+                )
+                wt_board_header.set_visibility(False)
+
+                render_section_heading("Postup", "format_list_numbered")
 
                 with ui.column().classes("w-full gap-1.5"):
+                    with ui.row(wrap=False).classes(
+                        "w-full items-center gap-1.5 rounded-md bg-[#243042] px-2 py-1 text-xs text-[#b3c3d9]"
+                    ):
+                        ui.icon("info_outline", size="14px").classes("shrink-0 text-[#68b5f0]").props('aria-hidden="true"')
+                        ui.label("Kliknutím na položku přepnete stránku.")
                     # Step 1
                     with ui.button(color=None, on_click=lambda: select_step("load")).props(
                         "flat no-caps align=between"
@@ -1501,6 +2881,8 @@ def home() -> None:
                                 "w-5 h-5 rounded-full flex items-center justify-center font-bold text-xs"
                             )
                             ui.label("Výběr pacienta").classes("truncate")
+                    wt_stage1_list = ui.column().classes("w-full gap-1 pl-2")
+                    wt_stage1_list.set_visibility(False)
 
                     # Step 2
                     with ui.button(color=None, on_click=lambda: select_step("workspace")).props(
@@ -1513,10 +2895,12 @@ def home() -> None:
                                 )
                                 ui.label("Zprávy & Predikce").classes("truncate")
                             lock2 = ui.icon("lock", size="14px").classes("text-[#b3c3d9]")
+                    wt_stage2_list = ui.column().classes("w-full gap-1 pl-2")
+                    wt_stage2_list.set_visibility(False)
 
                     # Step 3: Uložit změny
-                    with ui.button(color=None, on_click=handle_save_step).props(
-                        "flat no-caps align=between"
+                    with ui.button(color=None, on_click=request_save).props(
+                        'flat no-caps align=between data-wt-target="save-btn"'
                     ).classes("step-btn w-full px-2.5 py-2 rounded-lg text-xs font-semibold") as step3_btn:
                         with ui.row(wrap=False).classes("w-full items-center justify-between"):
                             with ui.row(wrap=False).classes("items-center gap-2.5 min-w-0"):
@@ -1529,21 +2913,34 @@ def home() -> None:
                         ui.tooltip(
                             "Uloží aktuální stupně Clavien–Dindo a anotace."
                         ).props("delay=350")
+                    wt_stage3_list = ui.column().classes("w-full gap-1 pl-2")
+                    wt_stage3_list.set_visibility(False)
 
-            # Bottom Server FN Brno Status Card
+            # Bottom Server FN Brno + AI Status Card
             with ui.element("div").classes(
-                "fnb-box w-full px-2.5 py-3 rounded-xl border border-[#4d617e] bg-gradient-to-b from-[#314056] to-[#243042] flex flex-col gap-2"
+                "case-support-card fnb-box w-full shrink-0 justify-center px-2.5 py-3 rounded-xl "
+                "border border-[#4d617e] bg-gradient-to-b from-[#314056] to-[#243042] flex flex-col gap-2"
             ):
                 with ui.row(wrap=False).classes("w-full items-center justify-between gap-2"):
                     with ui.row(wrap=False).classes("min-w-0 items-center gap-1.5"):
                         ui.icon("dns", size="14px").classes("shrink-0 text-[#68b5f0]")
-                        ui.label("Server FN Brno").classes("truncate text-xs font-semibold text-[#ebf1f9]")
+                        ui.label("Server").classes("text-xs font-semibold text-[#ebf1f9]")
                     with ui.element("span").classes(
                         "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap px-1.5 py-0.5 rounded-full "
-                        "bg-emerald-500/15 border border-emerald-400/35 text-[#4ade80] text-[11px] font-medium"
-                    ):
+                        "bg-sky-500/15 border border-sky-400/40 text-[#68b5f0] text-[11px] font-medium"
+                    ).props('data-fnb-server-pill="true"'):
                         ui.element("span").classes("h-1.5 w-1.5 shrink-0 rounded-full bg-current").props('aria-hidden="true"')
-                        ui.label("Online")
+                        ui.label("Spojeno").props('data-fnb-server-label="true"')
+                with ui.row(wrap=False).classes("w-full items-center justify-between gap-2"):
+                    with ui.row(wrap=False).classes("min-w-0 items-center gap-1.5"):
+                        ui.icon("psychology", size="14px").classes("shrink-0 text-[#68b5f0]")
+                        ui.label("AI model").classes("truncate text-xs font-semibold text-[#ebf1f9]")
+                    with ui.element("span").classes(
+                        "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap px-1.5 py-0.5 rounded-full "
+                        "bg-slate-500/20 border border-slate-400/35 text-[#b3c3d9] text-[11px] font-medium"
+                    ).props('data-fnb-ai-pill="true"') as ai_status_pill:
+                        ui.element("span").classes("h-1.5 w-1.5 shrink-0 rounded-full bg-current").props('aria-hidden="true"')
+                        ai_status_label = ui.label("Ověřuji…")
                 with ui.row(wrap=False).classes("w-full items-center justify-between pt-2 border-t border-[#4d617e]/70 text-[11px] text-[#b3c3d9] font-mono"):
                     sidebar_source_path = ui.label("data / server").classes("truncate")
                     sidebar_sync_time = ui.label("--:--").classes("tabular-nums shrink-0")
@@ -1551,69 +2948,108 @@ def home() -> None:
         # RIGHT CONTENT COLUMN
         with ui.element("div").classes("flex-1 flex flex-col no-wrap min-w-0 min-h-0"):
             # STEP 1: PATIENT LIST + MANUAL XML
-            with ui.element("main").classes("w-full flex-1 flex flex-col no-wrap gap-4 min-h-0") as view_load:
+            with ui.element("main").classes("w-full flex-1 flex flex-col no-wrap gap-4 min-h-0").props(
+                'data-wt-target="case-picker"'
+            ) as view_load:
                 with ui.element("div").classes(
                     "fnb-box flex-1 flex flex-col no-wrap min-h-0 rounded-xl border border-[#4d617e] bg-[#314056] p-5 gap-4"
                 ):
                     with ui.row().classes("w-full items-center justify-between gap-3 border-b border-[#4d617e] pb-3.5"):
-                        with ui.column().classes("gap-0.5"):
-                            ui.label("1. Výběr pacienta").classes("text-lg font-semibold text-[#ebf1f9]")
-                            ui.label(
-                                "Vyberte pacienta ze seznamu (server / datová složka) nebo nahrajte XML soubory ručně níže."
-                            ).classes("text-xs text-[#b3c3d9]")
-                        with ui.row(wrap=False).classes("items-center gap-2"):
+                        with ui.row(wrap=False).classes("min-w-0 items-center gap-3"):
+                            ui.icon("person_search", size="20px").classes(
+                                "size-9 shrink-0 justify-center rounded-lg border border-[#68b5f0]/35 "
+                                "bg-[#243042] text-[#68b5f0]"
+                            ).props('aria-hidden="true"')
+                            with ui.column().classes("min-w-0 gap-0.5"):
+                                ui.label("1. Výběr pacienta").classes(
+                                    "text-lg font-semibold text-[#ebf1f9]"
+                                ).props('role="heading" aria-level="2"')
+                                ui.label("Vyberte pacienta ze seznamu nebo nahrajte XML níže.").classes("text-xs text-[#b3c3d9]")
+                        with ui.row(wrap=False).classes("w-full min-w-0 items-center gap-2 sm:w-auto"):
                             search_input = ui.input(
                                 placeholder="Hledat ID pacienta…",
                                 on_change=lambda _: render_case_rows(),
-                            ).props("dense outlined dark clearable").classes("w-56 text-xs")
-                            ui.button("Obnovit", icon="refresh", color=None, on_click=refresh_case_list).props(
-                                "flat dense no-caps"
-                            ).classes(
-                                "fnb-box px-3 py-1.5 rounded-lg border border-[#4d617e] bg-[#243042] text-xs text-[#ebf1f9]"
+                            ).props('dense outlined dark clearable debounce=150 aria-label="Hledat ID pacienta"').classes(
+                                "min-w-0 flex-1 text-xs sm:w-56 sm:flex-none"
                             )
+                            with ui.button(icon="refresh", color=None, on_click=refresh_case_list).props(
+                                'flat dense aria-label="Obnovit seznam pacientů"'
+                            ).classes("case-refresh-button h-10 w-10 shrink-0 rounded-md text-[#ebf1f9]"):
+                                ui.tooltip("Obnovit seznam pacientů").props("delay=300")
 
                     with ui.element("div").classes(
                         "case-list flex-1 overflow-y-auto rounded-lg border border-[#4d617e] bg-[#243042] min-h-[16rem] max-h-[54vh]"
                     ):
                         with ui.element("div").classes(
-                            f"{CASE_TABLE_COLUMNS} sticky top-0 z-10 w-full min-w-[38rem] px-4 py-2 border-b border-[#4d617e] bg-[#243042] text-xs font-medium text-[#b3c3d9]"
+                            f"{CASE_TABLE_COLUMNS} sticky top-0 z-10 w-full min-w-[28rem] px-4 py-2 border-b border-[#4d617e] bg-[#243042] text-xs font-medium text-[#b3c3d9]"
                         ):
-                            ui.label("Pacient")
+                            with ui.row().classes("min-w-0 items-center gap-x-3 gap-y-1"):
+                                ui.label("Pacient").classes("pl-9")
+                                with ui.button("Klikněte na řádek", icon="info_outline", color=None).props(
+                                    'unelevated dense no-caps size=sm aria-haspopup="true"'
+                                ).classes(
+                                    "max-w-full rounded-md border border-[#f4bc54] bg-[#f4bc54] px-2 "
+                                    "font-semibold text-[#2e210b]"
+                                ):
+                                    with ui.menu().props('anchor="bottom left" self="top left"').classes(
+                                        "max-w-xs rounded-lg border border-[#4d617e] bg-[#314056] p-3 text-sm text-[#ebf1f9]"
+                                    ):
+                                        ui.label("Pacienta otevřete kliknutím na jeho řádek v tabulce.")
                             ui.label("Poslední zpráva")
                             ui.label("Poslední uložení")
-                            ui.label("Akce").classes("justify-self-end")
-                        case_list_container = ui.column().classes("w-full min-w-[38rem] gap-0")
+                        case_list_container = ui.column().classes("w-full min-w-[28rem] gap-0")
 
-                    with ui.column().classes("w-full gap-1.5 pt-2 border-t border-[#4d617e]") as batch_progress_box:
+                    with ui.column().classes("w-full gap-1.5 pt-2 border-t border-[#4d617e]").props('role="status"') as batch_progress_box:
                         batch_stage = ui.label("Načítání…").classes("text-xs font-medium text-[#ebf1f9]")
                         ui.linear_progress(show_value=False).props("indeterminate color=light-blue-4").classes("w-full")
                     batch_progress_box.set_visibility(False)
 
                 # Bottom-anchored Manual XML card
                 with ui.element("div").classes(
-                    "fnb-box shrink-0 rounded-xl border border-[#4d617e] bg-[#314056] p-5 sm:px-6 flex flex-wrap items-center justify-between gap-4"
-                ):
-                    with ui.column().classes("gap-0.5"):
-                        ui.label("Ruční načtení (XML)").classes("text-base font-semibold text-[#ebf1f9]")
-                        ui.label("Vyberte lokální XML soubor pacienta, pokud případ není v seznamu výše.").classes(
-                            "text-sm text-[#b3c3d9]"
-                        )
-                    xml_upload = ui.upload(
-                        auto_upload=True,
-                        on_upload=handle_xml_upload,
-                        on_rejected=lambda: ui.notify("Vyberte soubor ve formátu XML.", type="warning"),
-                    ).props('accept=".xml" flat').classes("xml-upload")
-                    xml_upload.add_slot("header", """
-                        <q-btn unelevated no-caps label="Vybrat XML soubor…"
-                               :loading="props.isUploading" @click="props.pickFiles">
-                            <q-uploader-add-trigger />
-                        </q-btn>
-                    """)
-                    xml_upload.on("failed", lambda: ui.notify("Nahrávání XML souboru se nezdařilo.", type="negative"), args=[])
-                    xml_upload.on("finish", lambda: xml_upload.reset(), args=[])
+                    "case-support-card manual-xml-card fnb-box shrink-0 rounded-xl border border-[#4d617e] "
+                    "bg-[#314056] p-5 sm:px-6 lg:py-3 flex flex-wrap items-center justify-between gap-4"
+                ) as manual_xml_card:
+                    with ui.column().classes("min-w-0 flex-1 basis-56 gap-0.5"):
+                        render_section_heading("Ruční načtení (XML)", "upload_file", large=True)
+                        with ui.row(wrap=False).classes(
+                            "ml-2 max-w-full items-center gap-1.5 rounded-md bg-[#243042] px-2 py-1 text-xs text-[#b3c3d9]"
+                        ):
+                            ui.icon("info_outline", size="14px").classes("shrink-0").props('aria-hidden="true"')
+                            ui.label(
+                                "Zadejte cestu k XML nebo vyberte soubory ze stejného případu."
+                                if allow_local_xml_path else "Vyberte jeden nebo více XML souborů ze stejného případu."
+                            )
+                    with ui.row(wrap=False).classes("w-full min-w-0 items-center justify-end gap-2 sm:w-auto"):
+                        if allow_local_xml_path:
+                            xml_path_input = ui.input(placeholder=r"C:\…\zprava.xml").props(
+                                'dense outlined dark clearable aria-label="Cesta k souboru XML"'
+                            ).classes("xml-path-input min-w-0 flex-1 text-xs sm:w-48 lg:w-56").on("keydown.enter", load_xml_path)
+                        with ui.column().classes("w-36 max-w-full shrink-0").props('data-wt-click="xml-upload-btn"'):
+                            xml_upload = ui.upload(
+                                multiple=True,
+                                auto_upload=True,
+                                on_multi_upload=handle_xml_upload,
+                                on_rejected=lambda: ui.notify("Vyberte pouze soubory ve formátu XML.", type="warning"),
+                            ).props('accept=".xml" flat').classes("xml-upload")
+                            xml_upload.add_slot("header", f"""
+                                <q-btn unelevated dense no-caps icon="upload_file" label="Načíst XML"
+                                       class="{CASE_ACTION_BUTTON_CLASSES} xml-upload-button w-full"
+                                       :loading="props.isUploading" @click="props.pickFiles">
+                                    <q-uploader-add-trigger />
+                                </q-btn>
+                            """)
+                            xml_upload.on("failed", lambda: ui.notify("Nahrávání XML souborů se nezdařilo.", type="negative"), args=[])
+                            xml_upload.on("finish", lambda: xml_upload.reset(), args=[])
+                            if allow_local_xml_path:
+                                xml_path_button = ui.button("Načíst XML", icon="upload_file", color=None, on_click=load_xml_path).props(
+                                    "unelevated dense no-caps"
+                                ).classes(f"{CASE_ACTION_BUTTON_CLASSES} xml-upload-button w-full")
+                                xml_path_button.set_visibility(False)
+                                xml_path_input.bind_value_to(xml_path_button, "visible", forward=lambda path: bool((path or "").strip()))
+                                xml_path_input.bind_value_to(xml_upload, "visible", forward=lambda path: not (path or "").strip())
 
             # STEP 2: WORKSPACE HOST
-            with ui.element("div").classes("w-full flex-1 flex flex-col no-wrap min-h-0") as view_workspace:
+            with ui.element("div").classes("patient-workspace w-full flex-1 flex flex-col no-wrap min-h-0") as view_workspace:
                 workspace_host = ui.column().classes("w-full flex-1 min-h-0 gap-0")
             view_workspace.set_visibility(False)
 
@@ -1626,24 +3062,162 @@ def home() -> None:
     ):
         with ui.row(wrap=False).classes("items-start gap-3"):
             with ui.element("span").classes(
-                "w-9 h-9 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-[#4ade80] flex items-center justify-center shrink-0"
+                "w-9 h-9 rounded-lg bg-[#243042] border border-[#4d617e] text-[#68b5f0] flex items-center justify-center shrink-0"
             ):
-                ui.icon("check", size="20px")
+                ui.icon("save", size="20px")
             with ui.column().classes("gap-1"):
-                ui.label("Změny uloženy").classes("text-base font-semibold text-[#ebf1f9]")
-                save_modal_desc = ui.label().classes("text-xs text-[#b3c3d9]")
+                ui.label("Uložit změny?").classes("text-base font-semibold text-[#ebf1f9]")
+                save_review_desc = ui.label().classes("text-xs text-[#b3c3d9]")
 
         with ui.row().classes("w-full items-center justify-end gap-2 pt-1"):
-            ui.button("Zůstat zde", color=None, on_click=save_dialog.close).props("flat dense no-caps").classes(
-                "px-3 py-1.5 rounded-lg border border-[#4d617e] bg-[#243042] text-xs text-[#b3c3d9]"
+            discard_review_button = ui.button("Odejít bez uložení", icon="exit_to_app", color=None, on_click=discard_and_leave).props(
+                "flat dense no-caps"
+            ).classes(
+                "h-9 rounded-lg border border-[#8293ae] bg-[#243042] px-3 text-xs font-semibold "
+                "text-[#ebf1f9] hover:bg-[#3a4b64]"
             )
-            ui.button(
-                "Zpět na seznam",
-                color=None,
-                on_click=lambda: (save_dialog.close(), select_step("load")),
-            ).props("flat dense no-caps").classes(
-                "px-3 py-1.5 rounded-lg border border-[#4d617e] bg-[#3a4b64] text-xs text-[#ebf1f9]"
+            discard_review_button.set_visibility(False)
+            ui.button("Zůstat zde", color=None, on_click=save_dialog.close).props("flat dense no-caps autofocus").classes(
+                f"h-9 rounded-lg px-3 text-xs {DIALOG_CLOSE_BUTTON_CLASSES}"
             )
+            ui.button("Ano, uložit", color=None, on_click=confirm_save).props(
+                "unelevated dense no-caps"
+            ).classes(f"{CASE_ACTION_BUTTON_CLASSES} border-[#75bd9a] bg-[#8dd1ae] text-[#173a2a]")
+
+    # WALKTHROUGH FLOATING POPOVER
+    wt_popover = ui.column().classes(
+        "wt-popover gap-3 rounded-xl border-2 border-[#68b5f0] bg-[#1b273b] p-4 text-[#ebf1f9]"
+    ).props('data-wt-popover="true" role="dialog" aria-label="Krok průvodce"')
+    wt_popover.set_visibility(False)
+
+    # WALKTHROUGH START / MODE DIALOG
+    guide_button_classes = "h-10 w-44 max-w-full rounded-lg px-3 text-xs"
+
+    def guide_info(text: str) -> None:
+        with ui.row(wrap=False).classes(
+            "w-full items-start gap-2 rounded-md bg-[#243042]/75 px-2.5 py-1.5 text-xs text-[#b3c3d9]"
+        ):
+            ui.icon("info_outline", size="16px").classes("mt-0.5 shrink-0 text-[#68b5f0]").props('aria-hidden="true"')
+            ui.label(text)
+
+    with ui.dialog() as wt_start_dialog, ui.card().classes(
+        "w-full max-w-lg gap-4 rounded-xl border border-[#68b5f0]/70 bg-[#243042] p-5 text-[#ebf1f9]"
+    ):
+        with ui.row(wrap=False).classes("items-start gap-3"):
+            with ui.element("span").classes(
+                "w-10 h-10 rounded-lg bg-[#0b2265] border border-[#68b5f0]/60 text-[#68b5f0] flex items-center justify-center shrink-0"
+            ):
+                ui.icon("explore", size="22px")
+            with ui.column().classes("gap-1"):
+                ui.label("Interaktivní průvodce aplikací").classes("text-base font-bold text-[#ebf1f9]")
+                guide_info(
+                    "Chcete projít celou aplikací krok za krokem — od výběru dat až po uložení změn? "
+                    "Ostatní části obrazovky se ztmaví, aby bylo jasné, kde právě pracovat."
+                )
+
+        with ui.column().classes("w-full gap-2.5"):
+            with ui.element("div").classes(
+                "fnb-box w-full rounded-xl border border-[#22d3ee]/60 bg-[#314056] p-3.5 flex flex-col items-start gap-3"
+            ):
+                with ui.column().classes("gap-1 min-w-0"):
+                    with ui.row(wrap=False).classes("items-center gap-2"):
+                        ui.icon("science", size="18px").classes("text-[#22d3ee] shrink-0").props('aria-hidden="true"')
+                        ui.label("Ukázková data (dva syntetické případy)").classes("text-sm font-semibold text-[#ebf1f9]")
+                    ui.label(
+                        "Vyzkoušíte časovou osu, zvýraznění textu, srovnání ukázkových predikcí, "
+                        "ruční stupeň a uložení nanečisto."
+                    ).classes("text-xs leading-relaxed text-[#b3c3d9]")
+                ui.button("Spustit ukázku", icon="play_arrow", color=None, on_click=lambda: wt_start("demo")).props(
+                    "unelevated dense no-caps"
+                ).classes(f"{guide_button_classes} bg-[#22d3ee] text-[#0c1220] font-bold")
+
+            with ui.element("div").classes(
+                "fnb-box w-full rounded-xl border border-[#68b5f0]/55 bg-[#314056] p-3.5 flex flex-col items-start gap-3"
+            ):
+                with ui.column().classes("gap-1 min-w-0"):
+                    with ui.row(wrap=False).classes("items-center gap-2"):
+                        ui.icon("folder_shared", size="18px").classes("text-[#68b5f0] shrink-0").props('aria-hidden="true"')
+                        ui.label("Vlastní / reálná data").classes("text-sm font-semibold text-[#ebf1f9]")
+                    ui.label(
+                        "Provede vás vaším vlastním datasetem (výběr ze seznamu nebo nahrání XML) až po uložení."
+                    ).classes("text-xs leading-relaxed text-[#b3c3d9]")
+                ui.button("Spustit na datech", icon="folder_open", color=None, on_click=lambda: wt_start("real")).props(
+                    "unelevated dense no-caps"
+                ).classes(f"{guide_button_classes} bg-[#68b5f0] text-[#0c1220] font-bold")
+
+        with ui.row().classes("w-full items-center justify-end gap-2 pt-1"):
+            ui.button("Zavřít", icon="close", color=None, on_click=wt_start_dialog.close).props("flat dense no-caps").classes(
+                f"{guide_button_classes} {DIALOG_CLOSE_BUTTON_CLASSES}"
+            )
+
+    def apply_light_mode(enabled: bool) -> None:
+        if client.is_deleted:
+            return
+        action = "add" if enabled else "remove"
+        theme = "light" if enabled else "dark"
+        client.run_javascript(
+            f"document.documentElement.classList.{action}('light-mode'); localStorage.setItem('fnb-theme', '{theme}');"
+        )
+
+    async def open_settings_dialog() -> None:
+        try:
+            is_light = await client.run_javascript("document.documentElement.classList.contains('light-mode')")
+            light_mode_switch.set_value(bool(is_light))
+        except Exception:
+            pass
+        settings_dialog.open()
+
+    # SETTINGS DIALOG
+    with ui.dialog() as settings_dialog, ui.card().classes(
+        "w-full max-w-sm gap-4 rounded-xl border border-[#68b5f0]/70 bg-[#243042] p-5 text-[#ebf1f9]"
+    ):
+        with ui.row(wrap=False).classes("w-full items-center justify-between"):
+            with ui.row(wrap=False).classes("items-center gap-2"):
+                ui.icon("settings", size="20px").classes("text-[#68b5f0]")
+                ui.label("Nastavení").classes("text-base font-bold text-[#ebf1f9]")
+            ui.button(icon="close", color=None, on_click=settings_dialog.close).props(
+                'flat dense round size=sm aria-label="Zavřít nastavení" title="Zavřít nastavení"'
+            ).classes(
+                "text-[#b3c3d9]"
+            )
+
+        with ui.element("div").classes(
+            "w-full rounded-xl border border-[#4d617e] bg-[#314056] p-3.5 flex items-center justify-between gap-3"
+        ):
+            with ui.column().classes("gap-0.5 min-w-0"):
+                ui.label("Světlý režim").classes("text-sm font-semibold text-[#ebf1f9]")
+                ui.label("Přepne aplikaci z tmavého do světlého vzhledu.").classes("text-xs text-[#b3c3d9]")
+            light_mode_switch = ui.switch(
+                value=False,
+                on_change=lambda e: apply_light_mode(bool(e.value)),
+            ).props("color=light-blue-5")
+
+        with ui.row().classes("w-full items-center justify-end pt-1"):
+            ui.button("Zavřít", icon="close", color=None, on_click=settings_dialog.close).props("flat dense no-caps").classes(
+                f"px-3.5 py-1.5 rounded-lg text-xs {DIALOG_CLOSE_BUTTON_CLASSES}"
+            )
+
+    async def refresh_ai_status() -> None:
+        if client.is_deleted:
+            return
+        remote = await run.io_bound(get_remote_model)
+        if client.is_deleted:
+            return
+        if remote is not None:
+            ai_status_label.set_text("Online")
+            ai_status_pill.classes(
+                replace="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap px-1.5 py-0.5 rounded-full "
+                "bg-emerald-500/15 border border-emerald-400/35 text-[#4ade80] text-[11px] font-medium"
+            )
+        else:
+            ai_status_label.set_text("Offline")
+            ai_status_pill.classes(
+                replace="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap px-1.5 py-0.5 rounded-full "
+                "bg-amber-500/15 border border-amber-400/40 text-amber-300 text-[11px] font-medium"
+            )
+
+    ui.timer(0.2, refresh_ai_status, once=True)
+    ui.timer(15.0, refresh_ai_status)
 
     render_case_rows()
     update_chrome()

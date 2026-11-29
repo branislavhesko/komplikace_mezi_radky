@@ -53,6 +53,10 @@ def main():
         "--augment-at-day", type=int, action="append", metavar="DAY",
         help="Add a postoperative cutoff view. Repeat for multiple days.",
     )
+    parser.add_argument(
+        "--train-at-cutoff", action="store_true",
+        help="Train only on the cutoff timeline. Requires exactly one --augment-at-day.",
+    )
     parser.add_argument("--resume-from-checkpoint", type=Path, help="Resume from a checkpoint in the run's output directory.")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--load-in-16bit", action="store_true", help="Use 16-bit base weights. Default is 4-bit.")
@@ -63,7 +67,10 @@ def main():
     cutoff_days = tuple(sorted(set(args.augment_at_day or [])))
     if cutoff_days and cutoff_days[0] < 1:
         parser.error("--augment-at-day requires D+1 or later.")
+    if args.train_at_cutoff and len(cutoff_days) != 1:
+        parser.error("--train-at-cutoff requires exactly one cutoff day.")
     validation_cutoff = cutoff_days[-1] if cutoff_days else None
+    alternate_timelines = bool(cutoff_days) and not args.train_at_cutoff
 
     checkpoint_dir = args.output_dir / "checkpoints"
     config_path = args.output_dir / "run_config.json"
@@ -109,6 +116,12 @@ def main():
     for name, split in splits:
         counts = Counter(ID2CLASS[example.class_id] for example in split)
         print(f"{name}: {len(split)} patients | " + ", ".join(f"{grade}={counts[grade]}" for grade in CLASSES))
+    if args.train_at_cutoff:
+        counts = Counter(ID2CLASS[example.class_id] for example in train if validation_cutoff in example.cutoff_timelines)
+        print(f"D+{validation_cutoff} training: {sum(counts.values())} patients | "
+              + ", ".join(f"{grade}={counts[grade]}" for grade in CLASSES))
+        if not counts:
+            parser.error("No training patients have an eligible cutoff timeline.")
     if args.data_only:
         return
 
@@ -140,6 +153,8 @@ def main():
     }
     if cutoff_days:
         run_config["augmentation_cutoff_days"] = list(cutoff_days)
+    if args.train_at_cutoff:
+        run_config["train_at_cutoff"] = True
     if saved_config is not None and run_config != saved_config:
         parser.error("Resume with the original run settings and patient split.")
     if saved_config is None:
@@ -157,11 +172,12 @@ def main():
         for index, example in enumerate(examples):
             row_question = grade_question(prompt_tools, rng.sample(list(CLASSES), len(CLASSES))) if shuffle_options else question
             grade = ID2CLASS[example.class_id]
-            timeline = example.timeline if shuffle_options or validation_cutoff is None else example.cutoff_timelines.get(validation_cutoff)
+            use_cutoff = validation_cutoff is not None and (args.train_at_cutoff or not shuffle_options)
+            timeline = example.cutoff_timelines.get(validation_cutoff) if use_cutoff else example.timeline
             if not timeline or not has_postoperative_notes(timeline):
                 continue
             row = training_row(tokenizer, prompt_tools, timeline, row_question, grade, args.max_length)
-            if shuffle_options and cutoff_days:
+            if shuffle_options and alternate_timelines:
                 row["cutoff_rows"] = [
                     training_row(tokenizer, prompt_tools, view, row_question, grade, args.max_length)
                     for view in example.cutoff_timelines.values()
@@ -190,6 +206,7 @@ def main():
                 eval_accuracy=scores["accuracy"],
                 eval_macro_f1=scores["macro_f1"],
                 eval_withheld=scores["withheld"],
+                eval_per_class=scores["per_class"],
             )
             horizon = f"D+{validation_cutoff}" if validation_cutoff is not None else "pre-report"
             print(
@@ -201,7 +218,7 @@ def main():
     callbacks = [ValidationGrades()]
     extra_config = {}
     collate = None
-    if cutoff_days:
+    if alternate_timelines:
         from trl.trainer.sft_trainer import DataCollatorForLanguageModeling
 
         class AlternateTimelines(TrainerCallback):
