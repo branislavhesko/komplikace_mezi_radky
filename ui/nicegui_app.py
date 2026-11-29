@@ -202,6 +202,8 @@ body, .q-btn, .q-field, .q-notification { font-size: 0.875rem; }
 }
 
 .timeline-point[aria-pressed="true"] .timeline-point-main {
+    margin-top: -0.375rem;
+    padding-top: 0.375rem;
     background-color: var(--fnb-navy);
     box-shadow: inset 0 0 0 1px var(--fnb-accent);
 }
@@ -341,13 +343,18 @@ html[data-wt-timeline-line="reports"] .timeline-chart svg path[stroke-width="2.5
 }
 
 .wt-document-step [data-wt-target="document"] .document-highlight--predicted {
-    box-shadow: 0 0 7px rgba(251, 191, 36, 0.48);
+    background-color: color-mix(in srgb, var(--fnb-warning) 36%, transparent);
+    box-shadow: 0 0 0 1px var(--fnb-warning), 0 0 6px color-mix(in srgb, var(--fnb-warning) 55%, transparent);
     animation: wt-highlight-aura 2.4s ease-in-out infinite;
 }
 
 @keyframes wt-highlight-aura {
-    0%, 100% { box-shadow: 0 0 4px rgba(251, 191, 36, 0.34); }
-    50% { box-shadow: 0 0 10px 2px rgba(251, 191, 36, 0.64); }
+    0%, 100% {
+        box-shadow: 0 0 0 1px var(--fnb-warning), 0 0 5px color-mix(in srgb, var(--fnb-warning) 45%, transparent);
+    }
+    50% {
+        box-shadow: 0 0 0 2px var(--fnb-warning), 0 0 12px 2px color-mix(in srgb, var(--fnb-warning) 75%, transparent);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -959,7 +966,7 @@ def build_walkthrough_steps(mode: Literal["demo", "real"]) -> list[WalkthroughSt
             placement="right",
             tasks=(WalkthroughTask("highlight_edit", "Přidat nebo odebrat zvýraznění v textu", required=False),),
             click_selector='[data-wt-target="document"] .document-highlight--predicted',
-            click_label="Klikněte pravým tlačítkem",
+            click_label="Klikněte sem pravým tlačítkem",
         ),
         WalkthroughStep(
             id="prediction",
@@ -994,10 +1001,7 @@ def build_walkthrough_steps(mode: Literal["demo", "real"]) -> list[WalkthroughSt
             stage=3,
             short_title="Uložit změny",
             title="6. Uložení výsledku",
-            description=(
-                "Na závěr uložte zkontrolovanou klasifikaci a anotace kliknutím na tlačítko "
-                "„3. Uložit změny“ v levém panelu."
-            ),
+            description="Po potvrzení se uloží klasifikace a anotace případu.",
             target_selector='[data-wt-target="save-btn"]',
             placement="right",
             tasks=(WalkthroughTask("save_review", "Kliknout na „3. Uložit změny“", required=True),),
@@ -1009,34 +1013,24 @@ def build_walkthrough_steps(mode: Literal["demo", "real"]) -> list[WalkthroughSt
         return steps
 
     _, timeline, document, _, grade, save = steps
-    legend = WalkthroughStep(
-        id="legend", stage=2, short_title="Výsledek celého případu", title="Plná čára · výsledek celého případu",
+    demo_timeline = replace(
+        timeline, short_title="Časová osa a legenda", title="Jak číst časovou osu",
         description=(
-            "Pulzující plná čára ukazuje výsledný stupeň Clavien–Dindo pro celý případ, v této ukázce IVb. "
-            "Je vodorovná, protože stejný výsledek platí pro celý případ. Při ruční změně se přesune na zvolený stupeň. "
-            "Otevřete legendu a prohlédněte si její značky."
+            "Plná čára ukazuje stupeň Clavien–Dindo pro celý případ, v této ukázce IVb. "
+            "Přerušovaná čára spojuje odhady podle zpráv dostupných v daný okamžik."
         ),
-        target_selector=timeline.target_selector, placement="top",
-        tasks=(WalkthroughTask("open_legend", "Otevřít legendu"),),
-        click_selector='[data-wt-click="timeline-legend"]', click_label="Otevřete legendu",
+        tasks=(
+            WalkthroughTask("open_legend", "Otevřít legendu"),
+            WalkthroughTask("timeline_click", "Otevřít epikrízu D+16"),
+        ),
         timeline_line="case",
     )
     case_steps = {
         "SYN-0448": (
-            legend,
-            replace(timeline, short_title="Vývoj po zprávách", title="Přerušovaná čára · vývoj po zprávách",
-                    timeline_line="reports", description=(
-                "Přerušovaná čára spojuje body s odhadem stupně podle zpráv dostupných v daný okamžik. "
-                "Posunem do stran si prohlédněte značky obou operací a otevřete epikrízu D+16."
-            )),
-            replace(document, id="report_overview", short_title="Prohlédnout zprávu", title="Prohlédnout epikrízu D+16",
-                    tasks=(), click_selector=None, description=(
-                "V otevřené zprávě si prohlédněte zvýrazněné pasáže a rozbalte metadata pod textem. "
-                "Úpravy si vyzkoušíte v další ukázce."
-            )),
+            demo_timeline,
             WalkthroughStep(
                 id="back_to_cases", stage=2, short_title="Zpět na seznam", title="Návrat na výběr pacienta",
-                description="V horní liště klikněte na šipku zpět. Potom otevřete zkrácenou verzi případu.",
+                description="Zkrácenou verzi případu najdete v seznamu pacientů.",
                 target_selector='[data-wt-target="top-bar"]',
                 tasks=(WalkthroughTask("back_to_cases", "Vrátit se na seznam pacientů"),),
                 click_selector='[data-wt-click="page-back"]',
@@ -1045,25 +1039,23 @@ def build_walkthrough_steps(mode: Literal["demo", "real"]) -> list[WalkthroughSt
         ),
         "SYN-448-split": (
             replace(document, title="Upravit zvýraznění v epikríze D+6", description=(
-                "Zkrácený případ je otevřený na poslední epikríze D+6. Označte text a klikněte pravým tlačítkem, "
-                "nebo odeberte zvýraznění z již označeného textu. Šipkami změnu vrátíte a zopakujete."
+                "Žluté pasáže navrhla AI. Pravým tlačítkem upravíte zvýraznění vybraného textu. "
+                "Šipkami změnu vrátíte nebo zopakujete."
             )),
             replace(grade, short_title="Porovnat a změnit stupeň", title="Porovnat a upravit predikci",
                     target_selector='[data-wt-target="prediction-panel"]', description=(
                 "Porovnejte graf otevřené zprávy s grafem celého zkráceného případu. "
-                "Ukázkový výsledek je II, u plného případu IVb. Vyberte ruční stupeň a sledujte změnu výsledku. "
+                "Ukázkový výsledek je II, u plného případu IVb. "
                 "Ruční volba posune plnou čáru v časové ose. Tlačítko Reset obnoví ukázkovou predikci."
             )),
-            replace(save, title="Vyzkoušet uložení", description=(
-                "Klikněte na „3. Uložit změny“. Ukázka zobrazí potvrzení uložení bez zápisu do souboru."
-            )),
+            replace(save, title="Vyzkoušet uložení", description="Potvrzení v ukázce simuluje uložení klasifikace a anotací."),
         ),
     }
     demo_steps = []
     for case_id, scenario in DEMO_CASES.items():
         demo_steps.append(WalkthroughStep(
             id="load_case", stage=1, short_title=case_id, title=f"Otevřít {case_id}",
-            description=f"{scenario.summary}. Klikněte na označený řádek v seznamu.",
+            description=f"{scenario.summary}.",
             target_selector='[data-wt-target="demo-row"]',
             tasks=(WalkthroughTask("load_case", f"Otevřít {case_id}"),),
             click_selector='[data-wt-target="demo-row"]',
@@ -2158,7 +2150,6 @@ def home() -> None:
             and current_patient is not None and current_patient.has_review_changes()
         ):
             save_review_desc.set_text("V případu máte neuložené změny.")
-            discard_review_button.set_visibility(True)
             save_dialog.open()
             return
         active_step = step
@@ -2489,7 +2480,6 @@ def home() -> None:
             "Vyzkoušíte si uložení ukázkového případu nanečisto."
             if patient.is_demo else f"Chcete uložit případ {patient.case_id} a vrátit se na seznam?"
         )
-        discard_review_button.set_visibility(False)
         save_dialog.open()
 
     def confirm_save() -> None:
@@ -2518,7 +2508,7 @@ def home() -> None:
         select_step("load")
 
     def discard_and_leave() -> None:
-        if not save_dialog.value or not discard_review_button.visible:
+        if not save_dialog.value:
             return
         if current_patient is not None:
             current_patient.restore_manual_edits()
@@ -2527,6 +2517,8 @@ def home() -> None:
             if refresh_workspace_report is not None:
                 refresh_workspace_report(None)
         save_dialog.close()
+        if wt_active:
+            wt_stop()
         select_step("load")
 
     def wt_current_step() -> WalkthroughStep | None:
@@ -2543,12 +2535,20 @@ def home() -> None:
             return
         selector_js = json.dumps(step.target_selector)
         placement_js = json.dumps(step.placement)
-        timeline_done = step.id == "timeline" and "timeline_click" in wt_completed_tasks[wt_index]
-        click_sel_js = json.dumps(None if timeline_done else step.click_selector)
-        click_lbl_js = json.dumps(step.click_label)
+        completed = wt_completed_tasks[wt_index]
+        click_selector, click_label, timeline_line = step.click_selector, step.click_label, step.timeline_line
+        if timeline_line == "case":
+            if "open_legend" in completed:
+                timeline_line = "reports"
+            else:
+                click_selector, click_label = '[data-wt-click="timeline-legend"]', "Otevřete legendu"
+        if step.id == "timeline" and "timeline_click" in completed and timeline_line != "case":
+            click_selector = None
+        click_sel_js = json.dumps(click_selector)
+        click_lbl_js = json.dumps(click_label)
         alt_sel_js = json.dumps(step.alt_click_selector)
         alt_lbl_js = json.dumps(step.alt_click_label)
-        timeline_line_js = json.dumps(step.timeline_line)
+        timeline_line_js = json.dumps(timeline_line)
         client.run_javascript(
             f"globalThis.walkthroughOverlay?.highlight({selector_js}, {placement_js}, {click_sel_js}, "
             f"{click_lbl_js}, {alt_sel_js}, {alt_lbl_js}, {timeline_line_js})"
@@ -2683,9 +2683,7 @@ def home() -> None:
                 else:
                     ui.element("div")
 
-                if is_last:
-                    ui.label("Dokončete kliknutím na „3. Uložit změny“").classes("text-[11px] text-[#22d3ee] font-medium")
-                else:
+                if not is_last:
                     next_btn = ui.button(
                         "Další", icon="arrow_forward", color=None, on_click=lambda: wt_go(1)
                     ).props("unelevated dense no-caps").classes(
@@ -2736,6 +2734,8 @@ def home() -> None:
             return
         wt_index = target_index
         next_step = wt_steps[wt_index]
+        if next_step.id == "back_to_cases":
+            wt_completed_tasks[wt_index].discard("back_to_cases")
         if next_step.stage == 1:
             select_step("load", from_walkthrough=True)
             render_case_rows()
@@ -3016,14 +3016,14 @@ def home() -> None:
                         ):
                             ui.icon("info_outline", size="14px").classes("shrink-0").props('aria-hidden="true"')
                             ui.label(
-                                "Zadejte cestu k XML nebo vyberte soubory ze stejného případu."
+                                "Zadejte cestu k XML nebo vyberte soubory."
                                 if allow_local_xml_path else "Vyberte jeden nebo více XML souborů ze stejného případu."
                             )
                     with ui.row(wrap=False).classes("w-full min-w-0 items-center justify-end gap-2 sm:w-auto"):
                         if allow_local_xml_path:
                             xml_path_input = ui.input(placeholder=r"C:\…\zprava.xml").props(
                                 'dense outlined dark clearable aria-label="Cesta k souboru XML"'
-                            ).classes("xml-path-input min-w-0 flex-1 text-xs sm:w-48 lg:w-56").on("keydown.enter", load_xml_path)
+                            ).classes("xml-path-input min-w-0 flex-1 text-xs sm:w-64 lg:w-72 xl:w-96").on("keydown.enter", load_xml_path)
                         with ui.column().classes("w-36 max-w-full shrink-0").props('data-wt-click="xml-upload-btn"'):
                             xml_upload = ui.upload(
                                 multiple=True,
@@ -3070,13 +3070,12 @@ def home() -> None:
                 save_review_desc = ui.label().classes("text-xs text-[#b3c3d9]")
 
         with ui.row().classes("w-full items-center justify-end gap-2 pt-1"):
-            discard_review_button = ui.button("Odejít bez uložení", icon="exit_to_app", color=None, on_click=discard_and_leave).props(
+            ui.button("Odejít bez uložení", icon="exit_to_app", color=None, on_click=discard_and_leave).props(
                 "flat dense no-caps"
             ).classes(
                 "h-9 rounded-lg border border-[#8293ae] bg-[#243042] px-3 text-xs font-semibold "
                 "text-[#ebf1f9] hover:bg-[#3a4b64]"
             )
-            discard_review_button.set_visibility(False)
             ui.button("Zůstat zde", color=None, on_click=save_dialog.close).props("flat dense no-caps autofocus").classes(
                 f"h-9 rounded-lg px-3 text-xs {DIALOG_CLOSE_BUTTON_CLASSES}"
             )
