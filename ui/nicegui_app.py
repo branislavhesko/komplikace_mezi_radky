@@ -3500,7 +3500,7 @@ def home() -> RedirectResponse | None:
                 "shadow-sm flex items-center justify-center shrink-0"
             ):
                 ui.icon("add", size="22px").classes("text-[#68b5f0] font-bold").props('aria-hidden="true"')
-            ui.label("CDC Expert").classes("font-bold text-base text-[#ebf1f9] tracking-tight whitespace-nowrap")
+            ui.label("CDC-Expert").classes("font-bold text-base text-[#ebf1f9] tracking-tight whitespace-nowrap")
 
         with ui.element("div").classes(
             "patient-status fnb-box flex min-w-0 max-w-[14rem] lg:max-w-[20rem] items-center rounded-full px-3.5 "
