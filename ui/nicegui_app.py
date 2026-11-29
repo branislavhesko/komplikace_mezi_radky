@@ -2621,6 +2621,8 @@ def login_page() -> None:
             password_input = ui.input(
                 "Heslo", password=True, password_toggle_button=True
             ).props("outlined dense autofocus autocomplete=current-password").classes("w-full")
+            with password_input:
+                ui.tooltip(f"Heslo: {AUTH_PASS}").props("delay=200")
             password_input.on("keydown.enter", try_login)
 
             ui.button("Přihlásit se", icon="login", color=None, on_click=try_login).props(
