@@ -32,6 +32,16 @@ from data.patient_records import (
     parse_relative_time,
 )
 from src.inference.xml_input import _parse_day_and_time, merge_document_text
+from ui.cohort_stats import (
+    COHORT_DIMENSIONS,
+    CohortCase,
+    DIMENSIONS_BY_KEY,
+    METRIC_SPECS,
+    filter_cohort_cases,
+    format_comparison,
+    load_cohort_cases,
+    summarize_dimension,
+)
 
 if TYPE_CHECKING:
     from src.inference.inferencer import Inferencer
@@ -678,6 +688,7 @@ TIMELINE_PAN_JS = Path(__file__).with_name("timeline_pan.js").read_text(encoding
 DOCUMENT_HIGHLIGHTS_JS = Path(__file__).with_name("document_highlights.js").read_text(encoding="utf-8")
 FONT_SCALE_JS = Path(__file__).with_name("font_scale.js").read_text(encoding="utf-8")
 WALKTHROUGH_JS = Path(__file__).with_name("walkthrough.js").read_text(encoding="utf-8")
+I18N_JS = Path(__file__).with_name("i18n.js").read_text(encoding="utf-8")
 DOCUMENT_TYPES = {
     OPERATION_DOCUMENT_TYPE: ("healing", "Operace"),
     "INP.ZaverecnaZprava": ("assignment_turned_in", "Závěr. zpráva"),
@@ -881,7 +892,7 @@ class WalkthroughTask:
 @dataclass(frozen=True)
 class WalkthroughStep:
     id: str
-    stage: Literal[1, 2, 3]
+    stage: Literal[1, 2, 3, 4]
     short_title: str
     title: str
     description: str
@@ -1013,6 +1024,20 @@ def build_walkthrough_steps(mode: Literal["demo", "real"]) -> list[WalkthroughSt
         return steps
 
     _, timeline, document, _, grade, save = steps
+    cohorts_step = WalkthroughStep(
+        id="cohorts",
+        stage=4,
+        short_title="Srovnání metod (CDC)",
+        title="Srovnání metod a statistiky z metadat",
+        description=(
+            "Ze standardizovaných metadat operačních protokolů (OPE.Protokol — typ operace, "
+            "nástroj transekce, rekonstrukce, řez, diagnóza) vidíte objektivní podíly komplikací "
+            "Clavien–Dindo napříč všemi 500 případy. Vyzkoušejte přepnout dimenzi nebo filtr a pak klikněte na Dokončit."
+        ),
+        target_selector='[data-wt-target="cohorts-view"]',
+        placement="bottom",
+        tasks=(),
+    )
     demo_timeline = replace(
         timeline, short_title="Časová osa a legenda", title="Jak číst časovou osu",
         description=(
@@ -1062,6 +1087,7 @@ def build_walkthrough_steps(mode: Literal["demo", "real"]) -> list[WalkthroughSt
             demo_case_id=case_id,
         ))
         demo_steps.extend(replace(step, demo_case_id=case_id) for step in case_steps[case_id])
+    demo_steps.append(replace(cohorts_step, title="Srovnání metod a statistiky z metadat"))
     return demo_steps
 
 
@@ -2015,6 +2041,316 @@ def render_patient(
     return refresh_report
 
 
+def render_cohort_comparison(
+    container: ui.element,
+    cases: list[CohortCase],
+    get_lang: Callable[[], str] = lambda: "cs",
+) -> Callable[[], None]:
+    """Render objective CDC grade comparison across regex/metadata-extracted surgical cohorts."""
+    container.clear()
+    if not cases:
+        with container:
+            ui.label("Nebyla nalezena žádná XML data v data/original + data/labels.csv.").classes("text-sm text-[#b3c3d9]")
+        return lambda: None
+
+    dim_options = {spec.key: spec.label for spec in COHORT_DIMENSIONS}
+    metric_options = {key: label for key, (label, _) in METRIC_SPECS.items()}
+
+    def filter_options(dim_key: str) -> dict[str, str]:
+        values = sorted({c.value_for(dim_key) for c in cases})
+        return {"": "Všechny", **{v: v for v in values}}
+
+    state = {
+        "dimension": "transection_tool",
+        "metric": "iiib",
+        "filter_procedure": "",
+        "filter_dg": "",
+        "filter_texture": "",
+        "group_a": "",
+        "group_b": "",
+    }
+
+    with container:
+        with ui.element("div").classes(
+            "fnb-box w-full flex-1 flex flex-col no-wrap min-h-0 rounded-xl border border-[#4d617e] bg-[#314056] p-5 gap-4 overflow-y-auto"
+        ):
+            # Header
+            with ui.row().classes("w-full items-center justify-between gap-3 border-b border-[#4d617e] pb-3.5"):
+                with ui.row(wrap=False).classes("min-w-0 items-center gap-3"):
+                    ui.icon("analytics", size="20px").classes(
+                        "size-9 shrink-0 justify-center rounded-lg border border-[#68b5f0]/35 "
+                        "bg-[#243042] text-[#68b5f0]"
+                    ).props('aria-hidden="true"')
+                    with ui.column().classes("min-w-0 gap-0.5"):
+                        ui.label("Srovnání metod a postupů (CDC)").classes(
+                            "text-lg font-semibold text-[#ebf1f9]"
+                        ).props('role="heading" aria-level="2"')
+                        source_caption = ui.label("").classes("text-xs text-[#b3c3d9]")
+                cohort_count_badge = ui.label("").classes(
+                    "shrink-0 rounded-full border border-[#68b5f0]/40 bg-[#243042] px-3 py-1 text-xs font-semibold text-[#ebf1f9] tabular-nums"
+                )
+
+            # Dataset KPI summary strip (live for current filter)
+            kpi_host = ui.element("div").classes("w-full grid grid-cols-2 sm:grid-cols-5 gap-2.5")
+
+            # Controls: dimension, metric, subgroup filters
+            with ui.row().classes("w-full items-end gap-3"):
+                dim_select = ui.select(
+                    options=dim_options,
+                    value=state["dimension"],
+                    label="Srovnat podle",
+                ).props("dense outlined dark").classes("min-w-[14rem] flex-1")
+                metric_select = ui.select(
+                    options=metric_options,
+                    value=state["metric"],
+                    label="Sledovaná metrika",
+                ).props("dense outlined dark").classes("min-w-[12rem] w-56")
+                proc_filter = ui.select(
+                    options=filter_options("procedure"),
+                    value="",
+                    label="Filtr: Typ operace",
+                ).props("dense outlined dark").classes("min-w-[12rem] flex-1")
+                dg_filter = ui.select(
+                    options=filter_options("dg"),
+                    value="",
+                    label="Filtr: Diagnóza",
+                ).props("dense outlined dark").classes("min-w-[8rem] w-36")
+                tex_filter = ui.select(
+                    options=filter_options("pancreas_texture"),
+                    value="",
+                    label="Filtr: Pankreas",
+                ).props("dense outlined dark").classes("min-w-[9rem] w-40")
+
+            # Head-to-head A vs B comparison card
+            with ui.element("div").classes(
+                "fnb-box w-full rounded-xl border border-[#68b5f0]/45 bg-[#243042] p-4 flex flex-col gap-3"
+            ):
+                with ui.row().classes("w-full items-center gap-3"):
+                    select_a = ui.select(options=[], label="Metoda A").props("dense outlined dark").classes("min-w-[12rem] flex-1")
+                    ui.label("vs.").classes("text-xs font-semibold text-[#b3c3d9] shrink-0")
+                    select_b = ui.select(options=[], label="Metoda B").props("dense outlined dark").classes("min-w-[12rem] flex-1")
+                    delta_badge = ui.label("").classes(
+                        "shrink-0 rounded-full px-3 py-1 text-xs font-bold tabular-nums"
+                    )
+                comparison_text = ui.label("").classes("text-sm font-medium text-[#ebf1f9]")
+
+            # Bottom workspace: chart + table side-by-side on wide screens
+            with ui.element("div").classes("w-full flex-1 min-h-0 grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch"):
+                # Stacked 100% CDC bar chart
+                with ui.element("div").classes(
+                    "fnb-box w-full xl:col-span-7 rounded-xl border border-[#4d617e] bg-[#243042] p-4 flex flex-col gap-2 min-h-[20rem]"
+                ):
+                    ui.label("Rozložení stupňů Clavien–Dindo podle skupiny (%)").classes("text-xs font-semibold text-[#b3c3d9]")
+                    chart = ui.echart({}).classes("w-full flex-1 min-h-[18rem]")
+
+                # Summary table
+                with ui.element("div").classes(
+                    "fnb-box w-full xl:col-span-5 rounded-xl border border-[#4d617e] bg-[#243042] p-4 flex flex-col gap-2 overflow-x-auto"
+                ):
+                    ui.label("Přehled podle skupin").classes("text-xs font-semibold text-[#b3c3d9]")
+                    table_host = ui.column().classes("w-full gap-1.5")
+
+    updating_ab = False
+
+    def refresh_comparison_banner(groups: list) -> None:
+        by_val = {g.value: g for g in groups}
+        ga = by_val.get(state["group_a"])
+        gb = by_val.get(state["group_b"])
+        if ga is None or gb is None:
+            comparison_text.set_text("Pro přímé srovnání jsou potřeba alespoň dvě skupiny v aktuálním filtru.")
+            delta_badge.set_text("—")
+            delta_badge.style("background-color: #3a4b64; color: #b3c3d9;")
+            return
+        text, diff = format_comparison(ga, gb, state["metric"], lang=get_lang())
+        comparison_text.set_text(text)
+        sign = "+" if diff > 0 else ""
+        unit = "pp" if get_lang() == "en" else "p. b."
+        delta_badge.set_text(f"{sign}{diff:.1f} {unit}")
+        if abs(diff) < 0.05:
+            delta_badge.style("background-color: #3a4b64; color: #ebf1f9;")
+        elif diff < 0:
+            delta_badge.style("background-color: rgba(74, 222, 128, 0.2); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.45);")
+        else:
+            delta_badge.style("background-color: rgba(248, 113, 113, 0.2); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.45);")
+
+    def refresh_all() -> None:
+        nonlocal updating_ab
+        dim = state["dimension"]
+        spec = DIMENSIONS_BY_KEY[dim]
+        filtered = filter_cohort_cases(
+            cases,
+            {
+                "procedure": state["filter_procedure"] or None,
+                "dg": state["filter_dg"] or None,
+                "pancreas_texture": state["filter_texture"] or None,
+            },
+        )
+        groups = summarize_dimension(filtered, dim)
+        cohort_count_badge.set_text(
+            f"{len(filtered)} případů" if len(filtered) == len(cases) else f"filtr: {len(filtered)} / {len(cases)}"
+        )
+        source_caption.set_text(f"Zdroj extrakce: {spec.source} · hodnocení Clavien–Dindo (0–V)")
+
+        total_n = len(filtered)
+        no_c = sum(1 for c in filtered if c.grade_score == 0)
+        any_c = total_n - no_c
+        sev_c = sum(1 for c in filtered if c.grade_score >= 3)
+        iiib_c = sum(1 for c in filtered if c.grade_score == 4)
+        total_sub = "celý dataset" if total_n == len(cases) else f"z {len(cases)} ({total_n / len(cases) * 100:.0f} %)"
+        kpi_host.clear()
+        with kpi_host:
+            kpi_items = (
+                ("Celkem případů", str(total_n), total_sub, "text-[#ebf1f9]"),
+                ("Bez komplikací (0)", f"{(no_c / total_n * 100):.1f} %" if total_n else "—", f"n = {no_c}", "text-[#4ade80]"),
+                ("Jakákoliv (≥ I)", f"{(any_c / total_n * 100):.1f} %" if total_n else "—", f"n = {any_c}", "text-[#68b5f0]"),
+                ("Závažné (≥ IIIa)", f"{(sev_c / total_n * 100):.1f} %" if total_n else "—", f"n = {sev_c}", "text-[#fbbf24]"),
+                ("Stupeň IIIb", f"{(iiib_c / total_n * 100):.1f} %" if total_n else "—", f"n = {iiib_c}", "text-[#fb923c]"),
+            )
+            for title, val, sub, color_cls in kpi_items:
+                with ui.element("div").classes(
+                    "fnb-box rounded-lg border border-[#4d617e] bg-[#243042] px-3 py-2 flex flex-col gap-0.5"
+                ):
+                    ui.label(title).classes("text-[11px] text-[#b3c3d9] truncate")
+                    ui.label(val).classes(f"text-base font-bold tabular-nums {color_cls}")
+                    ui.label(sub).classes("text-[11px] text-[#b3c3d9] tabular-nums")
+
+        group_names = [g.value for g in groups]
+        updating_ab = True
+        try:
+            select_a.options = group_names
+            select_b.options = group_names
+            if state["group_a"] not in group_names:
+                state["group_a"] = group_names[0] if group_names else ""
+            if state["group_b"] not in group_names or state["group_b"] == state["group_a"]:
+                state["group_b"] = group_names[1] if len(group_names) > 1 else state["group_a"]
+            select_a.set_value(state["group_a"] or None)
+            select_b.set_value(state["group_b"] or None)
+            select_a.update()
+            select_b.update()
+        finally:
+            updating_ab = False
+
+        refresh_comparison_banner(groups)
+
+        # Update EChart
+        categories = [f"{g.value} (n={g.n})" for g in groups]
+        series = []
+        for idx, grade in enumerate(DINDO_GRADES):
+            series.append(
+                {
+                    "name": f"CDC {grade}",
+                    "type": "bar",
+                    "stack": "total",
+                    "barMaxWidth": 34,
+                    "itemStyle": {"color": DINDO_COLORS[idx]},
+                    "data": [round(g.grade_counts[idx] / g.n * 100.0, 1) if g.n else 0.0 for g in groups],
+                }
+            )
+        chart.options.clear()
+        chart.options.update(
+            {
+                "backgroundColor": "transparent",
+                "tooltip": {"trigger": "axis", "axisPointer": {"type": "shadow"}},
+                "legend": {
+                    "top": 0,
+                    "textStyle": {"color": "#e2e8f0", "fontSize": 13},
+                },
+                "grid": {"left": 16, "right": 24, "top": 40, "bottom": 16, "containLabel": True},
+                "xAxis": {
+                    "type": "value",
+                    "max": 100,
+                    "axisLabel": {"color": "#cbd5e1", "fontSize": 13, "formatter": "{value}%"},
+                    "splitLine": {"lineStyle": {"color": "rgba(77, 97, 126, 0.4)"}},
+                },
+                "yAxis": {
+                    "type": "category",
+                    "inverse": True,
+                    "data": categories,
+                    "axisLabel": {
+                        "color": "#f8fafc",
+                        "fontSize": 14,
+                        "fontWeight": 500,
+                        "width": 260,
+                        "margin": 12,
+                        "overflow": "truncate",
+                    },
+                },
+                "series": series,
+            }
+        )
+        chart.update()
+
+        # Update table
+        table_host.clear()
+        with table_host:
+            if not groups:
+                ui.label("Žádné případy nevyhovují zvolenému filtru.").classes("text-xs text-[#b3c3d9]")
+                return
+            cols = "w-full grid grid-cols-[minmax(10rem,1fr)_3.5rem_5.5rem_5.5rem_6rem_5.5rem] items-center gap-2 px-3 py-2"
+            with ui.element("div").classes(
+                f"{cols} rounded-lg bg-[#314056] border border-[#4d617e] text-[11px] font-semibold text-[#b3c3d9]"
+            ):
+                ui.label(spec.label)
+                ui.label("n").classes("text-right")
+                ui.label("Bez komp. (0)").classes("text-right")
+                ui.label("Jakákoliv (≥ I)").classes("text-right")
+                ui.label("Závažné (≥ IIIa)").classes("text-right")
+                ui.label("Stupeň IIIb").classes("text-right")
+            for g in groups:
+                with ui.element("div").classes(
+                    f"{cols} rounded-lg bg-[#243042] border border-[#4d617e]/60 text-xs text-[#ebf1f9]"
+                ):
+                    ui.label(g.value).classes("font-medium truncate")
+                    ui.label(str(g.n)).classes("text-right tabular-nums text-[#b3c3d9]")
+                    ui.label(f"{g.no_comp_pct:.1f} %").classes("text-right tabular-nums text-[#4ade80]")
+                    ui.label(f"{g.any_comp_pct:.1f} %").classes("text-right tabular-nums")
+                    ui.label(f"{g.severe_pct:.1f} %").classes("text-right tabular-nums text-[#fbbf24] font-semibold")
+                    ui.label(f"{g.iiib_pct:.1f} %").classes("text-right tabular-nums text-[#fb923c] font-semibold")
+
+    def on_dim_change(e: events.ValueChangeEventArguments) -> None:
+        state["dimension"] = str(e.value or "transection_tool")
+        state["group_a"] = ""
+        state["group_b"] = ""
+        refresh_all()
+
+    def on_metric_change(e: events.ValueChangeEventArguments) -> None:
+        state["metric"] = str(e.value or "iiib")
+        refresh_all()
+
+    def on_filter_change(key: str) -> Callable[[events.ValueChangeEventArguments], None]:
+        def _handler(e: events.ValueChangeEventArguments) -> None:
+            state[key] = str(e.value or "")
+            refresh_all()
+        return _handler
+
+    def on_ab_change(key: str) -> Callable[[events.ValueChangeEventArguments], None]:
+        def _handler(e: events.ValueChangeEventArguments) -> None:
+            if updating_ab:
+                return
+            state[key] = str(e.value or "")
+            filtered = filter_cohort_cases(
+                cases,
+                {
+                    "procedure": state["filter_procedure"] or None,
+                    "dg": state["filter_dg"] or None,
+                    "pancreas_texture": state["filter_texture"] or None,
+                },
+            )
+            refresh_comparison_banner(summarize_dimension(filtered, state["dimension"]))
+        return _handler
+
+    dim_select.on_value_change(on_dim_change)
+    metric_select.on_value_change(on_metric_change)
+    proc_filter.on_value_change(on_filter_change("filter_procedure"))
+    dg_filter.on_value_change(on_filter_change("filter_dg"))
+    tex_filter.on_value_change(on_filter_change("filter_texture"))
+    select_a.on_value_change(on_ab_change("group_a"))
+    select_b.on_value_change(on_ab_change("group_b"))
+
+    refresh_all()
+    return refresh_all
+
+
 @ui.page("/")
 def home() -> None:
     ui.add_css(PAGE_CSS)
@@ -2022,6 +2358,7 @@ def home() -> None:
     ui.add_head_html(f"<script>{DOCUMENT_HIGHLIGHTS_JS}</script>")
     ui.add_head_html(f"<script>{FONT_SCALE_JS}</script>")
     ui.add_head_html(f"<script>{WALKTHROUGH_JS}</script>")
+    ui.add_head_html(f"<script>{I18N_JS}</script>")
     ui.add_head_html(
         "<script>"
         "if (localStorage.getItem('fnb-theme') === 'light') document.documentElement.classList.add('light-mode');"
@@ -2071,8 +2408,11 @@ def home() -> None:
     demo_patients: dict[str, TimelinePatient] = {}
     current_patient: TimelinePatient | None = None
     refresh_workspace_report: Callable[[int | None], None] | None = None
-    active_step: Literal["load", "workspace"] = "load"
+    active_step: Literal["load", "workspace", "cohorts"] = "load"
     is_loading = False
+    cohorts_loading = False
+    current_lang: Literal["cs", "en"] = "cs"
+    refresh_cohorts_view: Callable[[], None] | None = None
     wt_active = False
     wt_mode: Literal["demo", "real"] = "demo"
     wt_steps: list[WalkthroughStep] = []
@@ -2082,7 +2422,7 @@ def home() -> None:
     def update_page_back() -> None:
         step = wt_current_step()
         guide_back = step is not None and step.id == "back_to_cases"
-        page_back_button.set_enabled(active_step == "workspace" and (not wt_active or guide_back))
+        page_back_button.set_enabled(active_step in ("workspace", "cohorts") and (not wt_active or guide_back))
 
     def update_chrome() -> None:
         has_data = current_patient is not None
@@ -2145,7 +2485,40 @@ def home() -> None:
             badge3.style("background-color: #34d399; color: #064e3b;")
         lock3.set_visibility(s3_locked)
 
-    def select_step(step: Literal["load", "workspace"], *, from_walkthrough: bool = False) -> None:
+        # Top dashboard tabs (Seznam pacientů | Srovnání metod CDC)
+        cohorts_active = active_step == "cohorts"
+        dashboard_tabs_bar.set_visibility(active_step in ("load", "cohorts"))
+        tab_patients_btn.style(
+            f"background-color: {'#0b2265' if active_step == 'load' else 'transparent'}; "
+            f"border: 1px solid {'rgba(104,181,240,0.65)' if active_step == 'load' else 'transparent'}; "
+            f"color: {'#ebf1f9' if active_step == 'load' else '#b3c3d9'};"
+        )
+        tab_cohorts_btn.style(
+            f"background-color: {'#0b2265' if cohorts_active else 'transparent'}; "
+            f"border: 1px solid {'rgba(104,181,240,0.65)' if cohorts_active else 'transparent'}; "
+            f"color: {'#ebf1f9' if cohorts_active else '#b3c3d9'};"
+        )
+
+    async def load_cohorts_view() -> None:
+        nonlocal cohorts_loading, refresh_cohorts_view
+        if cohorts_loading:
+            return
+        cohorts_loading = True
+        cohorts_host.clear()
+        with cohorts_host:
+            with ui.row().classes("w-full items-center justify-center gap-3 p-10 text-sm text-[#b3c3d9]"):
+                ui.spinner(size="sm", color="light-blue-4")
+                ui.label("Načítám metadata operací (OPE.Protokol) a stupně CDC…")
+        try:
+            loaded_cases = await run.io_bound(load_cohort_cases, DATA_DIR, SAVED_REVIEWS_DIR)
+            if not client.is_deleted:
+                refresh_cohorts_view = render_cohort_comparison(cohorts_host, loaded_cases, get_lang=lambda: current_lang)
+                if wt_active:
+                    ui.timer(0.15, wt_sync_overlay, once=True)
+        finally:
+            cohorts_loading = False
+
+    def select_step(step: Literal["load", "workspace", "cohorts"], *, from_walkthrough: bool = False) -> None:
         nonlocal active_step
         if wt_active and not from_walkthrough:
             ui.notify("Během průvodce postupujte podle zvýrazněného kroku, nebo průvodce ukončete.", type="info")
@@ -2154,7 +2527,7 @@ def home() -> None:
             ui.notify("Nejprve vyberte pacienta v kroku 1.", type="warning")
             return
         if (
-            step == "load" and active_step == "workspace" and not from_walkthrough
+            step != "workspace" and active_step == "workspace" and not from_walkthrough
             and current_patient is not None and current_patient.has_review_changes()
         ):
             save_review_desc.set_text("V případu máte neuložené změny.")
@@ -2163,8 +2536,11 @@ def home() -> None:
         active_step = step
         view_load.set_visibility(step == "load")
         view_workspace.set_visibility(step == "workspace")
+        view_cohorts.set_visibility(step == "cohorts")
         timeline_panel.set_visibility(step == "workspace")
         update_chrome()
+        if step == "cohorts":
+            ui.timer(0.01, load_cohorts_view, once=True)
 
     async def run_batch_inference(patient: TimelinePatient) -> None:
         """Predict the case before showing its grade and filling in earlier reports."""
@@ -2480,7 +2856,11 @@ def home() -> None:
             return
         if not patient.is_demo and not patient.has_review_changes():
             if wt_active:
-                wt_stop(completed=True)
+                wt_complete_task("save_review")
+                if wt_index < len(wt_steps) - 1:
+                    wt_go(1)
+                else:
+                    wt_stop(completed=True)
             else:
                 ui.notify("Žádné nové změny k uložení.", type="info")
             return
@@ -2509,6 +2889,11 @@ def home() -> None:
         patient.review_baseline = patient.review_edits()
         save_dialog.close()
         if wt_active:
+            ui.notify(message, type="positive", classes="review-success-toast")
+            wt_complete_task("save_review")
+            if wt_index < len(wt_steps) - 1:
+                wt_go(1)
+                return
             wt_stop(completed=True, completion_message=f"Průvodce dokončen. {message}")
         else:
             render_case_rows()
@@ -2526,6 +2911,10 @@ def home() -> None:
                 refresh_workspace_report(None)
         save_dialog.close()
         if wt_active:
+            wt_complete_task("save_review")
+            if wt_index < len(wt_steps) - 1:
+                wt_go(1)
+                return
             wt_stop()
         select_step("load")
 
@@ -2574,7 +2963,7 @@ def home() -> None:
 
         wt_board_header.set_visibility(wt_active)
         wt_board_header.clear()
-        for stage_list in (wt_stage1_list, wt_stage2_list, wt_stage3_list):
+        for stage_list in (wt_stage1_list, wt_stage2_list, wt_stage3_list, wt_stage4_list):
             stage_list.clear()
             stage_list.set_visibility(wt_active)
 
@@ -2584,7 +2973,11 @@ def home() -> None:
 
         total = len(wt_steps)
         pct = int(100 * (wt_index + 1) / total)
-        mode_label = f"Ukázka · {step.demo_case_id}" if step.demo_case_id else "Reálná data"
+        mode_label = (
+            f"Ukázka · {step.demo_case_id}"
+            if step.demo_case_id
+            else ("Ukázka · Analýza" if wt_mode == "demo" else "Reálná data")
+        )
 
         with wt_board_header:
             with ui.row(wrap=False).classes("w-full items-center justify-between gap-2"):
@@ -2600,10 +2993,12 @@ def home() -> None:
             with ui.element("div").classes("w-full h-1.5 rounded-full bg-[#243042] overflow-hidden"):
                 ui.element("div").classes("h-full rounded-full bg-[#22d3ee]").style(f"width: {pct}%")
 
-        stage_containers = {1: wt_stage1_list, 2: wt_stage2_list, 3: wt_stage3_list}
+        stage_containers = {1: wt_stage1_list, 2: wt_stage2_list, 3: wt_stage3_list, 4: wt_stage4_list}
         for idx, s in enumerate(wt_steps):
             # Stage 3 already has the "3. Uložit změny" button directly above it.
-            if s.stage == 3 or s.demo_case_id != step.demo_case_id:
+            if s.stage == 3:
+                continue
+            if s.stage != 4 and s.demo_case_id != step.demo_case_id:
                 continue
             is_current = idx == wt_index
             is_done = idx < wt_index
@@ -2706,6 +3101,12 @@ def home() -> None:
                         next_btn.disable()
                         with next_btn:
                             ui.tooltip("Nejprve splňte povinný úkol výše — tento krok nelze přeskočit.").props("delay=200")
+                elif can_advance:
+                    ui.button(
+                        "Dokončit", icon="check", color=None, on_click=lambda: wt_stop(completed=True)
+                    ).props("unelevated dense no-caps").classes(
+                        "px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#4ade80] text-[#0c1220]"
+                    )
 
     def wt_refresh_all() -> None:
         update_page_back()
@@ -2747,6 +3148,8 @@ def home() -> None:
         if next_step.stage == 1:
             select_step("load", from_walkthrough=True)
             render_case_rows()
+        elif next_step.id == "cohorts":
+            select_step("cohorts", from_walkthrough=True)
         elif next_step.demo_case_id is not None and current_patient is not demo_patients.get(next_step.demo_case_id):
             present_patient(demo_patients[next_step.demo_case_id])
         elif active_step != "workspace" and current_patient is not None:
@@ -2923,6 +3326,8 @@ def home() -> None:
                         ).props("delay=350")
                     wt_stage3_list = ui.column().classes("w-full gap-1 pl-2")
                     wt_stage3_list.set_visibility(False)
+                    wt_stage4_list = ui.column().classes("w-full gap-1 pl-2")
+                    wt_stage4_list.set_visibility(False)
 
             # Bottom Server FN Brno + AI Status Card
             with ui.element("div").classes(
@@ -2954,7 +3359,28 @@ def home() -> None:
                     sidebar_sync_time = ui.label("--:--").classes("tabular-nums shrink-0")
 
         # RIGHT CONTENT COLUMN
-        with ui.element("div").classes("flex-1 flex flex-col no-wrap min-w-0 min-h-0"):
+        with ui.element("div").classes("flex-1 flex flex-col no-wrap min-w-0 min-h-0 gap-3"):
+            # TOP DASHBOARD TABS (Seznam pacientů | Srovnání metod CDC)
+            with ui.row(wrap=False).classes(
+                "fnb-box w-full shrink-0 items-center gap-2 rounded-xl border border-[#4d617e] bg-[#2a374b] p-1.5"
+            ).props('role="tablist" aria-label="Přepínač přehledu" data-wt-target="dashboard-tabs"') as dashboard_tabs_bar:
+                tab_patients_btn = ui.button(
+                    "Seznam pacientů",
+                    icon="person_search",
+                    color=None,
+                    on_click=lambda: select_step("load"),
+                ).props('flat dense no-caps role="tab"').classes(
+                    "step-btn h-9 rounded-lg px-3.5 text-xs font-semibold"
+                )
+                tab_cohorts_btn = ui.button(
+                    "Srovnání metod (CDC)",
+                    icon="analytics",
+                    color=None,
+                    on_click=lambda: select_step("cohorts"),
+                ).props('flat dense no-caps role="tab" data-wt-click="cohorts-tab"').classes(
+                    "step-btn h-9 rounded-lg px-3.5 text-xs font-semibold"
+                )
+
             # STEP 1: PATIENT LIST + MANUAL XML
             with ui.element("main").classes("w-full flex-1 flex flex-col no-wrap gap-4 min-h-0").props(
                 'data-wt-target="case-picker"'
@@ -3061,6 +3487,13 @@ def home() -> None:
                 workspace_host = ui.column().classes("w-full flex-1 min-h-0 gap-0")
             view_workspace.set_visibility(False)
 
+            # COHORT COMPARISON VIEW
+            with ui.element("div").classes("w-full flex-1 flex flex-col no-wrap min-h-0").props(
+                'data-wt-target="cohorts-view"'
+            ) as view_cohorts:
+                cohorts_host = ui.column().classes("w-full flex-1 min-h-0 gap-0")
+            view_cohorts.set_visibility(False)
+
     timeline_panel = ui.element("footer").classes("w-full shrink-0 px-4 pb-4")
     timeline_panel.set_visibility(False)
 
@@ -3132,7 +3565,7 @@ def home() -> None:
                         ui.label("Ukázková data (dva syntetické případy)").classes("text-sm font-semibold text-[#ebf1f9]")
                     ui.label(
                         "Vyzkoušíte časovou osu, zvýraznění textu, srovnání ukázkových predikcí, "
-                        "ruční stupeň a uložení nanečisto."
+                        "ruční stupeň, uložení nanečisto i srovnání metod (CDC) z metadat."
                     ).classes("text-xs leading-relaxed text-[#b3c3d9]")
                 ui.button("Spustit ukázku", icon="play_arrow", color=None, on_click=lambda: wt_start("demo")).props(
                     "unelevated dense no-caps"
@@ -3166,10 +3599,22 @@ def home() -> None:
             f"document.documentElement.classList.{action}('light-mode'); localStorage.setItem('fnb-theme', '{theme}');"
         )
 
+    def apply_language(lang: str) -> None:
+        nonlocal current_lang
+        current_lang = "en" if lang == "en" else "cs"
+        if refresh_cohorts_view is not None:
+            refresh_cohorts_view()
+        if not client.is_deleted:
+            client.run_javascript(f"globalThis.setFnbLang?.('{current_lang}');")
+
     async def open_settings_dialog() -> None:
+        nonlocal current_lang
         try:
             is_light = await client.run_javascript("document.documentElement.classList.contains('light-mode')")
             light_mode_switch.set_value(bool(is_light))
+            saved_lang = await client.run_javascript("globalThis.getFnbLang?.() || 'cs'")
+            current_lang = "en" if saved_lang == "en" else "cs"
+            lang_toggle.set_value(current_lang)
         except Exception:
             pass
         settings_dialog.open()
@@ -3198,6 +3643,18 @@ def home() -> None:
                 value=False,
                 on_change=lambda e: apply_light_mode(bool(e.value)),
             ).props("color=light-blue-5")
+
+        with ui.element("div").classes(
+            "w-full rounded-xl border border-[#4d617e] bg-[#314056] p-3.5 flex items-center justify-between gap-3"
+        ):
+            with ui.column().classes("gap-0.5 min-w-0"):
+                ui.label("Jazyk / Language").classes("text-sm font-semibold text-[#ebf1f9]")
+                ui.label("Přepne rozhraní mezi češtinou (CZ) a angličtinou (EN).").classes("text-xs text-[#b3c3d9]")
+            lang_toggle = ui.toggle(
+                {"cs": "CZ", "en": "EN"},
+                value="cs",
+                on_change=lambda e: apply_language(str(e.value or "cs")),
+            ).props("dense unelevated no-caps toggle-color=light-blue-5 color=blue-grey-9 text-color=white")
 
         with ui.row().classes("w-full items-center justify-end pt-1"):
             ui.button("Zavřít", icon="close", color=None, on_click=settings_dialog.close).props("flat dense no-caps").classes(
