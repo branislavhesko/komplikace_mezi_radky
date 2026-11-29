@@ -719,6 +719,10 @@ html.light-mode .timeline-chart svg > rect:first-of-type {
 html.light-mode .timeline-yaxis {
     background-color: #f8fafc !important;
 }
+
+html.light-mode .cohort-chart svg text {
+    fill: #0f172a !important;
+}
 """
 
 TIMELINE_PAN_JS = Path(__file__).with_name("timeline_pan.js").read_text(encoding="utf-8")
@@ -2197,7 +2201,7 @@ def render_cohort_comparison(
                     "fnb-box w-full min-w-0 overflow-hidden rounded-xl border border-[#4d617e] bg-[#243042] p-4 flex flex-col gap-2"
                 ):
                     ui.label("Rozložení stupňů Clavien–Dindo podle skupiny (%)").classes("text-xs font-semibold text-[#b3c3d9]")
-                    chart = ui.echart({}).classes("w-full h-64 sm:h-72 lg:h-80")
+                    chart = ui.echart({}, renderer="svg").classes("cohort-chart w-full h-64 sm:h-72 lg:h-80")
 
                 # Summary table
                 with ui.element("div").classes(
